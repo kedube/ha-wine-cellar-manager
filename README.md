@@ -25,7 +25,7 @@ A Home Assistant integration and dashboard card for managing one or more wine ce
 
 ## Requirements
 
-- Home Assistant 2024.11.0 or newer
+- Home Assistant 2025.2.0 or newer (the first release whose dependencies the Gemini library can install alongside)
 - [HACS](https://hacs.xyz/) (for the recommended installation method)
 - Optional: a Google Gemini API key, used to analyze label and barcode images (see [Obtaining a Gemini API key](#obtaining-a-gemini-api-key))
 
@@ -72,7 +72,7 @@ To set up Gemini, go to **Settings** > **Devices & services** > **Wine Cellar Ma
 | Option | Default | Description |
 | --- | --- | --- |
 | Gemini API key | *(empty)* | Needed only for label and barcode analysis. |
-| Gemini model | `gemini-3.6-flash` | Gemini model used for analysis. Leave as is. |
+| Gemini model | `gemini-3.6-flash` | Gemini model used for analysis. Leave as is: the integration then uses the recommended model, and moves to a new one when an update changes the recommendation. A model you enter yourself is kept. |
 
 `gemini-3.6-flash` is the most robust model for this use, includes free daily tokens (enough to build a reasonable cellar), and works better than newer models whose free tiers are limited to their "lite" variants. The integration hasn't been tuned for other models.
 
@@ -91,7 +91,7 @@ Getting a key is free and takes a few minutes in Google AI Studio:
 
 ## Adding the card
 
-The card works best on its own dashboard using the **Panel** layout (a single card that fills the view).
+The card works best on its own dashboard using the **Panel** layout (a single card that fills the view). In other views (sections, masonry) it takes the full width and scrolls with the page.
 
 1. Create a new dashboard, then edit its view and set the view type to **Panel (single card)**.
 2. Select **Add card** > **Manual**.
@@ -126,7 +126,7 @@ empty_rows: condensed
 
   ![Rows with different characteristics](images/different_rows.png)
 
-- **Shared label images**: identical bottles (same name and producer) share a single label image on disk, so cloning or adding similar wines doesn't duplicate files.
+- **Shared label images**: identical bottles (same name, producer, and vintage) share a single label image on disk, so cloning or adding similar wines doesn't duplicate files. Each vintage keeps its own label.
 
 - **Detailed bottle records**. Only the name is required:
   - name
@@ -198,7 +198,7 @@ On phones, Show in cellar, Copy and Delete are in the "…" menu next to Consume
 
 ![Add and edit sheet](images/edit_bottle.png)
 
-**+ Bottle**, or a tap on an empty slot, opens the Add sheet. The sheet starts with the label: on a phone this is a step of its own (**Take photo**, **Choose from library**, **Type it instead** or **Scan SAQ barcode**); on a computer, upload a label photo or drop an image on it. The photo is shrunk in the browser (to about 1600 px) before it is uploaded. When Gemini is set up, the label is read straight away: the fields it may fill shimmer while it reads, and you can keep typing, because only fields that are still empty get filled. Filled fields carry an "AI" mark, and a note offers Undo. Pressing Save while the photo is still uploading waits for it, so the bottle is saved with its picture. A barcode photo is read for its digits and the wine is then looked up on SAQ.com; the barcode image is deleted afterwards to save storage.
+**+ Bottle**, or a tap on an empty slot, opens the Add sheet. The sheet starts with the label: on a phone this is a step of its own (**Take photo**, **Choose from library**, **Type it instead** or **Scan SAQ barcode**); on a computer, upload a label photo or drop an image on it. The photo is shrunk in the browser (to about 1600 px) before it is uploaded. When Gemini is set up, the label is read straight away: the fields it may fill shimmer while it reads, and you can keep typing, because only fields that are still empty get filled. Filled fields carry an "AI" mark, and a note offers Undo. Pressing Save while the photo is still uploading waits for it, so the bottle is saved with its picture. A barcode photo is read for its digits, and Gemini then searches the web (SAQ.com first) for the wine sold under that barcode. Only a wine found on a web page fills the sheet; when none is found the sheet says so rather than guessing. The barcode image is deleted afterwards to save storage.
 
 The name, producer, vintage and type (color chips) come first. Region, country, grape, price, the drinking window (with a live timeline and status), rating (tap the stars), notes, serving temperature, alcohol, barcode and product link are under **More details**. Typing a name suggests wines already in your cellar or drunk before ("2 in cellar", "Had before"); picking one fills the empty fields and marks them "From cellar", with Undo. Only the name is required, and errors appear next to their field.
 
@@ -273,8 +273,9 @@ While a search or filter is active, a strip under the header says how many bottl
 
 - **Currency**: prices are shown in the currency set in Home Assistant (**Settings** > **System** > **General**), and Gemini is asked for prices in that currency. Prices you already saved are not converted.
 - **Label photos**: photos are stored in `<config>/www/wine_labels`, which Home Assistant serves at `/local/wine_labels/` without a login (the file names are random, so they can't be guessed). Photos uploaded but never saved with a bottle (a sheet closed without saving, a failed barcode scan) are deleted after a day. Other files you put in that folder are left alone.
-- **Read-only users**: users in Home Assistant's read-only group can view the card but can't add, edit, move, or delete anything, upload photos, or use Gemini.
-- **Québec references**: the integration was originally built for personal use in Québec, Canada, so some features refer to the SAQ (Québec's provincial liquor retailer), such as the default bottle link and barcode lookups on SAQ.com.
+- **Read-only users**: users in Home Assistant's read-only group see the card without the controls that change the cellar: they can't add, edit, move, or delete anything, upload photos, or use Gemini.
+- **Several devices**: every open dashboard updates when the cellar changes elsewhere (another phone, a tablet, an automation). A bottle or cellar form that was open meanwhile is not overwritten: saving it says the item was changed on another device, so reopen it to see the change.
+- **Québec references**: the integration was originally built for personal use in Québec, Canada, so some features refer to the SAQ (Québec's provincial liquor retailer), such as the default bottle link and barcode lookups, which search SAQ.com first.
 - **Translations**: the integration was originally written in French and translated during development, so some wording quirks may remain.
 - **AI-assisted code**: large parts of the code were debugged, optimized, and refactored with the help of AI tools.
 
@@ -294,7 +295,7 @@ The CI workflow runs on every pull request, every push to `main`, and weekly:
 - **Hassfest**: Home Assistant's validation of the manifest, translations, and services.
 - **HACS validation**: checks the repository meets HACS requirements.
 - **Python lint**: [Ruff](https://docs.astral.sh/ruff/) with the rules in `ruff.toml`, a compile check, and a check that every file in `translations/` has the same keys as `strings.json`.
-- **Tests**: the backend tests in `tests/`, run with Home Assistant's [pytest-homeassistant](https://pypi.org/project/pytest-homeassistant/) against the Home Assistant version pinned in `requirements_test.txt`.
+- **Tests**: the backend tests in `tests/`, run with Home Assistant's [pytest-homeassistant](https://pypi.org/project/pytest-homeassistant/) against the Home Assistant version pinned in `requirements_test.txt`. They also run against the oldest supported Home Assistant (the minimum in `hacs.json`) with the oldest `google-genai` that `manifest.json` allows.
 - **Dashboard card**: a JavaScript syntax check, and a check that `dist/` matches the card in `custom_components/wine_cellar_manager/frontend/`.
 
 To run the local checks before pushing:

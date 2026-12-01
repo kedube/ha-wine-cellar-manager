@@ -124,6 +124,13 @@ const WCM_TRANSLATIONS = {
     "err_remove_back_lane": "The back row still holds bottles, so it cannot be removed. Move them first.",
     "err_bottle_missing": "This bottle no longer exists. It may have been removed elsewhere.",
     "err_no_entry": "The Wine Cellar Manager integration is not set up.",
+    "err_cellar_missing": "This cellar no longer exists. It may have been deleted elsewhere.",
+    "err_bottle_changed": "This bottle was changed on another device. Close this form and open the bottle again to see the change; nothing was saved.",
+    "err_cellar_changed": "This cellar was changed on another device. Close this form and open it again to see the change; nothing was saved.",
+    "err_read_only": "Your Home Assistant account is read-only, so it can't change the cellar.",
+    "err_undo_stale": "Can't undo: the bottle has been moved again since.",
+    "err_image_too_large": "This photo is too large to upload, even scaled down.",
+    "sheet_note_barcode_unknown": "No wine was found for this barcode.",
     "err_shelf_front_min": "“{shelf}” holds a bottle in front position {n}, so it needs at least {n} front positions.",
     "err_shelf_back_min": "“{shelf}” holds a bottle in back position {n}, so it needs at least {n} back positions.",
     "shelf_n": "Shelf {n}",
@@ -535,6 +542,13 @@ const WCM_TRANSLATIONS = {
     "err_remove_back_lane": "Le rang arrière contient encore des bouteilles et ne peut pas être retiré. Déplacez-les d'abord.",
     "err_bottle_missing": "Cette bouteille n'existe plus. Elle a peut-être été supprimée ailleurs.",
     "err_no_entry": "L'intégration Wine Cellar Manager n'est pas configurée.",
+    "err_cellar_missing": "Ce cellier n'existe plus. Il a peut-être été supprimé ailleurs.",
+    "err_bottle_changed": "Cette bouteille a été modifiée sur un autre appareil. Fermez ce formulaire et rouvrez la bouteille pour voir le changement ; rien n'a été enregistré.",
+    "err_cellar_changed": "Ce cellier a été modifié sur un autre appareil. Fermez ce formulaire et rouvrez-le pour voir le changement ; rien n'a été enregistré.",
+    "err_read_only": "Votre compte Home Assistant est en lecture seule : il ne peut pas modifier le cellier.",
+    "err_undo_stale": "Impossible d'annuler : la bouteille a été déplacée de nouveau depuis.",
+    "err_image_too_large": "Cette photo est trop lourde pour être envoyée, même réduite.",
+    "sheet_note_barcode_unknown": "Aucun vin trouvé pour ce code-barres.",
     "err_shelf_front_min": "« {shelf} » contient une bouteille en position avant {n} : il lui faut au moins {n} positions avant.",
     "err_shelf_back_min": "« {shelf} » contient une bouteille en position arrière {n} : il lui faut au moins {n} positions arrière.",
     "shelf_n": "Tablette {n}",
@@ -950,6 +964,13 @@ const WCM_TRANSLATIONS = {
     "err_remove_back_lane": "In der hinteren Reihe liegen noch Flaschen, daher kann sie nicht entfernt werden. Verschieben Sie sie zuerst.",
     "err_bottle_missing": "Diese Flasche existiert nicht mehr. Sie wurde möglicherweise an anderer Stelle entfernt.",
     "err_no_entry": "Die Integration Wine Cellar Manager ist nicht eingerichtet.",
+    "err_cellar_missing": "Dieser Weinkeller existiert nicht mehr. Er wurde möglicherweise an anderer Stelle gelöscht.",
+    "err_bottle_changed": "Diese Flasche wurde auf einem anderen Gerät geändert. Schließe dieses Formular und öffne die Flasche erneut, um die Änderung zu sehen; nichts wurde gespeichert.",
+    "err_cellar_changed": "Dieser Weinkeller wurde auf einem anderen Gerät geändert. Schließe dieses Formular und öffne ihn erneut, um die Änderung zu sehen; nichts wurde gespeichert.",
+    "err_read_only": "Dein Home-Assistant-Konto ist schreibgeschützt und kann den Weinkeller nicht ändern.",
+    "err_undo_stale": "Rückgängig nicht möglich: Die Flasche wurde seitdem erneut verschoben.",
+    "err_image_too_large": "Dieses Foto ist selbst verkleinert zu groß zum Hochladen.",
+    "sheet_note_barcode_unknown": "Zu diesem Barcode wurde kein Wein gefunden.",
     "err_shelf_front_min": "„{shelf}“ hat eine Flasche auf der vorderen Position {n} und braucht daher mindestens {n} vordere Positionen.",
     "err_shelf_back_min": "„{shelf}“ hat eine Flasche auf der hinteren Position {n} und braucht daher mindestens {n} hintere Positionen.",
     "depth_behind": "Hinter {names}",
@@ -1361,6 +1382,13 @@ const WCM_TRANSLATIONS = {
     "err_remove_back_lane": "La fila trasera todavía tiene botellas, así que no se puede quitar. Muévalas primero.",
     "err_bottle_missing": "Esta botella ya no existe. Puede que se haya eliminado en otro lugar.",
     "err_no_entry": "La integración Wine Cellar Manager no está configurada.",
+    "err_cellar_missing": "Esta bodega ya no existe. Puede que se haya eliminado en otro lugar.",
+    "err_bottle_changed": "Esta botella se cambió en otro dispositivo. Cierra este formulario y vuelve a abrir la botella para ver el cambio; no se guardó nada.",
+    "err_cellar_changed": "Esta bodega se cambió en otro dispositivo. Cierra este formulario y vuelve a abrirla para ver el cambio; no se guardó nada.",
+    "err_read_only": "Tu cuenta de Home Assistant es de solo lectura, así que no puede cambiar la bodega.",
+    "err_undo_stale": "No se puede deshacer: la botella se ha movido de nuevo desde entonces.",
+    "err_image_too_large": "Esta foto es demasiado grande para subirla, incluso reducida.",
+    "sheet_note_barcode_unknown": "No se encontró ningún vino para este código de barras.",
     "err_shelf_front_min": "«{shelf}» tiene una botella en la posición delantera {n}, así que necesita al menos {n} posiciones delanteras.",
     "err_shelf_back_min": "«{shelf}» tiene una botella en la posición trasera {n}, así que necesita al menos {n} posiciones traseras.",
     "depth_behind": "Detrás de {names}",
@@ -1772,6 +1800,13 @@ const WCM_TRANSLATIONS = {
     "err_remove_back_lane": "La fila posteriore contiene ancora bottiglie, quindi non può essere rimossa. Spostale prima.",
     "err_bottle_missing": "Questa bottiglia non esiste più. Potrebbe essere stata rimossa altrove.",
     "err_no_entry": "L'integrazione Wine Cellar Manager non è configurata.",
+    "err_cellar_missing": "Questa cantina non esiste più. Potrebbe essere stata eliminata altrove.",
+    "err_bottle_changed": "Questa bottiglia è stata modificata su un altro dispositivo. Chiudi questo modulo e riapri la bottiglia per vedere la modifica; non è stato salvato nulla.",
+    "err_cellar_changed": "Questa cantina è stata modificata su un altro dispositivo. Chiudi questo modulo e riaprila per vedere la modifica; non è stato salvato nulla.",
+    "err_read_only": "Il tuo account Home Assistant è di sola lettura, quindi non può modificare la cantina.",
+    "err_undo_stale": "Impossibile annullare: la bottiglia è stata spostata di nuovo nel frattempo.",
+    "err_image_too_large": "Questa foto è troppo grande da caricare, anche ridotta.",
+    "sheet_note_barcode_unknown": "Nessun vino trovato per questo codice a barre.",
     "err_shelf_front_min": "«{shelf}» ha una bottiglia nella posizione anteriore {n}, quindi servono almeno {n} posizioni anteriori.",
     "err_shelf_back_min": "«{shelf}» ha una bottiglia nella posizione posteriore {n}, quindi servono almeno {n} posizioni posteriori.",
     "depth_behind": "Dietro {names}",
@@ -2183,6 +2218,13 @@ const WCM_TRANSLATIONS = {
     "err_remove_back_lane": "Op de achterste rij liggen nog flessen, dus die kan niet worden verwijderd. Verplaats ze eerst.",
     "err_bottle_missing": "Deze fles bestaat niet meer. Mogelijk is ze elders verwijderd.",
     "err_no_entry": "De integratie Wine Cellar Manager is niet ingesteld.",
+    "err_cellar_missing": "Deze wijnkelder bestaat niet meer. Mogelijk is hij elders verwijderd.",
+    "err_bottle_changed": "Deze fles is op een ander apparaat gewijzigd. Sluit dit formulier en open de fles opnieuw om de wijziging te zien; er is niets opgeslagen.",
+    "err_cellar_changed": "Deze wijnkelder is op een ander apparaat gewijzigd. Sluit dit formulier en open hem opnieuw om de wijziging te zien; er is niets opgeslagen.",
+    "err_read_only": "Je Home Assistant-account is alleen-lezen en kan de wijnkelder dus niet wijzigen.",
+    "err_undo_stale": "Ongedaan maken lukt niet: de fles is sindsdien opnieuw verplaatst.",
+    "err_image_too_large": "Deze foto is te groot om te uploaden, zelfs verkleind.",
+    "sheet_note_barcode_unknown": "Er is geen wijn gevonden voor deze barcode.",
     "err_shelf_front_min": "‘{shelf}’ heeft een fles op voorste positie {n} en heeft daarom minstens {n} posities vooraan nodig.",
     "err_shelf_back_min": "‘{shelf}’ heeft een fles op achterste positie {n} en heeft daarom minstens {n} posities achteraan nodig.",
     "depth_behind": "Achter {names}",
@@ -2594,6 +2636,13 @@ const WCM_TRANSLATIONS = {
     "err_remove_back_lane": "A fila de trás ainda tem garrafas, então não pode ser removida. Mova-as primeiro.",
     "err_bottle_missing": "Esta garrafa não existe mais. Ela pode ter sido removida em outro lugar.",
     "err_no_entry": "A integração Wine Cellar Manager não está configurada.",
+    "err_cellar_missing": "Esta adega já não existe. Pode ter sido eliminada noutro local.",
+    "err_bottle_changed": "Esta garrafa foi alterada noutro dispositivo. Feche este formulário e volte a abrir a garrafa para ver a alteração; nada foi guardado.",
+    "err_cellar_changed": "Esta adega foi alterada noutro dispositivo. Feche este formulário e volte a abri-la para ver a alteração; nada foi guardado.",
+    "err_read_only": "A sua conta do Home Assistant é só de leitura, por isso não pode alterar a adega.",
+    "err_undo_stale": "Não é possível anular: a garrafa foi movida novamente entretanto.",
+    "err_image_too_large": "Esta foto é demasiado grande para enviar, mesmo reduzida.",
+    "sheet_note_barcode_unknown": "Não foi encontrado nenhum vinho para este código de barras.",
     "err_shelf_front_min": "“{shelf}” tem uma garrafa na posição da frente {n}, então precisa de pelo menos {n} posições na frente.",
     "err_shelf_back_min": "“{shelf}” tem uma garrafa na posição de trás {n}, então precisa de pelo menos {n} posições atrás.",
     "depth_behind": "Atrás de {names}",
@@ -3005,6 +3054,13 @@ const WCM_TRANSLATIONS = {
     "err_remove_back_lane": "W tylnym rzędzie wciąż są butelki, więc nie można go usunąć. Najpierw je przenieś.",
     "err_bottle_missing": "Ta butelka już nie istnieje. Mogła zostać usunięta w innym miejscu.",
     "err_no_entry": "Integracja Wine Cellar Manager nie jest skonfigurowana.",
+    "err_cellar_missing": "Ta piwnica już nie istnieje. Mogła zostać usunięta w innym miejscu.",
+    "err_bottle_changed": "Ta butelka została zmieniona na innym urządzeniu. Zamknij ten formularz i otwórz butelkę ponownie, aby zobaczyć zmianę; nic nie zostało zapisane.",
+    "err_cellar_changed": "Ta piwnica została zmieniona na innym urządzeniu. Zamknij ten formularz i otwórz ją ponownie, aby zobaczyć zmianę; nic nie zostało zapisane.",
+    "err_read_only": "Twoje konto Home Assistant ma tylko uprawnienia do odczytu, więc nie może zmieniać piwnicy.",
+    "err_undo_stale": "Nie można cofnąć: butelka została od tego czasu ponownie przeniesiona.",
+    "err_image_too_large": "To zdjęcie jest zbyt duże, aby je przesłać, nawet po zmniejszeniu.",
+    "sheet_note_barcode_unknown": "Nie znaleziono wina dla tego kodu kreskowego.",
     "err_shelf_front_min": "„{shelf}” ma butelkę na przedniej pozycji {n}, więc potrzebuje co najmniej {n} pozycji z przodu.",
     "err_shelf_back_min": "„{shelf}” ma butelkę na tylnej pozycji {n}, więc potrzebuje co najmniej {n} pozycji z tyłu.",
     "depth_behind": "Za: {names}",
@@ -3442,6 +3498,13 @@ const WCM_TRANSLATIONS = {
     "err_remove_back_lane": "后排仍放有酒，无法删除。请先将它们移走。",
     "err_bottle_missing": "这瓶酒已不存在，可能已在其他地方被删除。",
     "err_no_entry": "尚未设置 Wine Cellar Manager 集成。",
+    "err_cellar_missing": "此酒窖已不存在，可能已在其他地方被删除。",
+    "err_bottle_changed": "这瓶酒已在其他设备上被修改。请关闭此表单并重新打开这瓶酒以查看更改；未保存任何内容。",
+    "err_cellar_changed": "此酒窖已在其他设备上被修改。请关闭此表单并重新打开以查看更改；未保存任何内容。",
+    "err_read_only": "您的 Home Assistant 账户为只读，无法修改酒窖。",
+    "err_undo_stale": "无法撤销：这瓶酒之后又被移动过。",
+    "err_image_too_large": "这张照片太大，即使缩小后也无法上传。",
+    "sheet_note_barcode_unknown": "未找到与此条形码对应的葡萄酒。",
     "err_shelf_front_min": "“{shelf}”的前排第 {n} 位放有一瓶酒，因此前排至少需要 {n} 个位置。",
     "err_shelf_back_min": "“{shelf}”的后排第 {n} 位放有一瓶酒，因此后排至少需要 {n} 个位置。",
     "shelf_n": "第 {n} 层",
@@ -3830,6 +3893,21 @@ function _wcmDownscaleImage(source, maxEdge, quality, rotate) {
   });
 }
 
+// The server takes images up to 3 MiB; its websocket refuses a bigger
+// message outright (the connection drops). A photo still over that after
+// scaling is scaled down further; one that cannot be brought under it is
+// refused here, with a message.
+const _WCM_MAX_UPLOAD = 3 * 1024 * 1024 - 64 * 1024;
+async function _wcmUploadableImage(source, maxEdge, quality, rotate) {
+  for (var attempt = 0; attempt < 4; attempt++) {
+    var blob = await _wcmDownscaleImage(source, maxEdge, quality, rotate);
+    if (blob.size <= _WCM_MAX_UPLOAD) return blob;
+    maxEdge = Math.round(maxEdge * 0.75);
+    quality = Math.max(0.5, quality - 0.1);
+  }
+  throw Object.assign(new Error(_T("err_image_too_large")), { tooLarge: true });
+}
+
 function _wcmBlobToBase64(blob) {
   return new Promise(function (resolve, reject) {
     var reader = new FileReader();
@@ -3914,7 +3992,14 @@ const _WCM_WOOD_RAIL = "linear-gradient(180deg,#e0bc92 0,#c79a6c 1.5px,#b3875c 3
 const _WCM_STYLES =
         ":host{--wcm-surface:var(--ha-card-background,var(--card-background-color,#fff));--wcm-bg:var(--primary-background-color,#fafafa);--wcm-text:var(--primary-text-color,#212121);--wcm-muted:var(--secondary-text-color,#727272);--wcm-divider:var(--divider-color,rgba(127,127,127,.2));--wcm-border:var(--ha-card-border-color,var(--wcm-divider));--wcm-accent:var(--primary-color,#03a9f4);--wcm-on-accent:var(--text-primary-color,#fff);--wcm-danger:var(--error-color,#db4437);--wcm-radius:var(--ha-card-border-radius,12px);--wcm-dialog:var(--ha-dialog-surface-background,var(--mdc-theme-surface,var(--wcm-surface)));--wcm-tonal:color-mix(in srgb,var(--wcm-text) 7%,transparent);--wcm-tonal-strong:color-mix(in srgb,var(--wcm-text) 12%,transparent);--wcm-young:#7c6cf2;--wcm-ready:#22a55b;--wcm-peak:#e8961c;--wcm-past:#d44a3a;--wcm-none:color-mix(in srgb,var(--wcm-text) 34%,transparent);--wcm-star:#f5b400;--wcm-font-display:ui-serif,'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;--wcm-fs-xs:.75rem;--wcm-fs-sm:.8125rem;--wcm-fs-md:.875rem;--wcm-fs-base:1rem;--wcm-fs-lg:1.25rem;--wcm-fs-xl:1.5rem}" +
         "*{box-sizing:border-box}" +
-        ":host{display:flex !important;flex-direction:column !important;position:absolute !important;top:var(--header-height, 56px) !important;left:0 !important;right:0 !important;bottom:0 !important;height:calc(100vh - var(--header-height, 56px)) !important;width:100% !important;box-sizing:border-box !important}" +
+        ":host{display:flex !important;flex-direction:column !important;width:100% !important;box-sizing:border-box !important}" +
+        /* In a Panel view (wcm-panel, see _syncPanelMode) the card fills the view below the header and
+           scrolls inside; anywhere else it keeps its place among the other cards and the page scrolls. */
+        ":host([wcm-panel]){position:absolute !important;top:var(--header-height, 56px) !important;left:0 !important;right:0 !important;bottom:0 !important;height:calc(100vh - var(--header-height, 56px)) !important}" +
+        ":host(:not([wcm-panel])) .wrap{height:auto !important;overflow:visible !important}:host(:not([wcm-panel])) .main-scroll-content{overflow-y:visible !important;height:auto !important}" +
+        /* Read-only users (Home Assistant's read-only group): no way to change the cellar is offered. */
+        ".wrap.read-only :is([data-add-bottle],[data-add-cellar],[data-list-add],[data-edit-cellar],[data-enter-edit],[data-consume-bottle],[data-delete-bottle],[data-delete-cellar],[data-move-bottle],[data-restore-consumed],[data-open-cleanup-tool],[data-copy-memory-btn],[data-bv-add-photo],[data-bv-complete]){display:none !important}" +
+        ".wrap.read-only [data-new-bottle]{cursor:default}" +
         "ha-card{display:flex !important;flex-direction:column !important;flex:1 1 100% !important;height:100% !important;min-height:0 !important;border:none !important;box-shadow:none !important;border-radius:0 !important;background:transparent !important}" +
         ".wrap{color:var(--wcm-text);padding:16px;flex:1 1 100%;display:flex;flex-direction:column;gap:14px;overflow:hidden;height:100%}" +
         ".wcm-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}" +
@@ -4168,13 +4253,11 @@ const _WCM_STYLES =
         ".lane-row{grid-column:2;display:flex;justify-content:center;gap:var(--slot-gap)}" +
         /* Front/back rows are centered as a pair. With the same parity their slots would line up, so each row
            is nudged a quarter pitch in opposite directions (position:relative, never a transform) and the back
-           row shows in the gaps of the front row. A shelf with layout_mode "inline" puts each back bottle
-           straight behind its front one. */
+           row shows in the gaps of the front row. */
         ".shelf.staggered .lane-row{padding:0 calc(var(--pitch) / 4)}" +
         ".shelf.staggered .lane-back .lane-row{position:relative;left:calc(var(--pitch) / 4)}" +
         ".shelf.staggered .lane-front .lane-row,.shelf.staggered .lip-row{position:relative;left:calc(var(--pitch) / -4)}" +
         ".shelf.staggered .lip-row{padding:0 calc(var(--pitch) / 4)}" +
-        ".shelf.inline :is(.lane-row,.lip-row){justify-content:flex-start;justify-self:center;width:calc(var(--nmax) * var(--pitch) - var(--slot-gap))}" +
         /* Cellars view: a shelf compartment. On a two-row shelf the back row stands behind the front row at
            the same size, both rows in full view; a staggered shelf sets the rows half a slot apart, the way a
            rack holds them.
@@ -5126,7 +5209,7 @@ const _WCM_STYLES =
         "@media (max-width:780px){.wrap{padding:10px;gap:10px}.cellars-grid{--slot-w:7rem;--slot-h:11.25rem;--slot-gap:8px;gap:14px}.cellars-grid.compact{--slot-w:26px;--slot-h:26px;--slot-gap:9px}.cellar{width:100%;padding:10px}.modal{padding:14px;max-height:94vh}.wine-view-modal{padding:0}.duplicate-item{grid-template-columns:1fr}.modal-actions{flex-direction:column;align-items:stretch}}" +
         /* The page scrolls, not the card, on small and on short screens (a phone held sideways), so the
            cellars get the whole screen once the toolbar has scrolled away. */
-        "@media (max-width:780px),(max-height:500px){:host{position:static !important;height:auto !important}.wrap{height:auto !important;overflow:visible !important}.main-scroll-content{overflow-y:visible !important;height:auto !important}}" +
+        "@media (max-width:780px),(max-height:500px){:host([wcm-panel]){position:static !important;height:auto !important}.wrap{height:auto !important;overflow:visible !important}.main-scroll-content{overflow-y:visible !important;height:auto !important}}" +
         /* iOS zooms the page into any field whose text is under 16px. */
         "@media (max-width:780px),(pointer:coarse){.sheet-in,.stepper-v,.tb-search input{font-size:16px}}";
 
@@ -5490,6 +5573,8 @@ class WineCellarCard extends HTMLElement {
   }
 
   connectedCallback() {
+    this._syncPanelMode();
+    this._ensureLiveUpdates();
     if (this._hasRendered) {
       this._ensureWindowListeners();
       // The cabinet and toolbar observers were let go when the card left the
@@ -5531,6 +5616,15 @@ class WineCellarCard extends HTMLElement {
     this._paintToast();
     clearTimeout(this._longPressTimer);
 
+    // Live updates resume (and catch up) when the card is back on the page.
+    if (this._liveUnsub) {
+      this._unsubscribeLive(this._liveUnsub);
+      this._liveUnsub = null;
+    }
+    clearTimeout(this._liveRefreshTimer);
+    this._liveRefreshTimer = null;
+    this._dragActive = false;
+
     this._stopScanner();
 
     if (this._cabinetResizeObserver) this._cabinetResizeObserver.disconnect();
@@ -5571,12 +5665,97 @@ class WineCellarCard extends HTMLElement {
   set hass(hass) {
     this._hass = hass;
     _wcmSetLang(hass && hass.language);
+    this._ensureLiveUpdates();
     // Hass updates come often: after a failed load, try again every 30 s
     // at most instead of on each one.
     if (this._loadFailedAt && Date.now() - this._loadFailedAt < 30000) return;
     if (!this.shadowRoot || !this._hasRendered || this._loadFailedAt) {
       this.render(true);
+    } else if (this._paintedLang !== _wcmLang) {
+      // The user switched language: draw the card again in the new one.
+      this.render(false);
     }
+  }
+
+  /* Live updates. The integration tells every open card when the data
+     changes (another device, an automation), with the data's revision; the
+     card reloads when that is not the revision it has. Reloading redraws the
+     card, so it waits while a form is open or a bottle is being dragged:
+     those end with a reload of their own. */
+
+  _ensureLiveUpdates() {
+    if (this._liveUnsub || this._liveSubscribing || !this.isConnected) return;
+    var conn = this._hass && this._hass.connection;
+    if (!conn || typeof conn.subscribeMessage !== "function") return;
+    var self = this;
+    this._liveSubscribing = true;
+    conn.subscribeMessage(function (event) {
+      var revision = event && event.revision;
+      if (revision && self._data && self._data.revision === revision) return;
+      self._scheduleLiveRefresh();
+    }, { type: "wine_cellar_manager/subscribe" }).then(function (unsub) {
+      self._liveSubscribing = false;
+      // The card left the page while subscribing.
+      if (!self.isConnected) {
+        self._unsubscribeLive(unsub);
+        return;
+      }
+      self._liveUnsub = unsub;
+    }, function (err) {
+      self._liveSubscribing = false;
+      console.debug("Wine Cellar: live updates unavailable", err);
+    });
+  }
+
+  _unsubscribeLive(unsub) {
+    try {
+      Promise.resolve(unsub()).catch(function () { /* connection already closed */ });
+    } catch (err) { /* connection already closed */ }
+  }
+
+  _scheduleLiveRefresh() {
+    var self = this;
+    clearTimeout(this._liveRefreshTimer);
+    // A burst of changes (a merge saves many bottles) reloads once.
+    this._liveRefreshTimer = setTimeout(function () {
+      self._liveRefreshTimer = null;
+      if (self._liveRefreshBlocked()) {
+        self._liveRefreshDeferred = true;
+        return;
+      }
+      self._liveRefreshDeferred = false;
+      self.render(true);
+    }, 300);
+  }
+
+  // A redraw now would get in the user's way: a form being filled in (it
+  // checks for changes made meanwhile when saved), the clean-up tool, a
+  // confirmation, or a bottle being dragged.
+  _liveRefreshBlocked() {
+    var m = this._modal;
+    if (m && (m.type === "cellar" || (m.type === "bottle" && m.mode !== "view"))) return true;
+    return !!(this._dragActive || this._viewingDuplicateManager || this._dialogConfirm);
+  }
+
+  // A refresh that waited (see above) runs once nothing is in the way.
+  _flushLiveRefresh() {
+    if (this._liveRefreshDeferred && !this._liveRefreshBlocked()) this._scheduleLiveRefresh();
+  }
+
+  // The card fills the view in a Panel view (one card per view), the way it
+  // is meant to be used; anywhere else (sections, masonry, the card
+  // editor's preview) it stays in its place among the other cards.
+  _syncPanelMode() {
+    var node = this;
+    var inPanel = false;
+    while (node) {
+      if (node.localName === "hui-panel-view") {
+        inPanel = true;
+        break;
+      }
+      node = node.parentNode || node.host || null;
+    }
+    this.toggleAttribute("wcm-panel", inPanel);
   }
 
   getCardSize() {
@@ -5585,6 +5764,15 @@ class WineCellarCard extends HTMLElement {
 
   getLayoutOptions() {
     return { grid_columns: 12, grid_rows: 10, grid_min_rows: 8 };
+  }
+
+  // Sections view: the full width, as tall as its content.
+  getGridOptions() {
+    return { columns: "full", rows: "auto", min_columns: 6 };
+  }
+
+  static getStubConfig() {
+    return {};
   }
 
   async _callWS(msg) {
@@ -5765,6 +5953,11 @@ class WineCellarCard extends HTMLElement {
       [/^([a-z_]+:\s*)?shelf not found/i, "err_shelf_missing"],
       [/^([a-z_]+:\s*)?bottle not found/i, "err_bottle_missing"],
       [/^([a-z_]+:\s*)?consumed bottle not found/i, "err_consumed_missing"],
+      [/^([a-z_]+:\s*)?cellar not found/i, "err_cellar_missing"],
+      [/bottle was changed elsewhere/i, "err_bottle_changed"],
+      [/cellar was changed elsewhere/i, "err_cellar_changed"],
+      [/wine name is required/i, "sheet_err_name"],
+      [/^unauthorized:/i, "err_read_only"],
       [/^no_entry:/i, "err_no_entry"]
     ];
     for (var i = 0; i < known.length; i++) {
@@ -6590,10 +6783,31 @@ class WineCellarCard extends HTMLElement {
   }
 
 
+  // A user of Home Assistant's read-only group: the card shows the cellar
+  // but none of the ways to change it (the server refuses them anyway).
+  _readOnly() {
+    return !!(this._data && this._data.can_write === false);
+  }
+
+  // The bottle dialog shows the bottle as it is now: after a reload (a
+  // change on another device) it takes the bottle's new record. A form keeps
+  // the record it opened with; its save is checked against changes made
+  // meanwhile (expected_updated_at).
+  _refreshOpenBottle(data) {
+    var m = this._modal;
+    if (!m || m.type !== "bottle" || m.mode !== "view" || !m.bottle || !m.bottle.id || !data) return;
+    var id = m.bottle.id;
+    function byId(b) { return b.id === id; }
+    var current = (data.bottles || []).find(byId) || (data.consumed_bottles || []).find(byId);
+    if (current) m.bottle = current;
+  }
+
   // message: optional note for the top of the add sheet (e.g. after a
   // paste). Every opening starts clean: no stale error, and no bottle
   // lifted for a move.
   _openBottleModal(bottle, preset, message) {
+    // Nothing to add for a read-only user; a bottle's details still open.
+    if (this._readOnly() && !(bottle && bottle.id)) return;
     this._formError = "";
     this._actionMessage = "";
     this._releaseSheetPhoto();
@@ -6611,6 +6825,7 @@ class WineCellarCard extends HTMLElement {
   }
 
   _openCellarModal(cellar) {
+    if (this._readOnly()) return;
     this._formError = "";
     this._actionMessage = "";
     this._releaseSheetPhoto();
@@ -6636,6 +6851,7 @@ class WineCellarCard extends HTMLElement {
   }
 
   _setBottleModalMode(mode) {
+    if (mode !== "view" && this._readOnly()) return;
     if (this._modal && this._modal.type === "bottle") {
       this._modal.mode = mode;
       // Switching between details and form starts from the stored bottle:
@@ -8466,7 +8682,7 @@ class WineCellarCard extends HTMLElement {
     return (shelves || []).reduce(function (widest, shelf) {
       var front = Number(shelf.capacity_front || 0);
       var back = Number(shelf.capacity_back || 0);
-      var extra = !self._isInlineShelf(shelf) && self._isStaggered(shelf) ? 0.5 : 0;
+      var extra = self._isStaggered(shelf) ? 0.5 : 0;
       return Math.max(widest, Math.max(front, back, 1) + extra);
     }, 1);
   }
@@ -8491,9 +8707,8 @@ class WineCellarCard extends HTMLElement {
           (opts.tags ? '<span class="lane-tag" aria-hidden="true">' + self._escape(self._laneLabel(lane[0])) + "</span>" : "") +
           '<div class="lane-row">' + dots.join("") + "</div></div>";
       }).join("");
-      var inline = self._isInlineShelf(shelf);
       return (
-        '<div class="shelf' + (!inline && self._isStaggered(shelf) ? " staggered" : "") + (inline ? " inline" : "") +
+        '<div class="shelf' + (self._isStaggered(shelf) ? " staggered" : "") +
         (back > 0 && front > 0 ? " two-row" : "") + (opts.shelfClass ? opts.shelfClass(shelf, i) : "") +
         '" style="--nmax:' + Math.max(front, back, 1) + '">' +
         (opts.head ? opts.head(shelf, i) : "") + lanes + '<div class="rail"></div></div>'
@@ -8626,6 +8841,7 @@ class WineCellarCard extends HTMLElement {
      slot, Enter drops, Escape or Cancel puts it down. An Undo follows. */
 
   _startMove(id) {
+    if (this._readOnly()) return;
     var bottle = ((this._data && this._data.bottles) || []).find(function (b) { return b.id === id; });
     if (!bottle) return;
     this._moveSource = {
@@ -8764,20 +8980,44 @@ class WineCellarCard extends HTMLElement {
 
   // Moves a bottle to an empty slot (dest) or swaps it with another bottle
   // (swapWith), then offers Undo. Used by tap-to-move and drag and drop.
-  async _relocateBottle(source, dest, swapWith, focus) {
+  // Moves run one after another, each from the data the one before left, so
+  // a quick second drag of the same bottle undoes to the right place.
+  _relocateBottle(source, dest, swapWith, focus) {
+    if (this._readOnly()) return Promise.resolve();
+    var self = this;
+    function run() { return self._relocateBottleNow(source, dest, swapWith, focus); }
+    this._relocating = (this._relocating || Promise.resolve()).then(run, run);
+    return this._relocating;
+  }
+
+  _sameSlot(bottle, slot) {
+    return !!bottle && !!slot && bottle.cellar_id === slot.cellar_id && bottle.shelf_id === slot.shelf_id &&
+      String(bottle.lane || "front") === String(slot.lane || "front") && Number(bottle.position) === Number(slot.position);
+  }
+
+  async _relocateBottleNow(source, dest, swapWith, focus) {
     var self = this;
     var bottles = (this._data && this._data.bottles) || [];
     var moving = bottles.find(function (b) { return b.id === source.bottle_id; }) || source;
     var name = moving.wine_name || source.name || _T("unnamed_wine");
     var from = { cellar_id: moving.cellar_id, shelf_id: moving.shelf_id, lane: moving.lane || "front", position: Number(moving.position) };
+    // Undo only puts things back while they are where this move left them:
+    // after another move (here or on another device) it would scramble them.
+    function current(id) {
+      return ((self._data && self._data.bottles) || []).find(function (b) { return b.id === id; }) || null;
+    }
+    function stale() { return Object.assign(new Error(_T("err_undo_stale")), { undoStale: true }); }
     var text;
     var undo;
     try {
       if (swapWith) {
         var other = bottles.find(function (b) { return b.id === swapWith; }) || {};
+        var otherFrom = { cellar_id: other.cellar_id, shelf_id: other.shelf_id, lane: other.lane || "front", position: Number(other.position) };
         await this._callWS({ type: "wine_cellar_manager/swap_bottles", source_id: String(source.bottle_id), dest_id: String(swapWith) });
         text = _T("move_swapped", { a: name, b: other.wine_name || _T("unnamed_wine") });
-        undo = function () {
+        undo = async function () {
+          await self._loadData(true);
+          if (!self._sameSlot(current(source.bottle_id), otherFrom) || !self._sameSlot(current(swapWith), from)) throw stale();
           return self._callWS({ type: "wine_cellar_manager/swap_bottles", source_id: String(source.bottle_id), dest_id: String(swapWith) });
         };
       } else {
@@ -8790,7 +9030,9 @@ class WineCellarCard extends HTMLElement {
           position: Math.trunc(Number(dest.position))
         });
         text = _T("move_done", { name: name, where: this._slotWhere(dest) });
-        undo = function () {
+        undo = async function () {
+          await self._loadData(true);
+          if (!self._sameSlot(current(source.bottle_id), dest)) throw stale();
           return self._callWS({
             type: "wine_cellar_manager/move_bottle",
             bottle_id: String(source.bottle_id),
@@ -8817,7 +9059,8 @@ class WineCellarCard extends HTMLElement {
           try {
             await undo();
           } catch (err) {
-            self._showToast(_T("move_failed", { error: self._friendlyError(err) }), { kind: "warn" });
+            await self.render(true);
+            self._showToast(err && err.undoStale ? err.message : _T("move_failed", { error: self._friendlyError(err) }), { kind: "warn" });
             return;
           }
           self._pendingPulse = { ids: [source.bottle_id], focus: !!focus };
@@ -9251,12 +9494,6 @@ class WineCellarCard extends HTMLElement {
     return front > 0 && back > 0 && (front - back) % 2 === 0;
   }
 
-  // A shelf whose layout_mode is "inline" keeps each back bottle straight
-  // behind the front one with the same position.
-  _isInlineShelf(shelf) {
-    return String(shelf.layout_mode || "") === "inline" && Number(shelf.capacity_back || 0) > 0;
-  }
-
   _shelfKey(cellar, shelf) {
     return String(cellar.id) + "|" + String(shelf.id);
   }
@@ -9269,12 +9506,11 @@ class WineCellarCard extends HTMLElement {
 
   // Horizontal center of a slot, in pitches from the shelf's center: the
   // same geometry the stylesheet draws (rows centered; same-parity rows a
-  // quarter pitch apart; "inline" shelves aligned), so "behind" names exactly
-  // the bottles the user sees in front.
+  // quarter pitch apart), so "behind" names exactly the bottles the user
+  // sees in front.
   _slotX(shelf, lane, pos) {
     var front = Number(shelf.capacity_front || 0);
     var back = Number(shelf.capacity_back || 0);
-    if (this._isInlineShelf(shelf)) return pos - (Math.max(front, back) + 1) / 2;
     var x = pos - ((lane === "back" ? back : front) + 1) / 2;
     if (this._isStaggered(shelf)) x += lane === "back" ? 0.25 : -0.25;
     return x;
@@ -9331,7 +9567,6 @@ class WineCellarCard extends HTMLElement {
     var front = Number(shelf.capacity_front || 0);
     var back = Number(shelf.capacity_back || 0);
     var twoRow = front > 0 && back > 0;
-    var inline = this._isInlineShelf(shelf);
     var key = this._shelfKey(cellar, shelf);
     var shelfRef = this._shelfRef(shelf, index + 1);
     var laneOpts = Object.assign({}, opts, { showTags: back > 0, shelfRef: shelfRef });
@@ -9359,8 +9594,7 @@ class WineCellarCard extends HTMLElement {
     // While a search or filter is on, how many of its bottles match.
     var hits = opts.filtering ? (opts.model.perShelf[key] || 0) : 0;
     var classes = "shelf" +
-      (!inline && this._isStaggered(shelf) ? " staggered" : "") +
-      (inline ? " inline" : "") +
+      (this._isStaggered(shelf) ? " staggered" : "") +
       (twoRow ? " two-row" : " one-row") +
       (frontEmpty ? " front-empty" : "") +
       (backEmpty ? " back-empty" : "") +
@@ -11110,6 +11344,9 @@ class WineCellarCard extends HTMLElement {
       head +
       '<form class="sheet-form" data-save-bottle data-modal-key="' + esc(this._modalKey()) + '" novalidate autocomplete="off">' +
       '<input type="hidden" name="bottle_id" value="' + esc(bottle.id || "") + '">' +
+      // The bottle as this form first showed it; kept in the draft, so a save
+      // made after a change on another device is refused, not undoing it.
+      '<input type="hidden" name="expected_updated_at" value="' + esc(v("expected_updated_at", bottle.updated_at || "")) + '">' +
       '<input type="hidden" name="analyzed_flag" value="' + esc(v("analyzed_flag", bottle.analyzed ? "true" : "false")) + '">' +
       '<input type="hidden" name="image_path" value="' + esc(imagePath) + '">' +
       '<div class="sheet-scroll" data-dialog-scroll><div class="sheet-grid">' + photoSec + mainSec + placeSec + "</div></div>" +
@@ -11869,8 +12106,10 @@ class WineCellarCard extends HTMLElement {
     try {
       var blob;
       try {
-        blob = await _wcmDownscaleImage(file, 1600, 0.82);
+        blob = await _wcmUploadableImage(file, 1600, 0.82);
       } catch (err) {
+        // Too large even scaled down: its own message (below).
+        if (err && err.tooLarge) throw err;
         throw Object.assign(new Error("format"), { photoFormat: true });
       }
       if (!current()) return;
@@ -11879,7 +12118,9 @@ class WineCellarCard extends HTMLElement {
       URL.revokeObjectURL(previous);
       photo.status = _T("sheet_st_uploading");
       this._refreshSheetTile(this._liveSheetForm(m));
-      var filename = String(file.name || "label").replace(/\.[a-z0-9]+$/i, "").replace(/[^\w.-]+/g, "_").slice(0, 60) + ".jpg";
+      // The server deletes a "temp_barcode_" upload once read: a label photo
+      // must never be named like one.
+      var filename = String(file.name || "label").replace(/\.[a-z0-9]+$/i, "").replace(/[^\w.-]+/g, "_").replace(/^temp_barcode_/i, "label_").slice(0, 60) + ".jpg";
       var result = await this._callWS({ type: "wine_cellar_manager/upload_label_image", data_base64: await _wcmBlobToBase64(blob), filename: filename });
       if (!current()) return;
       if (!result || !result.image_path) throw new Error(_T("unknown_error"));
@@ -11935,7 +12176,7 @@ class WineCellarCard extends HTMLElement {
     this._setSheetStage(form, "review");
     this._setSheetNote(form, { kind: "info", spin: true, text: _T("sheet_st_barcode") });
     try {
-      var blob = await _wcmDownscaleImage(file, 2000, 0.88);
+      var blob = await _wcmUploadableImage(file, 2000, 0.88);
       var filename = "temp_barcode_" + String(file.name || "scan").replace(/\.[a-z0-9]+$/i, "").replace(/[^\w.-]+/g, "_").slice(0, 40) + ".jpg";
       var upload = await this._callWS({ type: "wine_cellar_manager/upload_label_image", data_base64: await _wcmBlobToBase64(blob), filename: filename });
       var result = await this._callWS({ type: "wine_cellar_manager/unified_analyze", barcode: "", image_path: (upload && upload.image_path) || "" });
@@ -12002,7 +12243,8 @@ class WineCellarCard extends HTMLElement {
       live.querySelectorAll(".is-shimmer").forEach(function (box) { box.classList.remove("is-shimmer"); });
       var suggestion = result && result.suggestion;
       if (!suggestion) {
-        this._setSheetNote(live, { kind: "warn", text: (result && result.message) || _T("sheet_note_none") });
+        var none = result && result.not_found ? _T("sheet_note_barcode_unknown") : (result && result.message) || _T("sheet_note_none");
+        this._setSheetNote(live, { kind: "warn", text: none });
         return;
       }
       var before = this._sheetValues(live, Object.keys(suggestion));
@@ -12049,7 +12291,7 @@ class WineCellarCard extends HTMLElement {
     function current() { return self._modal === m && m.photo === photo; }
     this._refreshSheetTile(form);
     try {
-      var blob = await _wcmDownscaleImage(src, 1600, 0.85, 90);
+      var blob = await _wcmUploadableImage(src, 1600, 0.85, 90);
       if (!current()) return;
       var previous = photo.preview;
       photo.preview = URL.createObjectURL(blob);
@@ -12188,6 +12430,8 @@ class WineCellarCard extends HTMLElement {
     };
     var isEdit = !!base.bottle_id;
     if (!isEdit) delete base.bottle_id;
+    var expected = text("expected_updated_at");
+    if (isEdit && expected) base.expected_updated_at = expected;
     var qty = isEdit ? 1 : Math.max(1, parseInt(fd.get("qty"), 10) || 1);
     var start = { cellar_id: base.cellar_id, shelf_id: base.shelf_id, lane: base.lane, position: base.position };
     var slots = isEdit ? [start] : this._planSlots(base.cellar_id, start, qty);
@@ -12949,6 +13193,8 @@ class WineCellarCard extends HTMLElement {
       '<div class="modal sheet builder is-edit" role="dialog" aria-modal="true" aria-labelledby="wcm-dialog-title">' + head +
       '<form class="sheet-form" data-save-cellar data-modal-key="' + esc(this._modalKey()) + '" novalidate autocomplete="off">' +
       '<input type="hidden" name="cellar_id" value="' + esc(cellar.id || "") + '"><input type="hidden" name="display_order" value="' + esc(order) + '">' +
+      // The cellar as this form opened it (see _saveCellarFromForm).
+      '<input type="hidden" name="expected_updated_at" value="' + esc(cellar.updated_at || "") + '">' +
       '<div class="sheet-scroll" data-dialog-scroll><div class="cb-grid">' + main + side + "</div></div>" + foot +
       "</form></div></div>";
   }
@@ -13107,7 +13353,10 @@ class WineCellarCard extends HTMLElement {
         name: String(fd.get("name") || "").trim(),
         shelves: this._parseShelvesFromForm(form),
         display_order: order.own,
-        bg_color: String(fd.get("bg_color") || "").trim()
+        bg_color: String(fd.get("bg_color") || "").trim(),
+        // An edit is refused when the cellar changed on another device since
+        // this form opened, instead of undoing that change.
+        expected_updated_at: fd.get("cellar_id") ? String(fd.get("expected_updated_at") || "") : undefined
       });
     } catch (err) {
       console.error("Cellar save failed", err);
@@ -13116,24 +13365,18 @@ class WineCellarCard extends HTMLElement {
       this._setFormError(_T("cellar_save_failed") + this._friendlyError(err));
       return;
     }
-    // The other cellars that have to shift to make room, each unchanged but
-    // for its order.
+    // The other cellars that have to shift to make room: only their order
+    // changes, in one step, so nothing else of theirs is written back from
+    // what this card loaded.
     var reorderFailed = false;
-    for (var i = 0; i < order.others.length; i++) {
-      var other = order.others[i];
+    if (order.others.length) {
+      var orders = {};
+      order.others.forEach(function (other) { orders[other.cellar.id] = other.order; });
       try {
-        await this._callWS({
-          type: "wine_cellar_manager/save_cellar",
-          cellar_id: other.cellar.id,
-          name: other.cellar.name,
-          shelves: other.cellar.shelves || [],
-          display_order: other.order,
-          bg_color: other.cellar.bg_color || ""
-        });
+        await this._callWS({ type: "wine_cellar_manager/reorder_cellars", display_orders: orders });
       } catch (err) {
         console.error("Cellar reorder failed", err);
         reorderFailed = true;
-        break;
       }
     }
     m.saving = false;
@@ -13307,6 +13550,7 @@ class WineCellarCard extends HTMLElement {
       try {
         data = await this._loadData(!!force);
         this._loadFailedAt = 0;
+        if (force) this._liveRefreshDeferred = false;
       } catch (err) {
         this._loadFailedAt = Date.now();
         // A first load that fails shows the error below. Later ones keep the
@@ -13318,7 +13562,10 @@ class WineCellarCard extends HTMLElement {
       }
       // The "every slot is taken" notice goes away once there is room again.
       if (this._toolbarNotice && this._findFreeSlot()) this._toolbarNotice = "";
+      this._syncPanelMode();
+      this._refreshOpenBottle(data);
       var snapshot = JSON.stringify({
+        lang: _wcmLang,
         view: this._view || "cellars",
         modal: this._modal ? {
           type: this._modal.type,
@@ -13389,9 +13636,10 @@ class WineCellarCard extends HTMLElement {
       if (view === "stats") this._filterPanelOpen = false;
       this.shadowRoot.innerHTML =
         this._styleTag() +
-        '<ha-card><div class="wrap' + (this.config && this.config.background === "wood" ? " wood" : "") + '">' + _WCM_BOTTLE_SHADE + this._renderToolbar() +
+        '<ha-card><div class="wrap' + (this.config && this.config.background === "wood" ? " wood" : "") + (this._readOnly() ? " read-only" : "") + '">' + _WCM_BOTTLE_SHADE + this._renderToolbar() +
         '<div class="main-scroll-content" id="wcm-view" role="tabpanel" aria-labelledby="wcm-tab-' + view + '">' + body + "</div>" + modal + cleanupModal + "</div></ha-card>";
       this._paintedView = view;
+      this._paintedLang = _wcmLang;
 
       var self = this;
       var root = this.shadowRoot;
@@ -13648,16 +13896,19 @@ class WineCellarCard extends HTMLElement {
 
         el.addEventListener("dragstart", function (e) {
           e.stopPropagation();
-          // Reconstruction à l'abri du transcodage HTML des &quot;
-          var dragMetaAttr = el.getAttribute("data-drag-source");
-          // Si le texte contient des entités HTML issues de l'escape, on le nettoie
-          var cleanMeta = dragMetaAttr || "";
-          
+          // Read-only users cannot move bottles.
+          if (self._readOnly()) {
+            e.preventDefault();
+            return;
+          }
+          // The bottle's location, as JSON (the attribute is unescaped by
+          // the browser); its id alone when the attribute is missing.
+          var cleanMeta = el.getAttribute("data-drag-source") || "";
           if (!cleanMeta && el.id) {
-            // Sécurité de secours : identification par ID si présent
             cleanMeta = JSON.stringify({ bottle_id: el.getAttribute("data-edit-bottle") });
           }
-          
+          // A live reload would redraw the cellar under the drag.
+          self._dragActive = true;
           e.dataTransfer.setData("text/plain", cleanMeta);
           el.style.opacity = "0.4";
           // Every empty front position grows to a full-size drop target.
@@ -13670,6 +13921,8 @@ class WineCellarCard extends HTMLElement {
           el.style.opacity = "";
           var grid = root.querySelector(".cellars-grid.dragging");
           if (grid) grid.classList.remove("dragging");
+          self._dragActive = false;
+          self._flushLiveRefresh();
         });
       });
 
@@ -13691,6 +13944,9 @@ class WineCellarCard extends HTMLElement {
           e.preventDefault();
           e.stopPropagation();
           el.classList.remove("drag-over");
+          // The move below redraws the cellar, and the dragged element with
+          // it, so its dragend may never come.
+          self._dragActive = false;
 
           try {
             var rawSource = e.dataTransfer.getData("text/plain");
@@ -14157,6 +14413,8 @@ class WineCellarCard extends HTMLElement {
         // Re-enter asynchronously so this call can unwind first.
         var self2 = this;
         Promise.resolve().then(function () { self2.render(pendingForce); });
+      } else {
+        this._flushLiveRefresh();
       }
     }
   }

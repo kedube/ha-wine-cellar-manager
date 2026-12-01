@@ -20,8 +20,16 @@
         "data": {
           "gemini_api_key": "Clave de API de Gemini",
           "gemini_model": "Modelo de Gemini"
+        },
+        "data_description": {
+          "gemini_api_key": "Solo se necesita para leer etiquetas y códigos de barras.",
+          "gemini_model": "Déjalo así para usar el modelo recomendado, que se actualiza con la integración."
         }
       }
+    },
+    "error": {
+      "invalid_api_key": "Esto parece una URL, no una clave de API. Pega la clave en sí.",
+      "invalid_model": "Introduce un nombre de modelo como gemini-3.6-flash."
     }
   },
   "entity": {
@@ -38,6 +46,11 @@
     "rebuild_ready": {
       "name": "Recalcular «listo para beber»",
       "description": "Vuelve a calcular los valores derivados de «listo para beber» de todas las botellas."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "El gestor de bodega no está cargado."
     }
   }
 }

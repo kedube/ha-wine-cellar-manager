@@ -6,18 +6,18 @@ from homeassistant.core import callback
 
 from .const import (
     DEFAULT_GEMINI_API_KEY,
-    DEFAULT_GEMINI_MODEL,
     DEFAULT_TITLE,
     DOMAIN,
     OPTION_GEMINI_API_KEY,
-    OPTION_GEMINI_MODEL,
 )
 from .options_flow import WineCellarManagerOptionsFlowHandler
 
 
 class WineCellarManagerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
-    MINOR_VERSION = 1
+    # 2: the options hold a Gemini model only when the user chose one
+    # (async_migrate_entry drops the default that older entries stored).
+    MINOR_VERSION = 2
 
     async def async_step_user(self, user_input=None):
         await self.async_set_unique_id(DOMAIN)
@@ -28,10 +28,7 @@ class WineCellarManagerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             return self.async_create_entry(
                 title=title,
                 data={"title": title},
-                options={
-                    OPTION_GEMINI_API_KEY: DEFAULT_GEMINI_API_KEY,
-                    OPTION_GEMINI_MODEL: DEFAULT_GEMINI_MODEL,
-                },
+                options={OPTION_GEMINI_API_KEY: DEFAULT_GEMINI_API_KEY},
             )
 
         return self.async_show_form(

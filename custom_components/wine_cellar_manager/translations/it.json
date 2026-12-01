@@ -20,8 +20,16 @@
         "data": {
           "gemini_api_key": "Chiave API Gemini",
           "gemini_model": "Modello Gemini"
+        },
+        "data_description": {
+          "gemini_api_key": "Serve solo per leggere etichette e codici a barre.",
+          "gemini_model": "Lascia così per usare il modello consigliato, che segue gli aggiornamenti dell'integrazione."
         }
       }
+    },
+    "error": {
+      "invalid_api_key": "Sembra un URL, non una chiave API. Incolla la chiave stessa.",
+      "invalid_model": "Inserisci un nome di modello come gemini-3.6-flash."
     }
   },
   "entity": {
@@ -38,6 +46,11 @@
     "rebuild_ready": {
       "name": "Ricalcola «pronto da bere»",
       "description": "Ricalcola i valori derivati di «pronto da bere» per tutte le bottiglie."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Il gestore cantina non è caricato."
     }
   }
 }

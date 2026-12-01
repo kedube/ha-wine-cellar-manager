@@ -18,7 +18,7 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/kedube/ha-wine-cellar-manager/issues",
   "requirements": [
-    "google-genai>=0.1.1"
+    "google-genai>=1.39.0"
   ],
   "version": "2.1.6"
 }

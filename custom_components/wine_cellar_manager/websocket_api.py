@@ -10,24 +10,29 @@ import voluptuous as vol
 from homeassistant.auth.permissions.const import POLICY_CONTROL
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.importlib import async_import_module
 
 from .const import (
     DOMAIN,
+    OPTION_GEMINI_API_KEY,
+    SIGNAL_DATA_CHANGED,
     WINE_TYPES,
     WS_TYPE_CONSUME_BOTTLE,
     WS_TYPE_DELETE_BOTTLE,
     WS_TYPE_DELETE_CELLAR,
     WS_TYPE_GET_DATA,
     WS_TYPE_MOVE_BOTTLE,
+    WS_TYPE_REORDER_CELLARS,
     WS_TYPE_RESTORE_BOTTLE,
     WS_TYPE_SAVE_BOTTLE,
     WS_TYPE_SAVE_CELLAR,
+    WS_TYPE_SUBSCRIBE,
     WS_TYPE_SWAP_BOTTLES,
     WS_TYPE_UNIFIED_ANALYZE,
     WS_TYPE_UPLOAD_LABEL_IMAGE,
 )
-from .storage import WineCellarStore, async_get_store
+from .storage import WineCellarStore
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -118,6 +123,31 @@ def _send_failure(
 # What Gemini sometimes answers instead of the exact type names.
 _WINE_TYPE_ALIASES = {"rose": "rosé", "rosado": "rosé", "rosato": "rosé"}
 
+# A bottle size at the end of a wine name: "750 mL", "(1.5L)", "- 75cl".
+_BOTTLE_SIZE = re.compile(
+    r"\s*[-(]?\s*\d+(?:[.,]\d+)?\s*(?:ml|cl|l)\s*\)?\s*$", re.IGNORECASE
+)
+
+# Grapes whose own name has a hyphen; any other hyphen joins a blend
+# ("Grenache-Syrah-Mourvèdre").
+_HYPHENATED_GRAPES = {
+    "cabernet-sauvignon", "cabernet-franc", "pinot-noir", "pinot-meunier",
+    "chenin-blanc", "sauvignon-blanc", "gros-manseng", "petit-manseng",
+    "petit-verdot", "savagnin-rose", "carignan-noir", "touriga-nacional",
+    "tinta-roriz", "nero-d'avola", "ugni-blanc", "folle-blanche",
+}
+# A grape named for its color ("Pinot-Gris", "Grenache-Blanc", "Muscat-Noir").
+_GRAPE_COLORS = {"blanc", "blanche", "noir", "gris", "rose", "rosé", "bianco", "nero", "blanco", "tinto"}
+
+
+def _is_hyphenated_grape(chunk: str) -> bool:
+    """Whether a hyphen is part of one grape's name rather than joining a blend."""
+    name = chunk.strip().lower()
+    if name in _HYPHENATED_GRAPES:
+        return True
+    parts = [part.strip() for part in name.split("-")]
+    return len(parts) == 2 and parts[1] in _GRAPE_COLORS
+
 
 def _normalize_wine_type(val: Any) -> str:
     """Normalize wine type string."""
@@ -130,8 +160,8 @@ def _normalize_label_suggestion(payload: dict[str, Any], image_path: str) -> dic
     """Clean up and format the raw AI json payload for the wine database."""
     wine_name = _safe_str(payload.get("wine_name")).strip()
 
-    # Éradication automatique des formats de bouteilles (ex: 750ml, 750 ml, 1.5L) à la fin du nom
-    wine_name = re.sub(r'\s*[-\(]?\s*\d+(?:\.\d+)?\s*(?:ml|l|cl|ML|L|CL)\s*\)?\s*$', '', wine_name).strip()
+    # Drop a bottle size at the end of the name ("750 mL", "(1.5L)", "75cl").
+    wine_name = _BOTTLE_SIZE.sub("", wine_name).strip()
 
     producer = _safe_str(payload.get("producer")).strip()
     region = _safe_str(payload.get("region")).strip()
@@ -145,14 +175,6 @@ def _normalize_label_suggestion(payload: dict[str, Any], image_path: str) -> dic
     country = _safe_str(payload.get("country")).strip()
     raw_varietal = _safe_str(payload.get("varietal")).strip()
 
-    # Grapes whose own name has a hyphen; any other hyphen joins a blend
-    # ("Grenache-Syrah-Mourvèdre").
-    single_composite_grapes = {
-        "cabernet-sauvignon", "pinot-noir", "chenin-blanc", "sauvignon-blanc",
-        "cabernet-franc", "gros-manseng", "petit-manseng", "savagnin-rose",
-        "carignan-noir",
-    }
-
     # Split the blend on its separators first, so a hyphenated grape in a
     # list ("Cabernet-Sauvignon, Merlot") stays whole, and keep each grape's
     # own capitals ("Pinot Noir"): only the first letter is raised.
@@ -161,7 +183,7 @@ def _normalize_label_suggestion(payload: dict[str, Any], image_path: str) -> dic
         r"\s*(?:,|/|&|\band\b)\s*", re.sub(r"(?i)shiraz", "Syrah", raw_varietal)
     ):
         chunk = chunk.strip()
-        if "-" in chunk and chunk.lower() not in single_composite_grapes:
+        if "-" in chunk and not _is_hyphenated_grape(chunk):
             grapes.extend(part.strip() for part in chunk.split("-") if part.strip())
         elif chunk:
             grapes.append(chunk)
@@ -239,7 +261,9 @@ def _normalize_label_suggestion(payload: dict[str, Any], image_path: str) -> dic
 def async_register_websockets(hass: HomeAssistant) -> None:
     """Register websocket commands."""
     websocket_api.async_register_command(hass, ws_get_data)
+    websocket_api.async_register_command(hass, ws_subscribe)
     websocket_api.async_register_command(hass, ws_save_cellar)
+    websocket_api.async_register_command(hass, ws_reorder_cellars)
     websocket_api.async_register_command(hass, ws_delete_cellar)
     websocket_api.async_register_command(hass, ws_save_bottle)
     websocket_api.async_register_command(hass, ws_consume_bottle)
@@ -261,6 +285,9 @@ async def ws_get_data(hass: HomeAssistant, connection: websocket_api.ActiveConne
     if (store := _get_store(hass, connection, msg)) is None:
         return
 
+    entry_data = _loaded_entry_data(hass) or {}
+    entry = entry_data.get("entry")
+    revision = store.revision
     data = await store.async_export_cached()
     connection.send_result(
         msg["id"],
@@ -268,8 +295,49 @@ async def ws_get_data(hass: HomeAssistant, connection: websocket_api.ActiveConne
             "cellars": data["cellars"],
             "bottles": data["bottles"],
             "consumed_bottles": data["consumed_bottles"],
+            # The subscription below sends this when it changes.
+            "revision": revision,
+            # The card offers label reading only when it can work, and
+            # hides what a read-only user cannot do.
+            "gemini_configured": bool(entry and entry.options.get(OPTION_GEMINI_API_KEY)),
+            "can_write": _can_write(connection),
         },
     )
+
+
+def _current_revision(hass: HomeAssistant) -> str | None:
+    """The loaded entry's data revision, or None when nothing is loaded."""
+    if entry_data := _loaded_entry_data(hass):
+        return entry_data["store"].revision
+    return None
+
+
+@websocket_api.websocket_command({vol.Required("type"): WS_TYPE_SUBSCRIBE})
+@callback
+def ws_subscribe(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+) -> None:
+    """Tell the card when the data changes, so every open dashboard stays current.
+
+    Each event carries the data's revision: right away (a client that was
+    disconnected learns whether it missed a change), after every save, and
+    when the entry is set up again. Read-only users may subscribe; Home
+    Assistant only lets admins subscribe to custom bus events.
+    """
+
+    @callback
+    def _forward(_payload: Any = None) -> None:
+        connection.send_message(
+            websocket_api.event_message(msg["id"], {"revision": _current_revision(hass)})
+        )
+
+    connection.subscriptions[msg["id"]] = async_dispatcher_connect(
+        hass, SIGNAL_DATA_CHANGED, _forward
+    )
+    connection.send_result(msg["id"])
+    _forward()
 
 
 @websocket_api.websocket_command({
@@ -279,6 +347,7 @@ async def ws_get_data(hass: HomeAssistant, connection: websocket_api.ActiveConne
     vol.Required("shelves"): list,
     vol.Optional("display_order", default=0): int,
     vol.Optional("bg_color", default=""): str,
+    vol.Optional("expected_updated_at"): str,
 })
 @websocket_api.async_response
 async def ws_save_cellar(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
@@ -292,8 +361,30 @@ async def ws_save_cellar(hass: HomeAssistant, connection: websocket_api.ActiveCo
             name=msg["name"],
             shelves=msg["shelves"],
             display_order=msg.get("display_order", 0),
-            bg_color=msg.get("bg_color", "")
+            bg_color=msg.get("bg_color", ""),
+            expected_updated_at=msg.get("expected_updated_at"),
         )
+        connection.send_result(msg["id"], {"status": "success"})
+    except Exception as err:
+        _send_failure(connection, msg, "save_failed", err)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_REORDER_CELLARS,
+    # Cellar id -> its new display_order.
+    vol.Required("display_orders"): {str: int},
+})
+@websocket_api.async_response
+async def ws_reorder_cellars(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+) -> None:
+    """Change the order of several cellars at once, touching nothing else."""
+    if (store := _get_store(hass, connection, msg)) is None:
+        return
+    try:
+        await store.async_reorder_cellars(msg["display_orders"])
         connection.send_result(msg["id"], {"status": "success"})
     except Exception as err:
         _send_failure(connection, msg, "save_failed", err)
@@ -339,6 +430,8 @@ async def ws_delete_cellar(hass: HomeAssistant, connection: websocket_api.Active
     vol.Optional("aging_end_year"): vol.Any(int, None),
     vol.Optional("rating"): vol.Any(int, None),
     vol.Optional("notes", default=""): str,
+    # The bottle's updated_at as the client loaded it (edits only).
+    vol.Optional("expected_updated_at"): str,
 })
 @websocket_api.async_response
 async def ws_save_bottle(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
@@ -349,8 +442,7 @@ async def ws_save_bottle(hass: HomeAssistant, connection: websocket_api.ActiveCo
     bottle_id = msg.get("bottle_id")
 
     try:
-        # Déballage explicite des arguments nommés requis par storage.py
-        await store.async_save_bottle(
+        saved_id = await store.async_save_bottle(
             bottle_id=bottle_id,
             cellar_id=msg["cellar_id"],
             shelf_id=msg["shelf_id"],
@@ -372,9 +464,10 @@ async def ws_save_bottle(hass: HomeAssistant, connection: websocket_api.ActiveCo
             aging_start_year=msg.get("aging_start_year"),
             aging_end_year=msg.get("aging_end_year"),
             rating=msg.get("rating"),
-            notes=msg.get("notes", "")
+            notes=msg.get("notes", ""),
+            expected_updated_at=msg.get("expected_updated_at"),
         )
-        connection.send_result(msg["id"], {"status": "success"})
+        connection.send_result(msg["id"], {"status": "success", "bottle_id": saved_id})
     except Exception as err:
         _send_failure(connection, msg, "save_failed", err)
 
@@ -437,7 +530,6 @@ async def ws_move_bottle(hass: HomeAssistant, connection: websocket_api.ActiveCo
     if (store := _get_store(hass, connection, msg)) is None:
         return
     try:
-        # Correction chirurgicale : Utilisation impérative des arguments nommés dictés par storage.py
         await store.async_move_bottle(
             bottle_id=str(msg["bottle_id"]),
             cellar_id=str(msg["cellar_id"]),
@@ -565,5 +657,5 @@ async def ws_unified_analyze(
         _send_failure(connection, msg, "analyze_failed", err)
 
     finally:
-        if is_scan:
-            await async_get_store(hass).async_delete_image(image_path)
+        if is_scan and (entry_data := _loaded_entry_data(hass)):
+            await entry_data["store"].async_delete_image(image_path)

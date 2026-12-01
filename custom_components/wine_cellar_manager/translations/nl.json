@@ -20,8 +20,16 @@
         "data": {
           "gemini_api_key": "Gemini API-sleutel",
           "gemini_model": "Gemini-model"
+        },
+        "data_description": {
+          "gemini_api_key": "Alleen nodig om etiketten en barcodes te lezen.",
+          "gemini_model": "Laat dit zo om het aanbevolen model te gebruiken, dat meegaat met updates van de integratie."
         }
       }
+    },
+    "error": {
+      "invalid_api_key": "Dit lijkt een URL, geen API-sleutel. Plak de sleutel zelf.",
+      "invalid_model": "Voer een modelnaam in, zoals gemini-3.6-flash."
     }
   },
   "entity": {
@@ -38,6 +46,11 @@
     "rebuild_ready": {
       "name": "Drinkklaar opnieuw berekenen",
       "description": "Berekent de afgeleide drinkklaar-waarden voor alle flessen opnieuw."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Wijnkelderbeheer is niet geladen."
     }
   }
 }

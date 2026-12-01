@@ -3,10 +3,11 @@ from __future__ import annotations
 
 from unittest.mock import patch
 
+import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
-from .common import DOMAIN
+from .common import DOMAIN, MockConfigEntry
 
 
 async def test_user_flow_creates_entry(hass: HomeAssistant, dependencies) -> None:
@@ -16,7 +17,8 @@ async def test_user_flow_creates_entry(hass: HomeAssistant, dependencies) -> Non
         result = await hass.config_entries.flow.async_configure(result["flow_id"], {"title": "  "})
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "Wine Cellar Manager"
-    assert result["options"] == {"gemini_api_key": "", "gemini_model": "gemini-3.6-flash"}
+    # No model: the entry follows the default, whatever later versions make it.
+    assert result["options"] == {"gemini_api_key": ""}
 
 
 async def test_options_form_has_only_gemini_settings(hass: HomeAssistant, entry) -> None:
@@ -36,5 +38,59 @@ async def test_api_key_can_be_cleared(hass: HomeAssistant, entry) -> None:
         )
         await hass.async_block_till_done()
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert entry.options == {"gemini_api_key": "", "gemini_model": "gemini-3.6-flash"}
+    assert entry.options == {"gemini_api_key": ""}
     assert hass.services.has_service(DOMAIN, "rebuild_ready")
+
+
+async def _submit_options(hass: HomeAssistant, entry, user_input: dict) -> dict:
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    with patch("custom_components.wine_cellar_manager.add_extra_js_url"):
+        result = await hass.config_entries.options.async_configure(result["flow_id"], user_input)
+        await hass.async_block_till_done()
+    return result
+
+
+async def test_chosen_model_is_kept_and_prefix_dropped(hass: HomeAssistant, entry) -> None:
+    result = await _submit_options(hass, entry, {"gemini_api_key": "k", "gemini_model": "models/gemini-9-pro"})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert entry.options == {"gemini_api_key": "k", "gemini_model": "gemini-9-pro"}
+
+
+@pytest.mark.parametrize(
+    ("user_input", "field", "error"),
+    [
+        ({"gemini_api_key": "https://generativelanguage.googleapis.com/?key=x"}, "gemini_api_key", "invalid_api_key"),
+        ({"gemini_model": "https://example.com/model"}, "gemini_model", "invalid_model"),
+        ({"gemini_model": "gemini 3"}, "gemini_model", "invalid_model"),
+    ],
+)
+async def test_bad_options_are_explained_not_rewritten(
+    hass: HomeAssistant, entry, user_input: dict, field: str, error: str
+) -> None:
+    before = dict(entry.options)
+    result = await _submit_options(hass, entry, user_input)
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {field: error}
+    assert dict(entry.options) == before
+
+
+@pytest.mark.parametrize(
+    ("stored", "expected"),
+    [
+        ({"gemini_api_key": "k", "gemini_model": "gemini-2.5-flash"}, {"gemini_api_key": "k"}),
+        ({"gemini_api_key": "k", "gemini_model": "gemini-3.6-flash"}, {"gemini_api_key": "k"}),
+        ({"gemini_api_key": "k", "gemini_model": "gemini-9-pro"}, {"gemini_api_key": "k", "gemini_model": "gemini-9-pro"}),
+    ],
+    ids=["former-default", "current-default", "chosen"],
+)
+async def test_migration_drops_a_stored_default_model(
+    hass: HomeAssistant, dependencies, stored: dict, expected: dict
+) -> None:
+    """Older entries stored the default as if chosen, so a new default never reached them."""
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=DOMAIN, data={"title": "C"}, options=stored, minor_version=1)
+    entry.add_to_hass(hass)
+    with patch("custom_components.wine_cellar_manager.add_extra_js_url"):
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+    assert dict(entry.options) == expected
+    assert entry.minor_version == 2

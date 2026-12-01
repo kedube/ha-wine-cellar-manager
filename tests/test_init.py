@@ -4,13 +4,13 @@ from __future__ import annotations
 import json
 from unittest.mock import patch
 
+import pytest
 from homeassistant.components.websocket_api.const import DOMAIN as WS_DOMAIN
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
-from pytest_homeassistant.common import MockConfigEntry
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 
-from .common import DOMAIN, add_cellar, save_bottle
+from .common import DOMAIN, MockConfigEntry, add_cellar, save_bottle
 
 
 async def test_websocket_commands(hass: HomeAssistant, entry) -> None:
@@ -18,7 +18,9 @@ async def test_websocket_commands(hass: HomeAssistant, entry) -> None:
     commands = {key.split("/", 1)[1] for key in hass.data[WS_DOMAIN] if key.startswith(f"{DOMAIN}/")}
     assert commands == {
         "data",
+        "subscribe",
         "save_cellar",
+        "reorder_cellars",
         "delete_cellar",
         "save_bottle",
         "consume_bottle",
@@ -139,3 +141,56 @@ async def test_unused_upload_is_swept_at_startup(hass: HomeAssistant, dependenci
         assert await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done(wait_background_tasks=True)
     assert not orphan.exists()
+
+
+async def test_subscription_reports_each_change(
+    hass: HomeAssistant, ws, hass_ws_client, hass_read_only_access_token
+) -> None:
+    """Every open card hears of a change made elsewhere, read-only users' too."""
+    client = await hass_ws_client(hass, hass_read_only_access_token)
+    await client.send_json_auto_id({"type": f"{DOMAIN}/subscribe"})
+    assert (await client.receive_json())["success"]
+    first = (await client.receive_json())["event"]["revision"]
+    assert first == (await ws(type="data"))["revision"]
+
+    await add_cellar(ws)
+    changed = (await client.receive_json())["event"]["revision"]
+    assert changed != first
+    assert changed == (await ws(type="data"))["revision"]
+
+
+async def test_labels_are_served_without_a_www_folder_at_start(
+    hass: HomeAssistant, entry, labels_dir, hass_client_no_auth
+) -> None:
+    """Home Assistant serves /local/ only if www existed when it started."""
+    (labels_dir / "label.jpg").write_bytes(b"\xff\xd8\xffphoto")
+    client = await hass_client_no_auth()
+    response = await client.get("/local/wine_labels/label.jpg")
+    assert response.status == 200
+    assert await response.read() == b"\xff\xd8\xffphoto"
+
+
+async def test_service_reports_an_unloaded_entry(hass: HomeAssistant, entry) -> None:
+    await hass.config_entries.async_unload(entry.entry_id)
+    with pytest.raises(ServiceValidationError):
+        await hass.services.async_call(DOMAIN, "rebuild_ready", blocking=True)
+
+
+async def test_storage_file_of_an_older_version_loads(hass: HomeAssistant, dependencies, hass_storage) -> None:
+    """Without a migration hook Home Assistant refuses the file and setup retries forever."""
+    hass_storage[f"{DOMAIN}.data"] = {
+        "version": 1, "minor_version": 1, "key": f"{DOMAIN}.data",
+        "data": {
+            "version": 1,
+            "cellars": [{"id": "c", "name": "Old", "rows": 2, "bottles_per_row": 3}],
+            "bottles": [{"id": "b", "cellar_id": "c", "row": 2, "position": 1, "wine_name": "W"}],
+        },
+    }
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=DOMAIN, data={"title": "C"}, options={})
+    entry.add_to_hass(hass)
+    with patch("custom_components.wine_cellar_manager.add_extra_js_url"):
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+    data = await hass.data[DOMAIN][entry.entry_id]["store"].async_get_cached()
+    assert [shelf["id"] for shelf in data["cellars"][0]["shelves"]] == ["c_shelf_1", "c_shelf_2"]
+    assert data["bottles"][0]["shelf_id"] == "c_shelf_2"

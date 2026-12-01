@@ -20,8 +20,16 @@
         "data": {
           "gemini_api_key": "Chave de API do Gemini",
           "gemini_model": "Modelo Gemini"
+        },
+        "data_description": {
+          "gemini_api_key": "Necessária apenas para ler rótulos e códigos de barras.",
+          "gemini_model": "Deixe como está para usar o modelo recomendado, que acompanha as atualizações da integração."
         }
       }
+    },
+    "error": {
+      "invalid_api_key": "Isto parece um URL, não uma chave de API. Cole a própria chave.",
+      "invalid_model": "Introduza um nome de modelo como gemini-3.6-flash."
     }
   },
   "entity": {
@@ -38,6 +46,11 @@
     "rebuild_ready": {
       "name": "Recalcular «pronto para beber»",
       "description": "Recalcula os valores derivados de «pronto para beber» de todas as garrafas."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "O gestor de adega não está carregado."
     }
   }
 }

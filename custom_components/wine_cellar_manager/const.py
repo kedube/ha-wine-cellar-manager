@@ -11,7 +11,11 @@ OPTION_GEMINI_API_KEY = "gemini_api_key"
 OPTION_GEMINI_MODEL = "gemini_model"
 
 DEFAULT_GEMINI_API_KEY = ""
+# Used whenever the options hold no model of the user's own choosing, so a new
+# default reaches every install that never picked one.
 DEFAULT_GEMINI_MODEL = "gemini-3.6-flash"
+# Earlier defaults, which older entries stored in their options as if chosen.
+FORMER_DEFAULT_GEMINI_MODELS = ("gemini-2.5-flash",)
 
 WS_TYPE_GET_DATA = f"{DOMAIN}/data"
 WS_TYPE_SAVE_CELLAR = f"{DOMAIN}/save_cellar"
@@ -24,6 +28,8 @@ WS_TYPE_CONSUME_BOTTLE = f"{DOMAIN}/consume_bottle"
 WS_TYPE_RESTORE_BOTTLE = f"{DOMAIN}/restore_consumed_bottle"
 WS_TYPE_UNIFIED_ANALYZE = f"{DOMAIN}/unified_analyze"
 WS_TYPE_SWAP_BOTTLES = f"{DOMAIN}/swap_bottles"
+WS_TYPE_REORDER_CELLARS = f"{DOMAIN}/reorder_cellars"
+WS_TYPE_SUBSCRIBE = f"{DOMAIN}/subscribe"
 
 SERVICE_REBUILD_READY = "rebuild_ready"
 

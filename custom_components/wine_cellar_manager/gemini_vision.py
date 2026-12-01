@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from typing import Any
 
 from homeassistant.core import HomeAssistant
@@ -18,7 +19,7 @@ _LOGGER = logging.getLogger(__name__)
 # on a stalled request, holding an executor thread.
 GEMINI_TIMEOUT_MS = 60_000
 
-# Définition des schémas de sortie stricts via Pydantic pour forcer Gemini à renvoyer un JSON parfait
+# The answers' shapes. A schema makes Gemini answer in exactly this JSON.
 class WineAnalysisSchema(BaseModel):
     wine_name: str | None = Field(None, description="Full commercial name or specific cuvée name of the wine (exclude volume like 750ml).")
     producer: str | None = Field(None, description="The specific winery, chateau, domain, or vineyard producer company.")
@@ -44,8 +45,8 @@ You are an expert sommelier and wine label scanner. Carefully analyze this image
 CRITICAL DIRECTIONS:
 1. Do NOT confuse the 'producer' (the company, chateau, winery, estate, or maison who made it) with the 'wine_name' (the specific cuvée, brand name, or grape designation).
 2. Look closely at the fine print on the neck, back, or bottom edges of the label to find the alcohol level percentage.
-3. If this wine is sold in Canada/Quebec, search your knowledge base to provide its official SAQ.com product page URL in 'saq_url'.
-4. Provide its current retail price in {currency} in 'price'. If the currency is CAD and the wine is sold at the SAQ, use the SAQ price.
+3. Give 'saq_url' only if you know the exact SAQ.com product page of this wine. Never build or guess a URL; otherwise leave it null.
+4. Give its current retail price in {currency} in 'price' only if you know it (if the currency is CAD and the wine is sold at the SAQ, the SAQ price); otherwise leave it null.
 """
 
 
@@ -54,6 +55,17 @@ def _label_prompt(hass: HomeAssistant) -> str:
 
 PROMPT_BARCODE_EXTRACTION = """
 Analyze this image. Find the barcode on the bottle (especially look for a 14-digit SAQ barcode if applicable).
+"""
+
+# A barcode's digits say nothing about the wine: it has to be looked up, so
+# this prompt runs with Google Search. Grounding cannot be combined with a
+# response schema on every model, so the JSON is asked for in the prompt.
+PROMPT_BARCODE_LOOKUP = """
+Search the web for the wine sold under the barcode (GTIN, UPC, EAN or SAQ code) {barcode}, starting with SAQ.com.
+Only describe a wine whose product page you found for exactly this barcode. If you find none, answer with every field null; never guess from the digits.
+Do NOT confuse the 'producer' (the winery, chateau or estate) with the 'wine_name' (the cuvée or brand).
+Give 'saq_url' only if you found the wine's SAQ.com page, and 'price' in {currency} only if a page you found states it.
+Answer with one JSON object and nothing else, with these keys (null when unknown): {keys}.
 """
 
 def _make_client(api_key: str) -> Any:
@@ -78,7 +90,8 @@ async def _async_get_client_and_model(hass: HomeAssistant) -> tuple[Any, str]:
         raise ValueError("Wine Cellar Manager is not loaded.")
     options = entry_data["entry"].options
     api_key = options.get(OPTION_GEMINI_API_KEY, "")
-    model_name = options.get(OPTION_GEMINI_MODEL, DEFAULT_GEMINI_MODEL)
+    # No model in the options means the current default (see const.py).
+    model_name = options.get(OPTION_GEMINI_MODEL) or DEFAULT_GEMINI_MODEL
     if not api_key:
         raise ValueError("Gemini API key is not configured in integration options.")
 
@@ -141,7 +154,48 @@ def _generate(client: Any, model_name: str, contents: Any, schema: Any) -> dict[
     return answer
 
 
-async def _async_ask(hass: HomeAssistant, what: str, job: Any) -> dict[str, Any]:
+def _json_object(text: str) -> dict[str, Any]:
+    """The JSON object in a free-text answer (it may sit in a ```json block)."""
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end < start:
+        raise ValueError("Gemini returned an unexpected answer.")
+    answer = json.loads(text[start : end + 1])
+    if not isinstance(answer, dict):
+        raise ValueError("Gemini returned an unexpected answer.")
+    return answer
+
+
+def _generate_grounded(client: Any, model_name: str, contents: Any) -> dict[str, Any] | None:
+    """Ask Gemini with Google Search; None when it cited no web source (executor).
+
+    An answer with no source came from the model's memory, which cannot know
+    what a barcode is: it is treated as nothing found rather than shown.
+    """
+    from google.genai import types
+
+    response = client.models.generate_content(
+        model=model_name,
+        contents=contents,
+        config=types.GenerateContentConfig(
+            tools=[types.Tool(google_search=types.GoogleSearch())],
+        ),
+    )
+    text = getattr(response, "text", None)
+    if not text:
+        raise ValueError("Gemini returned no answer.")
+    candidates = getattr(response, "candidates", None) or []
+    metadata = getattr(candidates[0], "grounding_metadata", None) if candidates else None
+    if not (metadata and getattr(metadata, "grounding_chunks", None)):
+        return None
+    try:
+        answer = _json_object(text)
+    except ValueError:
+        # Prose instead of the JSON ("I could not find this barcode").
+        return None
+    return {key: answer.get(key) for key in WineAnalysisSchema.model_fields}
+
+
+async def _async_ask(hass: HomeAssistant, what: str, job: Any) -> Any:
     """Run a Gemini request in the executor.
 
     Any failure becomes a ValueError, whose message the card shows (an invalid
@@ -164,12 +218,21 @@ async def async_analyze_wine_with_gemini(
     prompt = _label_prompt(hass)
 
     if barcode and not image_path:
-        contents = f"Provide detailed sommelier data for wine with barcode: {barcode}. Instructions: {prompt}"
+        contents = PROMPT_BARCODE_LOOKUP.format(
+            barcode=barcode,
+            currency=hass.config.currency or "CAD",
+            keys=", ".join(WineAnalysisSchema.model_fields),
+        )
         suggestion_raw = await _async_ask(
             hass,
             "barcode lookup",
-            lambda: _generate(client, model_name, contents, WineAnalysisSchema),
+            lambda: _generate_grounded(client, model_name, contents),
         )
+        if not suggestion_raw or not any(
+            value not in (None, "") for value in suggestion_raw.values()
+        ):
+            # The card says no wine was found for this barcode.
+            return {"suggestion": None, "not_found": True}
         return {"suggestion": _normalize_label_suggestion(suggestion_raw, "")}
 
     if not image_path:
@@ -207,4 +270,5 @@ async def async_extract_barcode_from_image(
             BarcodeSchema,
         ),
     )
-    return {"barcode": raw_json.get("barcode")}
+    # Only the digits: the lookup goes by them, and the card shows them.
+    return {"barcode": re.sub(r"\D", "", str(raw_json.get("barcode") or ""))}

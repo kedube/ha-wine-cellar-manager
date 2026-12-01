@@ -18,6 +18,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
+from homeassistant.util import dt as dt_util
 
 from .const import (
     DOMAIN,
@@ -38,6 +39,28 @@ _LOGGER = logging.getLogger(__name__)
 def _utcnow() -> str:
     """Return the current UTC time as an ISO-8601 string."""
     return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def _revision_stamp() -> str:
+    """Return an updated_at value for a change.
+
+    Clients send the updated_at they loaded back with an edit, and the edit is
+    refused when it no longer matches. Milliseconds keep two changes made in
+    the same second apart.
+    """
+    return datetime.now(UTC).isoformat(timespec="milliseconds")
+
+
+class _WineCellarStorage(Store):
+    """The storage file, readable whatever storage version wrote it."""
+
+    async def _async_migrate_func(
+        self, old_major_version: int, old_minor_version: int, old_data: Any
+    ) -> Any:
+        # The data carries its own "version" as well, and the store upgrades
+        # it when it loads (_migrate_if_needed). Without this method Home
+        # Assistant refuses to load a file of another version.
+        return old_data
 
 
 def _remove_file_if_exists(path: str) -> None:
@@ -73,6 +96,14 @@ ORPHAN_IMAGE_MAX_AGE = 24 * 3600
 # The names this integration gives the files it writes:
 # <name>_<unix time>_<8 hex digits><ext>. Other files are never swept.
 _UPLOAD_NAME = re.compile(r"_\d{9,}_[0-9a-f]{8}\.(?:jpe?g|png|webp|gif)$")
+
+# A cellar color: what the card's color picker gives (#rgb to #rrggbbaa).
+_CELLAR_COLOR = re.compile(r"^#[0-9a-fA-F]{3,8}$")
+
+
+def _is_label_url(value: str) -> bool:
+    """Whether a value is a photo under /local/wine_labels/ (no "..")."""
+    return value.startswith(LABELS_URL) and ".." not in PurePosixPath(value).parts
 
 
 def _safe_external_url(value: Any) -> str | None:
@@ -129,7 +160,12 @@ class WineCellarStore:
     def __init__(self, hass: HomeAssistant) -> None:
         """Initialize store."""
         self.hass = hass
-        self._store = Store(hass, STORAGE_VERSION, STORAGE_KEY)
+        self._store = _WineCellarStorage(hass, STORAGE_VERSION, STORAGE_KEY)
+        # Names the data as last saved, so clients can tell whether what they
+        # loaded is still current (see revision). Random per store, so a
+        # reload of the entry never repeats an earlier value.
+        self._revision_id = uuid.uuid4().hex[:8]
+        self._revision_count = 0
         # Authoritative in-memory copy. The on-disk JSON is only re-read once,
         # on first access; every later read is served from here.
         self._data: dict[str, Any] | None = None
@@ -164,10 +200,16 @@ class WineCellarStore:
         data = await self._async_ensure_loaded()
         return deepcopy(data)
 
+    @property
+    def revision(self) -> str:
+        """An identifier that changes with every save."""
+        return f"{self._revision_id}-{self._revision_count}"
+
     async def async_save(self, data: dict[str, Any]) -> None:
         """Persist data and refresh the in-memory cache."""
         payload = self._normalize_data(data)
         self._data = payload
+        self._revision_count += 1
         await self._store.async_save(payload)
         # Sensors get the payload through the dispatcher. The bus event carries
         # no data, since the recorder writes each event's data to its database.
@@ -193,7 +235,8 @@ class WineCellarStore:
         payload.setdefault("consumed_bottles", [])
         payload.setdefault("cellars", [])
 
-        current_year = datetime.now().year
+        # The year where Home Assistant is (its time zone), not the host's.
+        current_year = dt_util.now().year
 
         for bottle in payload["bottles"]:
             start = bottle.get("aging_start_year")
@@ -228,7 +271,7 @@ class WineCellarStore:
         return result
 
     def _migrate_if_needed(self, data: dict[str, Any]) -> dict[str, Any]:
-        version = int(data.get("version", 1) or 1)
+        version = self._safe_int(data.get("version")) or 1
         if version >= 2:
             return data
 
@@ -245,8 +288,8 @@ class WineCellarStore:
                 if not isinstance(item, dict):
                     continue
                 cellar_id = str(item.get("id") or uuid.uuid4().hex)
-                rows = int(item.get("rows", 0) or 0)
-                bottles_per_row = int(item.get("bottles_per_row", 0) or 0)
+                rows = self._safe_int(item.get("rows")) or 0
+                bottles_per_row = self._safe_int(item.get("bottles_per_row")) or 0
                 shelves = []
                 for row_index in range(max(rows, 0)):
                     shelves.append(
@@ -264,7 +307,7 @@ class WineCellarStore:
                     {
                         "id": cellar_id,
                         "name": str(item.get("name") or ""),
-                        "display_order": int(item.get("display_order", idx) or idx),
+                        "display_order": self._order_or_default(item.get("display_order"), idx),
                         "shelves": shelves,
                     }
                 )
@@ -273,7 +316,7 @@ class WineCellarStore:
             migrated = dict(item)
             if not migrated.get("shelf_id"):
                 cellar_id = str(migrated.get("cellar_id") or "")
-                row = max(1, int(migrated.get("row", 1) or 1))
+                row = max(1, self._safe_int(migrated.get("row")) or 1)
                 migrated["shelf_id"] = f"{cellar_id}_shelf_{row}"
             migrated["lane"] = LANE_FRONT
             return self._normalize_bottle(migrated)
@@ -298,20 +341,22 @@ class WineCellarStore:
                     continue
                 shelves.append(self._normalize_shelf(shelf, shelf_index))
 
+        bg_color = str(item.get("bg_color") or "").strip()
         return {
             "id": cellar_id,
             "name": str(item.get("name") or ""),
             "display_order": self._order_or_default(item.get("display_order"), index),
             "shelves": shelves,
-            "bg_color": str(item.get("bg_color") or ""),
+            "bg_color": bg_color if _CELLAR_COLOR.match(bg_color) else "",
+            "updated_at": str(item.get("updated_at") or ""),
         }
 
     def _normalize_shelf(self, item: dict[str, Any], index: int) -> dict[str, Any]:
-        capacity_front = int(item.get("capacity_front", 1) or 1)
-        capacity_back = int(item.get("capacity_back", 0) or 0)
-        if capacity_front < 1:
+        capacity_front = self._safe_int(item.get("capacity_front"))
+        capacity_back = self._safe_int(item.get("capacity_back"))
+        if capacity_front is None or capacity_front < 1:
             capacity_front = 1
-        if capacity_back < 0:
+        if capacity_back is None or capacity_back < 0:
             capacity_back = 0
 
         layout_mode = str(item.get("layout_mode") or (LAYOUT_STAGGERED if capacity_back > 0 else LAYOUT_SINGLE))
@@ -350,7 +395,7 @@ class WineCellarStore:
             "cellar_id": str(item.get("cellar_id") or ""),
             "shelf_id": str(item.get("shelf_id") or ""),
             "lane": lane,
-            "position": max(1, int(item.get("position", 1) or 1)),
+            "position": max(1, self._safe_int(item.get("position")) or 1),
             "wine_name": str(item.get("wine_name") or ""),
             "producer": str(item.get("producer") or ""),
             "region": str(item.get("region") or ""),
@@ -386,7 +431,7 @@ class WineCellarStore:
             return None
         try:
             return int(value)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             return None
 
     def _safe_float(self, value: Any) -> float | None:
@@ -394,7 +439,7 @@ class WineCellarStore:
             return None
         try:
             return float(value)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             return None
 
     def _compute_display_origin(self, bottle: dict[str, Any]) -> str:
@@ -509,11 +554,21 @@ class WineCellarStore:
         return list(data.get("bottles", [])) + list(data.get("consumed_bottles", []))
 
     def _find_shared_image(
-        self, data: dict[str, Any], wine_name: str, producer: str, exclude_id: str
+        self,
+        data: dict[str, Any],
+        wine_name: str,
+        producer: str,
+        vintage: int | None,
+        exclude_id: str,
     ) -> str:
-        """Return the label image an identical wine (same name and producer) uses."""
+        """Return the label image an identical wine uses.
+
+        Identical means the same name, producer and vintage: each vintage has
+        its own label, so a 2005's photo never stands in for a 2020.
+        """
         name = str(wine_name).strip().lower()
         maker = str(producer).strip().lower()
+        year = self._safe_int(vintage)
         for bottle in self._iter_all_bottles(data):
             if str(bottle.get("id")) == exclude_id:
                 continue
@@ -522,6 +577,7 @@ class WineCellarStore:
                 image.startswith(LABELS_URL)
                 and str(bottle.get("wine_name") or "").strip().lower() == name
                 and str(bottle.get("producer") or "").strip().lower() == maker
+                and self._safe_int(bottle.get("vintage")) == year
             ):
                 return image
         return ""
@@ -624,12 +680,17 @@ class WineCellarStore:
 
         removed = 0
         for entry in entries:
-            if (
-                entry.name in in_use
-                or not _UPLOAD_NAME.search(entry.name)
-                or not entry.is_file(follow_symlinks=False)
-                or entry.stat(follow_symlinks=False).st_mtime > cutoff
-            ):
+            if entry.name in in_use or not _UPLOAD_NAME.search(entry.name):
+                continue
+            try:
+                # A file deleted meanwhile (a save replacing its photo) is
+                # skipped; it must not end the sweep.
+                if (
+                    not entry.is_file(follow_symlinks=False)
+                    or entry.stat(follow_symlinks=False).st_mtime > cutoff
+                ):
+                    continue
+            except OSError:
                 continue
             _remove_file_if_exists(entry.path)
             removed += 1
@@ -655,8 +716,13 @@ class WineCellarStore:
         shelves: list,
         display_order: int = 0,
         bg_color: str = "",
+        expected_updated_at: str | None = None,
     ) -> str:
-        """Create or update a cellar."""
+        """Create or update a cellar.
+
+        expected_updated_at: the cellar's updated_at as the client loaded it;
+        when given and the cellar changed since, nothing is saved.
+        """
         async with self._lock:
             return await self._async_save_cellar_unlocked(
                 cellar_id,
@@ -664,7 +730,23 @@ class WineCellarStore:
                 shelves,
                 display_order=display_order,
                 bg_color=bg_color,
+                expected_updated_at=expected_updated_at,
             )
+
+    async def async_reorder_cellars(self, display_orders: dict[str, int]) -> None:
+        """Set the display order of several cellars in one change.
+
+        Only the order changes, so a reorder never carries a stale copy of a
+        cellar's name or shelves. Cellars deleted meanwhile are skipped.
+        """
+        async with self._lock:
+            data = await self.async_load()
+            stamp = _revision_stamp()
+            for cellar in data["cellars"]:
+                if (order := display_orders.get(str(cellar.get("id")))) is not None:
+                    cellar["display_order"] = int(order)
+                    cellar["updated_at"] = stamp
+            await self.async_save(data)
 
     async def async_delete_cellar(self, cellar_id: str) -> None:
         """Delete a cellar and everything stored in it."""
@@ -708,14 +790,19 @@ class WineCellarStore:
         shelves: list,
         display_order: int = 0,
         bg_color: str = "",
+        expected_updated_at: str | None = None,
     ) -> str:
         """Create or update a cellar."""
         name = str(name or "").strip()
         if not name:
             raise ValueError("Cellar name is required")
+        bg_color = str(bg_color or "").strip()
+        if bg_color and not _CELLAR_COLOR.match(bg_color):
+            raise ValueError("Invalid cellar color")
 
         data = await self.async_load()
         cellars = data["cellars"]
+        stamp = _revision_stamp()
 
         normalized_shelves = []
         for index, shelf in enumerate(shelves):
@@ -736,6 +823,13 @@ class WineCellarStore:
         if cellar_id:
             for cellar in cellars:
                 if cellar.get("id") == cellar_id:
+                    if (
+                        expected_updated_at is not None
+                        and str(cellar.get("updated_at") or "") != expected_updated_at
+                    ):
+                        # Changed on another device since this client loaded
+                        # it: saving would undo that change.
+                        raise ValueError("This cellar was changed elsewhere")
                     existing_ids = {str(item.get("id")) for item in cellar.get("shelves", [])}
                     new_ids = {str(item.get("id")) for item in normalized_shelves}
                     removed_ids = existing_ids - new_ids
@@ -762,9 +856,13 @@ class WineCellarStore:
                     cellar["shelves"] = normalized_shelves
                     cellar["display_order"] = int(display_order)
                     cellar["bg_color"] = bg_color
+                    cellar["updated_at"] = stamp
                     await self.async_save(data)
                     return cellar_id
 
+        if expected_updated_at is not None:
+            # The client edited a cellar that has since been deleted.
+            raise ValueError("Cellar not found")
         new_id = cellar_id or uuid.uuid4().hex
         cellars.append(
             {
@@ -773,6 +871,7 @@ class WineCellarStore:
                 "shelves": normalized_shelves,
                 "display_order": int(display_order),
                 "bg_color": bg_color,
+                "updated_at": stamp,
             }
         )
         await self.async_save(data)
@@ -832,13 +931,34 @@ class WineCellarStore:
         aging_end_year: int | None = None,
         rating: int | None = None,
         notes: str = "",
+        expected_updated_at: str | None = None,
     ) -> str:
-        """Create or update a bottle."""
+        """Create or update a bottle.
+
+        expected_updated_at: the bottle's updated_at as the client loaded it;
+        when given and the bottle changed since, nothing is saved.
+        """
+        wine_name = str(wine_name or "").strip()
+        if not wine_name:
+            raise ValueError("Wine name is required")
         data = await self.async_load()
-        if bottle_id and not any(b.get("id") == bottle_id for b in data["bottles"]):
+        existing = (
+            next((b for b in data["bottles"] if b.get("id") == bottle_id), None)
+            if bottle_id
+            else None
+        )
+        if bottle_id and existing is None:
             # Drunk or deleted since the client loaded it (another tab or
             # device): saving must not bring it back.
             raise ValueError("Bottle not found")
+        if (
+            existing is not None
+            and expected_updated_at is not None
+            and str(existing.get("updated_at") or "") != expected_updated_at
+        ):
+            # Changed on another device (moved, say) since this client loaded
+            # it: the client's copy would undo that change.
+            raise ValueError("This bottle was changed elsewhere")
         self._validate_slot_available(
             data,
             bottle_id=bottle_id,
@@ -852,11 +972,18 @@ class WineCellarStore:
         previous_image_path = ""
         existing_bottle_id = bottle_id or ""
 
-        if bottle_id:
-            for bottle in data["bottles"]:
-                if bottle.get("id") == bottle_id:
-                    previous_image_path = str(bottle.get("image_path") or "").strip()
-                    break
+        if existing is not None:
+            previous_image_path = str(existing.get("image_path") or "").strip()
+
+        # A label photo is one of this integration's uploads. Anything else
+        # (another site's URL, a "javascript:" link) would be fetched by every
+        # viewer's browser; a bottle keeps a value it already had, though.
+        if (
+            current_image_path
+            and current_image_path != previous_image_path
+            and not _is_label_url(current_image_path)
+        ):
+            raise ValueError("Invalid label image")
 
         # Shared label images. Only a newly uploaded photo is handled: an
         # unchanged one, or one another bottle already uses, is kept as is,
@@ -875,7 +1002,9 @@ class WineCellarStore:
             shared_path = (
                 ""
                 if previous_image_path
-                else self._find_shared_image(data, wine_name, producer, existing_bottle_id)
+                else self._find_shared_image(
+                    data, wine_name, producer, vintage, existing_bottle_id
+                )
             )
             if shared_path:
                 if current_local_path:
@@ -933,14 +1062,14 @@ class WineCellarStore:
             "rating": rating,
             "notes": notes,
             "created_at": _utcnow(),
-            "updated_at": _utcnow(),
+            "updated_at": _revision_stamp(),
         }
 
         if bottle_id:
             for index, bottle in enumerate(data["bottles"]):
                 if bottle.get("id") == bottle_id:
                     payload["created_at"] = bottle.get("created_at") or _utcnow()
-                    payload["updated_at"] = _utcnow()
+                    payload["updated_at"] = _revision_stamp()
                     if wine_year is None:
                         # Not sent by the card: keep what the bottle had.
                         payload["wine_year"] = bottle.get("wine_year")
@@ -1048,7 +1177,7 @@ class WineCellarStore:
             record["id"] = original_id
         record["consumed_at"] = ""
         record["original_bottle_id"] = ""
-        record["updated_at"] = _utcnow()
+        record["updated_at"] = _revision_stamp()
 
         del consumed[record_index]
         data["bottles"].append(self._normalize_bottle(record))
@@ -1086,7 +1215,7 @@ class WineCellarStore:
             updated["shelf_id"] = shelf_id
             updated["lane"] = lane
             updated["position"] = int(position)
-            updated["updated_at"] = _utcnow()
+            updated["updated_at"] = _revision_stamp()
 
             data["bottles"][index] = self._normalize_bottle(updated)
             await self.async_save(data)
@@ -1118,7 +1247,7 @@ class WineCellarStore:
         if not source_bottle or not dest_bottle:
             raise ValueError("One or both bottles to swap were not found")
 
-        # Interversion des coordonnées physiques en mémoire
+        # Exchange the two locations in the working copy.
         s_cellar, s_shelf, s_lane, s_pos = (
             source_bottle["cellar_id"],
             source_bottle["shelf_id"],
@@ -1130,15 +1259,15 @@ class WineCellarStore:
         source_bottle["shelf_id"] = dest_bottle["shelf_id"]
         source_bottle["lane"] = dest_bottle["lane"]
         source_bottle["position"] = dest_bottle["position"]
-        source_bottle["updated_at"] = _utcnow()
+        source_bottle["updated_at"] = _revision_stamp()
 
         dest_bottle["cellar_id"] = s_cellar
         dest_bottle["shelf_id"] = s_shelf
         dest_bottle["lane"] = s_lane
         dest_bottle["position"] = s_pos
-        dest_bottle["updated_at"] = _utcnow()
+        dest_bottle["updated_at"] = _revision_stamp()
 
-        # Normalisation sécurisée et sauvegarde unique
+        # Normalize both and save them in a single write.
         for index, b in enumerate(data["bottles"]):
             if b.get("id") == source_id:
                 data["bottles"][index] = self._normalize_bottle(source_bottle)

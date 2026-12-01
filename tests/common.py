@@ -3,6 +3,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
+try:
+    from pytest_homeassistant.common import MockConfigEntry
+except ImportError:
+    # The minimum-version CI job runs an older Home Assistant, whose test
+    # package still had its former name.
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+__all__ = ["MockConfigEntry"]
+
 DOMAIN = "wine_cellar_manager"
 LABELS = "/local/wine_labels/"
 

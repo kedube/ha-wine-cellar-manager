@@ -7,16 +7,19 @@ from unittest.mock import patch
 import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.setup import async_setup_component
-from pytest_homeassistant.common import MockConfigEntry
 
-from .common import DOMAIN
+from .common import DOMAIN, MockConfigEntry
 
 REPO_CUSTOM_COMPONENTS = str(Path(__file__).resolve().parent.parent / "custom_components")
 
 
 @pytest.fixture(autouse=True)
-def repo_custom_components(hass: HomeAssistant):
-    """Find the integration even when the plugin's own custom_components was imported first."""
+def repo_custom_components(hass: HomeAssistant, enable_custom_integrations):
+    """Find the integration even when the plugin's own custom_components was imported first.
+
+    Older Home Assistant versions (the minimum-version CI job) load custom
+    integrations in tests only with enable_custom_integrations.
+    """
     import custom_components
 
     if REPO_CUSTOM_COMPONENTS not in list(custom_components.__path__):
@@ -48,7 +51,8 @@ async def entry(hass: HomeAssistant, dependencies) -> MockConfigEntry:
         unique_id=DOMAIN,
         title="Cellar",
         data={"title": "Cellar"},
-        options={"gemini_api_key": "", "gemini_model": "gemini-3.6-flash"},
+        options={"gemini_api_key": ""},
+        minor_version=2,
     )
     entry.add_to_hass(hass)
     with patch("custom_components.wine_cellar_manager.add_extra_js_url"):

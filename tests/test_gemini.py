@@ -16,11 +16,14 @@ from .common import DOMAIN, LABELS, add_cellar, add_photo, photo_exists, save_bo
 def fake_genai(monkeypatch) -> dict:
     """Replace google.genai; records the image bytes it is sent and its clients.
 
-    seen["answer"] is the text the model answers with.
+    seen["answer"] is the text the model answers with, seen["sources"] the web
+    pages a Google Search grounded answer cites, and seen["config"] the last
+    request's config.
     """
     seen: dict = {
         "clients": [],
         "answer": json.dumps({"wine_name": "Margaux 750 ml", "alcohol_pct": 13.5, "serving_temp": 17}),
+        "sources": ["https://www.saq.com/fr/123"],
     }
 
     class Part:
@@ -31,7 +34,12 @@ def fake_genai(monkeypatch) -> dict:
 
     class Models:
         def generate_content(self, **kwargs):
-            return types.SimpleNamespace(text=seen["answer"])
+            seen["config"] = kwargs.get("config")
+            metadata = types.SimpleNamespace(grounding_chunks=list(seen["sources"]))
+            return types.SimpleNamespace(
+                text=seen["answer"],
+                candidates=[types.SimpleNamespace(grounding_metadata=metadata)],
+            )
 
     class Client:
         def __init__(self, api_key, http_options=None):
@@ -47,6 +55,8 @@ def fake_genai(monkeypatch) -> dict:
         Part=Part,
         GenerateContentConfig=lambda **kwargs: kwargs,
         HttpOptions=lambda **kwargs: kwargs,
+        Tool=lambda **kwargs: kwargs,
+        GoogleSearch=lambda **kwargs: {"google_search": True},
     )
     genai = types.ModuleType("google.genai")
     genai.types = genai_types
@@ -147,6 +157,10 @@ async def test_scan_photo_is_deleted_after_analysis(
         ("Mourvèdre-Syrah", "Mourvèdre, Syrah"),
         ("shiraz / cabernet sauvignon", "Syrah, Cabernet sauvignon"),
         ("Chardonnay and Pinot Noir", "Chardonnay, Pinot Noir"),
+        ("Pinot-Gris", "Pinot-Gris"),
+        ("Grenache-Blanc, Roussanne", "Grenache-Blanc, Roussanne"),
+        ("Touriga-Nacional", "Touriga-Nacional"),
+        ("Syrah-Grenache", "Syrah, Grenache"),
         ("", ""),
     ],
 )
@@ -189,3 +203,58 @@ async def test_unusable_answer_gives_a_clear_error(
     reply = await _raw(client, type="unified_analyze", image_path=add_photo(labels_dir, "a.jpg"))
     assert reply["error"]["code"] == "analyze_failed"
     assert reply["error"]["message"].startswith("Gemini API call failed: Gemini returned")
+
+
+async def test_barcode_lookup_searches_the_web(
+    hass: HomeAssistant, gemini_entry, fake_genai: dict, ws
+) -> None:
+    """A barcode means nothing to the model by itself: it is looked up."""
+    fake_genai["answer"] = "```json\n" + json.dumps({"wine_name": "Margaux", "producer": "Ch", "made_up": 1}) + "\n```"
+    result = await ws(type="unified_analyze", barcode="0123")
+    assert fake_genai["config"]["tools"], "the barcode lookup ran without Google Search"
+    assert result["suggestion"]["wine_name"] == "Margaux"
+    assert "made_up" not in result["suggestion"]
+
+
+@pytest.mark.parametrize(
+    ("answer", "sources"),
+    [
+        (json.dumps({"wine_name": "Invented"}), []),
+        (json.dumps({"wine_name": None, "producer": None}), ["https://www.saq.com/"]),
+        ("I could not find a wine with this barcode.", ["https://www.saq.com/"]),
+    ],
+    ids=["no-source", "nothing-found", "prose"],
+)
+async def test_barcode_lookup_without_a_source_finds_nothing(
+    hass: HomeAssistant, gemini_entry, fake_genai: dict, ws, answer: str, sources: list
+) -> None:
+    """An answer no web page backs came from memory: the card is told nothing was found."""
+    fake_genai["answer"], fake_genai["sources"] = answer, sources
+    result = await ws(type="unified_analyze", barcode="0123")
+    assert result == {"suggestion": None, "not_found": True, "official_image_path": None}
+
+
+async def test_scanned_barcode_keeps_only_digits(
+    hass: HomeAssistant, gemini_entry, labels_dir: Path, fake_genai: dict, ws
+) -> None:
+    fake_genai["answer"] = json.dumps({"barcode": "0 12345-67890 5"})
+    scan = add_photo(labels_dir, "temp_barcode_scan_1700000000_0000000c.jpg")
+    result = await ws(type="unified_analyze", image_path=scan)
+    assert result["suggestion"] == {"barcode": "012345678905"}
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("Margaux 750 mL", "Margaux"),
+        ("Margaux (1.5L)", "Margaux"),
+        ("Cuvée Prestige - 75cl", "Cuvée Prestige"),
+        ("Clos 1865", "Clos 1865"),
+    ],
+)
+def test_bottle_size_is_dropped_from_the_name(raw: str, expected: str) -> None:
+    from custom_components.wine_cellar_manager.websocket_api import (
+        _normalize_label_suggestion,
+    )
+
+    assert _normalize_label_suggestion({"wine_name": raw}, "")["wine_name"] == expected

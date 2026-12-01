@@ -86,7 +86,7 @@ async def test_get_data_with_huge_aging_window_is_fast(hass: HomeAssistant, ws) 
     start = time.monotonic()
     data = await ws(type="data")
     assert time.monotonic() - start < 1.0
-    assert set(data) == {"cellars", "bottles", "consumed_bottles"}
+    assert set(data) == {"cellars", "bottles", "consumed_bottles", "revision", "gemini_configured", "can_write"}
 
 
 async def test_saving_a_consumed_bottle_does_not_bring_it_back(
@@ -254,3 +254,197 @@ async def test_rebuild_ready_waits_for_a_change_in_progress(hass: HomeAssistant,
         assert not saves, "the service saved in the middle of another change"
     await call
     assert saves
+
+
+async def _error(client, **msg) -> str:
+    reply = await _raw(client, **msg)
+    assert not reply["success"], msg
+    return reply["error"]["message"]
+
+
+async def test_edit_from_a_stale_copy_does_not_undo_a_move(
+    hass: HomeAssistant, ws, hass_ws_client
+) -> None:
+    """Phone and tablet: the tablet moves the bottle, the phone then edits its old copy."""
+    cellar = await add_cellar(ws)
+    bottle = await save_bottle(ws, cellar, 1, wine_name="Margaux")
+    await ws(type="move_bottle", bottle_id=bottle["id"], cellar_id=cellar, shelf_id="s1", lane="front", position=4)
+
+    client = await hass_ws_client(hass)
+    message = await _error(
+        client, type="save_bottle", bottle_id=bottle["id"], cellar_id=cellar, shelf_id="s1",
+        lane="front", position=1, wine_name="Margaux", rating=5, expected_updated_at=bottle["updated_at"],
+    )
+    assert message == "This bottle was changed elsewhere"
+    stored = (await ws(type="data"))["bottles"][0]
+    assert stored["position"] == 4 and stored["rating"] is None
+
+    result = await ws(
+        type="save_bottle", bottle_id=bottle["id"], cellar_id=cellar, shelf_id="s1", lane="front",
+        position=4, wine_name="Margaux", rating=5, expected_updated_at=stored["updated_at"],
+    )
+    assert result == {"status": "success", "bottle_id": bottle["id"]}
+
+
+async def test_edit_from_a_stale_cellar_copy_is_refused(hass: HomeAssistant, ws, hass_ws_client) -> None:
+    cellar = await add_cellar(ws)
+    loaded = (await ws(type="data"))["cellars"][0]
+    await ws(type="save_cellar", cellar_id=cellar, name="Renamed elsewhere", shelves=loaded["shelves"],
+             expected_updated_at=loaded["updated_at"])
+    client = await hass_ws_client(hass)
+    message = await _error(client, type="save_cellar", cellar_id=cellar, name="C",
+                           shelves=loaded["shelves"], bg_color="#7b2130", expected_updated_at=loaded["updated_at"])
+    assert message == "This cellar was changed elsewhere"
+    assert (await ws(type="data"))["cellars"][0]["name"] == "Renamed elsewhere"
+
+    await ws(type="delete_cellar", cellar_id=cellar)
+    message = await _error(client, type="save_cellar", cellar_id=cellar, name="C",
+                           shelves=loaded["shelves"], expected_updated_at=loaded["updated_at"])
+    assert message == "Cellar not found", "an edit must not bring a deleted cellar back"
+
+
+async def test_reorder_changes_only_the_order(hass: HomeAssistant, ws) -> None:
+    await ws(type="save_cellar", name="A", shelves=[{"id": "a1", "capacity_front": 2}], display_order=0)
+    await ws(type="save_cellar", name="B", shelves=[{"id": "b1", "capacity_front": 3}], display_order=1, bg_color="#556b2f")
+    cellars = {c["name"]: c for c in (await ws(type="data"))["cellars"]}
+    await ws(type="reorder_cellars", display_orders={cellars["A"]["id"]: 1, cellars["B"]["id"]: 0, "gone": 5})
+    after = {c["name"]: c for c in (await ws(type="data"))["cellars"]}
+    assert (after["A"]["display_order"], after["B"]["display_order"]) == (1, 0)
+    assert after["B"]["shelves"] == cellars["B"]["shelves"]
+    assert after["B"]["bg_color"] == "#556b2f"
+
+
+@pytest.mark.parametrize(
+    "image_path",
+    ["javascript:alert(1)", "https://tracker.example/pixel.gif", "/local/wine_labels/../../secrets.yaml", "/local/other.jpg"],
+)
+async def test_label_image_must_be_an_upload(hass: HomeAssistant, ws, hass_ws_client, image_path: str) -> None:
+    cellar = await add_cellar(ws)
+    client = await hass_ws_client(hass)
+    message = await _error(client, type="save_bottle", cellar_id=cellar, shelf_id="s1", lane="front",
+                           position=1, wine_name="X", image_path=image_path)
+    assert message == "Invalid label image"
+    assert (await ws(type="data"))["bottles"] == []
+
+
+async def test_bottle_keeps_an_image_path_it_already_had(hass: HomeAssistant, ws, entry) -> None:
+    """Data from an older version may hold another form of path; editing keeps it."""
+    store = hass.data[DOMAIN][entry.entry_id]["store"]
+    cellar = await add_cellar(ws)
+    data = await store.async_load()
+    data["bottles"].append({"id": "old", "cellar_id": cellar, "shelf_id": "s1", "lane": "front",
+                            "position": 1, "wine_name": "Old", "image_path": "/www/wine_labels/old.jpg"})
+    await store.async_save(data)
+    await save_bottle(ws, cellar, 1, bottle_id="old", wine_name="Old", image_path="/www/wine_labels/old.jpg", notes="n")
+    assert (await ws(type="data"))["bottles"][0]["image_path"] == "/www/wine_labels/old.jpg"
+
+
+@pytest.mark.parametrize("bg_color", ['red;" onmouseover="alert(1)', "url(x)", "#12345g"])
+async def test_cellar_color_must_be_a_hex_color(hass: HomeAssistant, ws, hass_ws_client, bg_color: str) -> None:
+    client = await hass_ws_client(hass)
+    message = await _error(client, type="save_cellar", name="C", shelves=[{"id": "s1"}], bg_color=bg_color)
+    assert message == "Invalid cellar color"
+
+
+async def test_wine_name_is_required(hass: HomeAssistant, ws, hass_ws_client) -> None:
+    cellar = await add_cellar(ws)
+    client = await hass_ws_client(hass)
+    message = await _error(client, type="save_bottle", cellar_id=cellar, shelf_id="s1", lane="front",
+                           position=1, wine_name="   ")
+    assert message == "Wine name is required"
+
+
+async def test_another_vintage_keeps_its_own_photo(hass: HomeAssistant, ws, labels_dir: Path) -> None:
+    """Each vintage has its own label: a 2005 photo, even of a bottle drunk long ago, is not a 2020's."""
+    cellar = await add_cellar(ws)
+    old = await save_bottle(ws, cellar, 1, wine_name="Margaux", producer="Ch", vintage=2005,
+                            image_path=add_photo(labels_dir, "old.jpg"))
+    await ws(type="consume_bottle", bottle_id=old["id"])
+    fresh = await save_bottle(ws, cellar, 2, wine_name="Margaux", producer="Ch", vintage=2020,
+                              image_path=add_photo(labels_dir, "new.jpg"))
+    assert fresh["image_path"] != old["image_path"]
+    assert photo_exists(labels_dir, fresh["image_path"])
+    same = await save_bottle(ws, cellar, 3, wine_name="Margaux", producer="Ch", vintage=2020,
+                             image_path=add_photo(labels_dir, "again.jpg"))
+    assert same["image_path"] == fresh["image_path"], "the same vintage still shares its photo"
+
+
+async def test_unusable_shelf_numbers_become_defaults(hass: HomeAssistant, ws) -> None:
+    """No Python error text ("invalid literal for int()") reaches the card."""
+    await ws(type="save_cellar", name="C", shelves=[{"id": "s1", "capacity_front": "abc", "capacity_back": "x"}])
+    shelf = (await ws(type="data"))["cellars"][0]["shelves"][0]
+    assert (shelf["capacity_front"], shelf["capacity_back"]) == (1, 0)
+
+
+async def test_move_swap_and_their_checks(hass: HomeAssistant, ws, hass_ws_client) -> None:
+    cellar = await add_cellar(ws)
+    a = await save_bottle(ws, cellar, 1, wine_name="A")
+    b = await save_bottle(ws, cellar, 2, wine_name="B")
+    client = await hass_ws_client(hass)
+
+    where = {"cellar_id": cellar, "shelf_id": "s1", "lane": "front"}
+    assert await _error(client, type="move_bottle", bottle_id=a["id"], position=2, **where) == "Target slot is already occupied"
+    assert await _error(client, type="move_bottle", bottle_id=a["id"], position=7, **where) == "Front position is out of range"
+    assert await _error(client, type="move_bottle", bottle_id=a["id"], cellar_id=cellar, shelf_id="s1",
+                        lane="back", position=1) == "This shelf has no back lane"
+    await ws(type="move_bottle", bottle_id=a["id"], position=5, **where)
+    await ws(type="swap_bottles", source_id=a["id"], dest_id=b["id"])
+    positions = {x["wine_name"]: x["position"] for x in (await ws(type="data"))["bottles"]}
+    assert positions == {"A": 2, "B": 5}
+    assert await _error(client, type="swap_bottles", source_id=a["id"], dest_id=a["id"]) == "Cannot swap a bottle with itself"
+
+
+async def test_restore_puts_the_bottle_back_with_its_id(hass: HomeAssistant, ws, hass_ws_client) -> None:
+    cellar = await add_cellar(ws)
+    bottle = await save_bottle(ws, cellar, 3, wine_name="A", notes="keep")
+    consumed_id = (await ws(type="consume_bottle", bottle_id=bottle["id"]))["consumed_id"]
+    restored = await ws(type="restore_consumed_bottle", consumed_id=consumed_id)
+    assert restored["bottle_id"] == bottle["id"]
+    data = await ws(type="data")
+    assert data["consumed_bottles"] == []
+    assert (data["bottles"][0]["position"], data["bottles"][0]["notes"]) == (3, "keep")
+
+    consumed_id = (await ws(type="consume_bottle", bottle_id=bottle["id"]))["consumed_id"]
+    await save_bottle(ws, cellar, 3, wine_name="Took the slot")
+    client = await hass_ws_client(hass)
+    assert await _error(client, type="restore_consumed_bottle", consumed_id=consumed_id) == "Target slot is already occupied"
+
+
+async def test_shelves_cannot_shrink_under_their_bottles(hass: HomeAssistant, ws, hass_ws_client) -> None:
+    await ws(type="save_cellar", name="C", shelves=[{"id": "s1", "capacity_front": 6, "capacity_back": 3},
+                                                    {"id": "s2", "capacity_front": 2}])
+    cellar = (await ws(type="data"))["cellars"][0]
+    await ws(type="save_bottle", cellar_id=cellar["id"], shelf_id="s1", lane="front", position=5, wine_name="F")
+    await ws(type="save_bottle", cellar_id=cellar["id"], shelf_id="s1", lane="back", position=2, wine_name="B")
+    await ws(type="save_bottle", cellar_id=cellar["id"], shelf_id="s2", lane="front", position=1, wine_name="S")
+    client = await hass_ws_client(hass)
+
+    async def save(shelves):
+        return await _error(client, type="save_cellar", cellar_id=cellar["id"], name="C", shelves=shelves)
+
+    assert await save([{"id": "s1", "capacity_front": 4, "capacity_back": 3}, {"id": "s2", "capacity_front": 2}]) \
+        == "Cannot shrink front capacity below existing bottle positions"
+    assert await save([{"id": "s1", "capacity_front": 6, "capacity_back": 1}, {"id": "s2", "capacity_front": 2}]) \
+        == "Cannot shrink back capacity below existing bottle positions"
+    assert await save([{"id": "s1", "capacity_front": 6}, {"id": "s2", "capacity_front": 2}]) \
+        == "Cannot remove back lane while bottles are stored there"
+    assert await save([{"id": "s1", "capacity_front": 6, "capacity_back": 3}]) \
+        == "Cannot remove a shelf that still contains bottles"
+
+
+async def test_upload_accepts_only_images(hass: HomeAssistant, ws, hass_ws_client, labels_dir: Path) -> None:
+    import base64
+
+    jpeg = base64.b64encode(b"\xff\xd8\xff" + b"\0" * 100).decode()
+    path = (await ws(type="upload_label_image", filename="evil.svg", data_base64=jpeg))["image_path"]
+    assert path.startswith(LABELS) and path.endswith(".jpg"), "only image extensions are written"
+    assert photo_exists(labels_dir, path)
+
+    client = await hass_ws_client(hass)
+    html = base64.b64encode(b"<html><script>alert(1)</script>").decode()
+    assert await _error(client, type="upload_label_image", filename="a.jpg", data_base64=html) \
+        == "Uploaded file is not a recognized image"
+    assert await _error(client, type="upload_label_image", filename="a.jpg", data_base64="not base64!") \
+        == "Uploaded data is not valid base64"
+    with patch("custom_components.wine_cellar_manager.storage.MAX_IMAGE_BYTES", 10):
+        assert (await _error(client, type="upload_label_image", filename="a.jpg", data_base64=jpeg)).startswith("Image is too large")

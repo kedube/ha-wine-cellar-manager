@@ -20,8 +20,16 @@
         "data": {
           "gemini_api_key": "Klucz API Gemini",
           "gemini_model": "Model Gemini"
+        },
+        "data_description": {
+          "gemini_api_key": "Potrzebny tylko do odczytywania etykiet i kodów kreskowych.",
+          "gemini_model": "Pozostaw bez zmian, aby używać zalecanego modelu, który zmienia się wraz z aktualizacjami integracji."
         }
       }
+    },
+    "error": {
+      "invalid_api_key": "To wygląda na adres URL, a nie klucz API. Wklej sam klucz.",
+      "invalid_model": "Wpisz nazwę modelu, np. gemini-3.6-flash."
     }
   },
   "entity": {
@@ -38,6 +46,11 @@
     "rebuild_ready": {
       "name": "Przelicz gotowość do picia",
       "description": "Ponownie oblicza pochodne wartości gotowości do picia dla wszystkich butelek."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Menedżer piwnicy win nie jest załadowany."
     }
   }
 }

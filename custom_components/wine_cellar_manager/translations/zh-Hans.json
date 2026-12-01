@@ -20,8 +20,16 @@
         "data": {
           "gemini_api_key": "Gemini API 密钥",
           "gemini_model": "Gemini 模型"
+        },
+        "data_description": {
+          "gemini_api_key": "仅在读取酒标和条形码时需要。",
+          "gemini_model": "保持不变即可使用推荐的模型，它会随集成的更新而更新。"
         }
       }
+    },
+    "error": {
+      "invalid_api_key": "这看起来像网址，而不是 API 密钥。请粘贴密钥本身。",
+      "invalid_model": "请输入模型名称，例如 gemini-3.6-flash。"
     }
   },
   "entity": {
@@ -38,6 +46,11 @@
     "rebuild_ready": {
       "name": "重新计算适饮状态",
       "description": "重新计算所有酒款的适饮状态。"
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "酒窖管理器未加载。"
     }
   }
 }

@@ -20,8 +20,16 @@
         "data": {
           "gemini_api_key": "Gemini-API-Schlüssel",
           "gemini_model": "Gemini-Modell"
+        },
+        "data_description": {
+          "gemini_api_key": "Nur zum Lesen von Etiketten und Barcodes nötig.",
+          "gemini_model": "So lassen, um das empfohlene Modell zu verwenden, das mit Updates der Integration wechselt."
         }
       }
+    },
+    "error": {
+      "invalid_api_key": "Das sieht nach einer URL aus, nicht nach einem API-Schlüssel. Füge den Schlüssel selbst ein.",
+      "invalid_model": "Gib einen Modellnamen wie gemini-3.6-flash ein."
     }
   },
   "entity": {
@@ -38,6 +46,11 @@
     "rebuild_ready": {
       "name": "Trinkreife neu berechnen",
       "description": "Berechnet die abgeleiteten Trinkreife-Werte aller Flaschen neu."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Der Weinkeller-Manager ist nicht geladen."
     }
   }
 }

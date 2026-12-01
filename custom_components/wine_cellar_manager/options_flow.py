@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from typing import Any
 
 import voluptuous as vol
@@ -11,54 +12,55 @@ from homeassistant.helpers.selector import (
 )
 
 from .const import (
-    DEFAULT_GEMINI_API_KEY,
     DEFAULT_GEMINI_MODEL,
     OPTION_GEMINI_API_KEY,
     OPTION_GEMINI_MODEL,
 )
 
+# A model name such as "gemini-3.6-flash" (the SDK's "models/" prefix is
+# accepted and dropped): not a URL, nothing with spaces.
+_MODEL_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+
 
 class WineCellarManagerOptionsFlowHandler(OptionsFlow):
     async def async_step_init(self, user_input: dict[str, Any] | None = None):
+        errors: dict[str, str] = {}
         if user_input is not None:
-            raw_key = str(user_input.get(OPTION_GEMINI_API_KEY, "") or "").strip()
-            raw_model = str(
-                user_input.get(OPTION_GEMINI_MODEL, DEFAULT_GEMINI_MODEL) or DEFAULT_GEMINI_MODEL
-            ).strip()
+            key = str(user_input.get(OPTION_GEMINI_API_KEY) or "").strip()
+            model = str(user_input.get(OPTION_GEMINI_MODEL) or "").strip()
+            model = model.removeprefix("models/")
 
-            if "/" in raw_model or "googleapis.com" in raw_model:
-                raw_model = DEFAULT_GEMINI_MODEL
+            # A URL pasted where the key goes.
+            if "googleapis.com" in key or "://" in key:
+                errors[OPTION_GEMINI_API_KEY] = "invalid_api_key"
+            if model and not _MODEL_NAME.match(model):
+                errors[OPTION_GEMINI_MODEL] = "invalid_model"
 
-            if "googleapis.com" in raw_key:
-                raw_key = ""
-
-            user_input[OPTION_GEMINI_API_KEY] = raw_key
-            user_input[OPTION_GEMINI_MODEL] = raw_model or DEFAULT_GEMINI_MODEL
-
-            return self.async_create_entry(data=user_input)
+            if not errors:
+                options = {OPTION_GEMINI_API_KEY: key}
+                # The default is not stored, so a later default reaches this
+                # install too; only a model the user picked is kept.
+                if model and model != DEFAULT_GEMINI_MODEL:
+                    options[OPTION_GEMINI_MODEL] = model
+                return self.async_create_entry(data=options)
 
         schema = vol.Schema(
             {
-                # A suggested value, not a default: a default would put the
-                # old key back when the field is cleared.
-                vol.Optional(
-                    OPTION_GEMINI_API_KEY,
-                    description={
-                        "suggested_value": self.config_entry.options.get(
-                            OPTION_GEMINI_API_KEY, DEFAULT_GEMINI_API_KEY
-                        )
-                    },
-                ): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD)),
-                vol.Required(
-                    OPTION_GEMINI_MODEL,
-                    default=self.config_entry.options.get(
-                        OPTION_GEMINI_MODEL, DEFAULT_GEMINI_MODEL
-                    ),
-                ): str,
+                # Suggested values, not defaults: a default would put the old
+                # value back when the field is cleared.
+                vol.Optional(OPTION_GEMINI_API_KEY): TextSelector(
+                    TextSelectorConfig(type=TextSelectorType.PASSWORD)
+                ),
+                vol.Optional(OPTION_GEMINI_MODEL): str,
             }
         )
-
+        current = {
+            OPTION_GEMINI_API_KEY: self.config_entry.options.get(OPTION_GEMINI_API_KEY, ""),
+            OPTION_GEMINI_MODEL: self.config_entry.options.get(OPTION_GEMINI_MODEL)
+            or DEFAULT_GEMINI_MODEL,
+        }
         return self.async_show_form(
             step_id="init",
-            data_schema=schema,
+            data_schema=self.add_suggested_values_to_schema(schema, user_input or current),
+            errors=errors,
         )

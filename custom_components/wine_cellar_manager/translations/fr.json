@@ -20,8 +20,16 @@
         "data": {
           "gemini_api_key": "Clé d'API Gemini",
           "gemini_model": "Modèle Gemini"
+        },
+        "data_description": {
+          "gemini_api_key": "Nécessaire seulement pour lire les étiquettes et les codes-barres.",
+          "gemini_model": "Laissez tel quel pour utiliser le modèle recommandé, qui suit les mises à jour de l'intégration."
         }
       }
+    },
+    "error": {
+      "invalid_api_key": "Ceci ressemble à une URL, pas à une clé d'API. Collez la clé elle-même.",
+      "invalid_model": "Entrez un nom de modèle comme gemini-3.6-flash."
     }
   },
   "entity": {
@@ -38,6 +46,11 @@
     "rebuild_ready": {
       "name": "Recalculer « prêt à boire »",
       "description": "Recalcule les valeurs dérivées « prêt à boire » de toutes les bouteilles."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Le gestionnaire de cave à vin n'est pas chargé."
     }
   }
 }
