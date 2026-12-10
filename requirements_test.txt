@@ -3,4 +3,4 @@
 # Assistant version the tests run against.
 pytest-homeassistant==2026.12.0
 # The integration's requirement (manifest.json); gemini_vision needs its pydantic.
-google-genai==3.6.1
+google-genai==3.7.0
