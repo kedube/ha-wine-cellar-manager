@@ -325,15 +325,19 @@ python3 -m pytest
 
 ### Releases
 
-Releases are automated. Every push to `main` runs CI and then, if it passes, the Release workflow. When the push itself changes something in `custom_components/` or `hacs.json`, it:
+Releases are made by hand; pushing to `main` only runs CI. To publish one, open **Actions › Release › Run workflow** on GitHub, keep the `main` branch, and pick the version bump (patch, minor or major). Or, with the GitHub CLI:
 
-1. bumps the version from the latest tag: patch by default, or minor/major when a commit message since the last release has a line containing only `#minor` or `#major`;
+```sh
+gh workflow run release_app.yml -f bump=patch
+```
+
+The workflow runs CI and then, if it passes:
+
+1. bumps the version from the latest tag;
 2. writes the new version to `manifest.json`, commits it, and tags it;
 3. publishes a GitHub release with `wine_cellar_manager.zip` attached, holding every change to the integration since the last release.
 
-A push that changes only CI, tests, docs or test dependencies, and any push of Dependabot's commits, runs CI but never releases. That holds even when earlier integration changes are still unreleased (pushed with `[skip release]`, or from a run that failed): the run shows a warning, and they go out with the next push that changes the integration.
-
-Add `[skip release]` to a commit message to push without releasing, or run the workflow by hand from the Actions tab to release what is waiting and pick the bump. Pull before pushing again, as each release adds a version commit to `main`. The release fails if `dist/wine-cellar-card.js` differs from the card in `custom_components/wine_cellar_manager/frontend/`, so copy it over after editing the card.
+It stops without releasing when nothing in `custom_components/` or `hacs.json` has changed since the last release, or when something is pushed to `main` while it runs; in that case, run it again. Pull before pushing again, as each release adds a version commit to `main`. CI fails if `dist/wine-cellar-card.js` differs from the card in `custom_components/wine_cellar_manager/frontend/`, so copy it over after editing the card.
 
 ## Credit
 

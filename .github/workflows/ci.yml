@@ -1,10 +1,12 @@
 name: CI
 
-# Runs on pull requests and weekly (to catch new Home Assistant or HACS
-# requirements). Pushes to main run it through the Release workflow, which
-# only releases when it passes.
+# Runs on pull requests, pushes to main and weekly (to catch new Home Assistant
+# or HACS requirements). The Release workflow runs it too, and only releases
+# when it passes.
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_call:
   workflow_dispatch:
   schedule:
