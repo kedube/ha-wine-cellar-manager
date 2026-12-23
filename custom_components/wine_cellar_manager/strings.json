@@ -18,11 +18,13 @@
       "init": {
         "title": "Wine Cellar Manager options",
         "data": {
+          "ai_task_entity": "AI for reading labels",
           "gemini_api_key": "Gemini API key",
           "gemini_model": "Gemini model"
         },
         "data_description": {
-          "gemini_api_key": "Needed only for reading labels and barcodes.",
+          "ai_task_entity": "Any AI Task entity in Home Assistant that can read images. Leave empty to use the Gemini API key instead.",
+          "gemini_api_key": "Used for reading labels and barcodes when no Home Assistant AI is selected.",
           "gemini_model": "Leave as is to use the recommended model, which follows updates of the integration."
         }
       }

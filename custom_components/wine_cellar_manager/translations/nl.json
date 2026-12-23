@@ -18,11 +18,13 @@
       "init": {
         "title": "Opties voor wijnkelderbeheer",
         "data": {
+          "ai_task_entity": "AI om etiketten te lezen",
           "gemini_api_key": "Gemini API-sleutel",
           "gemini_model": "Gemini-model"
         },
         "data_description": {
-          "gemini_api_key": "Alleen nodig om etiketten en barcodes te lezen.",
+          "ai_task_entity": "Elke AI-taakentiteit (AI Task) in Home Assistant die afbeeldingen kan lezen. Laat leeg om in plaats daarvan de Gemini API-sleutel te gebruiken.",
+          "gemini_api_key": "Wordt gebruikt om etiketten en barcodes te lezen als er geen AI van Home Assistant is gekozen.",
           "gemini_model": "Laat dit zo om het aanbevolen model te gebruiken, dat meegaat met updates van de integratie."
         }
       }

@@ -11372,9 +11372,9 @@ class WineCellarCard extends HTMLElement {
   }
 
   // Whether label reading is set up. Assumed until the backend says it is
-  // not (gemini_configured: false); a failed reading only shows a note.
+  // not (ai_configured: false); a failed reading only shows a note.
   _analysisAvailable() {
-    return !(this._data && this._data.gemini_configured === false);
+    return !(this._data && this._data.ai_configured === false);
   }
 
   _sheetTileClass(src, photo) {

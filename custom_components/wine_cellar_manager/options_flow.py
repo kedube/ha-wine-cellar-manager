@@ -5,7 +5,11 @@ from typing import Any
 
 import voluptuous as vol
 from homeassistant.config_entries import OptionsFlow
+from homeassistant.const import ATTR_SUPPORTED_FEATURES
+from homeassistant.core import HomeAssistant
 from homeassistant.helpers.selector import (
+    EntitySelector,
+    EntitySelectorConfig,
     TextSelector,
     TextSelectorConfig,
     TextSelectorType,
@@ -13,6 +17,7 @@ from homeassistant.helpers.selector import (
 
 from .const import (
     DEFAULT_GEMINI_MODEL,
+    OPTION_AI_TASK_ENTITY,
     OPTION_GEMINI_API_KEY,
     OPTION_GEMINI_MODEL,
 )
@@ -20,6 +25,32 @@ from .const import (
 # A model name such as "gemini-3.6-flash" (the SDK's "models/" prefix is
 # accepted and dropped): not a URL, nothing with spaces.
 _MODEL_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+
+
+# AITaskEntityFeature.GENERATE_DATA | SUPPORT_ATTACHMENTS: answers questions about
+# an image. Written out, since ai_task may not be loaded (or, before Home
+# Assistant 2025.8, cannot read images: no entity then has the second one).
+AI_TASK_READS_IMAGES = 1 | 2
+
+
+def _ai_task_selector(hass: HomeAssistant, current: str | None) -> EntitySelector | None:
+    """The picker for an AI that can read a label, or None when there is none.
+
+    The entities are listed here because a picker's own feature filter shows
+    those with any of the features, not all. The current choice stays listed
+    even when its AI is gone, so the form still shows it and can be saved.
+    """
+    entities = [
+        state.entity_id
+        for state in hass.states.async_all("ai_task")
+        if state.attributes.get(ATTR_SUPPORTED_FEATURES, 0) & AI_TASK_READS_IMAGES
+        == AI_TASK_READS_IMAGES
+    ]
+    if current and current not in entities:
+        entities.append(current)
+    if not entities:
+        return None
+    return EntitySelector(EntitySelectorConfig(include_entities=entities))
 
 
 class WineCellarManagerOptionsFlowHandler(OptionsFlow):
@@ -42,10 +73,19 @@ class WineCellarManagerOptionsFlowHandler(OptionsFlow):
                 # install too; only a model the user picked is kept.
                 if model and model != DEFAULT_GEMINI_MODEL:
                     options[OPTION_GEMINI_MODEL] = model
+                if user_input.get(OPTION_AI_TASK_ENTITY):
+                    options[OPTION_AI_TASK_ENTITY] = user_input[OPTION_AI_TASK_ENTITY]
                 return self.async_create_entry(data=options)
 
+        ai_task_entity = self.config_entry.options.get(OPTION_AI_TASK_ENTITY)
+        ai_task_selector = _ai_task_selector(self.hass, ai_task_entity)
         schema = vol.Schema(
             {
+                **(
+                    {vol.Optional(OPTION_AI_TASK_ENTITY): ai_task_selector}
+                    if ai_task_selector
+                    else {}
+                ),
                 # Suggested values, not defaults: a default would put the old
                 # value back when the field is cleared.
                 vol.Optional(OPTION_GEMINI_API_KEY): TextSelector(
@@ -55,6 +95,7 @@ class WineCellarManagerOptionsFlowHandler(OptionsFlow):
             }
         )
         current = {
+            OPTION_AI_TASK_ENTITY: ai_task_entity,
             OPTION_GEMINI_API_KEY: self.config_entry.options.get(OPTION_GEMINI_API_KEY, ""),
             OPTION_GEMINI_MODEL: self.config_entry.options.get(OPTION_GEMINI_MODEL)
             or DEFAULT_GEMINI_MODEL,

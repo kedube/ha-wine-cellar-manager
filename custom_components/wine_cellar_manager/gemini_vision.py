@@ -7,10 +7,17 @@ import re
 from typing import Any
 
 from homeassistant.core import HomeAssistant
-from pydantic import BaseModel, Field
 
 from .const import DEFAULT_GEMINI_MODEL, OPTION_GEMINI_API_KEY, OPTION_GEMINI_MODEL
-from .storage import _detect_image_mime, async_get_store
+from .label_analysis import (
+    PROMPT_BARCODE_EXTRACTION,
+    BarcodeSchema,
+    WineAnalysisSchema,
+    async_label_file,
+    barcode_lookup_prompt,
+    label_prompt,
+)
+from .storage import _detect_image_mime
 from .websocket_api import _loaded_entry_data, _normalize_label_suggestion
 
 _LOGGER = logging.getLogger(__name__)
@@ -19,54 +26,12 @@ _LOGGER = logging.getLogger(__name__)
 # on a stalled request, holding an executor thread.
 GEMINI_TIMEOUT_MS = 60_000
 
-# The answers' shapes. A schema makes Gemini answer in exactly this JSON.
-class WineAnalysisSchema(BaseModel):
-    wine_name: str | None = Field(None, description="Full commercial name or specific cuvée name of the wine (exclude volume like 750ml).")
-    producer: str | None = Field(None, description="The specific winery, chateau, domain, or vineyard producer company.")
-    region: str | None = Field(None, description="The wine region (e.g., Bordeaux, Tuscany, Napa Valley). Exclude regulatory suffixes like AOC or DOCG.")
-    country: str | None = Field(None, description="The origin country (e.g., France, Italy, Canada).")
-    varietal: str | None = Field(None, description="The grape variety or varieties (e.g., Cabernet-Sauvignon, or Chardonnay).")
-    vintage: int | None = Field(None, description="Year of harvest as an integer.")
-    wine_type: str | None = Field(None, description='Must be exactly one of these strings: "red", "white", "rosé", "sparkling", "orange", "sweet", or "other".')
-    price: float | None = Field(None, description="The current retail price, in the currency given in the instructions, as a float number (e.g., 24.95).")
-    serving_temp: float | None = Field(None, description="Recommended serving temperature in Celsius as a float or integer, if guessable.")
-    alcohol_pct: float | None = Field(None, description="The explicit alcohol level percentage extracted from the label as a float number (e.g., 13.5).")
-    aging_start_year: int | None = Field(None, description="Estimated starting year when this specific vintage enters its optimal drinking window.")
-    aging_end_year: int | None = Field(None, description="Estimated final year of its peak drinking window.")
-    notes: str | None = Field(None, description="Brief sensory description, aging potential comment, or food pairing suggestion.")
-    saq_url: str | None = Field(None, description="The official SAQ.com URL string for this product web page (e.g., https://saq.com).")
-
-class BarcodeSchema(BaseModel):
-    barcode: str | None = Field(None, description="The text string of the numeric barcode digits found, or null if no barcode is visible.")
-
-
-PROMPT_LABEL_ANALYSIS = """
-You are an expert sommelier and wine label scanner. Carefully analyze this image of a wine label.
-CRITICAL DIRECTIONS:
-1. Do NOT confuse the 'producer' (the company, chateau, winery, estate, or maison who made it) with the 'wine_name' (the specific cuvée, brand name, or grape designation).
-2. Look closely at the fine print on the neck, back, or bottom edges of the label to find the alcohol level percentage.
-3. Give 'saq_url' only if you know the exact SAQ.com product page of this wine. Never build or guess a URL; otherwise leave it null.
-4. Give its current retail price in {currency} in 'price' only if you know it (if the currency is CAD and the wine is sold at the SAQ, the SAQ price); otherwise leave it null.
-"""
-
-
-def _label_prompt(hass: HomeAssistant) -> str:
-    return PROMPT_LABEL_ANALYSIS.format(currency=hass.config.currency or "CAD")
-
-PROMPT_BARCODE_EXTRACTION = """
-Analyze this image. Find the barcode on the bottle (especially look for a 14-digit SAQ barcode if applicable).
-"""
-
-# A barcode's digits say nothing about the wine: it has to be looked up, so
-# this prompt runs with Google Search. Grounding cannot be combined with a
-# response schema on every model, so the JSON is asked for in the prompt.
-PROMPT_BARCODE_LOOKUP = """
-Search the web for the wine sold under the barcode (GTIN, UPC, EAN or SAQ code) {barcode}, starting with SAQ.com.
-Only describe a wine whose product page you found for exactly this barcode. If you find none, answer with every field null; never guess from the digits.
-Do NOT confuse the 'producer' (the winery, chateau or estate) with the 'wine_name' (the cuvée or brand).
-Give 'saq_url' only if you found the wine's SAQ.com page, and 'price' in {currency} only if a page you found states it.
+# The barcode lookup runs with Google Search. Grounding cannot be combined with
+# a response schema on every model, so the JSON is asked for in the prompt.
+PROMPT_JSON_ANSWER = """
 Answer with one JSON object and nothing else, with these keys (null when unknown): {keys}.
 """
+
 
 def _make_client(api_key: str) -> Any:
     """Create a Gemini client. It loads certificates, so it runs in the executor."""
@@ -103,18 +68,6 @@ async def _async_get_client_and_model(hass: HomeAssistant) -> tuple[Any, str]:
         if client is not new_client:
             await hass.async_add_executor_job(new_client.close)
     return client, model_name
-
-
-async def _async_label_file(hass: HomeAssistant, image_path: str) -> str:
-    """Return the label's path on disk.
-
-    Only images under <config>/www/wine_labels are read, so a crafted path can
-    never send another file (secrets.yaml, say) to Gemini.
-    """
-    local_path = await async_get_store(hass).async_label_file(image_path)
-    if not local_path:
-        raise ValueError("Only uploaded label images can be analyzed.")
-    return local_path
 
 
 def _load_image_bytes_and_mime(local_path: str) -> tuple[bytes, str]:
@@ -208,20 +161,18 @@ async def _async_ask(hass: HomeAssistant, what: str, job: Any) -> Any:
         raise ValueError(f"Gemini API call failed: {err!s}") from err
 
 
-async def async_analyze_wine_with_gemini(
+async def async_analyze_wine(
     hass: HomeAssistant,
     barcode: str | None = None,
     image_path: str | None = None,
 ) -> dict[str, Any]:
     """Analyze a wine using its barcode or label image via Gemini Vision."""
     client, model_name = await _async_get_client_and_model(hass)
-    prompt = _label_prompt(hass)
+    prompt = label_prompt(hass)
 
     if barcode and not image_path:
-        contents = PROMPT_BARCODE_LOOKUP.format(
-            barcode=barcode,
-            currency=hass.config.currency or "CAD",
-            keys=", ".join(WineAnalysisSchema.model_fields),
+        contents = barcode_lookup_prompt(hass, barcode) + PROMPT_JSON_ANSWER.format(
+            keys=", ".join(WineAnalysisSchema.model_fields)
         )
         suggestion_raw = await _async_ask(
             hass,
@@ -237,7 +188,7 @@ async def async_analyze_wine_with_gemini(
 
     if not image_path:
         raise ValueError("An image path is required for vision analysis.")
-    local_path = await _async_label_file(hass, image_path)
+    local_path = await async_label_file(hass, image_path)
 
     raw_json = await _async_ask(
         hass,
@@ -257,7 +208,7 @@ async def async_extract_barcode_from_image(
     image_path: str,
 ) -> dict[str, Any]:
     """Scan an uploaded image to detect and extract numeric barcode strings using Gemini."""
-    local_path = await _async_label_file(hass, image_path)
+    local_path = await async_label_file(hass, image_path)
     client, model_name = await _async_get_client_and_model(hass)
 
     raw_json = await _async_ask(

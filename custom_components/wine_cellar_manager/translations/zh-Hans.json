@@ -18,11 +18,13 @@
       "init": {
         "title": "酒窖管理器选项",
         "data": {
+          "ai_task_entity": "用于读取酒标的 AI",
           "gemini_api_key": "Gemini API 密钥",
           "gemini_model": "Gemini 模型"
         },
         "data_description": {
-          "gemini_api_key": "仅在读取酒标和条形码时需要。",
+          "ai_task_entity": "Home Assistant 中任何能读取图片的 AI 任务（AI Task）实体。留空则改用 Gemini API 密钥。",
+          "gemini_api_key": "未选择 Home Assistant 的 AI 时，用于读取酒标和条形码。",
           "gemini_model": "保持不变即可使用推荐的模型，它会随集成的更新而更新。"
         }
       }

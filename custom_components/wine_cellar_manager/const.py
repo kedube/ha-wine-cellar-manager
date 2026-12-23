@@ -7,6 +7,9 @@ STORAGE_KEY = f"{DOMAIN}.data"
 
 DEFAULT_TITLE = "Wine Cellar Manager"
 
+# An AI Task entity of Home Assistant that reads the labels. Without one, the
+# user's own Gemini key does.
+OPTION_AI_TASK_ENTITY = "ai_task_entity"
 OPTION_GEMINI_API_KEY = "gemini_api_key"
 OPTION_GEMINI_MODEL = "gemini_model"
 

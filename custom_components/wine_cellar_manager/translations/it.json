@@ -18,11 +18,13 @@
       "init": {
         "title": "Opzioni del gestore cantina",
         "data": {
+          "ai_task_entity": "IA per leggere le etichette",
           "gemini_api_key": "Chiave API Gemini",
           "gemini_model": "Modello Gemini"
         },
         "data_description": {
-          "gemini_api_key": "Serve solo per leggere etichette e codici a barre.",
+          "ai_task_entity": "Qualsiasi entità attività IA (AI Task) di Home Assistant in grado di leggere immagini. Lascia vuoto per usare invece la chiave API Gemini.",
+          "gemini_api_key": "Serve per leggere etichette e codici a barre quando non è selezionata alcuna IA di Home Assistant.",
           "gemini_model": "Lascia così per usare il modello consigliato, che segue gli aggiornamenti dell'integrazione."
         }
       }

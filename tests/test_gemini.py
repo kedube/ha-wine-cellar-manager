@@ -80,10 +80,10 @@ async def test_vision_reads_label_from_config_dir(
     hass: HomeAssistant, gemini_entry, labels_dir: Path, fake_genai: dict
 ) -> None:
     from custom_components.wine_cellar_manager.gemini_vision import (
-        async_analyze_wine_with_gemini,
+        async_analyze_wine,
     )
 
-    result = await async_analyze_wine_with_gemini(hass, image_path=add_photo(labels_dir, "label.jpg"))
+    result = await async_analyze_wine(hass, image_path=add_photo(labels_dir, "label.jpg"))
     assert fake_genai["bytes"].startswith(b"\xff\xd8\xff")
     assert fake_genai["mime"] == "image/jpeg"
     suggestion = result["suggestion"]
@@ -106,12 +106,12 @@ async def test_vision_refuses_files_outside_labels(
     hass: HomeAssistant, gemini_entry, labels_dir: Path, fake_genai: dict, path: str
 ) -> None:
     from custom_components.wine_cellar_manager.gemini_vision import (
-        async_analyze_wine_with_gemini,
+        async_analyze_wine,
     )
 
     Path(hass.config.path("secrets.yaml")).write_text("api_password: hunter2")
     with pytest.raises(ValueError):
-        await async_analyze_wine_with_gemini(hass, image_path=path)
+        await async_analyze_wine(hass, image_path=path)
     assert "bytes" not in fake_genai, "a file outside wine_labels was read and sent to Gemini"
 
 

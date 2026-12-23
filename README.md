@@ -5,7 +5,7 @@
 [![CI](https://github.com/kedube/ha-wine-cellar-manager/actions/workflows/release_app.yml/badge.svg)](https://github.com/kedube/ha-wine-cellar-manager/actions/workflows/release_app.yml)
 [![License](https://img.shields.io/github/license/kedube/ha-wine-cellar-manager)](LICENSE)
 
-A Home Assistant integration and dashboard card for managing one or more wine cellars locally. Each cellar is drawn the way it is physically laid out, shelf by shelf and row by row, so you can find a bottle by where it sits. Optionally, Google Gemini can read a label or barcode photo and fill in the bottle details for you.
+A Home Assistant integration and dashboard card for managing one or more wine cellars locally. Each cellar is drawn the way it is physically laid out, shelf by shelf and row by row, so you can find a bottle by where it sits. Optionally, an AI can read a label or barcode photo and fill in the bottle details for you: any AI you have set up in Home Assistant, or Google Gemini with your own API key.
 
 ![Wine Cellar](images/main_image.png)
 
@@ -27,7 +27,7 @@ A Home Assistant integration and dashboard card for managing one or more wine ce
 
 - Home Assistant 2025.2.0 or newer (the first release whose dependencies the Gemini library can install alongside)
 - [HACS](https://hacs.xyz/) (for the recommended installation method)
-- Optional: a Google Gemini API key, used to analyze label and barcode images (see [Obtaining a Gemini API key](#obtaining-a-gemini-api-key))
+- Optional: an AI to read label and barcode photos, either one set up in Home Assistant (see [Using an AI from Home Assistant](#using-an-ai-from-home-assistant); needs Home Assistant 2025.8 or newer) or Google Gemini with your own API key (see [Obtaining a Gemini API key](#obtaining-a-gemini-api-key))
 
 ## Installation
 
@@ -67,16 +67,30 @@ The integration registers the dashboard card automatically, so there is no separ
 
 ### Options
 
-To set up Gemini, go to **Settings** > **Devices & services** > **Wine Cellar Manager** and select **Configure**.
+To choose the AI that reads labels, go to **Settings** > **Devices & services** > **Wine Cellar Manager** and select **Configure**.
 
 | Option | Default | Description |
 | --- | --- | --- |
-| Gemini API key | *(empty)* | Needed only for label and barcode analysis. |
+| AI for reading labels | *(empty)* | An AI Task entity of Home Assistant. Shown once Home Assistant has one that can read images. When it is empty, the Gemini API key is used. |
+| Gemini API key | *(empty)* | Used for label and barcode analysis when no Home Assistant AI is selected. |
 | Gemini model | `gemini-3.6-flash` | Gemini model used for analysis. Leave as is: the integration then uses the recommended model, and moves to a new one when an update changes the recommendation. A model you enter yourself is kept. |
 
 `gemini-3.6-flash` is the most robust model for this use, includes free daily tokens (enough to build a reasonable cellar), and works better than newer models whose free tiers are limited to their "lite" variants. The integration hasn't been tuned for other models.
 
+### Using an AI from Home Assistant
+
+Any integration that adds an [AI Task](https://www.home-assistant.io/integrations/ai_task/) entity able to read images works, such as OpenAI, Anthropic (Claude), Google Gemini, Ollama, OpenRouter, or Home Assistant Cloud:
+
+1. Set up the AI's integration in **Settings** > **Devices & services**, and check that it has an AI Task entity (some integrations let you add one with **Add AI task**).
+2. Open the Wine Cellar Manager [options](#options) and pick that entity under **AI for reading labels**.
+
+The model, the API key, and any costs or limits are those of that integration. With Ollama, choose a model that supports images.
+
+Looking up the wine behind a barcode needs an AI that searches the web. OpenAI and Anthropic have a web search setting on their AI Task; turn it on. An AI that cannot search (Ollama, or Google Gemini through Home Assistant, whose AI Task has no search setting) finds no wine for a barcode, but still reads labels. The Gemini API key option always searches with Google.
+
 ### Obtaining a Gemini API key
+
+You only need a key if you don't use an AI from Home Assistant.
 
 A Gemini API key works with any model, though some models may require payment information. `gemini-3.6-flash` is free with daily limits, which is enough for Wine Cellar Manager. Like any AI, it can hallucinate or return wrong information, so review what it fills in.
 
@@ -198,7 +212,7 @@ On phones, Show in cellar, Copy and Delete are in the "…" menu next to Consume
 
 ![Add and edit sheet](images/edit_bottle.png)
 
-**+ Bottle**, or a tap on an empty slot, opens the Add sheet. The sheet starts with the label: on a phone this is a step of its own (**Take photo**, **Choose from library**, **Type it instead** or **Scan SAQ barcode**); on a computer, upload a label photo or drop an image on it. The photo is shrunk in the browser (to about 1600 px) before it is uploaded. When Gemini is set up, the label is read straight away: the fields it may fill shimmer while it reads, and you can keep typing, because only fields that are still empty get filled. Filled fields carry an "AI" mark, and a note offers Undo. Pressing Save while the photo is still uploading waits for it, so the bottle is saved with its picture. A barcode photo is read for its digits, and Gemini then searches the web (SAQ.com first) for the wine sold under that barcode. Only a wine found on a web page fills the sheet; when none is found the sheet says so rather than guessing. The barcode image is deleted afterwards to save storage.
+**+ Bottle**, or a tap on an empty slot, opens the Add sheet. The sheet starts with the label: on a phone this is a step of its own (**Take photo**, **Choose from library**, **Type it instead** or **Scan SAQ barcode**); on a computer, upload a label photo or drop an image on it. The photo is shrunk in the browser (to about 1600 px) before it is uploaded. When an AI is set up, the label is read straight away: the fields it may fill shimmer while it reads, and you can keep typing, because only fields that are still empty get filled. Filled fields carry an "AI" mark, and a note offers Undo. Pressing Save while the photo is still uploading waits for it, so the bottle is saved with its picture. A barcode photo is read for its digits, and the AI then searches the web (SAQ.com first) for the wine sold under that barcode. Only a wine found on a web page fills the sheet; when none is found the sheet says so rather than guessing. The barcode image is deleted afterwards to save storage.
 
 The name, producer, vintage and type (color chips) come first. Region, country, grape, price, the drinking window (with a live timeline and status), rating (tap the stars), notes, serving temperature, alcohol, barcode and product link are under **More details**. Typing a name suggests wines already in your cellar or drunk before ("2 in cellar", "Had before"); picking one fills the empty fields and marks them "From cellar", with Undo. Only the name is required, and errors appear next to their field.
 
@@ -271,9 +285,9 @@ While a search or filter is active, a strip under the header says how many bottl
 
 ## Notes
 
-- **Currency**: prices are shown in the currency set in Home Assistant (**Settings** > **System** > **General**), and Gemini is asked for prices in that currency. Prices you already saved are not converted.
-- **Label photos**: photos are stored in `<config>/www/wine_labels`, which Home Assistant serves at `/local/wine_labels/` without a login (the file names are random, so they can't be guessed). Photos uploaded but never saved with a bottle (a sheet closed without saving, a failed barcode scan) are deleted after a day. Other files you put in that folder are left alone.
-- **Read-only users**: users in Home Assistant's read-only group see the card without the controls that change the cellar: they can't add, edit, move, or delete anything, upload photos, or use Gemini.
+- **Currency**: prices are shown in the currency set in Home Assistant (**Settings** > **System** > **General**), and the AI is asked for prices in that currency. Prices you already saved are not converted.
+- **Label photos**: photos are stored in `<config>/www/wine_labels`, which Home Assistant serves at `/local/wine_labels/` without a login (the file names are random, so they can't be guessed). Photos uploaded but never saved with a bottle (a sheet closed without saving, a failed barcode scan) are deleted after a day. Other files you put in that folder are left alone. The photos also appear in Home Assistant's media browser, under **Wine Cellar Manager**.
+- **Read-only users**: users in Home Assistant's read-only group see the card without the controls that change the cellar: they can't add, edit, move, or delete anything, upload photos, or use the AI.
 - **Several devices**: every open dashboard updates when the cellar changes elsewhere (another phone, a tablet, an automation). A bottle or cellar form that was open meanwhile is not overwritten: saving it says the item was changed on another device, so reopen it to see the change.
 - **Québec references**: the integration was originally built for personal use in Québec, Canada, so some features refer to the SAQ (Québec's provincial liquor retailer), such as the default bottle link and barcode lookups, which search SAQ.com first.
 - **Translations**: the integration was originally written in French and translated during development, so some wording quirks may remain.
@@ -305,6 +319,7 @@ uvx ruff@0.16.8 check
 python3 scripts/check_translations.py
 node --check custom_components/wine_cellar_manager/frontend/wine-cellar-card.js
 pip install -r requirements_test.txt  # once, preferably in a virtual environment
+pip install $(python3 scripts/ai_task_requirements.py)  # once, after the line above
 python3 -m pytest
 ```
 

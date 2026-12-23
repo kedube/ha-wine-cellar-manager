@@ -15,6 +15,7 @@ from homeassistant.helpers.importlib import async_import_module
 
 from .const import (
     DOMAIN,
+    OPTION_AI_TASK_ENTITY,
     OPTION_GEMINI_API_KEY,
     SIGNAL_DATA_CHANGED,
     WINE_TYPES,
@@ -120,7 +121,7 @@ def _send_failure(
     )
 
 
-# What Gemini sometimes answers instead of the exact type names.
+# What an AI sometimes answers instead of the exact type names.
 _WINE_TYPE_ALIASES = {"rose": "rosé", "rosado": "rosé", "rosato": "rosé"}
 
 # A bottle size at the end of a wine name: "750 mL", "(1.5L)", "- 75cl".
@@ -287,6 +288,7 @@ async def ws_get_data(hass: HomeAssistant, connection: websocket_api.ActiveConne
 
     entry_data = _loaded_entry_data(hass) or {}
     entry = entry_data.get("entry")
+    options = entry.options if entry else {}
     revision = store.revision
     data = await store.async_export_cached()
     connection.send_result(
@@ -299,7 +301,9 @@ async def ws_get_data(hass: HomeAssistant, connection: websocket_api.ActiveConne
             "revision": revision,
             # The card offers label reading only when it can work, and
             # hides what a read-only user cannot do.
-            "gemini_configured": bool(entry and entry.options.get(OPTION_GEMINI_API_KEY)),
+            "ai_configured": bool(
+                options.get(OPTION_AI_TASK_ENTITY) or options.get(OPTION_GEMINI_API_KEY)
+            ),
             "can_write": _can_write(connection),
         },
     )
@@ -587,7 +591,7 @@ async def ws_unified_analyze(
     msg: dict[str, Any],
 ) -> None:
     """Unified analyze flow: barcode first, otherwise label image."""
-    # It spends the owner's Gemini quota and deletes the scanned photo.
+    # It spends the owner's AI quota and deletes the scanned photo.
     if not _can_write(connection):
         connection.send_error(
             msg["id"], "unauthorized", "Read-only users cannot analyze labels."
@@ -616,12 +620,17 @@ async def ws_unified_analyze(
     )
 
     try:
-        # Imported on first use, in the executor: importing pydantic would
-        # block the event loop.
-        gemini_vision = await async_import_module(hass, f"{__package__}.gemini_vision")
+        # The AI the owner chose in Home Assistant, else their own Gemini key.
+        # Both modules answer the same way. Imported on first use, in the
+        # executor: importing pydantic would block the event loop.
+        entry_data = _loaded_entry_data(hass)
+        use_ai_task = entry_data and entry_data["entry"].options.get(OPTION_AI_TASK_ENTITY)
+        vision = await async_import_module(
+            hass, f"{__package__}.{'ai_task_vision' if use_ai_task else 'gemini_vision'}"
+        )
 
         if is_scan and not barcode:
-            barcode_result = await gemini_vision.async_extract_barcode_from_image(hass, image_path)
+            barcode_result = await vision.async_extract_barcode_from_image(hass, image_path)
             extracted = barcode_result.get("barcode", "")
 
             if not extracted:
@@ -641,7 +650,7 @@ async def ws_unified_analyze(
             )
             return
 
-        result = await gemini_vision.async_analyze_wine_with_gemini(
+        result = await vision.async_analyze_wine(
             hass,
             barcode=barcode or None,
             image_path=image_path or None,
@@ -652,7 +661,7 @@ async def ws_unified_analyze(
 
     except Exception as err:
         if isinstance(err, ValueError):
-            # Gemini's errors quote JSON; keep its punctuation out of the card.
+            # The AI's errors may quote JSON; keep its punctuation out of the card.
             err = ValueError(str(err).replace("{", "[").replace("}", "]").replace('"', "'"))
         _send_failure(connection, msg, "analyze_failed", err)
 

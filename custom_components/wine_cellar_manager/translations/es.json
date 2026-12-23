@@ -18,11 +18,13 @@
       "init": {
         "title": "Opciones del gestor de bodega",
         "data": {
+          "ai_task_entity": "IA para leer etiquetas",
           "gemini_api_key": "Clave de API de Gemini",
           "gemini_model": "Modelo de Gemini"
         },
         "data_description": {
-          "gemini_api_key": "Solo se necesita para leer etiquetas y códigos de barras.",
+          "ai_task_entity": "Cualquier entidad de tarea de IA (AI Task) de Home Assistant que pueda leer imágenes. Déjalo vacío para usar la clave de API de Gemini.",
+          "gemini_api_key": "Se usa para leer etiquetas y códigos de barras cuando no se ha elegido ninguna IA de Home Assistant.",
           "gemini_model": "Déjalo así para usar el modelo recomendado, que se actualiza con la integración."
         }
       }

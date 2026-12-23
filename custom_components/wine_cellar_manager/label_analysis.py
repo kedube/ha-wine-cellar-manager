@@ -1,0 +1,83 @@
+"""What is asked of the AI that reads labels and barcodes, whichever one it is.
+
+gemini_vision (the user's own Gemini key) and ai_task_vision (an AI Task entity
+of Home Assistant) send these prompts and answer in these shapes. Imports
+pydantic, so it is only imported in the executor (see ws_unified_analyze).
+"""
+from __future__ import annotations
+
+from homeassistant.core import HomeAssistant
+from pydantic import BaseModel, Field
+
+from .storage import async_get_store
+
+
+# The answers' shapes. A schema makes the AI answer in exactly this JSON.
+class WineAnalysisSchema(BaseModel):
+    wine_name: str | None = Field(None, description="Full commercial name or specific cuvée name of the wine (exclude volume like 750ml).")
+    producer: str | None = Field(None, description="The specific winery, chateau, domain, or vineyard producer company.")
+    region: str | None = Field(None, description="The wine region (e.g., Bordeaux, Tuscany, Napa Valley). Exclude regulatory suffixes like AOC or DOCG.")
+    country: str | None = Field(None, description="The origin country (e.g., France, Italy, Canada).")
+    varietal: str | None = Field(None, description="The grape variety or varieties (e.g., Cabernet-Sauvignon, or Chardonnay).")
+    vintage: int | None = Field(None, description="Year of harvest as an integer.")
+    wine_type: str | None = Field(None, description='Must be exactly one of these strings: "red", "white", "rosé", "sparkling", "orange", "sweet", or "other".')
+    price: float | None = Field(None, description="The current retail price, in the currency given in the instructions, as a float number (e.g., 24.95).")
+    serving_temp: float | None = Field(None, description="Recommended serving temperature in Celsius as a float or integer, if guessable.")
+    alcohol_pct: float | None = Field(None, description="The explicit alcohol level percentage extracted from the label as a float number (e.g., 13.5).")
+    aging_start_year: int | None = Field(None, description="Estimated starting year when this specific vintage enters its optimal drinking window.")
+    aging_end_year: int | None = Field(None, description="Estimated final year of its peak drinking window.")
+    notes: str | None = Field(None, description="Brief sensory description, aging potential comment, or food pairing suggestion.")
+    saq_url: str | None = Field(None, description="The official SAQ.com URL string for this product web page (e.g., https://saq.com).")
+
+
+class BarcodeSchema(BaseModel):
+    barcode: str | None = Field(None, description="The text string of the numeric barcode digits found, or null if no barcode is visible.")
+
+
+_PROMPT_LABEL_ANALYSIS = """
+You are an expert sommelier and wine label scanner. Carefully analyze this image of a wine label.
+CRITICAL DIRECTIONS:
+1. Do NOT confuse the 'producer' (the company, chateau, winery, estate, or maison who made it) with the 'wine_name' (the specific cuvée, brand name, or grape designation).
+2. Look closely at the fine print on the neck, back, or bottom edges of the label to find the alcohol level percentage.
+3. Give 'saq_url' only if you know the exact SAQ.com product page of this wine. Never build or guess a URL; otherwise leave it null.
+4. Give its current retail price in {currency} in 'price' only if you know it (if the currency is CAD and the wine is sold at the SAQ, the SAQ price); otherwise leave it null.
+"""
+
+PROMPT_BARCODE_EXTRACTION = """
+Analyze this image. Find the barcode on the bottle (especially look for a 14-digit SAQ barcode if applicable).
+"""
+
+# A barcode's digits say nothing about the wine: it has to be looked up, so
+# this prompt needs an AI that can search the web.
+_PROMPT_BARCODE_LOOKUP = """
+Search the web for the wine sold under the barcode (GTIN, UPC, EAN or SAQ code) {barcode}, starting with SAQ.com.
+Only describe a wine whose product page you found for exactly this barcode. If you find none, answer with every field null; never guess from the digits.
+Do NOT confuse the 'producer' (the winery, chateau or estate) with the 'wine_name' (the cuvée or brand).
+Give 'saq_url' only if you found the wine's SAQ.com page, and 'price' in {currency} only if a page you found states it.
+"""
+
+
+def _currency(hass: HomeAssistant) -> str:
+    return hass.config.currency or "CAD"
+
+
+def label_prompt(hass: HomeAssistant) -> str:
+    """The instructions for reading a label photo."""
+    return _PROMPT_LABEL_ANALYSIS.format(currency=_currency(hass))
+
+
+def barcode_lookup_prompt(hass: HomeAssistant, barcode: str) -> str:
+    """The instructions for finding the wine sold under a barcode."""
+    return _PROMPT_BARCODE_LOOKUP.format(barcode=barcode, currency=_currency(hass))
+
+
+async def async_label_file(hass: HomeAssistant, image_path: str) -> str:
+    """Return the label's path on disk.
+
+    Only images under <config>/www/wine_labels are read, so a crafted path can
+    never send another file (secrets.yaml, say) to an AI.
+    """
+    local_path = await async_get_store(hass).async_label_file(image_path)
+    if not local_path:
+        raise ValueError("Only uploaded label images can be analyzed.")
+    return local_path

@@ -18,11 +18,13 @@
       "init": {
         "title": "Weinkeller-Manager-Optionen",
         "data": {
+          "ai_task_entity": "KI zum Lesen von Etiketten",
           "gemini_api_key": "Gemini-API-Schlüssel",
           "gemini_model": "Gemini-Modell"
         },
         "data_description": {
-          "gemini_api_key": "Nur zum Lesen von Etiketten und Barcodes nötig.",
+          "ai_task_entity": "Eine beliebige KI-Aufgaben-Entität (AI Task) in Home Assistant, die Bilder lesen kann. Leer lassen, um stattdessen den Gemini-API-Schlüssel zu verwenden.",
+          "gemini_api_key": "Wird zum Lesen von Etiketten und Barcodes verwendet, wenn keine KI aus Home Assistant ausgewählt ist.",
           "gemini_model": "So lassen, um das empfohlene Modell zu verwenden, das mit Updates der Integration wechselt."
         }
       }

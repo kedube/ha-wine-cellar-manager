@@ -1,0 +1,222 @@
+"""Label reading with an AI Task entity, against Home Assistant's real ai_task."""
+from __future__ import annotations
+
+from importlib.util import find_spec
+from pathlib import Path
+
+import pytest
+from homeassistant.core import HomeAssistant
+from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.setup import async_setup_component
+
+from custom_components.wine_cellar_manager.options_flow import AI_TASK_READS_IMAGES
+
+from .common import DOMAIN, LABELS, add_photo, photo_exists
+
+if find_spec("homeassistant.components.ai_task") is None:
+    pytest.skip("this Home Assistant has no AI Task", allow_module_level=True)
+
+from homeassistant.components import ai_task, media_source
+from homeassistant.helpers.entity_component import DATA_INSTANCES
+
+ENTITY_ID = "ai_task.sommelier"
+MARGAUX = {"wine_name": "Margaux 750 ml", "vintage": 2015.0, "alcohol_pct": 13.5}
+
+
+class Sommelier(ai_task.AITaskEntity):
+    """An AI that answers with self.answer and keeps the tasks it was given."""
+
+    entity_id = ENTITY_ID
+    _attr_supported_features = (
+        ai_task.AITaskEntityFeature.GENERATE_DATA | ai_task.AITaskEntityFeature.SUPPORT_ATTACHMENTS
+    )
+
+    def __init__(self) -> None:
+        self.answer: object = MARGAUX
+        self.tasks: list[ai_task.GenDataTask] = []
+        self.images: list[bytes] = []
+
+    async def _async_generate_data(self, task, chat_log) -> ai_task.GenDataTaskResult:
+        self.tasks.append(task)
+        self.images += [attachment.path.read_bytes() for attachment in task.attachments or []]
+        if isinstance(self.answer, Exception):
+            raise self.answer
+        return ai_task.GenDataTaskResult(conversation_id=chat_log.conversation_id, data=self.answer)
+
+
+@pytest.fixture
+async def ai(hass: HomeAssistant, entry) -> Sommelier:
+    """An AI Task entity, chosen in the options (with no Gemini key)."""
+    assert await async_setup_component(hass, "homeassistant", {})
+    assert await async_setup_component(hass, "ai_task", {})
+    entity = Sommelier()
+    await hass.data[DATA_INSTANCES]["ai_task"].async_add_entities([entity])
+    hass.config_entries.async_update_entry(entry, options={"ai_task_entity": ENTITY_ID})
+    await hass.async_block_till_done()
+    return entity
+
+
+async def _raw(hass_ws_client, hass, **msg) -> dict:
+    client = await hass_ws_client(hass)
+    await client.send_json_auto_id({**msg, "type": f"{DOMAIN}/{msg['type']}"})
+    return await client.receive_json()
+
+
+async def test_label_is_read_by_the_chosen_ai(hass: HomeAssistant, ai: Sommelier, labels_dir: Path, ws) -> None:
+    photo = add_photo(labels_dir, "label.jpg")
+    result = await ws(type="unified_analyze", image_path=photo)
+
+    suggestion = result["suggestion"]
+    assert suggestion["wine_name"] == "Margaux"
+    assert suggestion["vintage"] == 2015
+    assert suggestion["alcohol_pct"] == 13.5
+    assert suggestion["image_path"] == photo
+    (task,) = ai.tasks
+    assert ai.images == [b"\xff\xd8\xfflabel.jpg"]
+    assert task.attachments[0].mime_type == "image/jpeg"
+    assert {"wine_name", "vintage", "wine_type"} <= {str(key) for key in task.structure.schema}
+
+
+async def test_structure_converts_for_every_provider(hass: HomeAssistant, ai: Sommelier, labels_dir: Path, ws) -> None:
+    """The AI integrations turn the structure into a JSON schema with this serializer."""
+    from homeassistant.helpers import llm
+
+    try:
+        from probatio import to_openapi as convert
+    except ImportError:
+        from voluptuous_openapi import convert
+
+    await ws(type="unified_analyze", image_path=add_photo(labels_dir, "label.jpg"))
+    fields = convert(ai.tasks[0].structure, custom_serializer=llm.selector_serializer)["properties"]
+    assert fields["vintage"]["type"] == "number"
+    assert fields["wine_name"]["type"] == "string"
+    assert "rosé" in fields["wine_type"]["description"]
+
+
+async def test_the_card_is_told_an_ai_is_set_up(hass: HomeAssistant, ai: Sommelier, entry, ws) -> None:
+    assert (await ws(type="data"))["ai_configured"] is True
+    hass.config_entries.async_update_entry(entry, options={"gemini_api_key": ""})
+    await hass.async_block_till_done()
+    assert (await ws(type="data"))["ai_configured"] is False
+
+
+async def test_values_the_ai_does_not_know_stay_empty(
+    hass: HomeAssistant, ai: Sommelier, labels_dir: Path, ws
+) -> None:
+    """An AI that cannot answer null writes the word instead."""
+    ai.answer = {"wine_name": "Margaux", "producer": "null", "region": "Unknown", "vintage": None, "made_up": 1}
+    result = await ws(type="unified_analyze", image_path=add_photo(labels_dir, "label.jpg"))
+    suggestion = result["suggestion"]
+    assert (suggestion["producer"], suggestion["region"], suggestion["vintage"]) == ("", "", None)
+    assert "made_up" not in suggestion
+
+
+async def test_barcode_photo_is_read_then_deleted(hass: HomeAssistant, ai: Sommelier, labels_dir: Path, ws) -> None:
+    ai.answer = {"barcode": "0 12345-67890 5"}
+    scan = add_photo(labels_dir, "temp_barcode_scan_1700000000_0000000c.jpg")
+    result = await ws(type="unified_analyze", image_path=scan)
+    assert result["suggestion"] == {"barcode": "012345678905"}
+    # The photo is deleted just after the reply is sent.
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert not photo_exists(labels_dir, scan)
+
+
+async def test_barcode_lookup_needs_a_web_page(hass: HomeAssistant, ai: Sommelier, ws) -> None:
+    """An answer with no page came from memory: the card is told nothing was found."""
+    ai.answer = {**MARGAUX, "source_url": "https://www.saq.com/fr/123"}
+    result = await ws(type="unified_analyze", barcode="0123")
+    assert result["suggestion"]["wine_name"] == "Margaux"
+    assert "0123" in ai.tasks[0].instructions
+
+    for answer in (MARGAUX, {**MARGAUX, "source_url": "null"}, {"source_url": "https://www.saq.com/"}, {}):
+        ai.answer = answer
+        result = await ws(type="unified_analyze", barcode="0123")
+        assert result == {"suggestion": None, "not_found": True, "official_image_path": None}, answer
+
+
+@pytest.mark.parametrize("answer", ["a red wine", RuntimeError("quota exhausted")], ids=["text", "error"])
+async def test_a_failed_reading_is_explained(
+    hass: HomeAssistant, ai: Sommelier, labels_dir: Path, hass_ws_client, answer
+) -> None:
+    ai.answer = answer
+    reply = await _raw(hass_ws_client, hass, type="unified_analyze", image_path=add_photo(labels_dir, "a.jpg"))
+    assert reply["error"]["code"] == "analyze_failed"
+    assert reply["error"]["message"].startswith("AI Task failed: ")
+
+
+async def test_a_removed_ai_is_explained(hass: HomeAssistant, ai: Sommelier, labels_dir: Path, hass_ws_client) -> None:
+    await ai.async_remove()
+    reply = await _raw(hass_ws_client, hass, type="unified_analyze", image_path=add_photo(labels_dir, "a.jpg"))
+    assert reply["error"]["code"] == "analyze_failed"
+    assert ENTITY_ID in reply["error"]["message"]
+
+
+@pytest.mark.parametrize("path", ["/config/secrets.yaml", "/local/../secrets.yaml", "/etc/hosts"])
+async def test_files_outside_labels_are_never_sent(
+    hass: HomeAssistant, ai: Sommelier, labels_dir: Path, hass_ws_client, path: str
+) -> None:
+    Path(hass.config.path("secrets.yaml")).write_text("api_password: hunter2")
+    reply = await _raw(hass_ws_client, hass, type="unified_analyze", image_path=path)
+    assert reply["error"]["code"] == "analyze_failed"
+    assert not ai.tasks
+
+
+@pytest.mark.parametrize("name", ["../../secrets.yaml", "notes.txt", "missing.jpg", "/etc/hosts"])
+async def test_media_source_only_resolves_label_photos(
+    hass: HomeAssistant, ai: Sommelier, labels_dir: Path, name: str
+) -> None:
+    Path(hass.config.path("secrets.yaml")).write_text("api_password: hunter2")
+    (labels_dir / "notes.txt").write_text("not a photo")
+    with pytest.raises(media_source.Unresolvable):
+        await media_source.async_resolve_media(hass, f"media-source://{DOMAIN}/{name}", None)
+
+
+async def test_label_photos_can_be_browsed(hass: HomeAssistant, ai: Sommelier, labels_dir: Path) -> None:
+    """Home Assistant lists every media source, so opening this one must work."""
+    add_photo(labels_dir, "b c.jpg")
+    add_photo(labels_dir, "a.png")
+    (labels_dir / "notes.txt").write_text("not a photo")
+    folder = await media_source.async_browse_media(hass, f"media-source://{DOMAIN}")
+    assert [child.title for child in folder.children] == ["a.png", "b c.jpg"]
+    assert folder.children[1].thumbnail == f"{LABELS}b%20c.jpg"
+    media = await media_source.async_resolve_media(hass, folder.children[1].media_content_id, None)
+    assert media.url == f"{LABELS}b%20c.jpg"
+
+
+async def _options_fields(hass: HomeAssistant, entry) -> tuple[str, dict]:
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    return result["flow_id"], {str(key): value for key, value in result["data_schema"].schema.items()}
+
+
+async def test_options_offer_only_ais_that_can_read_a_label(hass: HomeAssistant, ai: Sommelier, entry) -> None:
+    """Some entities take images without answering questions about them, others the reverse."""
+    both = ai_task.AITaskEntityFeature.GENERATE_DATA | ai_task.AITaskEntityFeature.SUPPORT_ATTACHMENTS
+    assert both == AI_TASK_READS_IMAGES
+    hass.states.async_set("ai_task.no_images", "unknown", {"supported_features": 1})
+    hass.states.async_set("ai_task.decision", "unknown", {"supported_features": 8 | 2})
+    _, fields = await _options_fields(hass, entry)
+    assert list(fields) == ["ai_task_entity", "gemini_api_key", "gemini_model"]
+    assert fields["ai_task_entity"].config["include_entities"] == [ENTITY_ID]
+
+
+async def test_ai_can_be_chosen_and_cleared(hass: HomeAssistant, ai: Sommelier, entry) -> None:
+    async def submit(**user_input) -> None:
+        flow_id, _ = await _options_fields(hass, entry)
+        result = await hass.config_entries.options.async_configure(flow_id, user_input)
+        await hass.async_block_till_done()
+        assert result["type"] is FlowResultType.CREATE_ENTRY
+
+    # Cleared: the Gemini key takes over.
+    await submit(gemini_api_key="k")
+    assert entry.options == {"gemini_api_key": "k"}
+    await submit(ai_task_entity=ENTITY_ID, gemini_api_key="k")
+    assert entry.options == {"ai_task_entity": ENTITY_ID, "gemini_api_key": "k"}
+
+    # An AI that is gone stays shown while chosen, so the form can be saved.
+    await ai.async_remove()
+    hass.states.async_remove(ENTITY_ID)
+    await submit(ai_task_entity=ENTITY_ID, gemini_api_key="k2")
+    assert entry.options == {"ai_task_entity": ENTITY_ID, "gemini_api_key": "k2"}
+    await submit(gemini_api_key="k2")
+    _, fields = await _options_fields(hass, entry)
+    assert "ai_task_entity" not in fields

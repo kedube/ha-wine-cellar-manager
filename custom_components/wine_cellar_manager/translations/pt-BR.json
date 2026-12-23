@@ -18,11 +18,13 @@
       "init": {
         "title": "Opções do gestor de adega",
         "data": {
+          "ai_task_entity": "IA para ler rótulos",
           "gemini_api_key": "Chave de API do Gemini",
           "gemini_model": "Modelo Gemini"
         },
         "data_description": {
-          "gemini_api_key": "Necessária apenas para ler rótulos e códigos de barras.",
+          "ai_task_entity": "Qualquer entidade de tarefa de IA (AI Task) do Home Assistant que consiga ler imagens. Deixe vazio para usar a chave de API do Gemini.",
+          "gemini_api_key": "Usada para ler rótulos e códigos de barras quando nenhuma IA do Home Assistant está selecionada.",
           "gemini_model": "Deixe como está para usar o modelo recomendado, que acompanha as atualizações da integração."
         }
       }
