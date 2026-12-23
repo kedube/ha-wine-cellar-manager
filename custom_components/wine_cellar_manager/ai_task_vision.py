@@ -26,6 +26,7 @@ from .label_analysis import (
     PROMPT_BARCODE_EXTRACTION,
     BarcodeSchema,
     WineAnalysisSchema,
+    WineSchema,
     async_label_file,
     barcode_lookup_prompt,
     label_prompt,
@@ -34,27 +35,41 @@ from .websocket_api import _loaded_entry_data, _normalize_label_suggestion
 
 _LOGGER = logging.getLogger(__name__)
 
-# Not every AI can answer null in a structured answer; some then write the word.
-_NO_VALUE = {"", "null", "none", "n/a", "unknown"}
-PROMPT_NO_VALUE = "Leave a field out, or null, when you do not know its value.\n"
+# What stands for "not known" in an answer. Every field has to be given (see
+# _structure) and not every AI can answer null, so it is asked for as an empty
+# text or 0; some write a word anyway. No field has a meaningful 0.
+_NO_VALUE = {"", "0", "0.0", "null", "none", "n/a", "unknown"}
+PROMPT_NO_VALUE = (
+    "Give every field. When you do not know a value, answer an empty text, or 0 for a number.\n"
+)
+
+# An AI that can search would look up every label's price, which takes over half
+# a minute instead of a few seconds.
+PROMPT_NO_SEARCH = (
+    "Answer from the image and what you already know, without searching the web.\n"
+)
 
 # Which AIs searched the web, and what they found, is not reported by AI Task:
 # the page has to be part of the answer.
 PROMPT_BARCODE_SOURCE = """
 Give the address of the product page you found in 'source_url'.
-If you cannot search the web, answer with every field null.
+If you cannot search the web, answer with every field empty.
 """
 
 
-class BarcodeLookupSchema(WineAnalysisSchema):
+class BarcodeLookupSchema(WineSchema):
     source_url: str | None = Field(None, description="Address of the web page where this exact barcode was found.")
 
 
 def _structure(schema: type[BaseModel]) -> vol.Schema:
-    """The answer's shape, as the selectors an AI Task takes."""
+    """The answer's shape, as the selectors an AI Task takes.
+
+    Every field is required: Claude refuses this many optional ones ("Schema is
+    too complex").
+    """
     return vol.Schema(
         {
-            vol.Optional(name, description=field.description): (
+            vol.Required(name, description=field.description): (
                 TextSelector()
                 if str in get_args(field.annotation)
                 else NumberSelector(
@@ -88,6 +103,7 @@ async def _async_ask(
         # AI Task takes files by media source ID; media_source.py resolves these.
         name = PurePath(await async_label_file(hass, image_path)).name
         attachments = [{"media_content_id": f"media-source://{DOMAIN}/{name}"}]
+        instructions += PROMPT_NO_SEARCH
 
     try:
         if ai_task.DOMAIN not in hass.config.components:
@@ -103,7 +119,11 @@ async def _async_ask(
         if not isinstance(result.data, dict):
             raise ValueError(f"{entity_id} returned an unexpected answer.")
     except Exception as err:
-        _LOGGER.error("%s with %s failed: %r", what.capitalize(), entity_id, err)
+        # The message, not the repr: a HomeAssistantError's repr is only its key.
+        _LOGGER.error(
+            "%s with %s failed: %s: %s",
+            what.capitalize(), entity_id, type(err).__name__, err,
+        )
         raise ValueError(f"AI Task failed: {err!s}") from err
 
     return {

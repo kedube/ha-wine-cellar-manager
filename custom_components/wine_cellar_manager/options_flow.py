@@ -20,7 +20,9 @@ from .const import (
     OPTION_AI_TASK_ENTITY,
     OPTION_GEMINI_API_KEY,
     OPTION_GEMINI_MODEL,
+    OPTION_LOOKUP_SITE,
 )
+from .lookup_site import clean_lookup_site, default_lookup_site, lookup_site
 
 # A model name such as "gemini-3.6-flash" (the SDK's "models/" prefix is
 # accepted and dropped): not a URL, nothing with spaces.
@@ -67,6 +69,11 @@ class WineCellarManagerOptionsFlowHandler(OptionsFlow):
             if model and not _MODEL_NAME.match(model):
                 errors[OPTION_GEMINI_MODEL] = "invalid_model"
 
+            site_text = str(user_input.get(OPTION_LOOKUP_SITE) or "").strip()
+            site = clean_lookup_site(site_text) if site_text else None
+            if site_text and not site:
+                errors[OPTION_LOOKUP_SITE] = "invalid_site"
+
             if not errors:
                 options = {OPTION_GEMINI_API_KEY: key}
                 # The default is not stored, so a later default reaches this
@@ -75,6 +82,9 @@ class WineCellarManagerOptionsFlowHandler(OptionsFlow):
                     options[OPTION_GEMINI_MODEL] = model
                 if user_input.get(OPTION_AI_TASK_ENTITY):
                     options[OPTION_AI_TASK_ENTITY] = user_input[OPTION_AI_TASK_ENTITY]
+                # Like the model: only a site of the user's own choosing.
+                if site and site != default_lookup_site(self.hass):
+                    options[OPTION_LOOKUP_SITE] = site
                 return self.async_create_entry(data=options)
 
         ai_task_entity = self.config_entry.options.get(OPTION_AI_TASK_ENTITY)
@@ -92,6 +102,7 @@ class WineCellarManagerOptionsFlowHandler(OptionsFlow):
                     TextSelectorConfig(type=TextSelectorType.PASSWORD)
                 ),
                 vol.Optional(OPTION_GEMINI_MODEL): str,
+                vol.Optional(OPTION_LOOKUP_SITE): str,
             }
         )
         current = {
@@ -99,6 +110,7 @@ class WineCellarManagerOptionsFlowHandler(OptionsFlow):
             OPTION_GEMINI_API_KEY: self.config_entry.options.get(OPTION_GEMINI_API_KEY, ""),
             OPTION_GEMINI_MODEL: self.config_entry.options.get(OPTION_GEMINI_MODEL)
             or DEFAULT_GEMINI_MODEL,
+            OPTION_LOOKUP_SITE: lookup_site(self.hass, self.config_entry.options),
         }
         return self.async_show_form(
             step_id="init",

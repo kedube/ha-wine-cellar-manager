@@ -9,25 +9,34 @@ from __future__ import annotations
 from homeassistant.core import HomeAssistant
 from pydantic import BaseModel, Field
 
+from .lookup_site import GO_UPC, SAQ, lookup_site
 from .storage import async_get_store
+from .websocket_api import _loaded_entry_data
 
 
 # The answers' shapes. A schema makes the AI answer in exactly this JSON.
-class WineAnalysisSchema(BaseModel):
+class WineSchema(BaseModel):
+    """A wine, whatever its vintage: what a barcode can tell."""
+
     wine_name: str | None = Field(None, description="Full commercial name or specific cuvée name of the wine (exclude volume like 750ml).")
     producer: str | None = Field(None, description="The specific winery, chateau, domain, or vineyard producer company.")
     region: str | None = Field(None, description="The wine region (e.g., Bordeaux, Tuscany, Napa Valley). Exclude regulatory suffixes like AOC or DOCG.")
     country: str | None = Field(None, description="The origin country (e.g., France, Italy, Canada).")
     varietal: str | None = Field(None, description="The grape variety or varieties (e.g., Cabernet-Sauvignon, or Chardonnay).")
-    vintage: int | None = Field(None, description="Year of harvest as an integer.")
     wine_type: str | None = Field(None, description='Must be exactly one of these strings: "red", "white", "rosé", "sparkling", "orange", "sweet", or "other".')
     price: float | None = Field(None, description="The current retail price, in the currency given in the instructions, as a float number (e.g., 24.95).")
     serving_temp: float | None = Field(None, description="Recommended serving temperature in Celsius as a float or integer, if guessable.")
     alcohol_pct: float | None = Field(None, description="The explicit alcohol level percentage extracted from the label as a float number (e.g., 13.5).")
-    aging_start_year: int | None = Field(None, description="Estimated starting year when this specific vintage enters its optimal drinking window.")
-    aging_end_year: int | None = Field(None, description="Estimated final year of its peak drinking window.")
     notes: str | None = Field(None, description="Brief sensory description, aging potential comment, or food pairing suggestion.")
     saq_url: str | None = Field(None, description="The official SAQ.com URL string for this product web page (e.g., https://saq.com).")
+
+
+class WineAnalysisSchema(WineSchema):
+    """The bottle in a label photo."""
+
+    vintage: int | None = Field(None, description="Year of harvest as an integer.")
+    aging_start_year: int | None = Field(None, description="Estimated starting year when this specific vintage enters its optimal drinking window.")
+    aging_end_year: int | None = Field(None, description="Estimated final year of its peak drinking window.")
 
 
 class BarcodeSchema(BaseModel):
@@ -50,11 +59,15 @@ Analyze this image. Find the barcode on the bottle (especially look for a 14-dig
 # A barcode's digits say nothing about the wine: it has to be looked up, so
 # this prompt needs an AI that can search the web.
 _PROMPT_BARCODE_LOOKUP = """
-Search the web for the wine sold under the barcode (GTIN, UPC, EAN or SAQ code) {barcode}, starting with SAQ.com.
+Search the web for the wine sold under the barcode (GTIN, UPC, EAN or SAQ code) {barcode}, starting with {site}.
 Only describe a wine whose product page you found for exactly this barcode. If you find none, answer with every field null; never guess from the digits.
 Do NOT confuse the 'producer' (the winery, chateau or estate) with the 'wine_name' (the cuvée or brand).
-Give 'saq_url' only if you found the wine's SAQ.com page, and 'price' in {currency} only if a page you found states it.
+The same barcode is used for several vintages, so do not mention a vintage in any field, not even in 'wine_name'.
+Give 'price' in {currency} only if a page you found states it.
 """
+_PROMPT_SAQ_URL = "Give 'saq_url' only if you found the wine's SAQ.com page.\n"
+# Searching the SAQ too would use up searches, which AIs limit per request.
+_PROMPT_NO_SAQ = "Do not search SAQ.com, and give no 'saq_url'.\n"
 
 
 def _currency(hass: HomeAssistant) -> str:
@@ -68,7 +81,14 @@ def label_prompt(hass: HomeAssistant) -> str:
 
 def barcode_lookup_prompt(hass: HomeAssistant, barcode: str) -> str:
     """The instructions for finding the wine sold under a barcode."""
-    return _PROMPT_BARCODE_LOOKUP.format(barcode=barcode, currency=_currency(hass))
+    entry_data = _loaded_entry_data(hass)
+    site = lookup_site(hass, entry_data["entry"].options if entry_data else {})
+    if site == GO_UPC:
+        # Its page for a barcode, for an AI that can open one.
+        site = f"{GO_UPC} (https://{GO_UPC}/search?q={barcode})"
+    return _PROMPT_BARCODE_LOOKUP.format(
+        barcode=barcode, currency=_currency(hass), site=site
+    ) + (_PROMPT_SAQ_URL if site == SAQ else _PROMPT_NO_SAQ)
 
 
 async def async_label_file(hass: HomeAssistant, image_path: str) -> str:

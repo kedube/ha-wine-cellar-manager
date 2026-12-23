@@ -20,18 +20,21 @@
         "data": {
           "ai_task_entity": "用于读取酒标的 AI",
           "gemini_api_key": "Gemini API 密钥",
-          "gemini_model": "Gemini 模型"
+          "gemini_model": "Gemini 模型",
+          "lookup_site": "条形码查询网站"
         },
         "data_description": {
           "ai_task_entity": "Home Assistant 中任何能读取图片的 AI 任务（AI Task）实体。留空则改用 Gemini API 密钥。",
           "gemini_api_key": "未选择 Home Assistant 的 AI 时，用于读取酒标和条形码。",
-          "gemini_model": "保持不变即可使用推荐的模型，它会随集成的更新而更新。"
+          "gemini_model": "保持不变即可使用推荐的模型，它会随集成的更新而更新。",
+          "lookup_site": "AI 会先在此网站查找条形码对应的葡萄酒，再搜索其他网页。"
         }
       }
     },
     "error": {
       "invalid_api_key": "这看起来像网址，而不是 API 密钥。请粘贴密钥本身。",
-      "invalid_model": "请输入模型名称，例如 gemini-3.6-flash。"
+      "invalid_model": "请输入模型名称，例如 gemini-3.6-flash。",
+      "invalid_site": "请输入网站，例如 go-upc.com。"
     }
   },
   "entity": {

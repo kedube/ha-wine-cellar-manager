@@ -189,7 +189,7 @@ const WCM_TRANSLATIONS = {
     "sheet_upload_photo": "Upload label photo",
     "sheet_choose_library": "Choose from library",
     "sheet_type_instead": "Type it instead",
-    "sheet_scan_barcode": "Scan SAQ barcode",
+    "sheet_scan_barcode": "Scan barcode",
     "sheet_photo_title": "Photograph the label",
     "sheet_photo_title_plain": "Add a label photo",
     "sheet_photo_sub_ai": "We'll read the name, producer and vintage for you.",
@@ -207,10 +207,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_reading": "Reading the label. Keep typing if you like: only empty fields get filled.",
     "sheet_note_ai_one": "Filled {n} detail from the label. Give it a quick check.",
     "sheet_note_ai_other": "Filled {n} details from the label. Give them a quick check.",
+    "sheet_note_code": "Filled in from the barcode. Check the vintage on the label: a barcode doesn't show it.",
+    "sheet_scan_hint": "Point the camera at the barcode on the back label, not at a QR code.",
+    "sheet_scan_type": "Type the number instead",
     "sheet_note_cellar_one": "Filled {n} detail from {name} in your cellar.",
     "sheet_note_cellar_other": "Filled {n} details from {name} in your cellar.",
     "sheet_note_none": "Nothing new found on the label.",
     "sheet_note_fail": "Couldn't read this label automatically. Fill in the details below.",
+    "sheet_note_lookup_fail": "Couldn't look up this barcode. Fill in the details below.",
     "undo": "Undo",
     "undone": "Undone",
     "sheet_mark_ai": "AI",
@@ -607,7 +611,7 @@ const WCM_TRANSLATIONS = {
     "sheet_upload_photo": "Téléverser une photo",
     "sheet_choose_library": "Choisir dans la galerie",
     "sheet_type_instead": "Saisir à la main",
-    "sheet_scan_barcode": "Scanner le code-barres SAQ",
+    "sheet_scan_barcode": "Scanner le code-barres",
     "sheet_photo_title": "Photographiez l’étiquette",
     "sheet_photo_title_plain": "Ajouter une photo de l’étiquette",
     "sheet_photo_sub_ai": "Nous lirons le nom, le producteur et le millésime pour vous.",
@@ -625,10 +629,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_reading": "Lecture de l’étiquette. Vous pouvez continuer : seuls les champs vides seront remplis.",
     "sheet_note_ai_one": "{n} détail rempli depuis l’étiquette. Vérifiez-le rapidement.",
     "sheet_note_ai_other": "{n} détails remplis depuis l’étiquette. Vérifiez-les rapidement.",
+    "sheet_note_code": "Rempli à partir du code-barres. Vérifiez le millésime sur l’étiquette : le code-barres ne l’indique pas.",
+    "sheet_scan_hint": "Visez le code-barres de la contre-étiquette, pas un code QR.",
+    "sheet_scan_type": "Saisir le numéro",
     "sheet_note_cellar_one": "{n} détail rempli depuis {name} de votre cave.",
     "sheet_note_cellar_other": "{n} détails remplis depuis {name} de votre cave.",
     "sheet_note_none": "Rien de nouveau trouvé sur l’étiquette.",
     "sheet_note_fail": "Impossible de lire cette étiquette automatiquement. Complétez les détails ci-dessous.",
+    "sheet_note_lookup_fail": "Impossible de rechercher ce code-barres. Complétez les détails ci-dessous.",
     "undo": "Annuler",
     "undone": "Annulé",
     "sheet_mark_ai": "IA",
@@ -1025,7 +1033,7 @@ const WCM_TRANSLATIONS = {
     "sheet_upload_photo": "Etikettenfoto hochladen",
     "sheet_choose_library": "Aus Mediathek wählen",
     "sheet_type_instead": "Lieber eintippen",
-    "sheet_scan_barcode": "SAQ-Barcode scannen",
+    "sheet_scan_barcode": "Barcode scannen",
     "sheet_photo_title": "Etikett fotografieren",
     "sheet_photo_title_plain": "Etikettenfoto hinzufügen",
     "sheet_photo_sub_ai": "Wir lesen Name, Erzeuger und Jahrgang für Sie aus.",
@@ -1043,10 +1051,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_reading": "Das Etikett wird gelesen. Tippen Sie ruhig weiter: nur leere Felder werden ausgefüllt.",
     "sheet_note_ai_one": "{n} Angabe vom Etikett übernommen. Bitte kurz prüfen.",
     "sheet_note_ai_other": "{n} Angaben vom Etikett übernommen. Bitte kurz prüfen.",
+    "sheet_note_code": "Anhand des Barcodes ausgefüllt. Bitte den Jahrgang auf dem Etikett prüfen: Der Barcode verrät ihn nicht.",
+    "sheet_scan_hint": "Richten Sie die Kamera auf den Barcode auf dem Rückenetikett, nicht auf einen QR-Code.",
+    "sheet_scan_type": "Nummer eintippen",
     "sheet_note_cellar_one": "{n} Angabe von {name} aus Ihrem Keller übernommen.",
     "sheet_note_cellar_other": "{n} Angaben von {name} aus Ihrem Keller übernommen.",
     "sheet_note_none": "Auf dem Etikett wurde nichts Neues gefunden.",
     "sheet_note_fail": "Dieses Etikett konnte nicht automatisch gelesen werden. Bitte füllen Sie die Angaben unten aus.",
+    "sheet_note_lookup_fail": "Dieser Barcode konnte nicht nachgeschlagen werden. Bitte füllen Sie die Angaben unten aus.",
     "undo": "Rückgängig",
     "undone": "Rückgängig gemacht",
     "sheet_mark_ai": "KI",
@@ -1443,7 +1455,7 @@ const WCM_TRANSLATIONS = {
     "sheet_upload_photo": "Subir foto de la etiqueta",
     "sheet_choose_library": "Elegir de la galería",
     "sheet_type_instead": "Escribirlo a mano",
-    "sheet_scan_barcode": "Escanear código SAQ",
+    "sheet_scan_barcode": "Escanear código de barras",
     "sheet_photo_title": "Fotografíe la etiqueta",
     "sheet_photo_title_plain": "Añadir una foto de la etiqueta",
     "sheet_photo_sub_ai": "Leeremos el nombre, el productor y la añada por usted.",
@@ -1461,10 +1473,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_reading": "Leyendo la etiqueta. Puede seguir escribiendo: solo se rellenan los campos vacíos.",
     "sheet_note_ai_one": "Se completó {n} dato desde la etiqueta. Revíselo un momento.",
     "sheet_note_ai_other": "Se completaron {n} datos desde la etiqueta. Revíselos un momento.",
+    "sheet_note_code": "Completado a partir del código de barras. Compruebe la añada en la etiqueta: el código no la indica.",
+    "sheet_scan_hint": "Apunte la cámara al código de barras de la contraetiqueta, no a un código QR.",
+    "sheet_scan_type": "Escribir el número",
     "sheet_note_cellar_one": "Se completó {n} dato desde {name} de su bodega.",
     "sheet_note_cellar_other": "Se completaron {n} datos desde {name} de su bodega.",
     "sheet_note_none": "No se encontró nada nuevo en la etiqueta.",
     "sheet_note_fail": "No se pudo leer esta etiqueta automáticamente. Complete los datos abajo.",
+    "sheet_note_lookup_fail": "No se pudo buscar este código de barras. Complete los datos abajo.",
     "undo": "Deshacer",
     "undone": "Deshecho",
     "sheet_mark_ai": "IA",
@@ -1861,7 +1877,7 @@ const WCM_TRANSLATIONS = {
     "sheet_upload_photo": "Carica foto dell’etichetta",
     "sheet_choose_library": "Scegli dalla galleria",
     "sheet_type_instead": "Scrivilo a mano",
-    "sheet_scan_barcode": "Scansiona codice SAQ",
+    "sheet_scan_barcode": "Scansiona codice a barre",
     "sheet_photo_title": "Fotografa l’etichetta",
     "sheet_photo_title_plain": "Aggiungi una foto dell’etichetta",
     "sheet_photo_sub_ai": "Leggiamo per te nome, produttore e annata.",
@@ -1879,10 +1895,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_reading": "Lettura dell’etichetta. Puoi continuare a scrivere: si compilano solo i campi vuoti.",
     "sheet_note_ai_one": "Compilato {n} dettaglio dall’etichetta. Dagli un’occhiata veloce.",
     "sheet_note_ai_other": "Compilati {n} dettagli dall’etichetta. Dai un’occhiata veloce.",
+    "sheet_note_code": "Compilato dal codice a barre. Controlla l’annata sull’etichetta: il codice non la indica.",
+    "sheet_scan_hint": "Inquadra il codice a barre sulla retroetichetta, non un codice QR.",
+    "sheet_scan_type": "Digita il numero",
     "sheet_note_cellar_one": "Compilato {n} dettaglio da {name} nella tua cantina.",
     "sheet_note_cellar_other": "Compilati {n} dettagli da {name} nella tua cantina.",
     "sheet_note_none": "Nessuna novità trovata sull’etichetta.",
     "sheet_note_fail": "Impossibile leggere l’etichetta automaticamente. Compila i dettagli qui sotto.",
+    "sheet_note_lookup_fail": "Impossibile cercare questo codice a barre. Compila i dettagli qui sotto.",
     "undo": "Annulla",
     "undone": "Annullato",
     "sheet_mark_ai": "IA",
@@ -2279,7 +2299,7 @@ const WCM_TRANSLATIONS = {
     "sheet_upload_photo": "Etiketfoto uploaden",
     "sheet_choose_library": "Kiezen uit bibliotheek",
     "sheet_type_instead": "Liever typen",
-    "sheet_scan_barcode": "SAQ-barcode scannen",
+    "sheet_scan_barcode": "Barcode scannen",
     "sheet_photo_title": "Fotografeer het etiket",
     "sheet_photo_title_plain": "Etiketfoto toevoegen",
     "sheet_photo_sub_ai": "Wij lezen naam, producent en jaargang voor u uit.",
@@ -2297,10 +2317,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_reading": "Het etiket wordt gelezen. Typ gerust verder: alleen lege velden worden ingevuld.",
     "sheet_note_ai_one": "{n} gegeven van het etiket ingevuld. Controleer het even.",
     "sheet_note_ai_other": "{n} gegevens van het etiket ingevuld. Controleer ze even.",
+    "sheet_note_code": "Ingevuld op basis van de barcode. Controleer de jaargang op het etiket: de barcode vermeldt die niet.",
+    "sheet_scan_hint": "Richt de camera op de barcode op het achteretiket, niet op een QR-code.",
+    "sheet_scan_type": "Nummer intypen",
     "sheet_note_cellar_one": "{n} gegeven ingevuld vanuit {name} in uw kelder.",
     "sheet_note_cellar_other": "{n} gegevens ingevuld vanuit {name} in uw kelder.",
     "sheet_note_none": "Niets nieuws gevonden op het etiket.",
     "sheet_note_fail": "Dit etiket kon niet automatisch worden gelezen. Vul de gegevens hieronder in.",
+    "sheet_note_lookup_fail": "Deze barcode kon niet worden opgezocht. Vul de gegevens hieronder in.",
     "undo": "Ongedaan maken",
     "undone": "Ongedaan gemaakt",
     "sheet_mark_ai": "AI",
@@ -2697,7 +2721,7 @@ const WCM_TRANSLATIONS = {
     "sheet_upload_photo": "Enviar foto do rótulo",
     "sheet_choose_library": "Escolher da galeria",
     "sheet_type_instead": "Digitar em vez disso",
-    "sheet_scan_barcode": "Ler código SAQ",
+    "sheet_scan_barcode": "Ler código de barras",
     "sheet_photo_title": "Fotografe o rótulo",
     "sheet_photo_title_plain": "Adicionar uma foto do rótulo",
     "sheet_photo_sub_ai": "Nós lemos o nome, o produtor e a safra para você.",
@@ -2715,10 +2739,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_reading": "Lendo o rótulo. Pode continuar digitando: só os campos vazios são preenchidos.",
     "sheet_note_ai_one": "{n} detalhe preenchido pelo rótulo. Dê uma conferida rápida.",
     "sheet_note_ai_other": "{n} detalhes preenchidos pelo rótulo. Dê uma conferida rápida.",
+    "sheet_note_code": "Preenchido pelo código de barras. Confira a safra no rótulo: o código não a informa.",
+    "sheet_scan_hint": "Aponte a câmera para o código de barras do contrarrótulo, não para um código QR.",
+    "sheet_scan_type": "Digitar o número",
     "sheet_note_cellar_one": "{n} detalhe preenchido a partir de {name} da sua adega.",
     "sheet_note_cellar_other": "{n} detalhes preenchidos a partir de {name} da sua adega.",
     "sheet_note_none": "Nada de novo encontrado no rótulo.",
     "sheet_note_fail": "Não foi possível ler este rótulo automaticamente. Preencha os detalhes abaixo.",
+    "sheet_note_lookup_fail": "Não foi possível pesquisar este código de barras. Preencha os detalhes abaixo.",
     "undo": "Desfazer",
     "undone": "Desfeito",
     "sheet_mark_ai": "IA",
@@ -3115,7 +3143,7 @@ const WCM_TRANSLATIONS = {
     "sheet_upload_photo": "Wgraj zdjęcie etykiety",
     "sheet_choose_library": "Wybierz z galerii",
     "sheet_type_instead": "Wpisz ręcznie",
-    "sheet_scan_barcode": "Zeskanuj kod SAQ",
+    "sheet_scan_barcode": "Zeskanuj kod kreskowy",
     "sheet_photo_title": "Sfotografuj etykietę",
     "sheet_photo_title_plain": "Dodaj zdjęcie etykiety",
     "sheet_photo_sub_ai": "Odczytamy za ciebie nazwę, producenta i rocznik.",
@@ -3133,10 +3161,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_reading": "Odczytujemy etykietę. Możesz dalej pisać: wypełniamy tylko puste pola.",
     "sheet_note_ai_one": "Uzupełniono z etykiety: {n}. Rzuć na to okiem.",
     "sheet_note_ai_other": "Uzupełniono z etykiety: {n}. Rzuć na to okiem.",
+    "sheet_note_code": "Uzupełniono na podstawie kodu kreskowego. Sprawdź rocznik na etykiecie: kod go nie podaje.",
+    "sheet_scan_hint": "Skieruj aparat na kod kreskowy na tylnej etykiecie, nie na kod QR.",
+    "sheet_scan_type": "Wpisz numer",
     "sheet_note_cellar_one": "Uzupełniono na podstawie {name} z piwnicy: {n}.",
     "sheet_note_cellar_other": "Uzupełniono na podstawie {name} z piwnicy: {n}.",
     "sheet_note_none": "Na etykiecie nie znaleziono nic nowego.",
     "sheet_note_fail": "Nie udało się automatycznie odczytać etykiety. Uzupełnij dane poniżej.",
+    "sheet_note_lookup_fail": "Nie udało się wyszukać tego kodu kreskowego. Uzupełnij dane poniżej.",
     "undo": "Cofnij",
     "undone": "Cofnięto",
     "sheet_mark_ai": "AI",
@@ -3563,7 +3595,7 @@ const WCM_TRANSLATIONS = {
     "sheet_upload_photo": "上传酒标照片",
     "sheet_choose_library": "从相册选择",
     "sheet_type_instead": "改为手动输入",
-    "sheet_scan_barcode": "扫描 SAQ 条形码",
+    "sheet_scan_barcode": "扫描条形码",
     "sheet_photo_title": "拍摄酒标",
     "sheet_photo_title_plain": "添加酒标照片",
     "sheet_photo_sub_ai": "我们会为您识别酒名、酒庄和年份。",
@@ -3581,10 +3613,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_reading": "正在识别酒标。您可以继续输入：只有空白字段会被填写。",
     "sheet_note_ai_one": "已根据酒标填写 {n} 项信息，请快速核对一下。",
     "sheet_note_ai_other": "已根据酒标填写 {n} 项信息，请快速核对一下。",
+    "sheet_note_code": "已根据条形码填写。请核对酒标上的年份：条形码不包含年份。",
+    "sheet_scan_hint": "请将相机对准背标上的条形码，而不是二维码。",
+    "sheet_scan_type": "手动输入号码",
     "sheet_note_cellar_one": "已根据酒窖中的 {name} 填写 {n} 项信息。",
     "sheet_note_cellar_other": "已根据酒窖中的 {name} 填写 {n} 项信息。",
     "sheet_note_none": "未在酒标上发现新信息。",
     "sheet_note_fail": "无法自动识别此酒标。请在下方填写详情。",
+    "sheet_note_lookup_fail": "无法查询此条形码。请在下方填写详情。",
     "undo": "撤销",
     "undone": "已撤销",
     "sheet_mark_ai": "AI",
@@ -3906,6 +3942,65 @@ async function _wcmUploadableImage(source, maxEdge, quality, rotate) {
     quality = Math.max(0.5, quality - 0.1);
   }
   throw Object.assign(new Error(_T("err_image_too_large")), { tooLarge: true });
+}
+
+// The barcode scanner of Home Assistant's phone app, null in a browser. Unlike
+// a camera in the page, it also works when Home Assistant is on plain http://.
+function _wcmAppScanner(hass) {
+  var app = hass && hass.auth && hass.auth.external;
+  return app && app.config && app.config.hasBarCodeScanner && typeof window.externalBus === "function" ? app : null;
+}
+
+// The digits of a scanned product barcode; "" for any other code, such as the
+// QR code many wine labels carry next to it.
+function _wcmProductBarcode(text, format) {
+  var digits = String(text || "").trim();
+  if (!/^(ean_13|ean_8|upc_a|upc_e|itf)$/.test(format) || !/^\d{6,14}$/.test(digits)) return "";
+  // Of the ITF codes, only the 14-digit one (used by the SAQ) names a product.
+  if (format === "itf" && digits.length !== 14) return "";
+  // iPhones report a 12-digit UPC as an EAN with a 0 in front.
+  return format === "ean_13" && digits.charAt(0) === "0" ? digits.slice(1) : digits;
+}
+
+// Opens the app's scanner until it reads one product barcode (onCode), the
+// user picks the other option (onOther) or closes it. Returns what closes it.
+// The app answers through window.externalBus, and Home Assistant hands barcode
+// answers only to its own dialogs: they are listened to on their way there.
+function _wcmScanWithApp(app, texts, onCode, onOther) {
+  var receive = window.externalBus;
+  var request = { type: "bar_code/scan", payload: texts };
+  var open = true;
+  function ended() {
+    open = false;
+    // Something else may have wrapped it since: listen() then only passes on.
+    if (window.externalBus === listen) window.externalBus = receive;
+  }
+  function close() {
+    if (!open) return;
+    ended();
+    app.fireMessage({ type: "bar_code/close" });
+  }
+  function listen(msg) {
+    var result = receive.apply(this, arguments);
+    if (!open || !msg || msg.id !== request.id) return result;
+    var answer = msg.payload || {};
+    if (msg.command === "bar_code/aborted") {
+      ended();
+      if (answer.reason === "alternative_options") onOther();
+    } else if (msg.command === "bar_code/scan_result") {
+      // The app keeps scanning until it is closed, so other codes are skipped.
+      var code = _wcmProductBarcode(answer.rawValue, answer.format);
+      if (code) {
+        close();
+        onCode(code);
+      }
+    }
+    return result;
+  }
+  window.externalBus = listen;
+  // Home Assistant numbers the request; the answers carry its number.
+  app.fireMessage(request);
+  return close;
 }
 
 function _wcmBlobToBase64(blob) {
@@ -5423,9 +5518,7 @@ class WineCellarCard extends HTMLElement {
     this._lastSnapshot = "";
     this._formError = "";
     this._actionMessage = "";
-    this._scanner = null;
-    this._scannerActive = false;
-    this._scannerTargetId = "wine-barcode-scanner";
+    this._closeAppScan = null;
     this._copiedBottleData = null;
     this._sortColumn = "wine_name";
     this._sortOrder = "asc";
@@ -5638,16 +5731,8 @@ class WineCellarCard extends HTMLElement {
   }
 
   _stopScanner() {
-    if (this._scanner) {
-      try {
-        if (typeof this._scanner.stop === "function") this._scanner.stop();
-        if (typeof this._scanner.clear === "function") this._scanner.clear();
-      } catch (err) {
-        console.debug("Wine Cellar: scanner stop failed", err);
-      }
-    }
-    this._scanner = null;
-    this._scannerActive = false;
+    if (this._closeAppScan) this._closeAppScan();
+    this._closeAppScan = null;
   }
 
   _t(key, vars) {
@@ -5964,6 +6049,13 @@ class WineCellarCard extends HTMLElement {
       if (known[i][0].test(raw)) return _T(known[i][1]);
     }
     return raw.replace(/^[a-z_]+:\s*/, "") || _T("unknown_error");
+  }
+
+  // A failed reading's message with why it failed (a wrong key, a used-up
+  // quota, no AI set up), which only the server knows.
+  _withReason(key, err) {
+    var reason = this._friendlyError(err);
+    return _T(key) + " (" + (reason.length > 300 ? reason.slice(0, 300) + "…" : reason) + ")";
   }
 
   // One palette for both themes, told apart by lightness as well as hue:
@@ -12166,7 +12258,40 @@ class WineCellarCard extends HTMLElement {
     return photo;
   }
 
-  // A photo of an SAQ barcode: read the digits, then look the wine up.
+  // Scan one barcode with the phone app's scanner, then look the wine up.
+  _scanSheetBarcode(app) {
+    var self = this;
+    var m = this._modal;
+    this._stopScanner();
+    this._closeAppScan = _wcmScanWithApp(app, {
+      title: _T("sheet_scan_barcode"),
+      description: _T("sheet_scan_hint"),
+      alternative_option_label: _T("sheet_scan_type")
+    }, function (code) {
+      var form = self._liveSheetForm(m);
+      if (!form) return;
+      self._setSheetStage(form, "review");
+      self._lookUpSheetBarcode(form, code);
+    }, function () {
+      var form = self._liveSheetForm(m);
+      if (!form) return;
+      self._setSheetStage(form, "review");
+      form.querySelector("[data-sheet-more]").open = true;
+      var field = self._sheetField(form, "barcode");
+      field.focus({ preventScroll: true });
+      field.scrollIntoView({ block: "center" });
+    });
+  }
+
+  // A scanned barcode goes into its field, and the wine is looked up by it.
+  _lookUpSheetBarcode(form, code) {
+    this._sheetField(form, "barcode").value = code;
+    this._markSheetFields(form, ["barcode"], "ai");
+    this._syncSheetMore(form);
+    return this._analyzeSheet(form, { barcode: code });
+  }
+
+  // A photo of a barcode: read the digits, then look the wine up.
   async _readSheetBarcode(form, file) {
     var self = this;
     var m = this._modal;
@@ -12187,18 +12312,15 @@ class WineCellarCard extends HTMLElement {
         this._setSheetNote(box, { kind: "warn", text: _T("no_barcode_found") });
         return;
       }
-      this._sheetField(box, "barcode").value = code;
-      this._markSheetFields(box, ["barcode"], "ai");
-      this._syncSheetMore(box);
-      await this._analyzeSheet(box, { barcode: code });
+      await this._lookUpSheetBarcode(box, code);
     } catch (err) {
       console.error("Wine Cellar: barcode reading failed", err);
       var failed = live();
-      if (failed) this._setSheetNote(failed, { kind: "warn", text: _T("barcode_extraction_failed") });
+      if (failed) this._setSheetNote(failed, { kind: "warn", text: this._withReason("barcode_extraction_failed", err) });
     }
   }
 
-  // Label reading (or an SAQ lookup by barcode). The fields it may fill
+  // Label reading (or a lookup by barcode). The fields it may fill
   // shimmer meanwhile; the user can keep typing, since only fields still
   // empty when the answer comes are filled.
   async _analyzeSheet(form, source) {
@@ -12226,6 +12348,7 @@ class WineCellarCard extends HTMLElement {
     }
     this._setSheetNote(form, { kind: "info", spin: true, text: _T("sheet_note_reading") });
     ["wine_name", "producer", "vintage", "wine_type", "region", "country", "varietal"].forEach(function (name) {
+      if (name === "vintage" && source.barcode) return; // a barcode does not tell it
       var el = self._sheetField(form, name);
       var box = self._sheetFieldBox(form, name);
       var empty = name === "wine_type" ? (!el || el.value === "unset") : !(el && String(el.value).trim());
@@ -12257,7 +12380,7 @@ class WineCellarCard extends HTMLElement {
       }
       this._sheetField(live, "analyzed_flag").value = "true";
       if (m.photo) m.photo.read = true;
-      this._afterSheetFill(live, changed, before, "ai", _TN("sheet_note_ai", this._filledCount(changed)));
+      this._afterSheetFill(live, changed, before, "ai", source.barcode ? _T("sheet_note_code") : _TN("sheet_note_ai", this._filledCount(changed)));
     } catch (err) {
       console.error("Wine Cellar: label reading failed", err);
       if (outdated()) return;
@@ -12267,7 +12390,7 @@ class WineCellarCard extends HTMLElement {
       }
       var failed = this._liveSheetForm(m);
       if (failed) failed.querySelectorAll(".is-shimmer").forEach(function (box) { box.classList.remove("is-shimmer"); });
-      this._setSheetNote(failed, { kind: "warn", text: _T("sheet_note_fail") });
+      this._setSheetNote(failed, { kind: "warn", text: this._withReason(source.barcode ? "sheet_note_lookup_fail" : "sheet_note_fail", err) });
     } finally {
       if (!outdated()) {
         m.analyzing = false;
@@ -12748,8 +12871,12 @@ class WineCellarCard extends HTMLElement {
         self._pickCombo(form, Number(el.getAttribute("data-i")));
       } else if ((el = t.closest("[data-sheet-pick]"))) {
         e.preventDefault();
-        var input = form.querySelector('[data-sheet-file="' + el.getAttribute("data-sheet-pick") + '"]');
-        if (input) {
+        var pick = el.getAttribute("data-sheet-pick");
+        var app = pick === "barcode" && _wcmAppScanner(self._hass);
+        var input = form.querySelector('[data-sheet-file="' + pick + '"]');
+        if (app) {
+          self._scanSheetBarcode(app);
+        } else if (input) {
           input.value = "";
           input.click();
         }
@@ -13578,7 +13705,6 @@ class WineCellarCard extends HTMLElement {
         facets: this._facetKey(),
         formError: this._formError || "",
         actionMessage: this._actionMessage || "",
-        scannerActive: this._scannerActive,
         sortColumn: this._sortColumn || "wine_name",
         sortOrder: this._sortOrder || "asc",
         config: this.config || null,

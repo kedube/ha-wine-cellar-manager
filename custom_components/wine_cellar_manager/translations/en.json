@@ -20,18 +20,21 @@
         "data": {
           "ai_task_entity": "AI for reading labels",
           "gemini_api_key": "Gemini API key",
-          "gemini_model": "Gemini model"
+          "gemini_model": "Gemini model",
+          "lookup_site": "Website for barcode lookups"
         },
         "data_description": {
           "ai_task_entity": "Any AI Task entity in Home Assistant that can read images. Leave empty to use the Gemini API key instead.",
           "gemini_api_key": "Used for reading labels and barcodes when no Home Assistant AI is selected.",
-          "gemini_model": "Leave as is to use the recommended model, which follows updates of the integration."
+          "gemini_model": "Leave as is to use the recommended model, which follows updates of the integration.",
+          "lookup_site": "The AI looks here first for the wine behind a barcode, then elsewhere on the web."
         }
       }
     },
     "error": {
       "invalid_api_key": "This looks like a URL, not an API key. Paste the key itself.",
-      "invalid_model": "Enter a model name such as gemini-3.6-flash."
+      "invalid_model": "Enter a model name such as gemini-3.6-flash.",
+      "invalid_site": "Enter a website such as go-upc.com."
     }
   },
   "entity": {

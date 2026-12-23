@@ -209,11 +209,16 @@ async def test_barcode_lookup_searches_the_web(
     hass: HomeAssistant, gemini_entry, fake_genai: dict, ws
 ) -> None:
     """A barcode means nothing to the model by itself: it is looked up."""
-    fake_genai["answer"] = "```json\n" + json.dumps({"wine_name": "Margaux", "producer": "Ch", "made_up": 1}) + "\n```"
+    fake_genai["answer"] = "```json\n" + json.dumps(
+        {"wine_name": "Margaux", "producer": "Ch", "made_up": 1, "vintage": 2015, "aging_start_year": 2025}
+    ) + "\n```"
     result = await ws(type="unified_analyze", barcode="0123")
     assert fake_genai["config"]["tools"], "the barcode lookup ran without Google Search"
     assert result["suggestion"]["wine_name"] == "Margaux"
     assert "made_up" not in result["suggestion"]
+    # The same barcode is used for several vintages.
+    assert result["suggestion"]["vintage"] is None
+    assert result["suggestion"]["aging_start_year"] is None
 
 
 @pytest.mark.parametrize(

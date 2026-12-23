@@ -20,18 +20,21 @@
         "data": {
           "ai_task_entity": "IA para leer etiquetas",
           "gemini_api_key": "Clave de API de Gemini",
-          "gemini_model": "Modelo de Gemini"
+          "gemini_model": "Modelo de Gemini",
+          "lookup_site": "Sitio web para buscar códigos de barras"
         },
         "data_description": {
           "ai_task_entity": "Cualquier entidad de tarea de IA (AI Task) de Home Assistant que pueda leer imágenes. Déjalo vacío para usar la clave de API de Gemini.",
           "gemini_api_key": "Se usa para leer etiquetas y códigos de barras cuando no se ha elegido ninguna IA de Home Assistant.",
-          "gemini_model": "Déjalo así para usar el modelo recomendado, que se actualiza con la integración."
+          "gemini_model": "Déjalo así para usar el modelo recomendado, que se actualiza con la integración.",
+          "lookup_site": "La IA busca aquí primero el vino de un código de barras y después en el resto de la web."
         }
       }
     },
     "error": {
       "invalid_api_key": "Esto parece una URL, no una clave de API. Pega la clave en sí.",
-      "invalid_model": "Introduce un nombre de modelo como gemini-3.6-flash."
+      "invalid_model": "Introduce un nombre de modelo como gemini-3.6-flash.",
+      "invalid_site": "Introduce un sitio web como go-upc.com."
     }
   },
   "entity": {

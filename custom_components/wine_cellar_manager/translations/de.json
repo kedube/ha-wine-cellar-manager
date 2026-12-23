@@ -20,18 +20,21 @@
         "data": {
           "ai_task_entity": "KI zum Lesen von Etiketten",
           "gemini_api_key": "Gemini-API-Schlüssel",
-          "gemini_model": "Gemini-Modell"
+          "gemini_model": "Gemini-Modell",
+          "lookup_site": "Website für die Barcode-Suche"
         },
         "data_description": {
           "ai_task_entity": "Eine beliebige KI-Aufgaben-Entität (AI Task) in Home Assistant, die Bilder lesen kann. Leer lassen, um stattdessen den Gemini-API-Schlüssel zu verwenden.",
           "gemini_api_key": "Wird zum Lesen von Etiketten und Barcodes verwendet, wenn keine KI aus Home Assistant ausgewählt ist.",
-          "gemini_model": "So lassen, um das empfohlene Modell zu verwenden, das mit Updates der Integration wechselt."
+          "gemini_model": "So lassen, um das empfohlene Modell zu verwenden, das mit Updates der Integration wechselt.",
+          "lookup_site": "Hier sucht die KI zuerst nach dem Wein zu einem Barcode, danach im übrigen Web."
         }
       }
     },
     "error": {
       "invalid_api_key": "Das sieht nach einer URL aus, nicht nach einem API-Schlüssel. Füge den Schlüssel selbst ein.",
-      "invalid_model": "Gib einen Modellnamen wie gemini-3.6-flash ein."
+      "invalid_model": "Gib einen Modellnamen wie gemini-3.6-flash ein.",
+      "invalid_site": "Gib eine Website wie go-upc.com ein."
     }
   },
   "entity": {

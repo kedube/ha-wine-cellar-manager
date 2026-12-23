@@ -12,6 +12,8 @@ DEFAULT_TITLE = "Wine Cellar Manager"
 OPTION_AI_TASK_ENTITY = "ai_task_entity"
 OPTION_GEMINI_API_KEY = "gemini_api_key"
 OPTION_GEMINI_MODEL = "gemini_model"
+# Where a barcode is looked up first, a domain (see lookup_site.py).
+OPTION_LOOKUP_SITE = "lookup_site"
 
 DEFAULT_GEMINI_API_KEY = ""
 # Used whenever the options hold no model of the user's own choosing, so a new

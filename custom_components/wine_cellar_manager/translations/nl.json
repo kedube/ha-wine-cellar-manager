@@ -20,18 +20,21 @@
         "data": {
           "ai_task_entity": "AI om etiketten te lezen",
           "gemini_api_key": "Gemini API-sleutel",
-          "gemini_model": "Gemini-model"
+          "gemini_model": "Gemini-model",
+          "lookup_site": "Website om barcodes op te zoeken"
         },
         "data_description": {
           "ai_task_entity": "Elke AI-taakentiteit (AI Task) in Home Assistant die afbeeldingen kan lezen. Laat leeg om in plaats daarvan de Gemini API-sleutel te gebruiken.",
           "gemini_api_key": "Wordt gebruikt om etiketten en barcodes te lezen als er geen AI van Home Assistant is gekozen.",
-          "gemini_model": "Laat dit zo om het aanbevolen model te gebruiken, dat meegaat met updates van de integratie."
+          "gemini_model": "Laat dit zo om het aanbevolen model te gebruiken, dat meegaat met updates van de integratie.",
+          "lookup_site": "De AI zoekt hier eerst naar de wijn bij een barcode en daarna elders op het web."
         }
       }
     },
     "error": {
       "invalid_api_key": "Dit lijkt een URL, geen API-sleutel. Plak de sleutel zelf.",
-      "invalid_model": "Voer een modelnaam in, zoals gemini-3.6-flash."
+      "invalid_model": "Voer een modelnaam in, zoals gemini-3.6-flash.",
+      "invalid_site": "Voer een website in, zoals go-upc.com."
     }
   },
   "entity": {

@@ -20,6 +20,8 @@ from homeassistant.components import ai_task, media_source
 from homeassistant.helpers.entity_component import DATA_INSTANCES
 
 ENTITY_ID = "ai_task.sommelier"
+# What Claude answers when it knows nothing: every field, all empty.
+EMPTY = {"wine_name": "", "producer": "", "vintage": 0, "price": 0, "source_url": ""}
 MARGAUX = {"wine_name": "Margaux 750 ml", "vintage": 2015.0, "alcohol_pct": 13.5}
 
 
@@ -87,7 +89,10 @@ async def test_structure_converts_for_every_provider(hass: HomeAssistant, ai: So
         from voluptuous_openapi import convert
 
     await ws(type="unified_analyze", image_path=add_photo(labels_dir, "label.jpg"))
-    fields = convert(ai.tasks[0].structure, custom_serializer=llm.selector_serializer)["properties"]
+    schema = convert(ai.tasks[0].structure, custom_serializer=llm.selector_serializer)
+    fields = schema["properties"]
+    # Claude refuses the wine's fields as optional ones: "Schema is too complex".
+    assert set(schema["required"]) == set(fields)
     assert fields["vintage"]["type"] == "number"
     assert fields["wine_name"]["type"] == "string"
     assert "rosé" in fields["wine_type"]["description"]
@@ -103,11 +108,15 @@ async def test_the_card_is_told_an_ai_is_set_up(hass: HomeAssistant, ai: Sommeli
 async def test_values_the_ai_does_not_know_stay_empty(
     hass: HomeAssistant, ai: Sommelier, labels_dir: Path, ws
 ) -> None:
-    """An AI that cannot answer null writes the word instead."""
-    ai.answer = {"wine_name": "Margaux", "producer": "null", "region": "Unknown", "vintage": None, "made_up": 1}
+    """An AI is asked for an empty text or 0 then, and may write a word anyway."""
+    ai.answer = {
+        "wine_name": "Margaux", "producer": "null", "region": "Unknown", "vintage": None,
+        "country": "", "price": 0, "alcohol_pct": 0.0, "made_up": 1,
+    }
     result = await ws(type="unified_analyze", image_path=add_photo(labels_dir, "label.jpg"))
     suggestion = result["suggestion"]
     assert (suggestion["producer"], suggestion["region"], suggestion["vintage"]) == ("", "", None)
+    assert (suggestion["country"], suggestion["price"], suggestion["alcohol_pct"]) == ("", None, None)
     assert "made_up" not in suggestion
 
 
@@ -125,13 +134,36 @@ async def test_barcode_lookup_needs_a_web_page(hass: HomeAssistant, ai: Sommelie
     """An answer with no page came from memory: the card is told nothing was found."""
     ai.answer = {**MARGAUX, "source_url": "https://www.saq.com/fr/123"}
     result = await ws(type="unified_analyze", barcode="0123")
-    assert result["suggestion"]["wine_name"] == "Margaux"
+    suggestion = result["suggestion"]
+    assert suggestion["wine_name"] == "Margaux"
     assert "0123" in ai.tasks[0].instructions
+    # The same barcode is used for several vintages.
+    assert "vintage" not in {str(key) for key in ai.tasks[0].structure.schema}
+    assert [suggestion[key] for key in ("vintage", "aging_start_year", "aging_end_year")] == [None] * 3
 
-    for answer in (MARGAUX, {**MARGAUX, "source_url": "null"}, {"source_url": "https://www.saq.com/"}, {}):
+    for answer in (MARGAUX, {**MARGAUX, "source_url": "null"}, {"source_url": "https://www.saq.com/"}, EMPTY, {}):
         ai.answer = answer
         result = await ws(type="unified_analyze", barcode="0123")
         assert result == {"suggestion": None, "not_found": True, "official_image_path": None}, answer
+
+
+@pytest.mark.parametrize(
+    ("currency", "options", "start", "saq"),
+    [
+        ("USD", {}, "starting with go-upc.com (https://go-upc.com/search?q=0123).", False),
+        ("CAD", {}, "starting with saq.com.", True),
+        ("CAD", {"lookup_site": "wine.com"}, "starting with wine.com.", False),
+    ],
+)
+async def test_barcode_lookup_starts_at_the_chosen_site(
+    hass: HomeAssistant, ai: Sommelier, entry, ws, currency: str, options: dict, start: str, saq: bool
+) -> None:
+    hass.config.currency = currency
+    hass.config_entries.async_update_entry(entry, options={"ai_task_entity": ENTITY_ID, **options})
+    await hass.async_block_till_done()
+    await ws(type="unified_analyze", barcode="0123")
+    assert start in ai.tasks[0].instructions
+    assert ("Do not search SAQ.com" not in ai.tasks[0].instructions) is saq
 
 
 @pytest.mark.parametrize("answer", ["a red wine", RuntimeError("quota exhausted")], ids=["text", "error"])
@@ -195,7 +227,7 @@ async def test_options_offer_only_ais_that_can_read_a_label(hass: HomeAssistant,
     hass.states.async_set("ai_task.no_images", "unknown", {"supported_features": 1})
     hass.states.async_set("ai_task.decision", "unknown", {"supported_features": 8 | 2})
     _, fields = await _options_fields(hass, entry)
-    assert list(fields) == ["ai_task_entity", "gemini_api_key", "gemini_model"]
+    assert list(fields) == ["ai_task_entity", "gemini_api_key", "gemini_model", "lookup_site"]
     assert fields["ai_task_entity"].config["include_entities"] == [ENTITY_ID]
 
 

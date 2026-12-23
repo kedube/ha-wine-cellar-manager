@@ -74,6 +74,7 @@ To choose the AI that reads labels, go to **Settings** > **Devices & services** 
 | AI for reading labels | *(empty)* | An AI Task entity of Home Assistant. Shown once Home Assistant has one that can read images. When it is empty, the Gemini API key is used. |
 | Gemini API key | *(empty)* | Used for label and barcode analysis when no Home Assistant AI is selected. |
 | Gemini model | `gemini-3.6-flash` | Gemini model used for analysis. Leave as is: the integration then uses the recommended model, and moves to a new one when an update changes the recommendation. A model you enter yourself is kept. |
+| Website for barcode lookups | `saq.com` if Home Assistant's currency is CAD, otherwise `go-upc.com` | Where the AI starts looking for the wine behind a barcode, before the rest of the web. |
 
 `gemini-3.6-flash` is the most robust model for this use, includes free daily tokens (enough to build a reasonable cellar), and works better than newer models whose free tiers are limited to their "lite" variants. The integration hasn't been tuned for other models.
 
@@ -87,6 +88,10 @@ Any integration that adds an [AI Task](https://www.home-assistant.io/integration
 The model, the API key, and any costs or limits are those of that integration. With Ollama, choose a model that supports images.
 
 Looking up the wine behind a barcode needs an AI that searches the web. OpenAI and Anthropic have a web search setting on their AI Task; turn it on. An AI that cannot search (Ollama, or Google Gemini through Home Assistant, whose AI Task has no search setting) finds no wine for a barcode, but still reads labels. The Gemini API key option always searches with Google.
+
+Photograph the label rather than the barcode when you can: it is faster, and it shows the vintage. The same barcode is often used for several vintages, so a barcode lookup leaves the vintage and the drinking window empty for you to fill in.
+
+Reading a label takes a few seconds; a barcode lookup can take up to a minute, because the AI searches several pages. If either fails, the note in the sheet says why, and so does the Home Assistant log. If barcodes are often not found, raise the number of web searches your AI's integration allows per request.
 
 ### Obtaining a Gemini API key
 
@@ -212,7 +217,7 @@ On phones, Show in cellar, Copy and Delete are in the "…" menu next to Consume
 
 ![Add and edit sheet](images/edit_bottle.png)
 
-**+ Bottle**, or a tap on an empty slot, opens the Add sheet. The sheet starts with the label: on a phone this is a step of its own (**Take photo**, **Choose from library**, **Type it instead** or **Scan SAQ barcode**); on a computer, upload a label photo or drop an image on it. The photo is shrunk in the browser (to about 1600 px) before it is uploaded. When an AI is set up, the label is read straight away: the fields it may fill shimmer while it reads, and you can keep typing, because only fields that are still empty get filled. Filled fields carry an "AI" mark, and a note offers Undo. Pressing Save while the photo is still uploading waits for it, so the bottle is saved with its picture. A barcode photo is read for its digits, and the AI then searches the web (SAQ.com first) for the wine sold under that barcode. Only a wine found on a web page fills the sheet; when none is found the sheet says so rather than guessing. The barcode image is deleted afterwards to save storage.
+**+ Bottle**, or a tap on an empty slot, opens the Add sheet. The sheet starts with the label: on a phone this is a step of its own (**Take photo**, **Choose from library**, **Type it instead** or **Scan barcode**); on a computer, upload a label photo or drop an image on it. The photo is shrunk in the browser (to about 1600 px) before it is uploaded. When an AI is set up, the label is read straight away: the fields it may fill shimmer while it reads, and you can keep typing, because only fields that are still empty get filled. Filled fields carry an "AI" mark, and a note offers Undo. Pressing Save while the photo is still uploading waits for it, so the bottle is saved with its picture. In the Home Assistant app for Android or iPhone, **Scan barcode** opens the app's own scanner, which reads the barcode on the spot, even when Home Assistant is on a plain `http://` address; it skips QR codes. In a browser it takes a photo of the barcode, which the AI reads for its digits. The AI then searches the web (starting with the [website you chose](#options)) for the wine sold under that barcode. Only a wine found on a web page fills the sheet; when none is found the sheet says so rather than guessing. A barcode photo is deleted afterwards to save storage.
 
 The name, producer, vintage and type (color chips) come first. Region, country, grape, price, the drinking window (with a live timeline and status), rating (tap the stars), notes, serving temperature, alcohol, barcode and product link are under **More details**. Typing a name suggests wines already in your cellar or drunk before ("2 in cellar", "Had before"); picking one fills the empty fields and marks them "From cellar", with Undo. Only the name is required, and errors appear next to their field.
 
@@ -289,14 +294,13 @@ While a search or filter is active, a strip under the header says how many bottl
 - **Label photos**: photos are stored in `<config>/www/wine_labels`, which Home Assistant serves at `/local/wine_labels/` without a login (the file names are random, so they can't be guessed). Photos uploaded but never saved with a bottle (a sheet closed without saving, a failed barcode scan) are deleted after a day. Other files you put in that folder are left alone. The photos also appear in Home Assistant's media browser, under **Wine Cellar Manager**.
 - **Read-only users**: users in Home Assistant's read-only group see the card without the controls that change the cellar: they can't add, edit, move, or delete anything, upload photos, or use the AI.
 - **Several devices**: every open dashboard updates when the cellar changes elsewhere (another phone, a tablet, an automation). A bottle or cellar form that was open meanwhile is not overwritten: saving it says the item was changed on another device, so reopen it to see the change.
-- **Québec references**: the integration was originally built for personal use in Québec, Canada, so some features refer to the SAQ (Québec's provincial liquor retailer), such as the default bottle link and barcode lookups, which search SAQ.com first.
+- **Québec references**: the integration was originally built for personal use in Québec, Canada, so some features refer to the SAQ (Québec's provincial liquor retailer), such as the default bottle link and barcode lookups, which start at SAQ.com when the currency is CAD (see [Options](#options)).
 - **Translations**: the integration was originally written in French and translated during development, so some wording quirks may remain.
 - **AI-assisted code**: large parts of the code were debugged, optimized, and refactored with the help of AI tools.
 
 ## Known issues and to do
 
-- Barcode recognition is not fully reliable yet, because of variations in image angle.
-- Add an option to use a custom domain or another source instead of SAQ.com for AI lookups.
+- Reading a barcode from a photo (in a browser) is not fully reliable yet, because of variations in image angle. The scanner of the Home Assistant app reads the bars directly instead.
 
 Bugs and feature requests: [open an issue](https://github.com/kedube/ha-wine-cellar-manager/issues).
 

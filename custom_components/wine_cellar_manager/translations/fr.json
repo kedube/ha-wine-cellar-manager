@@ -20,18 +20,21 @@
         "data": {
           "ai_task_entity": "IA pour lire les étiquettes",
           "gemini_api_key": "Clé d'API Gemini",
-          "gemini_model": "Modèle Gemini"
+          "gemini_model": "Modèle Gemini",
+          "lookup_site": "Site web pour la recherche par code-barres"
         },
         "data_description": {
           "ai_task_entity": "Toute entité de tâche IA (AI Task) de Home Assistant capable de lire des images. Laissez vide pour utiliser plutôt la clé d'API Gemini.",
           "gemini_api_key": "Sert à lire les étiquettes et les codes-barres quand aucune IA de Home Assistant n'est sélectionnée.",
-          "gemini_model": "Laissez tel quel pour utiliser le modèle recommandé, qui suit les mises à jour de l'intégration."
+          "gemini_model": "Laissez tel quel pour utiliser le modèle recommandé, qui suit les mises à jour de l'intégration.",
+          "lookup_site": "L'IA cherche d'abord ici le vin correspondant à un code-barres, puis ailleurs sur le web."
         }
       }
     },
     "error": {
       "invalid_api_key": "Ceci ressemble à une URL, pas à une clé d'API. Collez la clé elle-même.",
-      "invalid_model": "Entrez un nom de modèle comme gemini-3.6-flash."
+      "invalid_model": "Entrez un nom de modèle comme gemini-3.6-flash.",
+      "invalid_site": "Entrez un site web comme go-upc.com."
     }
   },
   "entity": {

@@ -24,7 +24,7 @@ async def test_user_flow_creates_entry(hass: HomeAssistant, dependencies) -> Non
 async def test_options_form_has_only_gemini_settings(hass: HomeAssistant, entry) -> None:
     result = await hass.config_entries.options.async_init(entry.entry_id)
     assert result["type"] is FlowResultType.FORM
-    assert {str(key) for key in result["data_schema"].schema} == {"gemini_api_key", "gemini_model"}
+    assert {str(key) for key in result["data_schema"].schema} == {"gemini_api_key", "gemini_model", "lookup_site"}
 
 
 async def test_api_key_can_be_cleared(hass: HomeAssistant, entry) -> None:
@@ -62,6 +62,7 @@ async def test_chosen_model_is_kept_and_prefix_dropped(hass: HomeAssistant, entr
         ({"gemini_api_key": "https://generativelanguage.googleapis.com/?key=x"}, "gemini_api_key", "invalid_api_key"),
         ({"gemini_model": "https://example.com/model"}, "gemini_model", "invalid_model"),
         ({"gemini_model": "gemini 3"}, "gemini_model", "invalid_model"),
+        ({"lookup_site": "my wine shop"}, "lookup_site", "invalid_site"),
     ],
 )
 async def test_bad_options_are_explained_not_rewritten(
@@ -94,3 +95,22 @@ async def test_migration_drops_a_stored_default_model(
         await hass.async_block_till_done()
     assert dict(entry.options) == expected
     assert entry.minor_version == 2
+
+
+@pytest.mark.parametrize(
+    ("currency", "typed", "stored"),
+    [
+        ("USD", "https://www.Wine.com/search?q=1", {"lookup_site": "wine.com"}),
+        ("USD", "go-upc.com", {}),
+        ("CAD", "go-upc.com", {"lookup_site": "go-upc.com"}),
+        ("CAD", "saq.com", {}),
+        ("CAD", "", {}),
+    ],
+)
+async def test_only_a_chosen_lookup_site_is_stored(
+    hass: HomeAssistant, entry, currency: str, typed: str, stored: dict
+) -> None:
+    hass.config.currency = currency
+    result = await _submit_options(hass, entry, {"lookup_site": typed})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert entry.options == {"gemini_api_key": "", **stored}

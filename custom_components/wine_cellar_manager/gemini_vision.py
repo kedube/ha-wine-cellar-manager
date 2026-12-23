@@ -13,6 +13,7 @@ from .label_analysis import (
     PROMPT_BARCODE_EXTRACTION,
     BarcodeSchema,
     WineAnalysisSchema,
+    WineSchema,
     async_label_file,
     barcode_lookup_prompt,
     label_prompt,
@@ -58,7 +59,7 @@ async def _async_get_client_and_model(hass: HomeAssistant) -> tuple[Any, str]:
     # No model in the options means the current default (see const.py).
     model_name = options.get(OPTION_GEMINI_MODEL) or DEFAULT_GEMINI_MODEL
     if not api_key:
-        raise ValueError("Gemini API key is not configured in integration options.")
+        raise ValueError("No AI is chosen in the integration options, and no Gemini API key is set.")
 
     client = entry_data.get("gemini_client")
     if client is None:
@@ -145,7 +146,7 @@ def _generate_grounded(client: Any, model_name: str, contents: Any) -> dict[str,
     except ValueError:
         # Prose instead of the JSON ("I could not find this barcode").
         return None
-    return {key: answer.get(key) for key in WineAnalysisSchema.model_fields}
+    return {key: answer.get(key) for key in WineSchema.model_fields}
 
 
 async def _async_ask(hass: HomeAssistant, what: str, job: Any) -> Any:
@@ -172,7 +173,7 @@ async def async_analyze_wine(
 
     if barcode and not image_path:
         contents = barcode_lookup_prompt(hass, barcode) + PROMPT_JSON_ANSWER.format(
-            keys=", ".join(WineAnalysisSchema.model_fields)
+            keys=", ".join(WineSchema.model_fields)
         )
         suggestion_raw = await _async_ask(
             hass,
