@@ -11669,6 +11669,21 @@ class WineCellarCard extends HTMLElement {
     return form.elements.namedItem(name);
   }
 
+  // Sets a field and returns the control that now holds the value. A group of
+  // radio buttons is set through its buttons: a polyfill on Home Assistant's
+  // pages (scoped-custom-element-registry) makes the group's value read-only.
+  _setSheetField(form, name, value) {
+    var radios = Array.from(form.querySelectorAll('input[type="radio"][name="' + name + '"]'));
+    if (radios.length) {
+      var radio = radios.find(function (el) { return el.value === String(value); });
+      if (radio) radio.checked = true;
+      return radio || null;
+    }
+    var control = this._sheetField(form, name);
+    if (control) control.value = value;
+    return control;
+  }
+
   _sheetFieldBox(form, name) {
     var key = name === "aging_start_year" || name === "aging_end_year" ? "window" : name;
     return form.querySelector('.sheet-fld[data-f="' + key + '"]');
@@ -11894,6 +11909,7 @@ class WineCellarCard extends HTMLElement {
   // user typed always survives. Returns the names of the fields it changed.
   _applySuggestionToBottleForm(form, suggestion, overwrite) {
     if (!form || !suggestion) return [];
+    var self = this;
     var changed = [];
     [
       "wine_name", "producer", "region", "country", "varietal", "vintage", "wine_type", "price", "serving_temp", "alcohol_pct",
@@ -11913,9 +11929,7 @@ class WineCellarCard extends HTMLElement {
       }
       if (name === "rating") next = String(Math.max(0, Math.min(5, parseInt(next, 10) || 0)));
       if (current === next) return;
-      control.value = next;
-      var isGroup = typeof RadioNodeList !== "undefined" && control instanceof RadioNodeList;
-      var target = isGroup ? form.querySelector('[name="' + name + '"]:checked') : control;
+      var target = self._setSheetField(form, name, next);
       if (target) {
         target.dispatchEvent(new Event("input", { bubbles: true }));
         target.dispatchEvent(new Event("change", { bubbles: true }));
@@ -12153,12 +12167,10 @@ class WineCellarCard extends HTMLElement {
     this._sheetFilling = true;
     try {
       Object.keys(values).forEach(function (name) {
-        var control = self._sheetField(form, name);
-        if (!control) return;
         var value = values[name] == null ? "" : values[name];
         if (name === "wine_type" && !value) value = "unset";
         if (name === "rating" && !value) value = "0";
-        control.value = value;
+        self._setSheetField(form, name, value);
         self._unmarkSheetField(form, name);
       });
     } finally {
