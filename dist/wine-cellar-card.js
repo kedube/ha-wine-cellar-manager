@@ -4117,6 +4117,8 @@ const _WCM_STYLES =
         ".btn.ghost:hover{background:var(--wcm-tonal)}" +
         ".btn svg{width:18px;height:18px;flex:0 0 auto;fill:currentColor}" +
         ".small-btn{height:32px;padding:0 12px;font-size:.84rem}" +
+        /* The product link: a long site name ends in an ellipsis instead of leaving the dialog. */
+        ".bv-extra{grid-template-columns:minmax(0,1fr)}.bv-link{max-width:100%}.bv-link>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}" +
         ".icon-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:36px;height:36px;padding:0;border:none;border-radius:50%;background:transparent;color:inherit;font-size:1.5rem;line-height:1;cursor:pointer;transition:background-color .15s ease}" +
         ".icon-btn:hover{background:var(--wcm-tonal)}" +
         ".icon-btn svg{width:20px;height:20px;fill:currentColor}" +
@@ -5908,6 +5910,17 @@ class WineCellarCard extends HTMLElement {
     var text = String(value == null ? "" : value).trim();
     if (!/^https?:\/\//i.test(text)) return "";
     return text;
+  }
+
+  // What a product link's button says: SAQ for the SAQ's own pages, else the
+  // site's name, so the button never names a shop the link does not go to.
+  _linkLabel(url) {
+    var host = "";
+    try {
+      host = new URL(url).hostname.replace(/^www\./i, "");
+    } catch (err) { /* not a full address: the generic label */ }
+    if (/(^|\.)saq\.com$/i.test(host)) return "SAQ";
+    return host || _T("sheet_link");
   }
 
   _str(v) {
@@ -11149,7 +11162,7 @@ class WineCellarCard extends HTMLElement {
     var saqUrl = this._safeUrl(bottle.saq_url);
     var extra =
       (bottle.notes ? '<div class="notes-box"><div class="section-label">' + this._t("notes") + '</div><div class="notes-text">' + esc(bottle.notes) + "</div></div>" : "") +
-      (saqUrl ? '<div><a href="' + esc(saqUrl) + '" target="_blank" rel="noopener noreferrer" class="btn ghost small-btn"><span>SAQ</span><span aria-hidden="true">↗</span></a></div>' : "");
+      (saqUrl ? '<div><a href="' + esc(saqUrl) + '" target="_blank" rel="noopener noreferrer" class="btn ghost small-btn bv-link"><span>' + esc(this._linkLabel(saqUrl)) + '</span><span aria-hidden="true">↗</span></a></div>' : "");
 
     return [
       '<div class="modal-backdrop" data-dialog-backdrop>',
