@@ -3,6 +3,6 @@
 # Assistant version the tests run against. The bluetooth extra pins the
 # habluetooth that its fixtures patch in every test; without it pip installs the
 # newest one, which can break them all.
-pytest-homeassistant[bluetooth]==2026.12.2
+pytest-homeassistant[bluetooth]==2026.12.3
 # The integration's requirement (manifest.json); gemini_vision needs its pydantic.
 google-genai==3.12.0
