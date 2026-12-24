@@ -5,4 +5,4 @@
 # newest one, which can break them all.
 pytest-homeassistant[bluetooth]==2026.12.2
 # The integration's requirement (manifest.json); gemini_vision needs its pydantic.
-google-genai==3.9.0
+google-genai==3.12.0
