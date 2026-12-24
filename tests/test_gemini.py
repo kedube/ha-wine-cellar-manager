@@ -263,3 +263,40 @@ def test_bottle_size_is_dropped_from_the_name(raw: str, expected: str) -> None:
     )
 
     assert _normalize_label_suggestion({"wine_name": raw}, "")["wine_name"] == expected
+
+
+@pytest.mark.parametrize(
+    ("answer", "frame"),
+    [
+        # Upright, filling part of the photo: only cropped.
+        (
+            {"letters_point": "up", "label_left": 200, "label_top": 100, "label_right": 800, "label_bottom": 900},
+            {"rotate": 0, "box": [0.2, 0.1, 0.8, 0.9]},
+        ),
+        # A bottle lying on its side: its label's left edge comes to the top.
+        (
+            {"letters_point": "Left", "label_left": 300, "label_top": 250, "label_right": 700, "label_bottom": 750},
+            {"rotate": 90, "box": [0.3, 0.25, 0.7, 0.75]},
+        ),
+        # Edges at the side of the photo: an AI Task leaves zeros out.
+        ({"label_right": 600, "label_bottom": 500}, {"rotate": 0, "box": [0, 0, 0.6, 0.5]}),
+        # A box that makes no sense is no reason not to turn the photo.
+        (
+            {"letters_point": "down", "label_left": 800, "label_top": 100, "label_right": 200, "label_bottom": 900},
+            {"rotate": 180, "box": None},
+        ),
+        # Pixels instead of thousandths, a speck, or nothing at all.
+        ({"label_left": 400, "label_top": 300, "label_right": 1200, "label_bottom": 1500}, None),
+        ({"label_left": 500, "label_top": 500, "label_right": 510, "label_bottom": 900}, None),
+        ({"letters_point": "up", "label_left": "?", "label_right": None}, None),
+        ({}, None),
+    ],
+)
+async def test_reading_says_how_to_frame_the_photo(
+    hass: HomeAssistant, gemini_entry, labels_dir: Path, fake_genai: dict, ws, answer: dict, frame: dict | None
+) -> None:
+    fake_genai["answer"] = json.dumps({"wine_name": "Margaux", **answer})
+    result = await ws(type="unified_analyze", image_path=add_photo(labels_dir, "label.jpg"))
+    assert result["label_frame"] == frame
+    # For the photo only: nothing of it is offered as a detail of the wine.
+    assert not {"letters_point", "label_left"} & set(result["suggestion"])

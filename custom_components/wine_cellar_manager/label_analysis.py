@@ -37,6 +37,13 @@ class WineAnalysisSchema(WineSchema):
     vintage: int | None = Field(None, description="Year of harvest as an integer.")
     aging_start_year: int | None = Field(None, description="Estimated starting year when this specific vintage enters its optimal drinking window.")
     aging_end_year: int | None = Field(None, description="Estimated final year of its peak drinking window.")
+    # Where the label is in the photo: the card turns it upright and crops it
+    # (see _label_frame). One number per edge, as an AI Task has no lists.
+    letters_point: str | None = Field(None, description='The side of the photo the tops of the label\'s letters point to: "up" if the text already reads normally, else "left", "right" or "down".')
+    label_left: float | None = Field(None, description="Left edge of the label in the photo as given, from 0 (left side of the photo) to 1000 (right side).")
+    label_top: float | None = Field(None, description="Top edge of the label in the photo as given, from 0 (top of the photo) to 1000 (bottom).")
+    label_right: float | None = Field(None, description="Right edge of the label in the photo as given, from 0 (left side of the photo) to 1000 (right side).")
+    label_bottom: float | None = Field(None, description="Bottom edge of the label in the photo as given, from 0 (top of the photo) to 1000 (bottom).")
 
 
 class BarcodeSchema(BaseModel):
@@ -50,6 +57,7 @@ CRITICAL DIRECTIONS:
 2. Look closely at the fine print on the neck, back, or bottom edges of the label to find the alcohol level percentage.
 3. Give 'saq_url' only if you know the exact SAQ.com product page of this wine. Never build or guess a URL; otherwise leave it null.
 4. Give its current retail price in {currency} in 'price' only if you know it (if the currency is CAD and the wine is sold at the SAQ, the SAQ price); otherwise leave it null.
+5. Give the box around the whole main label, not the bottle, in 'label_left', 'label_top', 'label_right' and 'label_bottom': thousandths of the photo's width or height, never pixels. Measure it in the photo exactly as given, even if it is sideways or upside down.
 """
 
 PROMPT_BARCODE_EXTRACTION = """

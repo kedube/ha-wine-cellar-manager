@@ -258,6 +258,35 @@ def _normalize_label_suggestion(payload: dict[str, Any], image_path: str) -> dic
     }
 
 
+# The clockwise turn that brings each side of a photo to the top.
+_TURN_TO_TOP = {"left": 90, "down": 180, "right": 270}
+
+
+def _label_frame(payload: dict[str, Any]) -> dict[str, Any] | None:
+    """How to turn and crop a label photo, from where the AI saw the label.
+
+    rotate is in degrees clockwise. box holds the label's left, top, right and
+    bottom edges as fractions of the photo before it is turned, or None when
+    the AI gave none that makes sense: a wrong crop is worse than no crop.
+    None altogether when there is nothing to do.
+    """
+    rotate = _TURN_TO_TOP.get(_safe_str(payload.get("letters_point")).strip().lower(), 0)
+    # A missing edge is 0: an AI Task leaves out zeros, and a label can start
+    # at the side of the photo.
+    left, top, right, bottom = (
+        _safe_float(payload.get(f"label_{edge}")) or 0
+        for edge in ("left", "top", "right", "bottom")
+    )
+    box = None
+    if (
+        0 <= left < right <= 1000
+        and 0 <= top < bottom <= 1000
+        and min(right - left, bottom - top) >= 50
+    ):
+        box = [edge / 1000 for edge in (left, top, right, bottom)]
+    return {"rotate": rotate, "box": box} if rotate or box else None
+
+
 @callback
 def async_register_websockets(hass: HomeAssistant) -> None:
     """Register websocket commands."""

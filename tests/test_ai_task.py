@@ -79,6 +79,20 @@ async def test_label_is_read_by_the_chosen_ai(hass: HomeAssistant, ai: Sommelier
     assert {"wine_name", "vintage", "wine_type"} <= {str(key) for key in task.structure.schema}
 
 
+async def test_reading_says_how_to_frame_the_photo(hass: HomeAssistant, ai: Sommelier, labels_dir: Path, ws) -> None:
+    """A 0 means "not known" in an AI Task's answer, but also the photo's edge."""
+    ai.answer = {
+        **MARGAUX, "letters_point": "right",
+        "label_left": 0, "label_top": 120.0, "label_right": 640, "label_bottom": 880,
+    }
+    result = await ws(type="unified_analyze", image_path=add_photo(labels_dir, "label.jpg"))
+    assert result["label_frame"] == {"rotate": 270, "box": [0, 0.12, 0.64, 0.88]}
+
+    ai.answer = {**MARGAUX, "letters_point": "", "label_left": 0, "label_top": 0, "label_right": 0, "label_bottom": 0}
+    result = await ws(type="unified_analyze", image_path=add_photo(labels_dir, "label.jpg"))
+    assert result["label_frame"] is None
+
+
 async def test_structure_converts_for_every_provider(hass: HomeAssistant, ai: Sommelier, labels_dir: Path, ws) -> None:
     """The AI integrations turn the structure into a JSON schema with this serializer."""
     from homeassistant.helpers import llm

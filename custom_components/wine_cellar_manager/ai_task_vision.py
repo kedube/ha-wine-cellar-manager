@@ -31,13 +31,14 @@ from .label_analysis import (
     barcode_lookup_prompt,
     label_prompt,
 )
-from .websocket_api import _loaded_entry_data, _normalize_label_suggestion
+from .websocket_api import _label_frame, _loaded_entry_data, _normalize_label_suggestion
 
 _LOGGER = logging.getLogger(__name__)
 
 # What stands for "not known" in an answer. Every field has to be given (see
 # _structure) and not every AI can answer null, so it is asked for as an empty
-# text or 0; some write a word anyway. No field has a meaningful 0.
+# text or 0; some write a word anyway. The only meaningful 0 is a label's edge
+# at the side of the photo, which _label_frame allows for.
 _NO_VALUE = {"", "0", "0.0", "null", "none", "n/a", "unknown"}
 PROMPT_NO_VALUE = (
     "Give every field. When you do not know a value, answer an empty text, or 0 for a number.\n"
@@ -162,6 +163,7 @@ async def async_analyze_wine(
     )
     return {
         "suggestion": _normalize_label_suggestion(answer, image_path),
+        "label_frame": _label_frame(answer),
         "official_image_url": None,
     }
 

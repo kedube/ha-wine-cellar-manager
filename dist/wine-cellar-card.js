@@ -200,6 +200,12 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_rotate": "Rotate",
     "sheet_photo_remove": "Remove",
     "sheet_photo_read": "Read label",
+    "sheet_photo_original": "Original photo",
+    "sheet_photo_cropped": "Label photo, cropped",
+    "sheet_st_cropping": "Cropping to the label…",
+    "sw_all": "All cellars",
+    "sw_full": "{name} has no free slot.",
+    "sw_no_such_cellar": "This card is set to show only the cellar “{name}”, but there is no cellar with that name.",
     "sheet_st_preparing": "Preparing photo…",
     "sheet_st_uploading": "Uploading…",
     "sheet_st_reading": "Reading the label…",
@@ -622,6 +628,12 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_rotate": "Pivoter",
     "sheet_photo_remove": "Retirer",
     "sheet_photo_read": "Lire l’étiquette",
+    "sheet_photo_original": "Photo d’origine",
+    "sheet_photo_cropped": "Photo de l’étiquette, recadrée",
+    "sheet_st_cropping": "Recadrage sur l’étiquette…",
+    "sw_all": "Tous les celliers",
+    "sw_full": "Aucun emplacement libre dans {name}.",
+    "sw_no_such_cellar": "Cette carte ne doit afficher que le cellier « {name} », mais aucun cellier ne porte ce nom.",
     "sheet_st_preparing": "Préparation de la photo…",
     "sheet_st_uploading": "Téléversement…",
     "sheet_st_reading": "Lecture de l’étiquette…",
@@ -1044,6 +1056,12 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_rotate": "Drehen",
     "sheet_photo_remove": "Entfernen",
     "sheet_photo_read": "Etikett auslesen",
+    "sheet_photo_original": "Originalfoto",
+    "sheet_photo_cropped": "Etikettenfoto, zugeschnitten",
+    "sheet_st_cropping": "Wird auf das Etikett zugeschnitten…",
+    "sw_all": "Alle Keller",
+    "sw_full": "In {name} ist kein Platz frei.",
+    "sw_no_such_cellar": "Diese Karte soll nur den Keller „{name}“ zeigen, aber kein Keller hat diesen Namen.",
     "sheet_st_preparing": "Foto wird vorbereitet…",
     "sheet_st_uploading": "Wird hochgeladen…",
     "sheet_st_reading": "Etikett wird gelesen…",
@@ -1466,6 +1484,12 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_rotate": "Girar",
     "sheet_photo_remove": "Quitar",
     "sheet_photo_read": "Leer etiqueta",
+    "sheet_photo_original": "Foto original",
+    "sheet_photo_cropped": "Foto de la etiqueta, recortada",
+    "sheet_st_cropping": "Recortando la etiqueta…",
+    "sw_all": "Todas las bodegas",
+    "sw_full": "No hay espacios libres en {name}.",
+    "sw_no_such_cellar": "Esta tarjeta debe mostrar solo la bodega «{name}», pero ninguna bodega tiene ese nombre.",
     "sheet_st_preparing": "Preparando la foto…",
     "sheet_st_uploading": "Subiendo…",
     "sheet_st_reading": "Leyendo la etiqueta…",
@@ -1888,6 +1912,12 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_rotate": "Ruota",
     "sheet_photo_remove": "Rimuovi",
     "sheet_photo_read": "Leggi etichetta",
+    "sheet_photo_original": "Foto originale",
+    "sheet_photo_cropped": "Foto dell’etichetta, ritagliata",
+    "sheet_st_cropping": "Ritaglio dell’etichetta…",
+    "sw_all": "Tutte le cantine",
+    "sw_full": "Nessun posto libero in {name}.",
+    "sw_no_such_cellar": "Questa scheda deve mostrare solo la cantina “{name}”, ma nessuna cantina ha questo nome.",
     "sheet_st_preparing": "Preparazione della foto…",
     "sheet_st_uploading": "Caricamento…",
     "sheet_st_reading": "Lettura dell’etichetta…",
@@ -2310,6 +2340,12 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_rotate": "Draaien",
     "sheet_photo_remove": "Verwijderen",
     "sheet_photo_read": "Etiket uitlezen",
+    "sheet_photo_original": "Originele foto",
+    "sheet_photo_cropped": "Etiketfoto, bijgesneden",
+    "sheet_st_cropping": "Wordt bijgesneden tot het etiket…",
+    "sw_all": "Alle kelders",
+    "sw_full": "Er is geen plek vrij in {name}.",
+    "sw_no_such_cellar": "Deze kaart toont alleen de kelder ‘{name}’, maar er is geen kelder met die naam.",
     "sheet_st_preparing": "Foto voorbereiden…",
     "sheet_st_uploading": "Uploaden…",
     "sheet_st_reading": "Etiket wordt gelezen…",
@@ -2732,6 +2768,12 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_rotate": "Girar",
     "sheet_photo_remove": "Remover",
     "sheet_photo_read": "Ler rótulo",
+    "sheet_photo_original": "Foto original",
+    "sheet_photo_cropped": "Foto do rótulo, recortada",
+    "sheet_st_cropping": "Recortando o rótulo…",
+    "sw_all": "Todas as adegas",
+    "sw_full": "Não há posições livres em {name}.",
+    "sw_no_such_cellar": "Este cartão deve mostrar só a adega “{name}”, mas nenhuma adega tem esse nome.",
     "sheet_st_preparing": "Preparando a foto…",
     "sheet_st_uploading": "Enviando…",
     "sheet_st_reading": "Lendo o rótulo…",
@@ -3154,6 +3196,12 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_rotate": "Obróć",
     "sheet_photo_remove": "Usuń",
     "sheet_photo_read": "Odczytaj etykietę",
+    "sheet_photo_original": "Oryginalne zdjęcie",
+    "sheet_photo_cropped": "Zdjęcie etykiety, przycięte",
+    "sheet_st_cropping": "Przycinanie do etykiety…",
+    "sw_all": "Wszystkie piwnice",
+    "sw_full": "Brak wolnych miejsc: {name}.",
+    "sw_no_such_cellar": "Ta karta ma pokazywać tylko piwnicę „{name}”, ale żadna piwnica nie ma takiej nazwy.",
     "sheet_st_preparing": "Przygotowywanie zdjęcia…",
     "sheet_st_uploading": "Wgrywanie…",
     "sheet_st_reading": "Odczytywanie etykiety…",
@@ -3606,6 +3654,12 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_rotate": "旋转",
     "sheet_photo_remove": "移除",
     "sheet_photo_read": "识别酒标",
+    "sheet_photo_original": "原始照片",
+    "sheet_photo_cropped": "酒标照片（已裁剪）",
+    "sheet_st_cropping": "正在裁剪酒标…",
+    "sw_all": "所有酒窖",
+    "sw_full": "{name} 没有空酒位。",
+    "sw_no_such_cellar": "此卡片设置为只显示酒窖“{name}”，但没有这个名称的酒窖。",
     "sheet_st_preparing": "正在准备照片…",
     "sheet_st_uploading": "正在上传…",
     "sheet_st_reading": "正在识别酒标…",
@@ -3876,7 +3930,8 @@ function _TN(base, n, vars) {
 // with their EXIF orientation, the long edge capped and re-encoded as JPEG.
 // A 12 MP phone photo becomes a few hundred KB, far below Home Assistant's
 // websocket message limit, and HEIC becomes JPEG wherever the browser can
-// decode it. rotate turns the picture by 90° steps.
+// decode it. rotate turns the picture by 90° steps; box ([left, top, right,
+// bottom], fractions of the picture before it is turned) keeps only that part.
 function _wcmLoadImage(src) {
   return new Promise(function (resolve, reject) {
     var img = new Image();
@@ -3886,7 +3941,7 @@ function _wcmLoadImage(src) {
   });
 }
 
-function _wcmDownscaleImage(source, maxEdge, quality, rotate) {
+function _wcmDownscaleImage(source, maxEdge, quality, rotate, box) {
   var objectUrl = null;
   function viaImage() {
     if (typeof source === "string") return _wcmLoadImage(source);
@@ -3900,9 +3955,13 @@ function _wcmDownscaleImage(source, maxEdge, quality, rotate) {
     var w = img.naturalWidth || img.width;
     var h = img.naturalHeight || img.height;
     if (!w || !h) throw new Error("decode");
-    var scale = Math.min(1, maxEdge / Math.max(w, h));
-    var dw = Math.round(w * scale);
-    var dh = Math.round(h * scale);
+    var sx = box ? Math.round(box[0] * w) : 0;
+    var sy = box ? Math.round(box[1] * h) : 0;
+    var sw = box ? Math.round(box[2] * w) - sx : w;
+    var sh = box ? Math.round(box[3] * h) - sy : h;
+    var scale = Math.min(1, maxEdge / Math.max(sw, sh));
+    var dw = Math.max(1, Math.round(sw * scale));
+    var dh = Math.max(1, Math.round(sh * scale));
     var turn = rotate === 90 || rotate === 270;
     var canvas = document.createElement("canvas");
     canvas.width = turn ? dh : dw;
@@ -3913,9 +3972,9 @@ function _wcmDownscaleImage(source, maxEdge, quality, rotate) {
     if (rotate) {
       ctx.translate(canvas.width / 2, canvas.height / 2);
       ctx.rotate((rotate * Math.PI) / 180);
-      ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+      ctx.drawImage(img, sx, sy, sw, sh, -dw / 2, -dh / 2, dw, dh);
     } else {
-      ctx.drawImage(img, 0, 0, dw, dh);
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
     }
     if (img.close) img.close();
     return new Promise(function (resolve, reject) {
@@ -3934,14 +3993,26 @@ function _wcmDownscaleImage(source, maxEdge, quality, rotate) {
 // scaling is scaled down further; one that cannot be brought under it is
 // refused here, with a message.
 const _WCM_MAX_UPLOAD = 3 * 1024 * 1024 - 64 * 1024;
-async function _wcmUploadableImage(source, maxEdge, quality, rotate) {
+async function _wcmUploadableImage(source, maxEdge, quality, rotate, box) {
   for (var attempt = 0; attempt < 4; attempt++) {
-    var blob = await _wcmDownscaleImage(source, maxEdge, quality, rotate);
+    var blob = await _wcmDownscaleImage(source, maxEdge, quality, rotate, box);
     if (blob.size <= _WCM_MAX_UPLOAD) return blob;
     maxEdge = Math.round(maxEdge * 0.75);
     quality = Math.max(0.5, quality - 0.1);
   }
   throw Object.assign(new Error(_T("err_image_too_large")), { tooLarge: true });
+}
+
+// The part of a label photo to keep: the label the AI found with a little room
+// around it, as an AI's box is rarely exact. null keeps the whole photo: it
+// found no label, or the label already fills the photo.
+function _wcmLabelBox(box) {
+  if (!Array.isArray(box) || box.length !== 4 || !box.every(Number.isFinite)) return null;
+  var padX = (box[2] - box[0]) * 0.04;
+  var padY = (box[3] - box[1]) * 0.04;
+  var out = [Math.max(0, box[0] - padX), Math.max(0, box[1] - padY), Math.min(1, box[2] + padX), Math.min(1, box[3] + padY)];
+  var part = (out[2] - out[0]) * (out[3] - out[1]);
+  return out[2] > out[0] && out[3] > out[1] && part < 0.8 ? out : null;
 }
 
 // The barcode scanner of Home Assistant's phone app, null in a browser. Unlike
@@ -4284,6 +4355,41 @@ const _WCM_STYLES =
         "select option{background:var(--wcm-dialog);color:var(--wcm-text);font-weight:normal}" +
         ".empty-state .btn{margin-top:14px}" +
 
+        /* The switcher: a tile per cellar with its cabinet in small. Where the page scrolls it sticks under the
+           dashboard header, and on phones under the search row (--tb-h, see _layoutToolbar). */
+        ".sw{flex:0 0 auto;position:relative;min-width:0;z-index:5}" +
+        ".sw-list{position:relative;display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:3px;margin:-3px}" +
+        ".sw-list::-webkit-scrollbar{display:none}" +
+        ".sw-cell{flex:0 0 auto;display:flex;align-items:center;border-radius:16px;background:var(--wcm-surface);box-shadow:inset 0 0 0 1px var(--wcm-border);transition:box-shadow .18s ease-out,background-color .18s ease-out}" +
+        ".sw-cell:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wcm-accent) 55%,var(--wcm-divider))}" +
+        ".sw-cell.on{background:color-mix(in srgb,var(--wcm-accent) 10%,var(--wcm-surface));box-shadow:inset 0 0 0 2px var(--wcm-accent)}" +
+        ".sw-cell.drag-over{box-shadow:inset 0 0 0 3px var(--wcm-accent)}" +
+        ".sw-cell .icon-btn{margin:0 8px 0 -8px}" +
+        ".sw-tile{display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 18px 8px 8px;border:0;border-radius:16px;background:transparent;color:var(--wcm-text);font:inherit;text-align:left;cursor:pointer}" +
+        ".sw-tile > *{pointer-events:none}" +
+        ".sw-tile:focus-visible{outline:2px solid var(--wcm-accent-ink);outline-offset:2px}" +
+        ".sw-t{display:grid;gap:4px;min-width:72px}" +
+        ".sw-t b{max-width:180px;font-size:.9375rem;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+        ".sw-t small{font-size:var(--wcm-fs-xs);line-height:1.2;color:var(--wcm-muted);white-space:nowrap;font-variant-numeric:tabular-nums}" +
+        ".sw-t .meter{width:100%;height:4px}" +
+        ".sw.finding .sw-cell:not(.none) small{color:var(--wcm-text);font-weight:600}" +
+        ".sw.finding .sw-cell.none .sw-tile{opacity:.5}" +
+        ".sw-pic,.sw-all{flex:0 0 auto;width:52px;height:52px;border-radius:9px}" +
+        ".sw-pic{display:block;padding:4px;background:var(--mat);box-shadow:0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.18)}" +
+        ".sw-pic svg{display:block;width:100%;height:100%;padding:2px;border-radius:5px;background:#17110d;fill:rgba(255,236,214,.2)}" +
+        ".sw-all{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;background:var(--wcm-tonal)}" +
+        ".sw-all i{border-radius:4px;background:var(--mat);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}" +
+        "@media (min-height:501px){:host(:not([wcm-panel])) .sw{position:sticky;top:calc(var(--header-height,56px) + env(safe-area-inset-top,0px) + var(--tb-h,0px) + 8px)}}" +
+        "@media (max-width:780px) and (min-height:501px){.sw{position:sticky;top:calc(var(--header-height,56px) + env(safe-area-inset-top,0px) + var(--tb-h,0px) + 8px)}}" +
+        /* On phones a search has its own row of matches pinned; the tiles then scroll away with the page. */
+        "@media (max-width:780px){.sw.finding{position:relative !important;top:auto !important}}" +
+        ".sw.is-stuck::before{content:'';position:absolute;inset:-8px -6px;z-index:-1;border-radius:0 0 14px 14px;background:var(--wcm-surface);box-shadow:0 14px 28px -18px rgba(0,0,0,.55),0 1px 0 var(--wcm-divider)}" +
+        "@media (max-width:780px){.sw.is-stuck::before{inset:-22px -4px -8px}}" +
+        "@media (max-width:600px){.sw-list{gap:8px}.sw-cell,.sw-tile{border-radius:13px}.sw-tile{gap:9px;min-height:54px;padding:6px 14px 6px 6px}.sw-pic,.sw-all{width:42px;height:42px;border-radius:8px}.sw-pic{padding:3px}.sw-t{gap:3px;min-width:60px}.sw-t b{max-width:130px;font-size:.875rem}.sw-cell .icon-btn{margin:0 4px 0 -8px}}" +
+        "@media (prefers-reduced-motion:no-preference){.cellars-grid.slide-next{animation:sw-next .22s ease-out}.cellars-grid.slide-prev{animation:sw-prev .22s ease-out}}" +
+        "@keyframes sw-next{from{transform:translateX(28px);opacity:.3}}" +
+        "@keyframes sw-prev{from{transform:translateX(-28px);opacity:.3}}" +
+
         /* Cellars: each cellar is drawn as a lit wine cabinet seen at eye level. Its frame is a material
            chosen from the cellar color; inside, every shelf is a compartment with an LED strip, a receding
            wooden floor and a wooden lip, and the back row stands behind the front row. Inside a shelf the
@@ -4361,13 +4467,13 @@ const _WCM_STYLES =
            Shelves out of view skip layout and paint (content-visibility). Their stand-in height is the one
            the shelf last had (--ish, set by _rememberShelfHeights), else the height the rows below add up to
            (head 20px + rows + lip), so a re-render or a jump to a bottle never moves what is on screen. */
-        ".cellars-grid:not(.compact) .cabinet .shelf{--row-gap:0px;--lip-h:26px;--floor-h:calc(var(--slot-h) * .34);--rw:calc(var(--nmax) * var(--pitch) - var(--slot-gap));padding:9px 10px 0;background:radial-gradient(46% 2px at 50% 5px,var(--cab-led-line),rgba(0,0,0,0)),linear-gradient(180deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.18) 5px,rgba(0,0,0,0) 10px),radial-gradient(62% 120px at 50% 0,var(--cab-led),rgba(0,0,0,0)),radial-gradient(34% 44px at 50% 0,var(--cab-led),rgba(0,0,0,0)),linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 48px,rgba(0,0,0,0) calc(100% - 48px),rgba(0,0,0,.45)),linear-gradient(var(--cab-wall-top),var(--cab-wall-bottom));content-visibility:auto;contain-intrinsic-size:auto calc(var(--rw) + 20px + 2 * var(--tag-w)) auto var(--ish,calc(var(--slot-h) + var(--lip-h) + 18px))}" +
+        ".cellars-grid:not(.compact) .cabinet .shelf{--row-gap:0px;--lip-h:26px;--floor-h:calc(var(--slot-h) * .34);--rw:calc(var(--nmax) * var(--pitch) - var(--slot-gap));padding:9px 10px 0;background:radial-gradient(46% 2px at 50% 5px,var(--cab-led-line),rgba(0,0,0,0)),linear-gradient(180deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.18) 5px,rgba(0,0,0,0) 10px),radial-gradient(62% 120px at 50% 0,var(--cab-led),rgba(0,0,0,0)),radial-gradient(34% 44px at 50% 0,var(--cab-led),rgba(0,0,0,0)),linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 48px,rgba(0,0,0,0) calc(100% - 48px),rgba(0,0,0,.45)),linear-gradient(var(--cab-wall-top),var(--cab-wall-bottom));content-visibility:auto;contain-intrinsic-size:auto calc(var(--rw) + 2 * var(--tag-w)) auto var(--ish,calc(var(--slot-h) + var(--lip-h) + 18px))}" +
         ".cellars-grid:not(.compact) .cabinet .shelf.staggered{--rw:calc(var(--nmax) * var(--pitch) - var(--slot-gap) + var(--pitch) / 2)}" +
-        ".cellars-grid:not(.compact) .cabinet .shelf.two-row{--row-gap:30px;--floor-h:calc(var(--slot-h) + var(--row-gap));contain-intrinsic-size:auto calc(var(--rw) + 20px + 2 * var(--tag-w)) auto var(--ish,calc(var(--slot-h) * 2 + var(--row-gap) + 44px))}" +
+        ".cellars-grid:not(.compact) .cabinet .shelf.two-row{--row-gap:30px;--floor-h:calc(var(--slot-h) + var(--row-gap));contain-intrinsic-size:auto calc(var(--rw) + 2 * var(--tag-w)) auto var(--ish,calc(var(--slot-h) * 2 + var(--row-gap) + 44px))}" +
         /* With empty_rows: condensed, a row with no bottle (front-empty, back-empty) is a strip of low outlines. */
-        ".cellars-grid:not(.compact) .cabinet .shelf.one-row.front-empty{contain-intrinsic-size:auto calc(var(--rw) + 20px + 2 * var(--tag-w)) auto var(--ish,calc(var(--slot-h) * .3 + 50px))}" +
-        ".cellars-grid:not(.compact) .cabinet .shelf.two-row:is(.front-empty,.back-empty){contain-intrinsic-size:auto calc(var(--rw) + 20px + 2 * var(--tag-w)) auto var(--ish,calc(var(--slot-h) * 1.3 + var(--row-gap) + 54px))}" +
-        ".cellars-grid:not(.compact) .cabinet .shelf.two-row.front-empty.back-empty{contain-intrinsic-size:auto calc(var(--rw) + 20px + 2 * var(--tag-w)) auto var(--ish,calc(var(--slot-h) * .6 + var(--row-gap) + 64px))}" +
+        ".cellars-grid:not(.compact) .cabinet .shelf.one-row.front-empty{contain-intrinsic-size:auto calc(var(--rw) + 2 * var(--tag-w)) auto var(--ish,calc(var(--slot-h) * .3 + 50px))}" +
+        ".cellars-grid:not(.compact) .cabinet .shelf.two-row:is(.front-empty,.back-empty){contain-intrinsic-size:auto calc(var(--rw) + 2 * var(--tag-w)) auto var(--ish,calc(var(--slot-h) * 1.3 + var(--row-gap) + 54px))}" +
+        ".cellars-grid:not(.compact) .cabinet .shelf.two-row.front-empty.back-empty{contain-intrinsic-size:auto calc(var(--rw) + 2 * var(--tag-w)) auto var(--ish,calc(var(--slot-h) * .6 + var(--row-gap) + 64px))}" +
         ".cellars-grid:not(.compact) .cabinet .shelf::before{content:'';position:absolute;left:0;right:0;bottom:calc(var(--lip-h) - 9px);height:var(--floor-h);z-index:0;pointer-events:none;clip-path:polygon(3% 0,97% 0,100% 100%,0 100%);transition:height .22s ease-out;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0) 18px),linear-gradient(90deg,rgba(0,0,0,var(--floor-vig)),rgba(0,0,0,0) 16%,rgba(0,0,0,0) 84%,rgba(0,0,0,var(--floor-vig))),radial-gradient(52% 110% at 50% 100%,rgba(255,206,150,.10),rgba(0,0,0,0) 70%)," + _WCM_SLATS + " 0 0/100% 100% no-repeat,linear-gradient(rgba(0,0,0,var(--floor-dim-far)),rgba(0,0,0,var(--floor-dim-near))),linear-gradient(var(--cab-floor-far),var(--cab-floor-near))}" +
         ".cellars-grid:not(.compact) .cabinet .shelf.two-row::before{background:linear-gradient(rgba(0,0,0,.66),rgba(0,0,0,0) 26px),linear-gradient(90deg,rgba(0,0,0,var(--floor-vig)),rgba(0,0,0,0) 16%,rgba(0,0,0,0) 84%,rgba(0,0,0,var(--floor-vig))),radial-gradient(60% 80% at 50% 100%,rgba(255,206,150,.14),rgba(0,0,0,0) 70%)," + _WCM_SLATS + " 0 0/100% 100% no-repeat,linear-gradient(rgba(0,0,0,var(--floor-dim-far)),rgba(0,0,0,var(--floor-dim-near))),linear-gradient(var(--cab-floor-far),var(--cab-floor-near))}" +
         ".cellars-grid:not(.compact) .cabinet .shelf-head{position:relative;z-index:1;min-height:18px;padding:0 calc(var(--tag-w) + 6px);font-size:.75rem;color:var(--wcm-muted)}" +
@@ -4425,8 +4531,10 @@ const _WCM_STYLES =
         ".cellars-grid:not(.compact) .cabinet .shelf-noslots{position:relative;z-index:1;padding:12px 0 20px;text-align:center;font-size:.8125rem;font-style:italic;color:var(--wcm-muted)}" +
         /* A cabinet wider than its screen: sideways scrolling snaps to bottle starts, the first paint lands on
            position 1, and only the shelves really wider than the view start at the left edge (--iw is the
-           interior width, set by the card). */
+           interior width, set by the card). The left edge is a snap point of its own: the bottles of a shelf
+           out of view are not laid out yet, and the cabinet would snap to a narrower row in the middle. */
         ".cellars-grid:not(.compact) .cabinet.overflows > .interior{scroll-snap-type:x proximity;scroll-padding-inline:30px}" +
+        ".cellars-grid:not(.compact) .cabinet.overflows > .interior::before{content:'';position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start}" +
         ".cellars-grid:not(.compact) .cabinet.overflows .lane-front .slot,.cellars-grid:not(.compact) .cabinet.overflows .shelf.one-row .slot{scroll-snap-align:start}" +
         ".cellars-grid:not(.compact) .cabinet.overflows .shelf :is(.lane-row,.lip-row){justify-self:start;justify-content:center;width:var(--rw);margin-left:max(0px,calc((var(--iw,0px) - 20px - 2 * var(--tag-w) - var(--rw)) / 2))}" +
         /* Filtering: empty positions step back; bottles that do not match fall into shadow but stay opaque, so
@@ -5046,7 +5154,7 @@ const _WCM_STYLES =
         /* The label tile: a camera prompt, or the photo on a dark stage with its tools. */
         ".sheet-tile{position:relative;display:grid;gap:14px;justify-items:center;text-align:center;padding:18px;border-radius:18px;border:1.5px dashed var(--sheet-line-2);background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--wcm-accent) 8%,transparent),rgba(0,0,0,0) 65%),var(--sheet-soft);transition:border-color .15s ease,background-color .15s ease}" +
         ".sheet-tile.is-drag{border-color:var(--wcm-accent);background:color-mix(in srgb,var(--wcm-accent) 10%,transparent)}" +
-        ".sheet-frame{position:relative;width:100%;height:200px;display:grid;place-items:center;border-radius:12px;overflow:hidden}" +
+        ".sheet-frame{position:relative;width:100%;height:200px;display:grid;grid-template-rows:100%;place-items:center;border-radius:12px;overflow:hidden}" +
         ".sheet-illus{height:160px;width:auto;color:var(--wcm-muted)}" +
         ".sheet-illus .b{fill:color-mix(in srgb,var(--wcm-text) 4%,transparent);stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}" +
         ".sheet-illus .k{fill:color-mix(in srgb,var(--wcm-text) 12%,transparent);stroke:currentColor;stroke-width:1.5}" +
@@ -5300,10 +5408,14 @@ const _WCM_STYLES =
         ".shelf-hits{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:20px;height:18px;margin-left:8px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,var(--wcm-accent) 72%,#000);color:#fff;font-size:.6875rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}" +
         ".shelf-hits[hidden]{display:none}" +
         ".cellars-grid.filtering .shelf.no-hits .shelf-name{opacity:.55}" +
-        "@media (prefers-reduced-motion:reduce){.cellar>*{transition:none}}" +
+        "@media (prefers-reduced-motion:reduce){.cellar>*,.sw-cell{transition:none}}" +
 
         /* Small screens */
         "@media (max-width:780px){.wrap{padding:10px;gap:10px}.cellars-grid{--slot-w:7rem;--slot-h:11.25rem;--slot-gap:8px;gap:14px}.cellars-grid.compact{--slot-w:26px;--slot-h:26px;--slot-gap:9px}.cellar{width:100%;padding:10px}.modal{padding:14px;max-height:94vh}.wine-view-modal{padding:0}.duplicate-item{grid-template-columns:1fr}.modal-actions{flex-direction:column;align-items:stretch}}" +
+        /* bottle_cards: short. The picture, the drinking window, the name and the vintage. */
+        ".cellars-grid.short{--slot-h:8.5rem}" +
+        ".cellars-grid.short :is(.bt-producer,.bt-stars){display:none}" +
+        ".cellars-grid.short .cabinet .shelf.two-row{--row-gap:16px}" +
         /* The page scrolls, not the card, on small and on short screens (a phone held sideways), so the
            cellars get the whole screen once the toolbar has scrolled away. */
         "@media (max-width:780px),(max-height:500px){:host([wcm-panel]){position:static !important;height:auto !important}.wrap{height:auto !important;overflow:visible !important}.main-scroll-content{overflow-y:visible !important;height:auto !important}}" +
@@ -5331,6 +5443,7 @@ const _WCM_ICONS = {
   noPhoto: _wcmLineIcon('<rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><circle cx="9" cy="9.8" r="1.6"/><path d="m20.5 15.5-4.3-4.3L6.4 19.5"/><path d="M3 3l18 18"/>'),
   image: _wcmLineIcon('<rect x="3.5" y="5" width="17" height="14" rx="2.2"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 16-4.8-4.8L6 19"/>'),
   keyboard: _wcmLineIcon('<rect x="2.8" y="6" width="18.4" height="12" rx="2"/><path d="M6.5 9.8h.01M10 9.8h.01M13.5 9.8h.01M17 9.8h.01M8 14.2h8"/>'),
+  undo: _wcmLineIcon('<path d="M8.5 4.5 4 9l4.5 4.5"/><path d="M4 9h10a5.5 5.5 0 0 1 0 11H9.5"/>'),
   rotate: _wcmLineIcon('<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.2v4.3h-4.3"/>'),
   history: _wcmLineIcon('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/><path d="M12 8v4.2l2.8 1.8"/>'),
   move: _wcmLineIcon('<path d="M12 3.5v17M3.5 12h17"/><path d="m9.2 6.3 2.8-2.8 2.8 2.8M9.2 17.7l2.8 2.8 2.8-2.8M6.3 9.2 3.5 12l2.8 2.8M17.7 9.2l2.8 2.8-2.8 2.8"/>'),
@@ -5512,6 +5625,10 @@ class WineCellarCard extends HTMLElement {
     this._matchCursor = -1;
     this._liveTimer = null;
     this._view = "cellars";
+    // The cellar chosen in the switcher ("" for all of them), and the view
+    // and cellar last kept in the browser (see _rememberView).
+    this._cellar = "";
+    this._savedView = "";
     this._modal = null;
     this._hasRendered = false;
     this._rendering = false;
@@ -5581,8 +5698,8 @@ class WineCellarCard extends HTMLElement {
     // ("cellarId|shelfId"), for its stand-in size while it is out of view
     // (see _rememberShelfHeights).
     this._shelfHeights = {};
-    // Work waiting for the next paint: a bottle to show ("Show in cellar")
-    // and the first search match to bring into view ("Find all").
+    // Work waiting for the next paint: a bottle to show ("Show in cellar",
+    // { id, focus }) and the first search match to bring into view.
     this._pendingGoto = null;
     this._pendingLocate = false;
     this._siblingListenersBound = false;
@@ -5745,6 +5862,7 @@ class WineCellarCard extends HTMLElement {
     this.config = Object.assign({ title: "Wine Cellar" }, config || {});
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" });
+      this._restoreView();
     }
     this.render(true);
   }
@@ -5889,6 +6007,96 @@ class WineCellarCard extends HTMLElement {
       }
     }
     return this._data || { cellars: [], bottles: [], consumed_bottles: [] };
+  }
+
+  /* What the card shows: every cellar, the one chosen in the switcher, or,
+     with the card option "cellar", only the cellar of that name. */
+
+  // The name in the "cellar" card option, "" without it.
+  _pinnedName() {
+    var name = this.config && this.config.cellar;
+    return name == null ? "" : String(name).trim();
+  }
+
+  // The data the views, the search and the counts are about: all of it, or
+  // what belongs to the cellar the card is tied to (nothing when no cellar
+  // has that name). Dialogs work with this._data: a bottle can still be moved
+  // to another cellar. The same object until the data changes, as the caches
+  // built from it expect.
+  _viewData() {
+    var data = this._data;
+    var name = this._pinnedName();
+    if (!data || !name) return data || { cellars: [], bottles: [], consumed_bottles: [] };
+    var cache = this._viewDataCache;
+    if (cache && cache.source === data && cache.name === name) return cache.data;
+    var self = this;
+    var cellars = this._sortedCellars();
+    var folded = this._foldSearchText(name);
+    var cellar = cellars.find(function (c) { return String(c.name || "").trim() === name; }) ||
+      cellars.find(function (c) { return self._foldSearchText(c.name) === folded; });
+    function here(b) { return !!cellar && b.cellar_id === cellar.id; }
+    this._viewDataCache = {
+      source: data,
+      name: name,
+      data: Object.assign({}, data, {
+        cellars: cellar ? [cellar] : [],
+        bottles: (data.bottles || []).filter(here),
+        consumed_bottles: (data.consumed_bottles || []).filter(here)
+      })
+    };
+    return this._viewDataCache.data;
+  }
+
+  // The switcher is there to choose between cellars: from two on.
+  _hasSwitcher() {
+    return !this._pinnedName() && this._viewData().cellars.length > 1;
+  }
+
+  // The one cellar on show, "" for all. A chosen cellar that was deleted
+  // counts as all.
+  _shownCellarId() {
+    var cellars = this._viewData().cellars || [];
+    if (this._pinnedName()) return cellars.length ? String(cellars[0].id) : "";
+    var id = this._cellar;
+    return id && cellars.length > 1 && cellars.some(function (c) { return String(c.id) === id; }) ? id : "";
+  }
+
+  // Shows the cellar a bottle stands in, when another one is on show. True
+  // when that changed what the next paint draws.
+  _revealCellarOf(bottleId) {
+    var shown = this._shownCellarId();
+    if (!shown || this._pinnedName()) return false;
+    var bottle = ((this._data && this._data.bottles) || []).find(function (b) { return String(b.id) === String(bottleId); });
+    if (!bottle || String(bottle.cellar_id) === shown) return false;
+    this._cellar = String(bottle.cellar_id);
+    return true;
+  }
+
+  // The view and the cellar on show are kept in the browser, so the card
+  // opens where it was left; a card tied to one cellar has a memory of its
+  // own. Storage can be unavailable (private mode): the card then starts on
+  // all cellars, as the first time.
+  _viewKey() {
+    var name = this._pinnedName();
+    return "wine_cellar_view" + (name ? ":" + this._foldSearchText(name) : "");
+  }
+
+  _restoreView() {
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(this._viewKey()) || "null") || {};
+      if (["cellars", "compact", "list", "stats"].indexOf(saved.view) >= 0) this._view = saved.view;
+      this._cellar = typeof saved.cellar === "string" ? saved.cellar : "";
+    } catch (err) { /* storage unavailable, or not a value of ours */ }
+    this._savedView = JSON.stringify({ view: this._view, cellar: this._cellar });
+  }
+
+  _rememberView() {
+    var now = JSON.stringify({ view: this._view || "cellars", cellar: this._cellar });
+    if (now === this._savedView) return;
+    this._savedView = now;
+    try {
+      window.localStorage.setItem(this._viewKey(), now);
+    } catch (err) { /* storage unavailable */ }
   }
 
   _escape(value) {
@@ -6282,7 +6490,7 @@ class WineCellarCard extends HTMLElement {
   // matches per cellar and per shelf; each country's most common spelling.
   _filterModel() {
     var self = this;
-    var data = this._data || {};
+    var data = this._viewData();
     var bottles = data.bottles || [];
     var terms = this._searchTerms();
     var key = _wcmLang + "\u0001" + terms.join(" ") + "\u0001" + this._facetKey();
@@ -6375,7 +6583,7 @@ class WineCellarCard extends HTMLElement {
   // spelling; the vocabulary "Did you mean" draws from.
   _searchVocabulary() {
     var self = this;
-    var bottles = (this._data && this._data.bottles) || [];
+    var bottles = this._viewData().bottles || [];
     if (this._vocabCache && this._vocabCache.bottles === bottles) return this._vocabCache.words;
     var words = new Map();
     bottles.forEach(function (b) {
@@ -6409,7 +6617,7 @@ class WineCellarCard extends HTMLElement {
   // closest combinations first.
   _suggestSearch() {
     var self = this;
-    var bottles = (this._data && this._data.bottles) || [];
+    var bottles = this._viewData().bottles || [];
     var terms = this._searchTerms();
     if (!terms.length || !bottles.length) return [];
     var key = this._search + "\u0001" + this._facetKey();
@@ -7544,7 +7752,7 @@ class WineCellarCard extends HTMLElement {
   // results, both filled in place as filters change.
   _renderToolbar() {
     var self = this;
-    var data = this._data || { bottles: [], cellars: [] };
+    var data = this._viewData();
     var view = this._view || "cellars";
     var finding = view !== "stats";
     function esc(value) { return self._escape(value); }
@@ -7572,7 +7780,8 @@ class WineCellarCard extends HTMLElement {
         _TN("stats_free", Math.max(0, capacity - total), { n: "<strong>" + Math.max(0, capacity - total) + "</strong>" }) + "</span></span>",
       '<div class="tb-actions">',
       '<button class="btn tb-quiet" type="button" data-open-cleanup-tool title="' + cleanup + '">' + _WCM_ICONS.sparkle + '<span class="tb-lbl">' + cleanup + "</span></button>",
-      '<button class="btn tb-outline" type="button" data-add-cellar aria-label="' + esc(_T("builder_title_new")) + '" title="' + esc(_T("builder_title_new")) + '">' +
+      // A card tied to one cellar would not show a new one.
+      this._pinnedName() ? "" : '<button class="btn tb-outline" type="button" data-add-cellar aria-label="' + esc(_T("builder_title_new")) + '" title="' + esc(_T("builder_title_new")) + '">' +
         _WCM_ICONS.cabinetPlus + '<span class="tb-lbl">' + esc(_T("add_cellar_short").replace(/^\+\s*/, "")) + "</span></button>",
       '<button class="btn primary" type="button" data-add-bottle title="' + esc(_T("sheet_add_title")) + '">' + _WCM_ICONS.plus +
         '<span class="tb-lbl">' + esc(_T("add_bottle_short").replace(/^\+\s*/, "")) + "</span></button>",
@@ -7747,7 +7956,7 @@ class WineCellarCard extends HTMLElement {
       group("status", _T("find_status_group"), status, " fp-status") +
       group("type", _T("find_type_group"), types) +
       group("country", _T("find_country_group"), countries) +
-      (cellars.length > 1 ? group("cellar", _T("find_cellar_group"), cellars) : "") +
+      (cellars.length > 1 && !this._pinnedName() ? group("cellar", _T("find_cellar_group"), cellars) : "") +
       "</div>" +
       '<div class="fp-foot"><button type="button" class="btn primary" data-filter-close data-key="p:done">' + esc(_TN("find_show", shown)) + "</button></div>";
   }
@@ -7855,7 +8064,7 @@ class WineCellarCard extends HTMLElement {
     // The words find bottles, only not with the filters on: say so, rather
     // than suggest a spelling.
     var terms = q && this._facetCount() ? this._searchTerms() : [];
-    var words = terms.length ? ((this._data && this._data.bottles) || []).filter(function (b) { return self._matchesTerms(b, terms); }).length : 0;
+    var words = terms.length ? (this._viewData().bottles || []).filter(function (b) { return self._matchesTerms(b, terms); }).length : 0;
     if (words) {
       sub = esc(_TN("find_words_unfiltered", words, { q: q.length > 40 ? q.slice(0, 40) + "…" : q }));
     } else if (q) {
@@ -7908,8 +8117,9 @@ class WineCellarCard extends HTMLElement {
     }
 
     // Toolbar: chips, the Filters count and panel, the result strip; never
-    // the search box itself.
+    // the search box itself. Then the matches on the cellars' tiles.
     this._paintFindBar(model);
+    this._paintSwitcher(model);
 
     // Cellars and Compact: the same classes and labels a full render sets.
     var grid = root.querySelector(".main-scroll-content .cellars-grid");
@@ -8090,7 +8300,8 @@ class WineCellarCard extends HTMLElement {
 
   // The part of the screen the cellars show in, top and bottom: the card's
   // own scroll area; or, where the page scrolls, the window under Home
-  // Assistant's header and under the toolbar while it is pinned there.
+  // Assistant's header and under the toolbar and the switcher while they are
+  // pinned there.
   _visibleBand() {
     var root = this.shadowRoot;
     var main = root && root.querySelector(".main-scroll-content");
@@ -8102,6 +8313,8 @@ class WineCellarCard extends HTMLElement {
     var top = parseFloat(getComputedStyle(this).getPropertyValue("--header-height")) || 56;
     var bar = root && root.querySelector(".toolbar");
     if (bar && getComputedStyle(bar).position === "sticky") top = Math.max(top, bar.getBoundingClientRect().bottom);
+    var tiles = root && root.querySelector("[data-switcher]");
+    if (tiles && getComputedStyle(tiles).position === "sticky") top = Math.max(top, tiles.getBoundingClientRect().bottom);
     return { top: top, bottom: window.innerHeight, page: true };
   }
 
@@ -8600,7 +8813,7 @@ class WineCellarCard extends HTMLElement {
     }
     this._toolbarObserver.disconnect();
     this._toolbarObserver.observe(bar);
-    bar.querySelectorAll("[data-search], .x-fade").forEach(function (el) { self._toolbarObserver.observe(el); });
+    this.shadowRoot.querySelectorAll(".toolbar [data-search], .toolbar .x-fade, .sw .x-fade").forEach(function (el) { self._toolbarObserver.observe(el); });
   }
 
   // Where the page scrolls (phones, tablets) the toolbar sticks under the
@@ -8615,7 +8828,8 @@ class WineCellarCard extends HTMLElement {
     // Every measure first, then the changes, so this adds no layout pass.
     var input = bar.querySelector("[data-search]");
     var placeholder = this._searchPlaceholderFor(input);
-    var fades = Array.prototype.map.call(bar.querySelectorAll(".x-fade"), function (el) {
+    var tiles = root.querySelector("[data-switcher]");
+    var fades = Array.prototype.map.call(root.querySelectorAll(".toolbar .x-fade, .sw .x-fade"), function (el) {
       return { el: el, max: el.scrollWidth - el.clientWidth, left: el.scrollLeft };
     });
     var find = bar.querySelector(".tb-find");
@@ -8624,6 +8838,9 @@ class WineCellarCard extends HTMLElement {
     var below = !!find && !!facets && facets.offsetTop >= find.offsetTop + find.offsetHeight - 2;
     var pinned = !!find && getComputedStyle(bar).position === "sticky";
     var stick = pinned ? Math.max(0, find.offsetTop - 8) + "px" : "";
+    // The switcher sticks right under what stays of the toolbar.
+    var under = pinned ? bar.offsetHeight - Math.max(0, find.offsetTop - 8) + "px" : "0px";
+    if (tiles && tiles.style.getPropertyValue("--tb-h") !== under) tiles.style.setProperty("--tb-h", under);
     if (placeholder && input.placeholder !== placeholder) input.placeholder = placeholder;
     if (find && find.parentNode.classList.contains("chips-below") !== below) find.parentNode.classList.toggle("chips-below", below);
     fades.forEach(function (f) { self._paintFades(f.el, f.max, f.left); });
@@ -8631,6 +8848,7 @@ class WineCellarCard extends HTMLElement {
       bar.style.removeProperty("--tb-stick");
       bar.style.removeProperty("--tb-clip");
       bar.classList.remove("is-stuck");
+      this._markSwitcherStuck();
       return;
     }
     if (bar.style.getPropertyValue("--tb-stick") !== stick) bar.style.setProperty("--tb-stick", stick);
@@ -8644,6 +8862,7 @@ class WineCellarCard extends HTMLElement {
     var root = this.shadowRoot;
     var bar = root && root.querySelector(".toolbar");
     if (!bar) return;
+    this._markSwitcherStuck();
     var stick = parseFloat(bar.style.getPropertyValue("--tb-stick")) || 0;
     if (!stick) return;
     var header = parseFloat(getComputedStyle(this).getPropertyValue("--header-height")) || 56;
@@ -8706,11 +8925,18 @@ class WineCellarCard extends HTMLElement {
   _findFreeSlot(cellarId) {
     var cellars = this._sortedCellars();
     for (var i = 0; i < cellars.length; i++) {
-      if (cellarId && cellars[i].id !== cellarId) continue;
+      if (cellarId && String(cellars[i].id) !== String(cellarId)) continue;
       var slot = this._slotOrder(cellars[i].id).find(function (s) { return s.free; });
       if (slot) return slot;
     }
     return null;
+  }
+
+  // Where a new bottle goes: the next free slot of the cellar on show, or of
+  // any cellar when that one is full.
+  _nextSlotToFill() {
+    var shown = this._shownCellarId();
+    return (shown && this._findFreeSlot(shown)) || this._findFreeSlot();
   }
 
   // qty free slots of a cellar in fill order, starting at start (included)
@@ -8958,10 +9184,11 @@ class WineCellarCard extends HTMLElement {
       name: bottle.wine_name || _T("unnamed_wine")
     };
     this._moveFocus = true;
-    var switchView = this._view !== "cellars" && this._view !== "compact";
-    if (switchView) this._view = "cellars";
+    var redraw = this._view !== "cellars" && this._view !== "compact";
+    if (redraw) this._view = "cellars";
+    if (this._revealCellarOf(bottle.id)) redraw = true;
     if (this._modal) this._closeModal();
-    else if (switchView) this.render(false);
+    else if (redraw) this.render(false);
     else this._syncMoveMode();
   }
 
@@ -9087,10 +9314,11 @@ class WineCellarCard extends HTMLElement {
   // (swapWith), then offers Undo. Used by tap-to-move and drag and drop.
   // Moves run one after another, each from the data the one before left, so
   // a quick second drag of the same bottle undoes to the right place.
-  _relocateBottle(source, dest, swapWith, focus) {
+  // stay: keep showing this cellar when the bottle goes to another one.
+  _relocateBottle(source, dest, swapWith, focus, stay) {
     if (this._readOnly()) return Promise.resolve();
     var self = this;
-    function run() { return self._relocateBottleNow(source, dest, swapWith, focus); }
+    function run() { return self._relocateBottleNow(source, dest, swapWith, focus, stay); }
     this._relocating = (this._relocating || Promise.resolve()).then(run, run);
     return this._relocating;
   }
@@ -9100,7 +9328,7 @@ class WineCellarCard extends HTMLElement {
       String(bottle.lane || "front") === String(slot.lane || "front") && Number(bottle.position) === Number(slot.position);
   }
 
-  async _relocateBottleNow(source, dest, swapWith, focus) {
+  async _relocateBottleNow(source, dest, swapWith, focus, stay) {
     var self = this;
     var bottles = (this._data && this._data.bottles) || [];
     var moving = bottles.find(function (b) { return b.id === source.bottle_id; }) || source;
@@ -9154,7 +9382,7 @@ class WineCellarCard extends HTMLElement {
       this._showToast(_T("move_failed", { error: this._friendlyError(err) }), { kind: "warn" });
       return;
     }
-    this._pendingPulse = { ids: [source.bottle_id], focus: !!focus };
+    this._pendingPulse = { ids: [source.bottle_id], focus: !!focus, stay: !!stay };
     await this.render(true);
     this._showToast(text, {
       action: {
@@ -9168,7 +9396,7 @@ class WineCellarCard extends HTMLElement {
             self._showToast(err && err.undoStale ? err.message : _T("move_failed", { error: self._friendlyError(err) }), { kind: "warn" });
             return;
           }
-          self._pendingPulse = { ids: [source.bottle_id], focus: !!focus };
+          self._pendingPulse = { ids: [source.bottle_id], focus: !!focus, stay: !!stay };
           await self.render(true);
           self._showToast(_T("undone"));
         }
@@ -9176,9 +9404,11 @@ class WineCellarCard extends HTMLElement {
     });
   }
 
-  // Brings the first of these bottles into view and makes them all pulse.
-  _pulseBottles(ids, focus) {
+  // Brings the first of these bottles into view and makes them all pulse;
+  // with stay, only when it is on show.
+  _pulseBottles(ids, focus, stay) {
     var self = this;
+    if (stay && !this._slotOfBottle(ids[0])) return;
     ids.forEach(function (id, i) {
       if (i === 0) {
         self._gotoBottle(id, { focus: focus });
@@ -9774,6 +10004,12 @@ class WineCellarCard extends HTMLElement {
     return !!(this.config && String(this.config.empty_rows || "").toLowerCase() === "condensed");
   }
 
+  // The card option bottle_cards: short leaves the producer and the stars to
+  // the bottle's page, so a shelf takes less height.
+  _shortCards() {
+    return !!(this.config && String(this.config.bottle_cards || "").toLowerCase() === "short");
+  }
+
   _cabinetMaterial(color) {
     return _WCM_MATERIALS[String(color || "").toLowerCase()] || (color ? "mat-custom" : "mat-graphite");
   }
@@ -9815,8 +10051,13 @@ class WineCellarCard extends HTMLElement {
       model: model,
       pasteReady: this._hasCopiedBottle()
     };
-    var gridClasses = "cellars-grid" + (compact ? " compact" : "") + (opts.filtering ? " filtering" : "") +
-      (search.count > 0 && search.count <= 6 ? " few-matches" : "");
+    // One cellar at a time: its tile already says its name, how full it is
+    // and how many bottles match, and has its Edit button.
+    var only = this._hasSwitcher() ? this._shownCellarId() : "";
+    if (only) cellars = cellars.filter(function (c) { return String(c.id) === only; });
+    var gridClasses = "cellars-grid" + (compact ? " compact" : this._shortCards() ? " short" : "") + (opts.filtering ? " filtering" : "") +
+      (search.count > 0 && search.count <= 6 ? " few-matches" : "") + (this._slide ? " slide-" + this._slide : "");
+    this._slide = "";
 
     return '<div class="' + gridClasses + '">' + cellars.map(function (cellar) {
       var cellarBottles = (data.bottles || []).filter(function (b) {
@@ -9842,19 +10083,252 @@ class WineCellarCard extends HTMLElement {
       var hits = opts.filtering ? (model.perCellar[String(cellar.id)] || 0) : 0;
       var editLabel = self._escape(_T("edit_cellar"));
       return (
-        '<section class="cellar' + (opts.filtering && !hits ? " no-hits" : "") + '" data-cellar-id="' + self._escape(cellar.id) + '">' +
-        '<header class="cellar-head">' +
+        '<section class="cellar' + (opts.filtering && !hits ? " no-hits" : "") + '" data-cellar-id="' + self._escape(cellar.id) + '"' + (only ? ' aria-label="' + self._escape(cellar.name) + '"' : "") + ">" +
+        (only ? "" : '<header class="cellar-head">' +
         '<div class="cellar-title">' +
         "<h3>" + self._escape(cellar.name) + "</h3>" +
         '<div class="cellar-sub"><span class="meter"><span style="width:' + fill + '%"></span></span><span>' + stored + " / " + capacity + "</span></div>" +
         "</div>" +
         '<span class="cellar-hits' + (hits ? "" : " none") + '"' + (opts.filtering ? "" : " hidden") + ">" + self._escape(self._hitsText(hits)) + "</span>" +
         '<button class="icon-btn" type="button" data-edit-cellar="' + self._escape(cellar.id) + '" title="' + editLabel + '" aria-label="' + editLabel + '">' + _WCM_ICONS.pencil + "</button>" +
-        "</header>" +
+        "</header>") +
         (shelfHtml ? self._renderCabinet(cellar, shelfHtml) : '<div class="empty-state">' + self._escape(_T("no_shelves")) + "</div>") +
         "</section>"
       );
     }).join("") + "</div>";
+  }
+
+  /* The switcher: a tile for all cellars and one for each, above the Cellars
+     and Compact views. Choosing one shows only that cellar. A tile draws its
+     cabinet in small, with how full it is or, during a search, how many of
+     its bottles match. A bottle can be dropped on a tile, and on touch
+     screens a swipe goes to the next cellar. */
+
+  _renderSwitcher() {
+    var self = this;
+    var view = this._view || "cellars";
+    if (!this._hasSwitcher() || (view !== "cellars" && view !== "compact")) return "";
+    function esc(value) { return self._escape(value); }
+    var cellars = this._sortedCellars();
+    var shown = this._shownCellarId();
+    var model = this._filterModel();
+    var editLabel = esc(_T("edit_cellar"));
+    var stored = 0;
+    var capacity = 0;
+    function tile(id, picture, name, n, slots) {
+      var on = id === shown;
+      var hits = id ? model.perCellar[id] || 0 : model.hits.length;
+      return '<div class="sw-cell' + (on ? " on" : "") + (model.filtering && !hits ? " none" : "") + '">' +
+        '<button type="button" class="sw-tile" data-show-cellar="' + esc(id) + '" aria-pressed="' + on + '">' + picture +
+        '<span class="sw-t"><b>' + esc(name) + '</b><small data-n="' + n + " / " + slots + '">' + esc(model.filtering ? self._hitsText(hits) : n + " / " + slots) + "</small>" +
+        '<span class="meter" aria-hidden="true"><span style="width:' + (slots ? Math.round((n / slots) * 100) : 0) + '%"></span></span></span></button>' +
+        (on && id ? '<button class="icon-btn" type="button" data-edit-cellar="' + esc(id) + '" title="' + editLabel + '" aria-label="' + editLabel + '">' + _WCM_ICONS.pencil + "</button>" : "") +
+        "</div>";
+    }
+    var tiles = cellars.map(function (cellar) {
+      var slots = self._slotOrder(cellar.id);
+      var n = slots.filter(function (s) { return s.occupant; }).length;
+      stored += n;
+      capacity += slots.length;
+      return tile(String(cellar.id), self._cellarPicture(cellar, slots), cellar.name || _T("cellar"), n, slots.length);
+    });
+    var frames = cellars.slice(0, 4).map(function (cellar) {
+      var color = self._safeColor(cellar.bg_color);
+      return '<i class="' + self._cabinetMaterial(color) + '"' + (color ? ' style="--cellar:' + color + '"' : "") + "></i>";
+    }).join("");
+    return '<div class="sw' + (model.filtering ? " finding" : "") + '" data-switcher role="group" aria-label="' + esc(_T("cellars")) + '"><div class="sw-list x-fade">' +
+      tile("", '<span class="sw-all" aria-hidden="true">' + frames + "</span>", _T("sw_all"), stored, capacity) + tiles.join("") + "</div></div>";
+  }
+
+  // A cellar in small: its frame and a dot per slot, in the color of the wine
+  // in it. The drawing scales to its shelves; few shelves do not get huge dots.
+  _cellarPicture(cellar, slots) {
+    var self = this;
+    var at = {};
+    slots.forEach(function (s) { at[self._slotKey(s)] = s.occupant; });
+    var rows = [];
+    var cols = 7;
+    this._getSortedShelves(cellar).forEach(function (shelf) {
+      ["back", "front"].forEach(function (lane) {
+        var n = Number(shelf["capacity_" + lane] || 0);
+        if (!n) return;
+        var half = lane === "back" && self._isStaggered(shelf) ? 0.5 : 0;
+        cols = Math.max(cols, n + half * 2);
+        rows.push({ shelf: shelf, lane: lane, n: n, half: half });
+      });
+    });
+    var height = Math.max(rows.length, 7);
+    var dots = rows.map(function (row, y) {
+      var out = "";
+      for (var pos = 1; pos <= row.n; pos++) {
+        var bottle = at[self._slotKey({ shelf_id: row.shelf.id, lane: row.lane, position: pos })];
+        out += '<circle cx="' + ((cols - row.n) / 2 + pos - 0.5 + row.half) + '" cy="' + (y + 0.5 + (height - rows.length) / 2) + '" r=".38"' +
+          (bottle ? ' fill="' + self._wineSurfaceColor(self._typeKey(bottle.wine_type)) + '"' : "") + "/>";
+      }
+      return out;
+    }).join("");
+    var color = this._safeColor(cellar.bg_color);
+    return '<span class="sw-pic ' + this._cabinetMaterial(color) + '"' + (color ? ' style="--cellar:' + color + '"' : "") + ' aria-hidden="true">' +
+      '<svg viewBox="0 0 ' + cols + " " + height + '">' + dots + "</svg></span>";
+  }
+
+  // While a search or filter is on, the tiles count its matches.
+  _paintSwitcher(model) {
+    var self = this;
+    var bar = this.shadowRoot && this.shadowRoot.querySelector("[data-switcher]");
+    if (!bar) return;
+    // The texts change the tiles' width: a row at its end stays there.
+    var list = bar.querySelector(".sw-list");
+    var atEnd = list.scrollLeft > 0 && list.scrollLeft >= list.scrollWidth - list.clientWidth - 2;
+    bar.classList.toggle("finding", model.filtering);
+    bar.querySelectorAll("[data-show-cellar]").forEach(function (tile) {
+      var id = tile.getAttribute("data-show-cellar");
+      var hits = id ? model.perCellar[id] || 0 : model.hits.length;
+      var line = tile.querySelector("small");
+      var text = model.filtering ? self._hitsText(hits) : line.getAttribute("data-n");
+      if (line.textContent !== text) line.textContent = text;
+      tile.parentNode.classList.toggle("none", model.filtering && !hits);
+    });
+    if (atEnd) list.scrollLeft = list.scrollWidth;
+  }
+
+  // After a paint: the tiles as they were scrolled, moved only as far as it
+  // takes to have the cellar on show in view; and the cellars from their top
+  // after a switch.
+  _layoutSwitcher(left) {
+    var root = this.shadowRoot;
+    var list = root.querySelector("[data-switcher] .sw-list");
+    if (list) {
+      var on = list.querySelector(".sw-cell.on");
+      var room = 28;
+      if (on) left = Math.max(Math.min(left, on.offsetLeft - room), on.offsetLeft + on.offsetWidth + room - list.clientWidth);
+      list.scrollLeft = left;
+    }
+    if (!this._toTop) return;
+    this._toTop = false;
+    var grid = root.querySelector(".main-scroll-content .cellars-grid");
+    var band = this._visibleBand();
+    // The card's own scroller starts at its top; a page is only scrolled back
+    // up to the cellars, never down to them.
+    if (!grid || !band.page || grid.getBoundingClientRect().top >= band.top) return;
+    grid.style.scrollMarginTop = Math.round(band.top) + 12 + "px";
+    grid.scrollIntoView({ block: "start", behavior: "auto" });
+    grid.style.scrollMarginTop = "";
+  }
+
+  // Pinned under the header (and the toolbar), the switcher gets a backdrop.
+  // It is pinned when the cellars have scrolled up behind it.
+  _markSwitcherStuck() {
+    var root = this.shadowRoot;
+    var bar = root && root.querySelector("[data-switcher]");
+    var main = root && root.querySelector(".main-scroll-content");
+    if (!bar || !main) return;
+    bar.classList.toggle("is-stuck", getComputedStyle(bar).position === "sticky" && main.getBoundingClientRect().top < bar.getBoundingClientRect().bottom + 2);
+  }
+
+  // Shows one cellar, or all ("").
+  _showCellar(id, focus) {
+    var self = this;
+    var ids = [""].concat(this._sortedCellars().map(function (c) { return String(c.id); }));
+    var from = ids.indexOf(this._shownCellarId());
+    var to = ids.indexOf(String(id || ""));
+    if (to === -1 || to === from) return;
+    this._cellar = ids[to];
+    this._slide = to > from ? "next" : "prev";
+    this._toTop = true;
+    // Its matches, if any, are what the user is after.
+    if (this._hasActiveFilters()) this._pendingLocate = true;
+    Promise.resolve(this.render(false)).then(function () {
+      var tile = focus && self.shadowRoot.querySelector("[data-switcher] .sw-cell.on [data-show-cellar]");
+      if (tile) tile.focus({ preventScroll: true });
+    });
+  }
+
+  // Root listeners of the switcher, bound once.
+  _bindSwitcher(root) {
+    var self = this;
+    function tileOf(e) { return e.target && e.target.closest ? e.target.closest("[data-show-cellar]") : null; }
+    root.addEventListener("click", function (e) {
+      var tile = tileOf(e);
+      if (!tile) return;
+      e.preventDefault();
+      // From the keyboard, focus stays on the tile just chosen.
+      self._showCellar(tile.getAttribute("data-show-cellar"), e.detail === 0);
+    });
+
+    // A bottle dropped on a tile goes to the next free slot of that cellar.
+    ["dragenter", "dragover"].forEach(function (type) {
+      root.addEventListener(type, function (e) {
+        var tile = tileOf(e);
+        if (!tile || !self._dragActive || !tile.getAttribute("data-show-cellar")) return;
+        e.preventDefault();
+        tile.parentNode.classList.add("drag-over");
+      });
+    });
+    root.addEventListener("dragleave", function (e) {
+      var tile = tileOf(e);
+      if (tile && !tile.contains(e.relatedTarget)) tile.parentNode.classList.remove("drag-over");
+    });
+    root.addEventListener("drop", function (e) {
+      var tile = tileOf(e);
+      if (!tile) return;
+      e.preventDefault();
+      tile.parentNode.classList.remove("drag-over");
+      self._dragActive = false;
+      var source = null;
+      try {
+        source = JSON.parse(e.dataTransfer.getData("text/plain"));
+      } catch (err) { /* something else was dropped */ }
+      if (source && source.bottle_id) self._moveToCellar(String(source.bottle_id), tile.getAttribute("data-show-cellar"));
+    });
+
+    // A swipe across the cellar on show goes to the next or previous one. In
+    // a cabinet wider than the screen it scrolls the shelves first: only a
+    // swipe that starts at their end goes on to the next cellar. The edges
+    // of the screen are left to the browser's and Home Assistant's own swipes.
+    var swipe = null;
+    root.addEventListener("touchstart", function (e) {
+      swipe = null;
+      var grid = e.target && e.target.closest ? e.target.closest(".main-scroll-content .cellars-grid") : null;
+      if (!grid || e.touches.length !== 1 || !self._hasSwitcher() || !self._shownCellarId()) return;
+      var x = e.touches[0].clientX;
+      if (x < 24 || x > window.innerWidth - 24) return;
+      var interior = e.target.closest(".cabinet.overflows > .interior");
+      var max = interior ? interior.scrollWidth - interior.clientWidth : 0;
+      swipe = {
+        x: x,
+        y: e.touches[0].clientY,
+        at: e.timeStamp,
+        next: !interior || interior.scrollLeft >= max - 2,
+        prev: !interior || interior.scrollLeft <= 2
+      };
+    }, { passive: true });
+    root.addEventListener("touchcancel", function () { swipe = null; }, { passive: true });
+    root.addEventListener("touchend", function (e) {
+      var start = swipe;
+      swipe = null;
+      if (!start || !e.changedTouches.length || e.timeStamp - start.at > 700) return;
+      var dx = e.changedTouches[0].clientX - start.x;
+      var dy = e.changedTouches[0].clientY - start.y;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 2 || !(dx < 0 ? start.next : start.prev)) return;
+      var ids = self._sortedCellars().map(function (c) { return String(c.id); });
+      var next = ids[ids.indexOf(self._shownCellarId()) + (dx < 0 ? 1 : -1)];
+      if (next) self._showCellar(next);
+    }, { passive: true });
+  }
+
+  // Moves a bottle to the next free slot of another cellar, and stays on the
+  // cellar on show, where the next bottle to move may be.
+  _moveToCellar(id, cellarId) {
+    var bottle = ((this._data && this._data.bottles) || []).find(function (b) { return String(b.id) === id; });
+    if (!bottle || !cellarId || String(bottle.cellar_id) === cellarId) return;
+    var slot = this._findFreeSlot(cellarId);
+    if (!slot) {
+      var cellar = this._sortedCellars().find(function (c) { return String(c.id) === cellarId; }) || {};
+      this._showToast(_T("sw_full", { name: cellar.name || _T("cellar") }), { kind: "warn" });
+      return;
+    }
+    this._relocateBottle({ bottle_id: id }, slot, null, false, true);
   }
 
   /* What the search does to the cellars on screen. */
@@ -10064,7 +10538,7 @@ class WineCellarCard extends HTMLElement {
       this._gotoBottle(id, { focus: true });
       return;
     }
-    this._pendingGoto = String(id);
+    this._pendingGoto = { id: String(id), focus: true };
     if (switchView) this._view = "cellars";
     if (this._modal) this._closeModal();
     else this.render(false);
@@ -10082,7 +10556,13 @@ class WineCellarCard extends HTMLElement {
         if (!el && slot.getAttribute("data-edit-bottle") === String(id)) el = slot;
       });
     }
-    if (!el) return false;
+    if (!el) {
+      // It stands in a cellar not on show: shown first, then the bottle.
+      if (!this._revealCellarOf(id)) return false;
+      this._pendingGoto = { id: String(id), focus: !!opts.focus };
+      this.render(false);
+      return true;
+    }
     this._scrollIntoBand(el, this._visibleBand(), "center", this._prefersReducedMotion() ? "auto" : "smooth");
     this._settleScrollOn(el);
     el.classList.remove("pulse");
@@ -10591,7 +11071,7 @@ class WineCellarCard extends HTMLElement {
   // capacity, and the one drawn there. Kept per data load; only these can be
   // shown in their cellar.
   _drawnBottleIds() {
-    var data = this._data || {};
+    var data = this._viewData();
     var bottles = data.bottles || [];
     if (this._drawnCache && this._drawnCache.bottles === bottles && this._drawnCache.cellars === data.cellars) return this._drawnCache.ids;
     var self = this;
@@ -11036,10 +11516,10 @@ class WineCellarCard extends HTMLElement {
     });
   }
 
-  // Every slot of every cellar, front and back.
+  // Every slot of every cellar the card is about, front and back.
   _cellarCapacity() {
     var capacity = 0;
-    ((this._data && this._data.cellars) || []).forEach(function (c) {
+    (this._viewData().cellars || []).forEach(function (c) {
       (c.shelves || []).forEach(function (s) {
         capacity += Number(s.capacity_front || 0) + Number(s.capacity_back || 0);
       });
@@ -11518,9 +11998,10 @@ class WineCellarCard extends HTMLElement {
     var tools = photo.busy ? "" :
       '<button type="button" class="sheet-tool" data-sheet-pick="library">' + _WCM_ICONS.image + esc(_T("sheet_photo_replace")) + "</button>" +
       '<button type="button" class="sheet-tool" data-sheet-rotate>' + _WCM_ICONS.rotate + esc(_T("sheet_photo_rotate")) + "</button>" +
+      (photo.original ? '<button type="button" class="sheet-tool" data-sheet-original>' + _WCM_ICONS.undo + esc(_T("sheet_photo_original")) + "</button>" : "") +
       '<button type="button" class="sheet-tool" data-sheet-remove>' + _WCM_ICONS.trash + esc(_T("sheet_photo_remove")) + "</button>" +
       (ai && !photo.read ? '<button type="button" class="sheet-tool is-accent" data-sheet-read>' + _WCM_ICONS.sparkle + esc(_T("sheet_photo_read")) + "</button>" : "");
-    return frame + '<div class="sheet-tile-body"><div class="sheet-tile-t" aria-live="polite">' + esc(photo.busy ? (photo.status || "") : _T("sheet_photo_ready")) + "</div>" +
+    return frame + '<div class="sheet-tile-body"><div class="sheet-tile-t" aria-live="polite">' + esc(photo.busy ? (photo.status || "") : _T(photo.cropped ? "sheet_photo_cropped" : "sheet_photo_ready")) + "</div>" +
       '<div class="sheet-tools">' + tools + "</div></div>";
   }
 
@@ -12213,11 +12694,11 @@ class WineCellarCard extends HTMLElement {
       return;
     }
     this._setSheetStage(form, "review");
-    var old = m.photo && m.photo.preview;
+    var old = m.photo;
     // A photo picked while this one is still on its way replaces it: what
     // this one has left to do is dropped (m.photo is no longer photo).
-    var photo = m.photo = this._startSheetUpload({ preview: URL.createObjectURL(file), busy: true, status: _T("sheet_st_preparing") });
-    if (old && old.indexOf("blob:") === 0) URL.revokeObjectURL(old);
+    var photo = m.photo = this._startSheetUpload({ file: file, preview: URL.createObjectURL(file), busy: true, status: _T("sheet_st_preparing") });
+    this._releasePhoto(old);
     function current() { return self._modal === m && m.photo === photo; }
     this._refreshSheetTile(form);
     try {
@@ -12406,6 +12887,7 @@ class WineCellarCard extends HTMLElement {
       this._sheetField(live, "analyzed_flag").value = "true";
       if (m.photo) m.photo.read = true;
       this._afterSheetFill(live, changed, before, "ai", source.barcode ? _T("sheet_note_code") : _TN("sheet_note_ai", this._filledCount(changed)));
+      if (source.image_path && result.label_frame) await this._frameSheetPhoto(m, photo, result.label_frame);
     } catch (err) {
       console.error("Wine Cellar: label reading failed", err);
       if (outdated()) return;
@@ -12434,7 +12916,7 @@ class WineCellarCard extends HTMLElement {
     var path = this._sheetField(form, "image_path").value;
     var src = (m.photo && m.photo.preview) || this._normalizeImagePath(path);
     if (!src) return;
-    var photo = m.photo = this._startSheetUpload(Object.assign({}, m.photo || {}, { busy: true, status: _T("sheet_st_uploading") }));
+    var photo = m.photo = this._startSheetUpload(Object.assign({}, m.photo || {}, { framed: true, busy: true, status: _T("sheet_st_uploading") }));
     var self = this;
     function current() { return self._modal === m && m.photo === photo; }
     this._refreshSheetTile(form);
@@ -12470,10 +12952,63 @@ class WineCellarCard extends HTMLElement {
     if (pick) pick.focus();
   }
 
-  // The preview of a photo not uploaded yet lives in a blob: URL.
+  // Photos picked in the sheet are shown from blob: URLs.
   _releaseSheetPhoto() {
+    this._releasePhoto(this._modal && this._modal.photo);
+  }
+
+  _releasePhoto(photo) {
+    [photo && photo.preview, photo && photo.original && photo.original.preview].forEach(function (url) {
+      if (url && url.indexOf("blob:") === 0) URL.revokeObjectURL(url);
+    });
+  }
+
+  // Turns a photo upright and crops it to the label, where the label reading
+  // saw them: once per photo, never again after the user changed that. Cut
+  // from the picture as it was taken, so the label keeps its detail. The
+  // original stays on the server for a day (see "Original photo"). When this
+  // fails, the original simply stays.
+  async _frameSheetPhoto(m, photo, frame) {
+    var self = this;
+    var form = this._liveSheetForm(m);
+    var box = _wcmLabelBox(frame.box);
+    if (!form || photo.framed || m.saving || !(box || frame.rotate)) return;
+    function current() { return self._modal === m && m.photo === photo; }
+    var path = this._sheetField(form, "image_path").value;
+    photo.framed = true;
+    // Save waits for it, like for the first upload.
+    this._startSheetUpload(photo);
+    photo.busy = true;
+    photo.status = _T("sheet_st_cropping");
+    this._refreshSheetTile(form);
+    try {
+      var blob = await _wcmUploadableImage(photo.file || photo.preview || this._normalizeImagePath(path), 1600, 0.85, frame.rotate, box);
+      var result = await this._callWS({ type: "wine_cellar_manager/upload_label_image", data_base64: await _wcmBlobToBase64(blob), filename: "label_" + Date.now() + ".jpg" });
+      var live = current() && this._liveSheetForm(m);
+      if (!live || !result || !result.image_path) return;
+      photo.original = { path: path, preview: photo.preview || "" };
+      photo.preview = URL.createObjectURL(blob);
+      photo.cropped = !!box;
+      this._sheetField(live, "image_path").value = result.image_path;
+    } catch (err) {
+      console.error("Wine Cellar: could not crop the label photo", err);
+    } finally {
+      photo.settle();
+    }
+  }
+
+  // Puts back the photo as it was before it was turned and cropped.
+  _useOriginalPhoto(form) {
     var photo = this._modal && this._modal.photo;
-    if (photo && photo.preview && photo.preview.indexOf("blob:") === 0) URL.revokeObjectURL(photo.preview);
+    if (!photo || !photo.original) return;
+    this._releasePhoto({ preview: photo.preview });
+    this._sheetField(form, "image_path").value = photo.original.path;
+    photo.preview = photo.original.preview;
+    photo.original = null;
+    photo.cropped = false;
+    this._refreshSheetTile(form);
+    var next = form.querySelector("[data-sheet-rotate]");
+    if (next) next.focus({ preventScroll: true });
   }
 
   /* Validation and saving. */
@@ -12914,6 +13449,9 @@ class WineCellarCard extends HTMLElement {
       } else if (t.closest("[data-sheet-rotate]")) {
         e.preventDefault();
         self._rotateSheetPhoto(form);
+      } else if (t.closest("[data-sheet-original]")) {
+        e.preventDefault();
+        self._useOriginalPhoto(form);
       } else if (t.closest("[data-sheet-remove]")) {
         e.preventDefault();
         self._removeSheetPhoto(form);
@@ -13498,6 +14036,7 @@ class WineCellarCard extends HTMLElement {
     var order = this._cellarOrderPlan(form, fd.get("cellar_id") || "", Number(fd.get("display_order") || 0));
     m.saving = true;
     if (button) button.disabled = true;
+    var before = this._sortedCellars().map(function (c) { return String(c.id); });
     try {
       await this._callWS({
         type: "wine_cellar_manager/save_cellar",
@@ -13532,6 +14071,8 @@ class WineCellarCard extends HTMLElement {
       }
     }
     m.saving = false;
+    // With one cellar on show, a new cellar takes its place.
+    if (!fd.get("cellar_id")) this._cellarsBefore = before;
     // Only this dialog closes; one opened meanwhile stays as it is.
     if (this._modal === m) await this._closeModal();
     else await this.render(true);
@@ -13683,7 +14224,7 @@ class WineCellarCard extends HTMLElement {
     var scrollContainer = this.shadowRoot.querySelector(".main-scroll-content");
     if (scrollContainer) {
       try {
-        window.sessionStorage.setItem("wine_cellar_scroll_top", JSON.stringify({ view: this._paintedView, top: scrollContainer.scrollTop }));
+        window.sessionStorage.setItem("wine_cellar_scroll_top", JSON.stringify({ view: this._paintedView, cellar: this._paintedCellar, top: scrollContainer.scrollTop }));
       } catch (err) { /* storage unavailable */ }
     }
 
@@ -13716,9 +14257,21 @@ class WineCellarCard extends HTMLElement {
       if (this._toolbarNotice && this._findFreeSlot()) this._toolbarNotice = "";
       this._syncPanelMode();
       this._refreshOpenBottle(data);
+      if (this._cellarsBefore) {
+        var known = this._cellarsBefore;
+        var added = (data.cellars || []).find(function (c) { return known.indexOf(String(c.id)) === -1; });
+        if (added && this._shownCellarId()) this._cellar = String(added.id);
+        this._cellarsBefore = null;
+      }
+      // The bottle to show after this paint may be in another cellar.
+      if (this._pendingGoto) this._revealCellarOf(this._pendingGoto.id);
+      else if (this._pendingPulse && !this._pendingPulse.stay) this._revealCellarOf(this._pendingPulse.ids[0]);
+      var shownCellar = this._shownCellarId();
+      this._rememberView();
       var snapshot = JSON.stringify({
         lang: _wcmLang,
         view: this._view || "cellars",
+        cellar: shownCellar,
         modal: this._modal ? {
           type: this._modal.type,
           bottleId: this._modal.bottle ? this._modal.bottle.id : null,
@@ -13760,17 +14313,22 @@ class WineCellarCard extends HTMLElement {
         console.error("Wine Cellar: could not keep the form's values", err);
       }
       this._rememberShelfHeights();
+      var tiles = this.shadowRoot.querySelector("[data-switcher] .sw-list");
+      var tilesLeft = tiles ? tiles.scrollLeft : 0;
 
       var view = this._view || "cellars";
+      var shownData = this._viewData();
       var body = "";
-      if (view === "cellars") {
-        body = this._renderCellars(data);
+      if (this._pinnedName() && !shownData.cellars.length) {
+        body = '<div class="empty-state">' + this._escape(_T("sw_no_such_cellar", { name: this._pinnedName() })) + "</div>";
+      } else if (view === "cellars") {
+        body = this._renderCellars(shownData);
       } else if (view === "compact") {
-        body = this._renderCellars(data, "compact");
+        body = this._renderCellars(shownData, "compact");
       } else if (view === "stats") {
-        body = this._renderStats(data);
+        body = this._renderStats(shownData);
       } else {
-        body = this._renderList(data);
+        body = this._renderList(shownData);
       }
       var modal = this._modal ? (this._modal.type === "bottle" ? this._renderBottleModal(data) : this._renderCellarModal()) : "";
       var cleanupModal = this._renderCleanUpModal();
@@ -13787,9 +14345,10 @@ class WineCellarCard extends HTMLElement {
       if (view === "stats") this._filterPanelOpen = false;
       this.shadowRoot.innerHTML =
         this._styleTag() +
-        '<ha-card><div class="wrap' + (this.config && this.config.background === "wood" ? " wood" : "") + (this._readOnly() ? " read-only" : "") + '">' + _WCM_BOTTLE_SHADE + this._renderToolbar() +
+        '<ha-card><div class="wrap' + (this.config && this.config.background === "wood" ? " wood" : "") + (this._readOnly() ? " read-only" : "") + '">' + _WCM_BOTTLE_SHADE + this._renderToolbar() + this._renderSwitcher() +
         '<div class="main-scroll-content" id="wcm-view" role="tabpanel" aria-labelledby="wcm-tab-' + view + '">' + body + "</div>" + modal + cleanupModal + "</div></ha-card>";
       this._paintedView = view;
+      this._paintedCellar = shownCellar;
       this._paintedLang = _wcmLang;
 
       var self = this;
@@ -13818,12 +14377,13 @@ class WineCellarCard extends HTMLElement {
       this._layoutCabinets();
       this._syncDepth({ instant: true });
       this._observeCabinets();
+      this._layoutSwitcher(tilesLeft);
 
       var savedScroll = null;
       try {
         savedScroll = JSON.parse(window.sessionStorage.getItem("wine_cellar_scroll_top") || "null");
       } catch (err) { /* storage unavailable, or an older value */ }
-      if (savedScroll && savedScroll.view === view) {
+      if (savedScroll && savedScroll.view === view && (savedScroll.cellar || "") === shownCellar) {
         var restoreScrollTop = function () {
           var newScrollContainer = root.querySelector(".main-scroll-content");
           if (newScrollContainer) {
@@ -13965,7 +14525,7 @@ class WineCellarCard extends HTMLElement {
 
           // Preset the next free slot; when there is none, say so here
           // instead of opening a form that could only fail on Save.
-          var freeSlot = self._findFreeSlot();
+          var freeSlot = self._nextSlotToFill();
           if (!freeSlot) {
             self._toolbarNotice = (data.cellars && data.cellars.length) ? _T("all_slots_full") : _T("add_first_cellar");
             self._renderKeepingFocus("[data-add-bottle]");
@@ -14232,6 +14792,9 @@ class WineCellarCard extends HTMLElement {
           if (!b) return;
           self._search = b.wine_name || "";
           if (self._view === "stats") self._view = "cellars";
+          // Some stand in a cellar that is not on show: show them all.
+          var shown = self._shownCellarId();
+          if (shown && !self._pinnedName() && self._filterModel().hits.some(function (hit) { return String(hit.cellar_id) !== shown; })) self._cellar = "";
           self._pendingLocate = true;
           self._closeModal();
         };
@@ -14483,6 +15046,7 @@ class WineCellarCard extends HTMLElement {
         root.addEventListener("keydown", function (e) { self._onDialogKeydown(e); }, true);
         root.addEventListener("click", function (e) { self._rememberActivator(e.target); }, true);
         this._bindMoveMode(root);
+        this._bindSwitcher(root);
         // The finding controls (chips, tokens, result strip, Filters, empty
         // states) are redrawn in place, so they are handled here, once.
         root.addEventListener("click", function (e) { self._onFindClick(e); });
@@ -14517,11 +15081,11 @@ class WineCellarCard extends HTMLElement {
       // Work that waited for this paint, once no dialog covers the cellars.
       if (!root.querySelector(".modal-backdrop")) {
         if (this._pendingGoto) {
-          var gotoId = this._pendingGoto;
+          var wanted = this._pendingGoto;
           this._pendingGoto = null;
           // A bottle no longer drawn anywhere (moved or removed meanwhile):
           // focus stays in the card, on the view it switched to.
-          if (!this._gotoBottle(gotoId, { focus: true })) {
+          if (!this._gotoBottle(wanted.id, { focus: wanted.focus }) && wanted.focus) {
             var viewTab = root.querySelector('.toolbar [data-view="' + (this._view || "cellars") + '"]');
             if (viewTab) viewTab.focus({ preventScroll: true });
           }
@@ -14534,7 +15098,7 @@ class WineCellarCard extends HTMLElement {
         if (this._pendingPulse) {
           var pulse = this._pendingPulse;
           this._pendingPulse = null;
-          this._pulseBottles(pulse.ids, pulse.focus);
+          this._pulseBottles(pulse.ids, pulse.focus, pulse.stay);
         }
       }
       // Move mode and the toast outlive the page they were drawn on.

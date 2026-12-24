@@ -19,7 +19,7 @@ from .label_analysis import (
     label_prompt,
 )
 from .storage import _detect_image_mime
-from .websocket_api import _loaded_entry_data, _normalize_label_suggestion
+from .websocket_api import _label_frame, _loaded_entry_data, _normalize_label_suggestion
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -200,6 +200,7 @@ async def async_analyze_wine(
     )
     return {
         "suggestion": _normalize_label_suggestion(raw_json, image_path),
+        "label_frame": _label_frame(raw_json),
         "official_image_url": None,
     }
 

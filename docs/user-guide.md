@@ -25,7 +25,7 @@ How to use the Wine Cellar Manager card. To install and configure it, see the [R
 
 ![Cellar builder](../images/add_cellar.png)
 
-**+ Cellar** opens the cellar builder. The pencil button at the top right of a cellar opens the same window to edit it. A live preview shows the cabinet as you change it.
+**+ Cellar** opens the cellar builder. The pencil button of a cellar, at its top right or on its tile, opens the same window to edit it. A live preview shows the cabinet as you change it.
 
 - **Frame finish**: Graphite, Bordeaux lacquer, Oak, Olive, Azure, Slate or Brushed steel, to tell cellars apart.
 - **Position among your cellars**: the order in which cellars are shown.
@@ -45,7 +45,7 @@ Bottles are never dropped by an edit: a shelf that holds bottles can't be remove
 
 ![Add and edit sheet](../images/edit_bottle.png)
 
-**+ Bottle** opens the Add sheet on the next free slot: cellars in order, shelves from top to bottom, front row before back row. Tapping an empty slot opens it on that slot.
+**+ Bottle** opens the Add sheet on the next free slot: the cellar on show first, then cellars in order, shelves from top to bottom, front row before back row. Tapping an empty slot opens it on that slot.
 
 ### 1. The label
 
@@ -55,8 +55,11 @@ If you [set up an AI](../README.md#reading-labels-with-an-ai), it reads the labe
 
 - Only empty fields are filled, so you can keep typing meanwhile.
 - Filled fields are marked "AI", and a note offers **Undo**. Check them: an AI can be wrong.
+- The photo is turned upright and cropped to the label, so you can photograph a bottle lying in its rack. If that went wrong, **Original photo** puts it back.
 
-Afterwards, **Replace**, **Rotate** and **Remove** change the photo, and **Read label** reads it (again).
+Afterwards, **Replace**, **Rotate** and **Remove** change the photo, and **Read label** reads it (again). To crop the photo of a bottle you added earlier, edit the bottle, select **Read label** and save.
+
+Without an AI, photos are only turned the way your phone held the camera, and not cropped.
 
 ### Scanning a barcode
 
@@ -118,7 +121,8 @@ When there is little room, some of these are in the "…" menu.
 ![Moving a bottle](../images/drag_drop.png)
 
 - **Drag and drop** a bottle onto an empty slot to move it, or onto another bottle to swap them.
-- **Without dragging**: select **Move** in the Bottle view, long-press the bottle on a touch screen (Cellars view), or press <kbd>M</kbd> on a focused bottle. Then select an empty slot, or a bottle to swap with.
+- **To another cellar**: drop the bottle on that cellar's tile. It goes to the next free slot there.
+- **Without dragging**: select **Move** in the Bottle view, long-press the bottle on a touch screen (Cellars view), or press <kbd>M</kbd> on a focused bottle. Then select an empty slot, or a bottle to swap with. Select a tile first to go to another cellar.
 
 A message offers **Undo** after every move.
 
@@ -138,14 +142,27 @@ A dashed bottle with **Needs details** has no type, or nothing but a name. Edit 
 
 ## Views
 
+The card opens on the view and the cellar you last used in that browser.
+
+### Choosing a cellar
+
+With more than one cellar, a row of tiles above the Cellars and Compact views shows each cabinet in small, with how full it is.
+
+- Select a tile to show only that cellar, or **All cellars** to show them one after the other.
+- The pencil on the selected tile edits that cellar.
+- While you search, each tile counts its matches, so you can see when a bottle is in another cellar.
+
+To show a single cellar for good, for example on a tablet next to your wine fridge, use the `cellar` [card option](../README.md#card-options).
+
 ### Cellars
 
 ![Cellars view](../images/main_view.png)
 
-The default view draws each cellar the way it is laid out, as a lit wine fridge seen from the front. The header of a cellar shows how full it is, for example `28 / 40`.
+The default view draws each cellar the way it is laid out, as a lit wine fridge seen from the front. The header of a cellar, or its tile, shows how full it is, for example `28 / 40`.
 
 - On a shelf with two rows, the back row is drawn above the front row, offset by half a position, the way a real rack holds the bottles.
-- Empty slots are faint outlines with their number. To make shelves without bottles lower, use the `empty_rows` [card option](../README.md#card-options).
+- Empty slots are faint outlines with their number.
+- To fit more shelves on the screen, use the `bottle_cards` and `empty_rows` [card options](../README.md#card-options): the first makes bottles lower, the second rows without bottles.
 - Bottles are drawn in the shape that suits the wine (Bordeaux, Burgundy, Champagne, Alsace, Port or half bottle) and in the color of its type, or with their label photo.
 - A ×N badge shows how many identical bottles you have. Hover over one to outline the others.
 
@@ -203,7 +220,8 @@ A strip under the header lists each match with its exact place, for example `Kit
 
 - A cellar wider than the screen scrolls sideways. It starts at position 1 and remembers where you left it. Chips such as "3 ›" show how many bottles are out of view.
 - Cellars are shown side by side when there is room, for example on a tablet or a phone in landscape.
-- While you scroll on a phone, the search row stays at the top.
+- While you scroll on a phone, the search row and the cellars' tiles stay at the top. During a search, the matches take the place of the tiles.
+- With one cellar on show, swipe left or right to go to the next one. A cellar wider than the screen scrolls to its end first; swipe again from there.
 
 ## Keyboard shortcuts
 

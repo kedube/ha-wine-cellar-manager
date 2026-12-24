@@ -28,10 +28,10 @@ Your data stays in Home Assistant. Optionally, an AI can read a photo of a label
 
 ## Features
 
-- **Any number of cellars**, each with its own shelves, one or two rows deep, and its own frame finish.
+- **Any number of cellars**, each with its own shelves, one or two rows deep, and its own frame finish. Show them all, or switch between them.
 - **Four views**: the cellars as they look, a compact version, a sortable list, and statistics.
 - **Drinking windows**: see at a glance which bottles are too young, ready, at their peak or past it.
-- **Fast entry**: read a label or a barcode with an AI, copy a bottle, or add several at once.
+- **Fast entry**: read a label or a barcode with an AI, copy a bottle, or add several at once. Label photos are turned upright and cropped by themselves.
 - **Search and filters** that show exactly where each match is.
 - **History** of the bottles you drank, to undo a mistake or reuse their details.
 - **Works everywhere**: phones, tablets and computers, with touch, mouse or keyboard, in light and dark themes.
@@ -148,16 +148,20 @@ All options are optional, and set in the YAML of the card.
 
 | Option | Value | Effect |
 | --- | --- | --- |
+| `cellar` | Name of a cellar | Shows only that cellar, for example on a tablet next to it. Search, statistics and counts are then about that cellar too. |
+| `bottle_cards` | `short` | Draws lower bottle cards in the Cellars view, without the producer and the rating, so more shelves fit on the screen. |
 | `background` | `wood` | Shows a wood texture behind the card, instead of the background of your theme. |
 | `interior` | `theme` | Draws the inside of the cabinets in the colors of your theme, instead of as a lit wine fridge. |
 | `empty_rows` | `condensed` | Draws rows without bottles as a low strip, so shelves take less room. |
 
 ```yaml
 type: custom:wine-cellar-card
-background: wood
-interior: theme
+cellar: Kitchen
+bottle_cards: short
 empty_rows: condensed
 ```
+
+If you rename the cellar, change it in the card too.
 
 ## Using the card
 
