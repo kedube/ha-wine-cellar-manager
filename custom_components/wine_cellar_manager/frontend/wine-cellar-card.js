@@ -38,7 +38,6 @@ const WCM_TRANSLATIONS = {
     "global_error": "Error: ",
     "bottle_s": "bottle(s)",
     "cellar_name_required": "Cellar name is required.",
-    "add_cellar_short": "+ Cellar",
     "drink_now": "Drink now",
     "red": "Red",
     "white": "White",
@@ -88,7 +87,6 @@ const WCM_TRANSLATIONS = {
     "clear_filters": "Clear filters",
     "no_bottles_yet": "No bottles in your cellars yet.",
     "add_bottle_short": "+ Bottle",
-    "all_slots_full": "Every slot in your cellars is taken. Free a slot, or add a shelf or a cellar, to add a bottle.",
     "wine_details": "Wine details",
     "cellar_editor": "Cellar editor",
     "bottle_editor": "Bottle editor",
@@ -96,7 +94,7 @@ const WCM_TRANSLATIONS = {
     "status_young": "Too young",
     "status_ready": "Ready",
     "status_peak": "At peak",
-    "status_past": "Past peak",
+    "status_past": "Past its best",
     "location": "Location",
     "no_shelves": "No shelves configured.",
     "add_first_cellar": "Add a first cellar to get started!",
@@ -105,9 +103,8 @@ const WCM_TRANSLATIONS = {
     "keep_editing": "Keep editing",
     "discard": "Discard",
     "delete_bottle_title": "Delete “{name}”?",
-    "delete_bottle_body": "The bottle is removed for good and does not go to your history. This cannot be undone.",
+    "delete_bottle_body": "The bottle is removed for good and does not go to your journal. This cannot be undone.",
     "delete_cellar_title": "Delete the cellar “{name}”?",
-    "delete_cellar_body": "This also deletes its {bottles} bottle(s), {history} history entry(ies) and their label photos. This cannot be undone.",
     "delete_cellar_body_empty": "The cellar is empty. This cannot be undone.",
     "delete_cellar_confirm": "Delete cellar",
     "merge_all_title": "Merge {n} spelling pair(s)?",
@@ -282,7 +279,7 @@ const WCM_TRANSLATIONS = {
     "sheet_win_young": "Too young · opens in {y}",
     "sheet_win_ready": "Ready to drink · until {y}",
     "sheet_win_peak": "At its peak this year",
-    "sheet_win_past": "Past its peak since {y}",
+    "sheet_win_past": "Past its best since {y}",
     "sheet_rating_none": "None",
     "sheet_link": "Product link",
     "sheet_barcode": "Barcode",
@@ -400,7 +397,7 @@ const WCM_TRANSLATIONS = {
     "find_type_group": "Wine type",
     "find_country_group": "Country",
     "find_cellar_group": "Cellar",
-    "find_drink_now_hint": "At peak or past peak: open these first",
+    "find_drink_now_hint": "In the last years of the drinking window, or past it: open these first",
     "find_remove": "Remove filter: {x}",
     "find_matches_one": "{n} match",
     "find_matches_other": "{n} matches",
@@ -429,8 +426,7 @@ const WCM_TRANSLATIONS = {
     "find_crumb_pos": "#{pos}",
     "consume_done": "Enjoyed {name}",
     "consume_restored": "{name} is back in its slot",
-    "consume_failed": "Couldn't mark {name} as consumed: {error}",
-    "consume_undo_taken": "Couldn't put {name} back: its slot is taken now. It stays under Recently enjoyed, in Stats.",
+    "consume_undo_taken": "Couldn't put {name} back: its slot is taken now. It stays in the journal.",
     "consume_undo_failed": "Couldn't put {name} back: {error}",
     "delete_done": "{name} deleted",
     "delete_failed": "Couldn't delete {name}: {error}",
@@ -457,13 +453,13 @@ const WCM_TRANSLATIONS = {
     "stats_now": "now",
     "stats_year_bottles_one": "{year}: {n} bottle",
     "stats_year_bottles_other": "{year}: {n} bottles",
-    "stats_now_empty": "Nothing to hurry: no bottle is at or past its peak.",
+    "stats_now_empty": "Nothing to hurry: no bottle is close to the end of its drinking window.",
     "stats_now_all_one": "See {n} bottle in All Bottles",
     "stats_now_all_other": "See all {n} in All Bottles",
     "stats_bottle_word_one": "bottle",
     "stats_bottle_word_other": "bottles",
     "ready_to_drink": "Ready to drink",
-    "find_ready_to_drink_hint": "Ready or at peak: good to open now",
+    "find_ready_to_drink_hint": "Inside the drinking window: good to open now",
     "toast_undo_keys": "Press {keys} to undo",
     "stats_recent_title": "Recently enjoyed",
     "stats_recent_sub": "Marked as enjoyed by mistake? Put the bottle back in its slot.",
@@ -472,12 +468,257 @@ const WCM_TRANSLATIONS = {
     "stats_put_back_label": "Put {name} back in its slot",
     "stats_recent_taken": "Its slot is taken",
     "stats_recent_gone": "Its shelf no longer exists",
-    "err_consumed_missing": "This bottle is no longer in the history. It may have been put back or deleted elsewhere.",
+    "err_consumed_missing": "This bottle is no longer in the journal. It may have been put back or deleted elsewhere.",
     "consume_undo_noshelf": "Couldn't put {name} back: its shelf no longer exists.",
     "find_words_unfiltered_one": "{n} bottle matches “{q}” without the filters.",
     "find_words_unfiltered_other": "{n} bottles match “{q}” without the filters.",
     "list_sorted_asc": "sorted ascending",
-    "list_sorted_desc": "sorted descending"
+    "list_sorted_desc": "sorted descending",
+    "journal": "Journal",
+    "status_soon": "Drink soon",
+    "sheet_win_soon": "Drink soon · good until {y}",
+    "elsewhere": "Elsewhere",
+    "n_elsewhere_one": "{n} elsewhere",
+    "n_elsewhere_other": "{n} elsewhere",
+    "n_bottles_one": "{n} bottle",
+    "n_bottles_other": "{n} bottles",
+    "bottle_size": "Bottle size",
+    "size_standard": "Standard",
+    "size_piccolo": "Piccolo",
+    "size_half": "Half bottle",
+    "size_clavelin": "Clavelin",
+    "size_magnum": "Magnum",
+    "size_double_magnum": "Double magnum",
+    "size_imperial": "Imperial",
+    "purchased_at": "Bought on",
+    "shop": "Shop",
+    "shop_ph": "Where you bought it",
+    "bought": "Bought",
+    "sheet_peak": "Best years",
+    "sheet_peak_hint": "Optional, within the window",
+    "window_peak": "Best {from}–{to}",
+    "rate_of_5": "{n} of 5",
+    "err_points": "Points go from 1 to 100.",
+    "err_date": "This is not a valid date.",
+    "err_years_order": "The best years must lie within the drinking window.",
+    "err_not_enough_slots": "There are not enough free slots.",
+    "err_climate_limits": "The lower limit must be below the upper one.",
+    "err_wish_missing": "This wine is no longer on the wish list.",
+    "err_import_format": "This is not a CSV file.",
+    "err_import_quotes": "A quotation mark in the file is not closed or out of place, so its rows can't be told apart.",
+    "err_import_empty": "The file has no rows.",
+    "err_import_column": "The file has no column with the wine's name.",
+    "err_import_many": "The file has too many bottles. Split it into smaller files.",
+    "place_storage": "Stored elsewhere",
+    "place_storage_hint": "In a case, at a friend's or with a merchant: no slot needed.",
+    "place_ordered": "On its way",
+    "place_ordered_hint": "Ordered but not delivered yet: not counted as ready to drink.",
+    "place_note": "Where, or from whom",
+    "place_note_ph": "Case under the stairs, web shop",
+    "place_expected": "Expected on",
+    "place_due": "Expected {date}",
+    "place_was_due": "Was expected {date}",
+    "move_title": "Move to",
+    "move_to_cellar": "Put in a cellar",
+    "move_already_here": "Already here",
+    "move_choose_slot": "Choose the slot yourself",
+    "move_next_free": "Bottles go to the next free slots, in order.",
+    "move_needs_free": "Pick a free slot: this bottle has no slot to swap.",
+    "move_done_n": "Moved {n} bottles to {where}",
+    "consume_title": "Take out a bottle",
+    "consume_qty": "How many of {n}",
+    "consume_why": "What happened to it",
+    "consume_how": "How was it",
+    "consume_remove": "Take out",
+    "consume_removed": "Took out {name}",
+    "consumed_on": "Date",
+    "tasting_note": "Tasting note",
+    "tasting_note_ph": "Cherry, a little smoke, better after an hour",
+    "occasion": "Occasion or company",
+    "occasion_ph": "Dinner with Ana",
+    "buy_again": "Buy again",
+    "buy_again_hint": "Puts it on the wish list",
+    "restore_loose": "Put back without a slot",
+    "consume_restored_loose": "{name} is back, without a slot",
+    "reason_drank": "Drunk",
+    "reason_gift": "Given away",
+    "reason_cooking": "Used for cooking",
+    "reason_corked": "Corked or spoiled",
+    "reason_broken": "Broken",
+    "reason_sold": "Sold",
+    "reason_lost": "Lost",
+    "reason_other": "Other",
+    "journal_open": "Open the journal",
+    "journal_drunk": "Drunk",
+    "journal_search": "Search the journal",
+    "journal_year": "Year",
+    "journal_all_years": "All years",
+    "journal_all_reasons": "All reasons",
+    "journal_count_one": "{n} bottle drunk",
+    "journal_count_other": "{n} bottles drunk",
+    "journal_other_one": "{n} left another way",
+    "journal_other_other": "{n} left another way",
+    "journal_average": "average {n}",
+    "journal_undated": "No date",
+    "journal_more": "Show {n} more",
+    "journal_no_hits": "Nothing in the journal matches.",
+    "journal_empty": "Your journal is empty",
+    "journal_empty_sub": "Bottles you consume are kept here, with your rating and tasting note.",
+    "journal_add_again": "Add another bottle",
+    "journal_delete_body": "The entry is removed from the journal for good. This cannot be undone.",
+    "wish_list": "Wish list",
+    "wish_add": "Add a wine",
+    "wish_edit": "Edit wish",
+    "wish_quantity": "How many",
+    "wish_added": "{name} is on the wish list",
+    "wish_already": "{name} is already on the wish list",
+    "wish_deleted": "Removed from the wish list",
+    "wish_bought": "Bought",
+    "wish_bought_note": "Details of {name} from the wish list. Saving ticks it off.",
+    "wish_done": "Bought",
+    "wish_done_label": "{name}: bought",
+    "wish_all_done": "Everything on the list is bought.",
+    "wish_clear": "Remove these",
+    "wish_empty": "Your wish list is empty",
+    "wish_empty_sub": "Add wines you want to try or buy again.",
+    "wish_todo_hint": "The wish list is also a to-do list in Home Assistant, so it is in the app and can be used in automations.",
+    "select_start": "Select",
+    "select_stop": "Done",
+    "select_all": "Select all",
+    "select_label": "Selected bottles",
+    "select_n_one": "{n} selected",
+    "select_n_other": "{n} selected",
+    "bulk_title": "Edit several bottles",
+    "bulk_hint": "Only the fields you fill in change. Everything else stays as it is.",
+    "bulk_keep": "No change",
+    "bulk_nothing": "Fill in at least one field.",
+    "bulk_drink_from": "Drink from",
+    "bulk_drink_to": "Drink until",
+    "bulk_peak_from": "Best from",
+    "bulk_peak_to": "Best until",
+    "bulk_saved_one": "Changed {n} bottle",
+    "bulk_saved_other": "Changed {n} bottles",
+    "bulk_delete_title_one": "Delete {n} bottle?",
+    "bulk_delete_title_other": "Delete {n} bottles?",
+    "bulk_delete_body": "They are removed for good and do not go to the journal. This cannot be undone.",
+    "bulk_deleted_one": "Deleted {n} bottle",
+    "bulk_deleted_other": "Deleted {n} bottles",
+    "pick_title": "What should I open?",
+    "pick_short": "What to open?",
+    "pick_sub": "A suggestion from the bottles you have",
+    "pick_criteria": "What are you looking for?",
+    "pick_criteria_ph": "Something special for my parents, not too heavy, under 40",
+    "pick_meal": "With",
+    "pick_meal_any": "Anything",
+    "pick_any": "Any",
+    "pick_max_price": "Up to",
+    "pick_taste": "Your taste",
+    "pick_taste_none": "What the AI should always know",
+    "pick_taste_ph": "We love earthy reds and dry whites. No oaky Chardonnay.",
+    "pick_taste_hint": "Used for every suggestion, also when you ask Assist.",
+    "pick_no_ai": "Set up an AI in the integration's options to describe what you want in your own words.",
+    "pick_ai_note": "Your AI picks from your bottles",
+    "pick_go": "Suggest",
+    "pick_again": "Suggest again",
+    "pick_busy": "Looking…",
+    "pick_none": "No bottle at hand fits. Try with fewer limits.",
+    "pick_ai_failed": "The AI could not answer ({error}). These picks follow the meal and the drinking window.",
+    "pick_by_ai": "Picked by your AI. It can be wrong about a wine.",
+    "pick_by_rules": "Picked by type, grape and drinking window.",
+    "pick_goes_with": "Goes with: {meal}",
+    "pick_open_it": "Open it",
+    "meal_red_meat": "Red meat",
+    "meal_poultry": "Poultry",
+    "meal_fish": "Fish",
+    "meal_seafood": "Seafood",
+    "meal_pasta": "Pasta",
+    "meal_spicy": "Spicy food",
+    "meal_vegetables": "Vegetables",
+    "meal_cheese": "Cheese",
+    "meal_dessert": "Dessert",
+    "meal_aperitif": "Aperitif",
+    "transfer_title": "Import and export",
+    "export_title": "Export",
+    "export_hint": "Every bottle, the journal and the wish list in one CSV file. Photos are not included.",
+    "export_button": "Download CSV",
+    "import_title": "Import",
+    "import_hint": "A CSV file from this card, CellarTracker, Vivino or a spreadsheet. You see what is in it before anything is added.",
+    "import_choose": "Choose a file",
+    "import_other_file": "Choose another file",
+    "import_too_large": "The file is larger than 3 MB. Split it into smaller files.",
+    "import_format_own": "A file exported from this card",
+    "import_format_cellartracker": "A CellarTracker file",
+    "import_format_vivino": "A Vivino file",
+    "import_format_other": "A table with wines",
+    "import_n_bottles_one": "{n} bottle",
+    "import_n_bottles_other": "{n} bottles",
+    "import_n_drunk_one": "{n} journal entry",
+    "import_n_drunk_other": "{n} journal entries",
+    "import_n_wishes_one": "{n} wine for the wish list",
+    "import_n_wishes_other": "{n} wines for the wish list",
+    "import_nothing": "Nothing new to add",
+    "import_already_one": "{n} is already here and will be left out",
+    "import_already_other": "{n} are already here and will be left out",
+    "import_similar_one": "{n} looks like a bottle you already have",
+    "import_similar_other": "{n} look like bottles you already have",
+    "import_skipped_one": "{n} row can't be read: {rows}",
+    "import_skipped_other": "{n} rows can't be read: {rows}",
+    "import_unused": "Not used: {columns}",
+    "import_currency": "Prices are in {from}, your Home Assistant uses {to}. They are not converted.",
+    "import_examples": "For example: {wines}",
+    "import_target": "Add as",
+    "import_target_file": "What the file says",
+    "import_target_bottles": "Bottles you have",
+    "import_where": "Put bottles in",
+    "import_where_hint": "Bottles that don't fit in the cellar are kept under Elsewhere.",
+    "import_go_one": "Add {n}",
+    "import_go_other": "Add {n}",
+    "import_done_one": "Added {n} wine.",
+    "import_done_other": "Added {n} wines.",
+    "import_no_room_one": "{n} had no free slot and is under Elsewhere.",
+    "import_no_room_other": "{n} had no free slot and are under Elsewhere.",
+    "winelist_title": "Wine list for guests",
+    "winelist_sub": "To print or save as PDF",
+    "winelist_default": "Wine list",
+    "winelist_heading": "Heading",
+    "winelist_group": "Grouped by",
+    "winelist_ready": "Only wines to drink now",
+    "winelist_prices": "Prices",
+    "winelist_notes": "Notes",
+    "winelist_print": "Print",
+    "winelist_empty": "No wine to show.",
+    "temperature": "Temperature",
+    "humidity": "Humidity",
+    "climate_title": "Temperature and humidity",
+    "climate_hint": "Show your sensors on the cellar",
+    "climate_none": "No sensor",
+    "climate_fine": "Good range",
+    "climate_min": "lowest",
+    "climate_max": "highest",
+    "climate_cold": "too cold",
+    "climate_warm": "too warm",
+    "climate_dry": "too dry",
+    "climate_damp": "too damp",
+    "climate_alert_hint": "To get a message when a value stays out of range, turn on climate alerts in the integration's options.",
+    "delete_cellar_loses_one": "Its {n} bottle is deleted too. This cannot be undone.",
+    "delete_cellar_loses_other": "Its {n} bottles are deleted too. This cannot be undone.",
+    "delete_cellar_keeps": "The journal keeps the bottles you drank from it.",
+    "cfg_cellar": "Show only this cellar",
+    "cfg_cellar_hint": "Leave empty to show all cellars.",
+    "cfg_background": "Background",
+    "cfg_interior": "Inside the cellars",
+    "cfg_empty_rows": "Empty rows",
+    "cfg_bottle_cards": "Bottle cards",
+    "cfg_rating": "Ratings",
+    "cfg_plain": "Plain",
+    "cfg_wood": "Wood",
+    "cfg_lit": "Dark and lit",
+    "cfg_theme": "Theme colors",
+    "cfg_full": "Full",
+    "cfg_condensed": "Condensed",
+    "cfg_short": "Short",
+    "cfg_stars": "Stars, with halves",
+    "cfg_points": "Points out of 100"
   },
   "fr": {
     "cellars": "Celliers",
@@ -518,7 +759,6 @@ const WCM_TRANSLATIONS = {
     "global_error": "Erreur globale : ",
     "bottle_s": "bouteille(s)",
     "cellar_name_required": "Le nom du cellier est requis.",
-    "add_cellar_short": "+ Cellier",
     "drink_now": "Boire maintenant",
     "red": "Rouge",
     "white": "Blanc",
@@ -550,7 +790,7 @@ const WCM_TRANSLATIONS = {
     "edit_cellar": "Modifier le cellier",
     "cellar_name": "Nom du cellier",
     "shelves": "Tablettes",
-    "add_shelf": "+ Ajouter",
+    "add_shelf": "Ajouter une tablette",
     "no_barcode_found": "Aucun code-barres trouvé.",
     "barcode_extraction_failed": "L'extraction du code-barres a échoué.",
     "confirm_reanalyze": "Ce vin a déjà été analysé avec succès. Voulez-vous écraser les données et relancer l'analyse ?",
@@ -568,7 +808,6 @@ const WCM_TRANSLATIONS = {
     "clear_filters": "Effacer les filtres",
     "no_bottles_yet": "Aucune bouteille dans vos celliers pour l'instant.",
     "add_bottle_short": "+ Bouteille",
-    "all_slots_full": "Tous les emplacements de vos celliers sont occupés. Libérez un emplacement, ou ajoutez une tablette ou un cellier, pour ajouter une bouteille.",
     "wine_details": "Détails du vin",
     "cellar_editor": "Éditeur de cellier",
     "bottle_editor": "Éditeur de bouteille",
@@ -585,9 +824,8 @@ const WCM_TRANSLATIONS = {
     "keep_editing": "Continuer la saisie",
     "discard": "Abandonner",
     "delete_bottle_title": "Supprimer « {name} » ?",
-    "delete_bottle_body": "La bouteille est supprimée définitivement et ne va pas dans l'historique. Cette action est irréversible.",
+    "delete_bottle_body": "La bouteille est supprimée définitivement et ne va pas dans le journal. Cette action est irréversible.",
     "delete_cellar_title": "Supprimer le cellier « {name} » ?",
-    "delete_cellar_body": "Cela supprime aussi ses {bottles} bouteille(s), {history} entrée(s) d'historique et leurs photos d'étiquette. Cette action est irréversible.",
     "delete_cellar_body_empty": "Le cellier est vide. Cette action est irréversible.",
     "delete_cellar_confirm": "Supprimer le cellier",
     "merge_all_title": "Fusionner {n} paire(s) d'orthographes ?",
@@ -762,7 +1000,7 @@ const WCM_TRANSLATIONS = {
     "sheet_win_young": "Trop jeune · s’ouvre en {y}",
     "sheet_win_ready": "Prête à boire · jusqu’en {y}",
     "sheet_win_peak": "À son apogée cette année",
-    "sheet_win_past": "Passée depuis {y}",
+    "sheet_win_past": "Apogée passée depuis {y}",
     "sheet_rating_none": "Aucune",
     "sheet_link": "Lien du produit",
     "sheet_barcode": "Code-barres",
@@ -880,7 +1118,7 @@ const WCM_TRANSLATIONS = {
     "find_type_group": "Type de vin",
     "find_country_group": "Pays",
     "find_cellar_group": "Cellier",
-    "find_drink_now_hint": "À l'apogée ou apogée passée : à ouvrir en premier",
+    "find_drink_now_hint": "Dernières années de la fenêtre de dégustation ou fenêtre passée : à ouvrir en premier",
     "find_remove": "Retirer le filtre : {x}",
     "find_matches_one": "{n} résultat",
     "find_matches_other": "{n} résultats",
@@ -909,8 +1147,7 @@ const WCM_TRANSLATIONS = {
     "find_crumb_pos": "#{pos}",
     "consume_done": "Dégustée : {name}",
     "consume_restored": "De retour à sa place : {name}",
-    "consume_failed": "Impossible de marquer {name} comme consommée : {error}",
-    "consume_undo_taken": "Impossible de remettre {name} : son emplacement est désormais occupé. Elle reste dans Dégustées récemment, dans les statistiques.",
+    "consume_undo_taken": "Impossible de remettre {name} : son emplacement est désormais occupé. La bouteille reste dans le journal.",
     "consume_undo_failed": "Impossible de remettre {name} : {error}",
     "delete_done": "Bouteille supprimée : {name}",
     "delete_failed": "Impossible de supprimer {name} : {error}",
@@ -937,13 +1174,13 @@ const WCM_TRANSLATIONS = {
     "stats_now": "en cours",
     "stats_year_bottles_one": "{year} : {n} bouteille",
     "stats_year_bottles_other": "{year} : {n} bouteilles",
-    "stats_now_empty": "Rien ne presse : aucune bouteille n'est à son apogée ou au-delà.",
+    "stats_now_empty": "Rien ne presse : aucune bouteille n’approche de la fin de sa fenêtre de dégustation.",
     "stats_now_all_one": "Voir {n} bouteille dans Toutes les bouteilles",
     "stats_now_all_other": "Voir les {n} dans Toutes les bouteilles",
     "stats_bottle_word_one": "bouteille",
     "stats_bottle_word_other": "bouteilles",
     "ready_to_drink": "Prêt à boire",
-    "find_ready_to_drink_hint": "Prêtes ou à l'apogée : bonnes à ouvrir",
+    "find_ready_to_drink_hint": "Dans la fenêtre de dégustation : bonnes à ouvrir",
     "toast_undo_keys": "Appuyez sur {keys} pour annuler",
     "stats_recent_title": "Dégustées récemment",
     "stats_recent_sub": "Marquée comme dégustée par erreur ? Remettez la bouteille à sa place.",
@@ -952,12 +1189,257 @@ const WCM_TRANSLATIONS = {
     "stats_put_back_label": "Remettre {name} à sa place",
     "stats_recent_taken": "Sa place est prise",
     "stats_recent_gone": "Sa tablette n'existe plus",
-    "err_consumed_missing": "Cette bouteille n'est plus dans l'historique. Elle a peut-être été remise ou supprimée ailleurs.",
+    "err_consumed_missing": "Cette bouteille n'est plus dans le journal. Elle a peut-être été remise ou supprimée ailleurs.",
     "consume_undo_noshelf": "Impossible de remettre {name} : sa tablette n'existe plus.",
     "find_words_unfiltered_one": "{n} bouteille correspond à « {q} » sans les filtres.",
     "find_words_unfiltered_other": "{n} bouteilles correspondent à « {q} » sans les filtres.",
     "list_sorted_asc": "tri croissant",
-    "list_sorted_desc": "tri décroissant"
+    "list_sorted_desc": "tri décroissant",
+    "journal": "Journal",
+    "status_soon": "À boire vite",
+    "sheet_win_soon": "À boire vite · jusqu’en {y}",
+    "elsewhere": "Ailleurs",
+    "n_elsewhere_one": "{n} ailleurs",
+    "n_elsewhere_other": "{n} ailleurs",
+    "n_bottles_one": "{n} bouteille",
+    "n_bottles_other": "{n} bouteilles",
+    "bottle_size": "Format",
+    "size_standard": "Standard",
+    "size_piccolo": "Piccolo",
+    "size_half": "Demi-bouteille",
+    "size_clavelin": "Clavelin",
+    "size_magnum": "Magnum",
+    "size_double_magnum": "Double magnum",
+    "size_imperial": "Impériale",
+    "purchased_at": "Achetée le",
+    "shop": "Magasin",
+    "shop_ph": "Où vous l’avez achetée",
+    "bought": "Achat",
+    "sheet_peak": "Meilleures années",
+    "sheet_peak_hint": "Facultatif, dans la fenêtre",
+    "window_peak": "Apogée {from}–{to}",
+    "rate_of_5": "{n} sur 5",
+    "err_points": "Les points vont de 1 à 100.",
+    "err_date": "Cette date n’est pas valide.",
+    "err_years_order": "Les meilleures années doivent être dans la fenêtre de dégustation.",
+    "err_not_enough_slots": "Il n’y a pas assez d’emplacements libres.",
+    "err_climate_limits": "La limite basse doit être inférieure à la limite haute.",
+    "err_wish_missing": "Ce vin n’est plus dans la liste d’envies.",
+    "err_import_format": "Ce n’est pas un fichier CSV.",
+    "err_import_quotes": "Un guillemet du fichier n’est pas fermé ou est mal placé : impossible de distinguer les lignes.",
+    "err_import_empty": "Le fichier ne contient aucune ligne.",
+    "err_import_column": "Le fichier n’a aucune colonne avec le nom du vin.",
+    "err_import_many": "Le fichier contient trop de bouteilles. Divisez-le en fichiers plus petits.",
+    "place_storage": "Gardée ailleurs",
+    "place_storage_hint": "En caisse, chez un ami ou chez un marchand : pas besoin d’emplacement.",
+    "place_ordered": "En route",
+    "place_ordered_hint": "Commandée mais pas encore livrée : pas comptée comme prête à boire.",
+    "place_note": "Où, ou chez qui",
+    "place_note_ph": "Caisse sous l’escalier, boutique en ligne",
+    "place_expected": "Attendue le",
+    "place_due": "Attendue le {date}",
+    "place_was_due": "Était attendue le {date}",
+    "move_title": "Déplacer vers",
+    "move_to_cellar": "Ranger en cellier",
+    "move_already_here": "Déjà ici",
+    "move_choose_slot": "Choisir moi-même l’emplacement",
+    "move_next_free": "Les bouteilles vont dans les prochains emplacements libres, dans l’ordre.",
+    "move_needs_free": "Choisissez un emplacement libre : cette bouteille n’a pas d’emplacement à échanger.",
+    "move_done_n": "{n} bouteilles déplacées vers {where}",
+    "consume_title": "Sortir une bouteille",
+    "consume_qty": "Combien sur {n}",
+    "consume_why": "Qu’est-elle devenue",
+    "consume_how": "Comment était-elle",
+    "consume_remove": "Sortir",
+    "consume_removed": "Sortie : {name}",
+    "consumed_on": "Date",
+    "tasting_note": "Note de dégustation",
+    "tasting_note_ph": "Cerise, un peu fumé, meilleur après une heure",
+    "occasion": "Occasion ou compagnie",
+    "occasion_ph": "Dîner avec Ana",
+    "buy_again": "Racheter",
+    "buy_again_hint": "L’ajoute à la liste d’envies",
+    "restore_loose": "Remettre sans emplacement",
+    "consume_restored_loose": "{name} est de retour, sans emplacement",
+    "reason_drank": "Bue",
+    "reason_gift": "Offerte",
+    "reason_cooking": "Utilisée en cuisine",
+    "reason_corked": "Bouchonnée ou abîmée",
+    "reason_broken": "Cassée",
+    "reason_sold": "Vendue",
+    "reason_lost": "Perdue",
+    "reason_other": "Autre",
+    "journal_open": "Ouvrir le journal",
+    "journal_drunk": "Bues",
+    "journal_search": "Rechercher dans le journal",
+    "journal_year": "Année",
+    "journal_all_years": "Toutes les années",
+    "journal_all_reasons": "Tous les motifs",
+    "journal_count_one": "{n} bouteille bue",
+    "journal_count_other": "{n} bouteilles bues",
+    "journal_other_one": "{n} partie autrement",
+    "journal_other_other": "{n} parties autrement",
+    "journal_average": "moyenne {n}",
+    "journal_undated": "Sans date",
+    "journal_more": "Afficher {n} de plus",
+    "journal_no_hits": "Rien ne correspond dans le journal.",
+    "journal_empty": "Votre journal est vide",
+    "journal_empty_sub": "Les bouteilles consommées sont gardées ici, avec votre évaluation et votre note de dégustation.",
+    "journal_add_again": "Ajouter une autre bouteille",
+    "journal_delete_body": "L’entrée est définitivement supprimée du journal. Cette action est irréversible.",
+    "wish_list": "Liste d’envies",
+    "wish_add": "Ajouter un vin",
+    "wish_edit": "Modifier l’envie",
+    "wish_quantity": "Combien",
+    "wish_added": "{name} est dans la liste d’envies",
+    "wish_already": "{name} est déjà dans la liste d’envies",
+    "wish_deleted": "Retiré de la liste d’envies",
+    "wish_bought": "Acheté",
+    "wish_bought_note": "Détails de {name} repris de la liste d’envies. L’enregistrement le coche.",
+    "wish_done": "Achetés",
+    "wish_done_label": "{name} : acheté",
+    "wish_all_done": "Tout ce qui est sur la liste est acheté.",
+    "wish_clear": "Les retirer",
+    "wish_empty": "Votre liste d’envies est vide",
+    "wish_empty_sub": "Ajoutez les vins que vous voulez goûter ou racheter.",
+    "wish_todo_hint": "La liste d’envies est aussi une liste de tâches dans Home Assistant : elle est donc dans l’application et utilisable dans les automatisations.",
+    "select_start": "Sélectionner",
+    "select_stop": "Terminé",
+    "select_all": "Tout sélectionner",
+    "select_label": "Bouteilles sélectionnées",
+    "select_n_one": "{n} sélectionnée",
+    "select_n_other": "{n} sélectionnées",
+    "bulk_title": "Modifier plusieurs bouteilles",
+    "bulk_hint": "Seuls les champs remplis changent. Tout le reste est conservé.",
+    "bulk_keep": "Ne pas changer",
+    "bulk_nothing": "Remplissez au moins un champ.",
+    "bulk_drink_from": "Boire dès",
+    "bulk_drink_to": "Boire jusqu’en",
+    "bulk_peak_from": "Apogée dès",
+    "bulk_peak_to": "Apogée jusqu’en",
+    "bulk_saved_one": "{n} bouteille modifiée",
+    "bulk_saved_other": "{n} bouteilles modifiées",
+    "bulk_delete_title_one": "Supprimer {n} bouteille ?",
+    "bulk_delete_title_other": "Supprimer {n} bouteilles ?",
+    "bulk_delete_body": "La suppression est définitive, sans passage par le journal. Cette action est irréversible.",
+    "bulk_deleted_one": "{n} bouteille supprimée",
+    "bulk_deleted_other": "{n} bouteilles supprimées",
+    "pick_title": "Qu’est-ce que j’ouvre ?",
+    "pick_short": "Quoi ouvrir ?",
+    "pick_sub": "Une suggestion parmi vos bouteilles",
+    "pick_criteria": "Que cherchez-vous ?",
+    "pick_criteria_ph": "Quelque chose de spécial pour mes parents, pas trop lourd, moins de 40",
+    "pick_meal": "Avec",
+    "pick_meal_any": "Peu importe",
+    "pick_any": "Tous",
+    "pick_max_price": "Jusqu’à",
+    "pick_taste": "Vos goûts",
+    "pick_taste_none": "Ce que l’IA doit toujours savoir",
+    "pick_taste_ph": "Nous aimons les rouges terreux et les blancs secs. Pas de chardonnay boisé.",
+    "pick_taste_hint": "Pris en compte pour chaque suggestion, aussi quand vous demandez à Assist.",
+    "pick_no_ai": "Configurez une IA dans les options de l’intégration pour décrire votre envie avec vos propres mots.",
+    "pick_ai_note": "Votre IA choisit parmi vos bouteilles",
+    "pick_go": "Suggérer",
+    "pick_again": "Autre suggestion",
+    "pick_busy": "Recherche…",
+    "pick_none": "Aucune bouteille disponible ne convient. Essayez avec moins de limites.",
+    "pick_ai_failed": "L’IA n’a pas pu répondre ({error}). Ces choix suivent le repas et la fenêtre de dégustation.",
+    "pick_by_ai": "Choisi par votre IA. Elle peut se tromper sur un vin.",
+    "pick_by_rules": "Choisi selon le type, le cépage et la fenêtre de dégustation.",
+    "pick_goes_with": "Accord : {meal}",
+    "pick_open_it": "L’ouvrir",
+    "meal_red_meat": "Viande rouge",
+    "meal_poultry": "Volaille",
+    "meal_fish": "Poisson",
+    "meal_seafood": "Fruits de mer",
+    "meal_pasta": "Pâtes",
+    "meal_spicy": "Plat épicé",
+    "meal_vegetables": "Légumes",
+    "meal_cheese": "Fromage",
+    "meal_dessert": "Dessert",
+    "meal_aperitif": "Apéritif",
+    "transfer_title": "Importer et exporter",
+    "export_title": "Exporter",
+    "export_hint": "Toutes les bouteilles, le journal et la liste d’envies dans un seul fichier CSV. Les photos ne sont pas incluses.",
+    "export_button": "Télécharger le CSV",
+    "import_title": "Importer",
+    "import_hint": "Un fichier CSV de cette carte, de CellarTracker, de Vivino ou d’un tableur. Vous voyez son contenu avant tout ajout.",
+    "import_choose": "Choisir un fichier",
+    "import_other_file": "Choisir un autre fichier",
+    "import_too_large": "Le fichier dépasse 3 Mo. Divisez-le en fichiers plus petits.",
+    "import_format_own": "Un fichier exporté depuis cette carte",
+    "import_format_cellartracker": "Un fichier CellarTracker",
+    "import_format_vivino": "Un fichier Vivino",
+    "import_format_other": "Un tableau de vins",
+    "import_n_bottles_one": "{n} bouteille",
+    "import_n_bottles_other": "{n} bouteilles",
+    "import_n_drunk_one": "{n} entrée de journal",
+    "import_n_drunk_other": "{n} entrées de journal",
+    "import_n_wishes_one": "{n} vin pour la liste d’envies",
+    "import_n_wishes_other": "{n} vins pour la liste d’envies",
+    "import_nothing": "Rien de nouveau à ajouter",
+    "import_already_one": "{n} est déjà là et sera ignoré",
+    "import_already_other": "{n} sont déjà là et seront ignorés",
+    "import_similar_one": "{n} ressemble à une bouteille que vous avez déjà",
+    "import_similar_other": "{n} ressemblent à des bouteilles que vous avez déjà",
+    "import_skipped_one": "{n} ligne illisible : {rows}",
+    "import_skipped_other": "{n} lignes illisibles : {rows}",
+    "import_unused": "Colonnes ignorées : {columns}",
+    "import_currency": "Les prix sont en {from}, votre Home Assistant utilise {to}. Ils ne sont pas convertis.",
+    "import_examples": "Par exemple : {wines}",
+    "import_target": "Ajouter comme",
+    "import_target_file": "Selon le fichier",
+    "import_target_bottles": "Bouteilles en votre possession",
+    "import_where": "Mettre les bouteilles dans",
+    "import_where_hint": "Les bouteilles qui ne tiennent pas dans le cellier sont gardées sous Ailleurs.",
+    "import_go_one": "Ajouter {n}",
+    "import_go_other": "Ajouter {n}",
+    "import_done_one": "{n} vin ajouté.",
+    "import_done_other": "{n} vins ajoutés.",
+    "import_no_room_one": "{n} n’avait pas d’emplacement libre et se trouve sous Ailleurs.",
+    "import_no_room_other": "{n} n’avaient pas d’emplacement libre et se trouvent sous Ailleurs.",
+    "winelist_title": "Carte des vins pour les invités",
+    "winelist_sub": "À imprimer ou enregistrer en PDF",
+    "winelist_default": "Carte des vins",
+    "winelist_heading": "Titre",
+    "winelist_group": "Regroupés par",
+    "winelist_ready": "Seulement les vins à boire maintenant",
+    "winelist_prices": "Prix",
+    "winelist_notes": "Notes",
+    "winelist_print": "Imprimer",
+    "winelist_empty": "Aucun vin à afficher.",
+    "temperature": "Température",
+    "humidity": "Humidité",
+    "climate_title": "Température et humidité",
+    "climate_hint": "Afficher vos capteurs sur le cellier",
+    "climate_none": "Aucun capteur",
+    "climate_fine": "Plage correcte",
+    "climate_min": "minimale",
+    "climate_max": "maximale",
+    "climate_cold": "trop froid",
+    "climate_warm": "trop chaud",
+    "climate_dry": "trop sec",
+    "climate_damp": "trop humide",
+    "climate_alert_hint": "Pour recevoir un message quand une valeur reste hors plage, activez les alertes de climat dans les options de l’intégration.",
+    "delete_cellar_loses_one": "Sa {n} bouteille est aussi supprimée. Cette action est irréversible.",
+    "delete_cellar_loses_other": "Ses {n} bouteilles sont aussi supprimées. Cette action est irréversible.",
+    "delete_cellar_keeps": "Le journal garde les bouteilles que vous y avez bues.",
+    "cfg_cellar": "Afficher seulement ce cellier",
+    "cfg_cellar_hint": "Laissez vide pour afficher tous les celliers.",
+    "cfg_background": "Arrière-plan",
+    "cfg_interior": "Intérieur des celliers",
+    "cfg_empty_rows": "Rangées vides",
+    "cfg_bottle_cards": "Fiches des bouteilles",
+    "cfg_rating": "Évaluations",
+    "cfg_plain": "Uni",
+    "cfg_wood": "Bois",
+    "cfg_lit": "Sombre et éclairé",
+    "cfg_theme": "Couleurs du thème",
+    "cfg_full": "Complètes",
+    "cfg_condensed": "Condensées",
+    "cfg_short": "Courtes",
+    "cfg_stars": "Étoiles, avec demies",
+    "cfg_points": "Points sur 100"
   },
   "de": {
     "cellars": "Weinkeller",
@@ -998,7 +1480,6 @@ const WCM_TRANSLATIONS = {
     "global_error": "Fehler: ",
     "bottle_s": "Flasche(n)",
     "cellar_name_required": "Der Kellername ist erforderlich.",
-    "add_cellar_short": "+ Keller",
     "drink_now": "Jetzt trinken",
     "red": "Rot",
     "white": "Weiß",
@@ -1048,7 +1529,6 @@ const WCM_TRANSLATIONS = {
     "clear_filters": "Filter zurücksetzen",
     "no_bottles_yet": "Noch keine Flaschen in Ihren Kellern.",
     "add_bottle_short": "+ Flasche",
-    "all_slots_full": "Alle Plätze in Ihren Kellern sind belegt. Geben Sie einen Platz frei oder fügen Sie ein Regal oder einen Keller hinzu, um eine Flasche hinzuzufügen.",
     "wine_details": "Weindetails",
     "cellar_editor": "Keller-Editor",
     "bottle_editor": "Flaschen-Editor",
@@ -1056,7 +1536,7 @@ const WCM_TRANSLATIONS = {
     "status_young": "Zu jung",
     "status_ready": "Trinkreif",
     "status_peak": "Auf dem Höhepunkt",
-    "status_past": "Über dem Höhepunkt",
+    "status_past": "Höhepunkt vorbei",
     "location": "Lagerort",
     "no_shelves": "Keine Regale konfiguriert.",
     "add_first_cellar": "Legen Sie einen ersten Keller an, um loszulegen!",
@@ -1065,9 +1545,8 @@ const WCM_TRANSLATIONS = {
     "keep_editing": "Weiter bearbeiten",
     "discard": "Verwerfen",
     "delete_bottle_title": "„{name}“ löschen?",
-    "delete_bottle_body": "Die Flasche wird endgültig entfernt und nicht in den Verlauf übernommen. Dies kann nicht rückgängig gemacht werden.",
+    "delete_bottle_body": "Die Flasche wird endgültig entfernt und nicht ins Journal übernommen. Dies kann nicht rückgängig gemacht werden.",
     "delete_cellar_title": "Keller „{name}“ löschen?",
-    "delete_cellar_body": "Damit werden auch seine {bottles} Flasche(n), {history} Verlaufseintrag/-einträge und deren Etikettenfotos gelöscht. Dies kann nicht rückgängig gemacht werden.",
     "delete_cellar_body_empty": "Der Keller ist leer. Dies kann nicht rückgängig gemacht werden.",
     "delete_cellar_confirm": "Keller löschen",
     "merge_all_title": "{n} Schreibweisen-Paar(e) zusammenführen?",
@@ -1091,7 +1570,7 @@ const WCM_TRANSLATIONS = {
     "err_cellar_missing": "Dieser Weinkeller existiert nicht mehr. Er wurde möglicherweise an anderer Stelle gelöscht.",
     "err_bottle_changed": "Diese Flasche wurde auf einem anderen Gerät geändert. Schließe dieses Formular und öffne die Flasche erneut, um die Änderung zu sehen; nichts wurde gespeichert.",
     "err_cellar_changed": "Dieser Weinkeller wurde auf einem anderen Gerät geändert. Schließe dieses Formular und öffne ihn erneut, um die Änderung zu sehen; nichts wurde gespeichert.",
-    "err_read_only": "Dein Home-Assistant-Konto ist schreibgeschützt und kann den Weinkeller nicht ändern.",
+    "err_read_only": "Ihr Home-Assistant-Konto ist schreibgeschützt und kann den Weinkeller nicht ändern.",
     "err_undo_stale": "Rückgängig nicht möglich: Die Flasche wurde seitdem erneut verschoben.",
     "err_image_too_large": "Dieses Foto ist selbst verkleinert zu groß zum Hochladen.",
     "sheet_note_barcode_unknown": "Zu diesem Barcode wurde kein Wein gefunden.",
@@ -1242,7 +1721,7 @@ const WCM_TRANSLATIONS = {
     "sheet_win_young": "Zu jung · trinkreif ab {y}",
     "sheet_win_ready": "Trinkreif · bis {y}",
     "sheet_win_peak": "Dieses Jahr auf dem Höhepunkt",
-    "sheet_win_past": "Über dem Höhepunkt seit {y}",
+    "sheet_win_past": "Höhepunkt vorbei seit {y}",
     "sheet_rating_none": "Keine",
     "sheet_link": "Produktlink",
     "sheet_barcode": "Barcode",
@@ -1360,7 +1839,7 @@ const WCM_TRANSLATIONS = {
     "find_type_group": "Weinart",
     "find_country_group": "Land",
     "find_cellar_group": "Keller",
-    "find_drink_now_hint": "Auf oder über dem Höhepunkt: zuerst öffnen",
+    "find_drink_now_hint": "In den letzten Jahren des Trinkfensters oder darüber hinaus: diese zuerst öffnen",
     "find_remove": "Filter entfernen: {x}",
     "find_matches_one": "{n} Treffer",
     "find_matches_other": "{n} Treffer",
@@ -1389,8 +1868,7 @@ const WCM_TRANSLATIONS = {
     "find_crumb_pos": "#{pos}",
     "consume_done": "Getrunken: {name}",
     "consume_restored": "Wieder an ihrem Platz: {name}",
-    "consume_failed": "{name} konnte nicht als getrunken markiert werden: {error}",
-    "consume_undo_taken": "{name} konnte nicht zurückgestellt werden: Der Platz ist inzwischen belegt. Die Flasche bleibt unter „Zuletzt getrunken“ in der Statistik.",
+    "consume_undo_taken": "{name} konnte nicht zurückgestellt werden: Der Platz ist inzwischen belegt. Der Eintrag bleibt im Journal.",
     "consume_undo_failed": "{name} konnte nicht zurückgestellt werden: {error}",
     "delete_done": "Gelöscht: {name}",
     "delete_failed": "{name} konnte nicht gelöscht werden: {error}",
@@ -1417,13 +1895,13 @@ const WCM_TRANSLATIONS = {
     "stats_now": "jetzt",
     "stats_year_bottles_one": "{year}: {n} Flasche",
     "stats_year_bottles_other": "{year}: {n} Flaschen",
-    "stats_now_empty": "Nichts eilt: Keine Flasche ist auf oder über dem Höhepunkt.",
+    "stats_now_empty": "Nichts eilt: Bei keiner Flasche geht das Trinkfenster bald zu Ende.",
     "stats_now_all_one": "{n} Flasche unter „Alle Flaschen“ zeigen",
     "stats_now_all_other": "Alle {n} unter „Alle Flaschen“ zeigen",
     "stats_bottle_word_one": "Flasche",
     "stats_bottle_word_other": "Flaschen",
     "ready_to_drink": "Bereit zum Trinken",
-    "find_ready_to_drink_hint": "Trinkreif oder auf dem Höhepunkt: gut zum Öffnen",
+    "find_ready_to_drink_hint": "Im Trinkfenster: jetzt gut zu öffnen",
     "toast_undo_keys": "Mit {keys} rückgängig machen",
     "stats_recent_title": "Zuletzt getrunken",
     "stats_recent_sub": "Versehentlich als getrunken markiert? Stellen Sie die Flasche an ihren Platz zurück.",
@@ -1432,12 +1910,257 @@ const WCM_TRANSLATIONS = {
     "stats_put_back_label": "{name} an ihren Platz zurückstellen",
     "stats_recent_taken": "Ihr Platz ist belegt",
     "stats_recent_gone": "Ihr Regal existiert nicht mehr",
-    "err_consumed_missing": "Diese Flasche ist nicht mehr im Verlauf. Sie wurde möglicherweise an anderer Stelle zurückgestellt oder gelöscht.",
+    "err_consumed_missing": "Diese Flasche ist nicht mehr im Journal. Sie wurde möglicherweise an anderer Stelle zurückgestellt oder gelöscht.",
     "consume_undo_noshelf": "{name} konnte nicht zurückgestellt werden: Das Regal existiert nicht mehr.",
     "find_words_unfiltered_one": "{n} Flasche passt ohne die Filter zu „{q}“.",
     "find_words_unfiltered_other": "{n} Flaschen passen ohne die Filter zu „{q}“.",
     "list_sorted_asc": "aufsteigend sortiert",
-    "list_sorted_desc": "absteigend sortiert"
+    "list_sorted_desc": "absteigend sortiert",
+    "journal": "Journal",
+    "status_soon": "Bald trinken",
+    "sheet_win_soon": "Bald trinken · gut bis {y}",
+    "elsewhere": "Anderswo",
+    "n_elsewhere_one": "{n} anderswo",
+    "n_elsewhere_other": "{n} anderswo",
+    "n_bottles_one": "{n} Flasche",
+    "n_bottles_other": "{n} Flaschen",
+    "bottle_size": "Flaschengröße",
+    "size_standard": "Normalflasche",
+    "size_piccolo": "Piccolo",
+    "size_half": "Halbe Flasche",
+    "size_clavelin": "Clavelin",
+    "size_magnum": "Magnum",
+    "size_double_magnum": "Doppelmagnum",
+    "size_imperial": "Imperial",
+    "purchased_at": "Gekauft am",
+    "shop": "Händler",
+    "shop_ph": "Wo Sie ihn gekauft haben",
+    "bought": "Gekauft",
+    "sheet_peak": "Beste Jahre",
+    "sheet_peak_hint": "Optional, innerhalb des Fensters",
+    "window_peak": "Am besten {from}–{to}",
+    "rate_of_5": "{n} von 5",
+    "err_points": "Punkte reichen von 1 bis 100.",
+    "err_date": "Das ist kein gültiges Datum.",
+    "err_years_order": "Die besten Jahre müssen im Trinkfenster liegen.",
+    "err_not_enough_slots": "Es gibt nicht genug freie Plätze.",
+    "err_climate_limits": "Der untere Grenzwert muss unter dem oberen liegen.",
+    "err_wish_missing": "Dieser Wein steht nicht mehr auf der Wunschliste.",
+    "err_import_format": "Das ist keine CSV-Datei.",
+    "err_import_quotes": "Ein Anführungszeichen in der Datei ist nicht geschlossen oder steht an der falschen Stelle. Die Zeilen lassen sich deshalb nicht trennen.",
+    "err_import_empty": "Die Datei enthält keine Zeilen.",
+    "err_import_column": "Die Datei hat keine Spalte mit dem Weinnamen.",
+    "err_import_many": "Die Datei enthält zu viele Flaschen. Teilen Sie sie in kleinere Dateien auf.",
+    "place_storage": "Anderswo gelagert",
+    "place_storage_hint": "In einer Kiste, bei Freunden oder beim Händler: kein Platz nötig.",
+    "place_ordered": "Unterwegs",
+    "place_ordered_hint": "Bestellt, aber noch nicht geliefert: zählt nicht als trinkreif.",
+    "place_note": "Wo oder von wem",
+    "place_note_ph": "Kiste unter der Treppe, Onlineshop",
+    "place_expected": "Erwartet am",
+    "place_due": "Erwartet am {date}",
+    "place_was_due": "War erwartet am {date}",
+    "move_title": "Umstellen nach",
+    "move_to_cellar": "In Keller legen",
+    "move_already_here": "Schon hier",
+    "move_choose_slot": "Platz selbst wählen",
+    "move_next_free": "Die Flaschen kommen der Reihe nach auf die nächsten freien Plätze.",
+    "move_needs_free": "Wählen Sie einen freien Platz: Diese Flasche hat keinen Platz zum Tauschen.",
+    "move_done_n": "{n} Flaschen nach {where} umgestellt",
+    "consume_title": "Flasche entnehmen",
+    "consume_qty": "Wie viele von {n}",
+    "consume_why": "Was ist damit passiert?",
+    "consume_how": "Wie war er?",
+    "consume_remove": "Entnehmen",
+    "consume_removed": "Entnommen: {name}",
+    "consumed_on": "Datum",
+    "tasting_note": "Verkostungsnotiz",
+    "tasting_note_ph": "Kirsche, etwas Rauch, nach einer Stunde besser",
+    "occasion": "Anlass oder Gesellschaft",
+    "occasion_ph": "Abendessen mit Ana",
+    "buy_again": "Nachkaufen",
+    "buy_again_hint": "Setzt ihn auf die Wunschliste",
+    "restore_loose": "Ohne Platz zurücklegen",
+    "consume_restored_loose": "{name} ist wieder da, ohne Platz",
+    "reason_drank": "Getrunken",
+    "reason_gift": "Verschenkt",
+    "reason_cooking": "Zum Kochen verwendet",
+    "reason_corked": "Korkig oder verdorben",
+    "reason_broken": "Zerbrochen",
+    "reason_sold": "Verkauft",
+    "reason_lost": "Verloren",
+    "reason_other": "Sonstiges",
+    "journal_open": "Journal öffnen",
+    "journal_drunk": "Getrunken",
+    "journal_search": "Journal durchsuchen",
+    "journal_year": "Jahr",
+    "journal_all_years": "Alle Jahre",
+    "journal_all_reasons": "Alle Gründe",
+    "journal_count_one": "{n} Flasche getrunken",
+    "journal_count_other": "{n} Flaschen getrunken",
+    "journal_other_one": "{n} aus anderem Grund entnommen",
+    "journal_other_other": "{n} aus anderem Grund entnommen",
+    "journal_average": "Schnitt {n}",
+    "journal_undated": "Ohne Datum",
+    "journal_more": "{n} weitere zeigen",
+    "journal_no_hits": "Keine passenden Einträge im Journal.",
+    "journal_empty": "Ihr Journal ist leer",
+    "journal_empty_sub": "Getrunkene Flaschen werden hier festgehalten, mit Ihrer Bewertung und Verkostungsnotiz.",
+    "journal_add_again": "Weitere Flasche hinzufügen",
+    "journal_delete_body": "Der Eintrag wird endgültig aus dem Journal entfernt. Dies kann nicht rückgängig gemacht werden.",
+    "wish_list": "Wunschliste",
+    "wish_add": "Wein hinzufügen",
+    "wish_edit": "Wunsch bearbeiten",
+    "wish_quantity": "Anzahl",
+    "wish_added": "{name} steht auf der Wunschliste",
+    "wish_already": "{name} steht schon auf der Wunschliste",
+    "wish_deleted": "Von der Wunschliste entfernt",
+    "wish_bought": "Gekauft",
+    "wish_bought_note": "Angaben zu {name} aus der Wunschliste. Beim Speichern wird er abgehakt.",
+    "wish_done": "Gekauft",
+    "wish_done_label": "{name}: gekauft",
+    "wish_all_done": "Alles auf der Liste ist gekauft.",
+    "wish_clear": "Diese entfernen",
+    "wish_empty": "Ihre Wunschliste ist leer",
+    "wish_empty_sub": "Fügen Sie Weine hinzu, die Sie probieren oder nachkaufen möchten.",
+    "wish_todo_hint": "Die Wunschliste ist auch eine To-do-Liste in Home Assistant: Sie ist in der App und lässt sich in Automationen nutzen.",
+    "select_start": "Auswählen",
+    "select_stop": "Fertig",
+    "select_all": "Alle auswählen",
+    "select_label": "Ausgewählte Flaschen",
+    "select_n_one": "{n} ausgewählt",
+    "select_n_other": "{n} ausgewählt",
+    "bulk_title": "Mehrere Flaschen bearbeiten",
+    "bulk_hint": "Nur ausgefüllte Felder werden geändert. Alles andere bleibt, wie es ist.",
+    "bulk_keep": "Nicht ändern",
+    "bulk_nothing": "Füllen Sie mindestens ein Feld aus.",
+    "bulk_drink_from": "Trinken ab",
+    "bulk_drink_to": "Trinken bis",
+    "bulk_peak_from": "Am besten ab",
+    "bulk_peak_to": "Am besten bis",
+    "bulk_saved_one": "{n} Flasche geändert",
+    "bulk_saved_other": "{n} Flaschen geändert",
+    "bulk_delete_title_one": "{n} Flasche löschen?",
+    "bulk_delete_title_other": "{n} Flaschen löschen?",
+    "bulk_delete_body": "Sie werden endgültig entfernt und nicht ins Journal übernommen. Dies kann nicht rückgängig gemacht werden.",
+    "bulk_deleted_one": "{n} Flasche gelöscht",
+    "bulk_deleted_other": "{n} Flaschen gelöscht",
+    "pick_title": "Was soll ich öffnen?",
+    "pick_short": "Was öffnen?",
+    "pick_sub": "Ein Vorschlag aus Ihren Flaschen",
+    "pick_criteria": "Was suchen Sie?",
+    "pick_criteria_ph": "Etwas Besonderes für meine Eltern, nicht zu schwer, unter 40",
+    "pick_meal": "Dazu",
+    "pick_meal_any": "Egal",
+    "pick_any": "Alle",
+    "pick_max_price": "Bis",
+    "pick_taste": "Ihr Geschmack",
+    "pick_taste_none": "Was die KI immer wissen soll",
+    "pick_taste_ph": "Wir lieben erdige Rotweine und trockene Weißweine. Keinen holzigen Chardonnay.",
+    "pick_taste_hint": "Gilt für jeden Vorschlag, auch wenn Sie Assist fragen.",
+    "pick_no_ai": "Richten Sie in den Optionen der Integration eine KI ein, um Ihre Wünsche in eigenen Worten zu beschreiben.",
+    "pick_ai_note": "Ihre KI wählt aus Ihren Flaschen",
+    "pick_go": "Vorschlagen",
+    "pick_again": "Neuer Vorschlag",
+    "pick_busy": "Suche läuft…",
+    "pick_none": "Keine greifbare Flasche passt. Versuchen Sie es mit weniger Einschränkungen.",
+    "pick_ai_failed": "Die KI konnte nicht antworten ({error}). Diese Auswahl richtet sich nach Essen und Trinkfenster.",
+    "pick_by_ai": "Von Ihrer KI ausgewählt. Sie kann sich bei einem Wein irren.",
+    "pick_by_rules": "Nach Typ, Rebsorte und Trinkfenster ausgewählt.",
+    "pick_goes_with": "Passt zu: {meal}",
+    "pick_open_it": "Diese öffnen",
+    "meal_red_meat": "Rotes Fleisch",
+    "meal_poultry": "Geflügel",
+    "meal_fish": "Fisch",
+    "meal_seafood": "Meeresfrüchte",
+    "meal_pasta": "Pasta",
+    "meal_spicy": "Scharfes Essen",
+    "meal_vegetables": "Gemüse",
+    "meal_cheese": "Käse",
+    "meal_dessert": "Dessert",
+    "meal_aperitif": "Aperitif",
+    "transfer_title": "Import und Export",
+    "export_title": "Export",
+    "export_hint": "Alle Flaschen, das Journal und die Wunschliste in einer CSV-Datei. Fotos sind nicht enthalten.",
+    "export_button": "CSV herunterladen",
+    "import_title": "Import",
+    "import_hint": "Eine CSV-Datei aus dieser Karte, CellarTracker, Vivino oder einer Tabelle. Sie sehen den Inhalt, bevor etwas hinzugefügt wird.",
+    "import_choose": "Datei wählen",
+    "import_other_file": "Andere Datei wählen",
+    "import_too_large": "Die Datei ist größer als 3 MB. Teilen Sie sie in kleinere Dateien auf.",
+    "import_format_own": "Eine aus dieser Karte exportierte Datei",
+    "import_format_cellartracker": "Eine CellarTracker-Datei",
+    "import_format_vivino": "Eine Vivino-Datei",
+    "import_format_other": "Eine Tabelle mit Weinen",
+    "import_n_bottles_one": "{n} Flasche",
+    "import_n_bottles_other": "{n} Flaschen",
+    "import_n_drunk_one": "{n} Journaleintrag",
+    "import_n_drunk_other": "{n} Journaleinträge",
+    "import_n_wishes_one": "{n} Wein für die Wunschliste",
+    "import_n_wishes_other": "{n} Weine für die Wunschliste",
+    "import_nothing": "Nichts Neues hinzuzufügen",
+    "import_already_one": "{n} ist schon vorhanden und wird ausgelassen",
+    "import_already_other": "{n} sind schon vorhanden und werden ausgelassen",
+    "import_similar_one": "{n} ähnelt einer Flasche, die Sie schon haben",
+    "import_similar_other": "{n} ähneln Flaschen, die Sie schon haben",
+    "import_skipped_one": "{n} Zeile ist nicht lesbar: {rows}",
+    "import_skipped_other": "{n} Zeilen sind nicht lesbar: {rows}",
+    "import_unused": "Nicht verwendet: {columns}",
+    "import_currency": "Die Preise sind in {from}, Ihr Home Assistant verwendet {to}. Sie werden nicht umgerechnet.",
+    "import_examples": "Zum Beispiel: {wines}",
+    "import_target": "Hinzufügen als",
+    "import_target_file": "Wie in der Datei",
+    "import_target_bottles": "Vorhandene Flaschen",
+    "import_where": "Flaschen legen in",
+    "import_where_hint": "Flaschen, die nicht in den Keller passen, stehen unter „Anderswo“.",
+    "import_go_one": "{n} hinzufügen",
+    "import_go_other": "{n} hinzufügen",
+    "import_done_one": "{n} Wein hinzugefügt.",
+    "import_done_other": "{n} Weine hinzugefügt.",
+    "import_no_room_one": "{n} hatte keinen freien Platz und steht unter „Anderswo“.",
+    "import_no_room_other": "{n} hatten keinen freien Platz und stehen unter „Anderswo“.",
+    "winelist_title": "Weinkarte für Gäste",
+    "winelist_sub": "Zum Drucken oder als PDF speichern",
+    "winelist_default": "Weinkarte",
+    "winelist_heading": "Überschrift",
+    "winelist_group": "Gruppiert nach",
+    "winelist_ready": "Nur Weine, die jetzt zu trinken sind",
+    "winelist_prices": "Preise",
+    "winelist_notes": "Notizen",
+    "winelist_print": "Drucken",
+    "winelist_empty": "Kein Wein anzuzeigen.",
+    "temperature": "Temperatur",
+    "humidity": "Luftfeuchtigkeit",
+    "climate_title": "Temperatur und Luftfeuchtigkeit",
+    "climate_hint": "Ihre Sensoren am Keller anzeigen",
+    "climate_none": "Kein Sensor",
+    "climate_fine": "Guter Bereich",
+    "climate_min": "niedrigste",
+    "climate_max": "höchste",
+    "climate_cold": "zu kalt",
+    "climate_warm": "zu warm",
+    "climate_dry": "zu trocken",
+    "climate_damp": "zu feucht",
+    "climate_alert_hint": "Für eine Nachricht, wenn ein Wert außerhalb des Bereichs bleibt, aktivieren Sie die Klimawarnungen in den Optionen der Integration.",
+    "delete_cellar_loses_one": "Seine {n} Flasche wird mitgelöscht. Dies kann nicht rückgängig gemacht werden.",
+    "delete_cellar_loses_other": "Seine {n} Flaschen werden mitgelöscht. Dies kann nicht rückgängig gemacht werden.",
+    "delete_cellar_keeps": "Das Journal behält die Flaschen, die Sie daraus getrunken haben.",
+    "cfg_cellar": "Nur diesen Keller zeigen",
+    "cfg_cellar_hint": "Leer lassen, um alle Keller zu zeigen.",
+    "cfg_background": "Hintergrund",
+    "cfg_interior": "Innenansicht der Keller",
+    "cfg_empty_rows": "Leere Reihen",
+    "cfg_bottle_cards": "Flaschenkarten",
+    "cfg_rating": "Bewertungen",
+    "cfg_plain": "Schlicht",
+    "cfg_wood": "Holz",
+    "cfg_lit": "Dunkel und beleuchtet",
+    "cfg_theme": "Farben des Themes",
+    "cfg_full": "Vollständig",
+    "cfg_condensed": "Kompakt",
+    "cfg_short": "Kurz",
+    "cfg_stars": "Sterne, auch halbe",
+    "cfg_points": "Punkte von 100"
   },
   "es": {
     "cellars": "Bodegas",
@@ -1478,7 +2201,6 @@ const WCM_TRANSLATIONS = {
     "global_error": "Error: ",
     "bottle_s": "botella(s)",
     "cellar_name_required": "El nombre de la bodega es obligatorio.",
-    "add_cellar_short": "+ Bodega",
     "drink_now": "Beber ahora",
     "red": "Tinto",
     "white": "Blanco",
@@ -1528,7 +2250,6 @@ const WCM_TRANSLATIONS = {
     "clear_filters": "Borrar filtros",
     "no_bottles_yet": "Todavía no hay botellas en sus bodegas.",
     "add_bottle_short": "+ Botella",
-    "all_slots_full": "Todos los espacios de sus bodegas están ocupados. Libere un espacio, o añada un estante o una bodega, para añadir una botella.",
     "wine_details": "Detalles del vino",
     "cellar_editor": "Editor de bodega",
     "bottle_editor": "Editor de botella",
@@ -1536,7 +2257,7 @@ const WCM_TRANSLATIONS = {
     "status_young": "Demasiado joven",
     "status_ready": "Listo",
     "status_peak": "En su apogeo",
-    "status_past": "Pasado su apogeo",
+    "status_past": "En declive",
     "location": "Ubicación",
     "no_shelves": "No hay estantes configurados.",
     "add_first_cellar": "¡Añada una primera bodega para empezar!",
@@ -1547,7 +2268,6 @@ const WCM_TRANSLATIONS = {
     "delete_bottle_title": "¿Eliminar «{name}»?",
     "delete_bottle_body": "La botella se elimina definitivamente y no pasa al historial. Esta acción no se puede deshacer.",
     "delete_cellar_title": "¿Eliminar la bodega «{name}»?",
-    "delete_cellar_body": "También se eliminarán sus {bottles} botella(s), {history} entrada(s) del historial y sus fotos de etiqueta. Esta acción no se puede deshacer.",
     "delete_cellar_body_empty": "La bodega está vacía. Esta acción no se puede deshacer.",
     "delete_cellar_confirm": "Eliminar bodega",
     "merge_all_title": "¿Fusionar {n} par(es) de grafías?",
@@ -1569,9 +2289,9 @@ const WCM_TRANSLATIONS = {
     "err_bottle_missing": "Esta botella ya no existe. Puede que se haya eliminado en otro lugar.",
     "err_no_entry": "La integración Wine Cellar Manager no está configurada.",
     "err_cellar_missing": "Esta bodega ya no existe. Puede que se haya eliminado en otro lugar.",
-    "err_bottle_changed": "Esta botella se cambió en otro dispositivo. Cierra este formulario y vuelve a abrir la botella para ver el cambio; no se guardó nada.",
-    "err_cellar_changed": "Esta bodega se cambió en otro dispositivo. Cierra este formulario y vuelve a abrirla para ver el cambio; no se guardó nada.",
-    "err_read_only": "Tu cuenta de Home Assistant es de solo lectura, así que no puede cambiar la bodega.",
+    "err_bottle_changed": "Esta botella se cambió en otro dispositivo. Cierre este formulario y vuelva a abrir la botella para ver el cambio; no se guardó nada.",
+    "err_cellar_changed": "Esta bodega se cambió en otro dispositivo. Cierre este formulario y vuelva a abrirla para ver el cambio; no se guardó nada.",
+    "err_read_only": "Su cuenta de Home Assistant es de solo lectura, así que no puede cambiar la bodega.",
     "err_undo_stale": "No se puede deshacer: la botella se ha movido de nuevo desde entonces.",
     "err_image_too_large": "Esta foto es demasiado grande para subirla, incluso reducida.",
     "sheet_note_barcode_unknown": "No se encontró ningún vino para este código de barras.",
@@ -1722,7 +2442,7 @@ const WCM_TRANSLATIONS = {
     "sheet_win_young": "Demasiado joven · se abre en {y}",
     "sheet_win_ready": "Listo para beber · hasta {y}",
     "sheet_win_peak": "En su apogeo este año",
-    "sheet_win_past": "Pasado su apogeo desde {y}",
+    "sheet_win_past": "En declive desde {y}",
     "sheet_rating_none": "Ninguna",
     "sheet_link": "Enlace del producto",
     "sheet_barcode": "Código de barras",
@@ -1840,7 +2560,7 @@ const WCM_TRANSLATIONS = {
     "find_type_group": "Tipo de vino",
     "find_country_group": "País",
     "find_cellar_group": "Bodega",
-    "find_drink_now_hint": "En su apogeo o pasadas: ábralas primero",
+    "find_drink_now_hint": "En los últimos años de la ventana de consumo, o ya pasada: abra estas primero",
     "find_remove": "Quitar filtro: {x}",
     "find_matches_one": "{n} resultado",
     "find_matches_other": "{n} resultados",
@@ -1869,8 +2589,7 @@ const WCM_TRANSLATIONS = {
     "find_crumb_pos": "#{pos}",
     "consume_done": "Disfrutada: {name}",
     "consume_restored": "De vuelta en su posición: {name}",
-    "consume_failed": "No se pudo marcar {name} como consumida: {error}",
-    "consume_undo_taken": "No se pudo devolver {name}: su posición ya está ocupada. Sigue en Disfrutadas recientemente, en Estadísticas.",
+    "consume_undo_taken": "No se pudo devolver {name}: su posición ya está ocupada. Sigue en el historial.",
     "consume_undo_failed": "No se pudo devolver {name}: {error}",
     "delete_done": "Eliminada: {name}",
     "delete_failed": "No se pudo eliminar {name}: {error}",
@@ -1897,13 +2616,13 @@ const WCM_TRANSLATIONS = {
     "stats_now": "ahora",
     "stats_year_bottles_one": "{year}: {n} botella",
     "stats_year_bottles_other": "{year}: {n} botellas",
-    "stats_now_empty": "Nada urgente: ninguna botella está en su apogeo ni lo ha pasado.",
+    "stats_now_empty": "Sin prisas: ninguna botella está cerca del final de su ventana de consumo.",
     "stats_now_all_one": "Ver {n} botella en Todas las botellas",
     "stats_now_all_other": "Ver las {n} en Todas las botellas",
     "stats_bottle_word_one": "botella",
     "stats_bottle_word_other": "botellas",
     "ready_to_drink": "Listo para beber",
-    "find_ready_to_drink_hint": "Listas o en su apogeo: buenas para abrir",
+    "find_ready_to_drink_hint": "Dentro de la ventana de consumo: buen momento para abrirlas",
     "toast_undo_keys": "Pulse {keys} para deshacer",
     "stats_recent_title": "Disfrutadas recientemente",
     "stats_recent_sub": "¿Marcada como disfrutada por error? Devuelva la botella a su posición.",
@@ -1917,7 +2636,252 @@ const WCM_TRANSLATIONS = {
     "find_words_unfiltered_one": "{n} botella coincide con «{q}» sin los filtros.",
     "find_words_unfiltered_other": "{n} botellas coinciden con «{q}» sin los filtros.",
     "list_sorted_asc": "orden ascendente",
-    "list_sorted_desc": "orden descendente"
+    "list_sorted_desc": "orden descendente",
+    "journal": "Historial",
+    "status_soon": "Beber pronto",
+    "sheet_win_soon": "Beber pronto · bueno hasta {y}",
+    "elsewhere": "En otro lugar",
+    "n_elsewhere_one": "{n} en otro lugar",
+    "n_elsewhere_other": "{n} en otro lugar",
+    "n_bottles_one": "{n} botella",
+    "n_bottles_other": "{n} botellas",
+    "bottle_size": "Tamaño de botella",
+    "size_standard": "Estándar",
+    "size_piccolo": "Benjamín",
+    "size_half": "Media botella",
+    "size_clavelin": "Clavelín",
+    "size_magnum": "Magnum",
+    "size_double_magnum": "Doble magnum",
+    "size_imperial": "Imperial",
+    "purchased_at": "Comprada el",
+    "shop": "Tienda",
+    "shop_ph": "Dónde la compró",
+    "bought": "Compra",
+    "sheet_peak": "Mejores años",
+    "sheet_peak_hint": "Opcional, dentro de la ventana",
+    "window_peak": "Óptimo {from}–{to}",
+    "rate_of_5": "{n} de 5",
+    "err_points": "Los puntos van de 1 a 100.",
+    "err_date": "Esta fecha no es válida.",
+    "err_years_order": "Los mejores años deben estar dentro de la ventana de consumo.",
+    "err_not_enough_slots": "No hay suficientes posiciones libres.",
+    "err_climate_limits": "El límite inferior debe ser menor que el superior.",
+    "err_wish_missing": "Este vino ya no está en la lista de deseos.",
+    "err_import_format": "Este no es un archivo CSV.",
+    "err_import_quotes": "Unas comillas del archivo no están cerradas o están fuera de lugar, así que no se pueden separar las filas.",
+    "err_import_empty": "El archivo no tiene filas.",
+    "err_import_column": "El archivo no tiene ninguna columna con el nombre del vino.",
+    "err_import_many": "El archivo tiene demasiadas botellas. Divídalo en archivos más pequeños.",
+    "place_storage": "Guardada fuera",
+    "place_storage_hint": "En una caja, en casa de un amigo o en una vinoteca comercial: no necesita posición.",
+    "place_ordered": "En camino",
+    "place_ordered_hint": "Pedida pero aún sin entregar: no cuenta como lista para beber.",
+    "place_note": "Dónde, o de quién",
+    "place_note_ph": "Caja bajo la escalera, tienda en línea",
+    "place_expected": "Prevista para",
+    "place_due": "Prevista: {date}",
+    "place_was_due": "Se esperaba: {date}",
+    "move_title": "Mover a",
+    "move_to_cellar": "Poner en bodega",
+    "move_already_here": "Ya está aquí",
+    "move_choose_slot": "Elegir la posición",
+    "move_next_free": "Las botellas van a las siguientes posiciones libres, en orden.",
+    "move_needs_free": "Elija una posición libre: esta botella no tiene una para intercambiar.",
+    "move_done_n": "{n} botellas movidas a {where}",
+    "consume_title": "Sacar una botella",
+    "consume_qty": "Cuántas de {n}",
+    "consume_why": "Qué pasó con ella",
+    "consume_how": "Qué tal estaba",
+    "consume_remove": "Sacar",
+    "consume_removed": "Se sacó {name}",
+    "consumed_on": "Fecha",
+    "tasting_note": "Nota de cata",
+    "tasting_note_ph": "Cereza, algo ahumado, mejor tras una hora",
+    "occasion": "Ocasión o compañía",
+    "occasion_ph": "Cena con Ana",
+    "buy_again": "Volver a comprar",
+    "buy_again_hint": "La añade a la lista de deseos",
+    "restore_loose": "Devolver sin posición",
+    "consume_restored_loose": "De vuelta, sin posición: {name}",
+    "reason_drank": "Bebida",
+    "reason_gift": "Regalada",
+    "reason_cooking": "Usada para cocinar",
+    "reason_corked": "Acorchada o estropeada",
+    "reason_broken": "Rota",
+    "reason_sold": "Vendida",
+    "reason_lost": "Perdida",
+    "reason_other": "Otro",
+    "journal_open": "Abrir el historial",
+    "journal_drunk": "Bebidas",
+    "journal_search": "Buscar en el historial",
+    "journal_year": "Año",
+    "journal_all_years": "Todos los años",
+    "journal_all_reasons": "Todos los motivos",
+    "journal_count_one": "{n} botella bebida",
+    "journal_count_other": "{n} botellas bebidas",
+    "journal_other_one": "{n} salió de otra forma",
+    "journal_other_other": "{n} salieron de otra forma",
+    "journal_average": "media {n}",
+    "journal_undated": "Sin fecha",
+    "journal_more": "Mostrar {n} más",
+    "journal_no_hits": "Nada coincide en el historial.",
+    "journal_empty": "Su historial está vacío",
+    "journal_empty_sub": "Aquí se guardan las botellas que consume, con su valoración y nota de cata.",
+    "journal_add_again": "Añadir otra botella",
+    "journal_delete_body": "La entrada se elimina definitivamente del historial. Esta acción no se puede deshacer.",
+    "wish_list": "Lista de deseos",
+    "wish_add": "Añadir un vino",
+    "wish_edit": "Editar deseo",
+    "wish_quantity": "Cuántas",
+    "wish_added": "{name} está en la lista de deseos",
+    "wish_already": "{name} ya está en la lista de deseos",
+    "wish_deleted": "Quitado de la lista de deseos",
+    "wish_bought": "Comprado",
+    "wish_bought_note": "Datos de {name} de la lista de deseos. Al guardar, queda marcado.",
+    "wish_done": "Comprados",
+    "wish_done_label": "{name}: comprado",
+    "wish_all_done": "Todo lo de la lista está comprado.",
+    "wish_clear": "Quitarlos",
+    "wish_empty": "Su lista de deseos está vacía",
+    "wish_empty_sub": "Añada vinos que quiera probar o volver a comprar.",
+    "wish_todo_hint": "La lista de deseos también es una lista de tareas de Home Assistant: está en la aplicación y sirve para automatizaciones.",
+    "select_start": "Seleccionar",
+    "select_stop": "Listo",
+    "select_all": "Seleccionar todo",
+    "select_label": "Botellas seleccionadas",
+    "select_n_one": "{n} seleccionada",
+    "select_n_other": "{n} seleccionadas",
+    "bulk_title": "Editar varias botellas",
+    "bulk_hint": "Solo cambian los campos que rellene. Lo demás se queda como está.",
+    "bulk_keep": "Sin cambios",
+    "bulk_nothing": "Rellene al menos un campo.",
+    "bulk_drink_from": "Beber desde",
+    "bulk_drink_to": "Beber hasta",
+    "bulk_peak_from": "Óptimo desde",
+    "bulk_peak_to": "Óptimo hasta",
+    "bulk_saved_one": "{n} botella cambiada",
+    "bulk_saved_other": "{n} botellas cambiadas",
+    "bulk_delete_title_one": "¿Eliminar {n} botella?",
+    "bulk_delete_title_other": "¿Eliminar {n} botellas?",
+    "bulk_delete_body": "Se eliminan definitivamente y no pasan al historial. Esta acción no se puede deshacer.",
+    "bulk_deleted_one": "{n} botella eliminada",
+    "bulk_deleted_other": "{n} botellas eliminadas",
+    "pick_title": "¿Qué abro?",
+    "pick_short": "¿Qué abrir?",
+    "pick_sub": "Una sugerencia entre sus botellas",
+    "pick_criteria": "¿Qué busca?",
+    "pick_criteria_ph": "Algo especial para mis padres, no muy pesado, menos de 40",
+    "pick_meal": "Con",
+    "pick_meal_any": "Lo que sea",
+    "pick_any": "Cualquiera",
+    "pick_max_price": "Hasta",
+    "pick_taste": "Sus gustos",
+    "pick_taste_none": "Lo que la IA debe saber siempre",
+    "pick_taste_ph": "Nos encantan los tintos terrosos y los blancos secos. Nada de Chardonnay con mucha barrica.",
+    "pick_taste_hint": "Se usa en cada sugerencia, también cuando pregunta a Assist.",
+    "pick_no_ai": "Configure una IA en las opciones de la integración para describir lo que quiere con sus palabras.",
+    "pick_ai_note": "Su IA elige entre sus botellas",
+    "pick_go": "Sugerir",
+    "pick_again": "Sugerir otra vez",
+    "pick_busy": "Buscando…",
+    "pick_none": "No hay ninguna botella a mano que encaje. Pruebe con menos límites.",
+    "pick_ai_failed": "La IA no pudo responder ({error}). Estas sugerencias siguen la comida y la ventana de consumo.",
+    "pick_by_ai": "Elegido por su IA. Puede equivocarse sobre un vino.",
+    "pick_by_rules": "Elegido por tipo, uva y ventana de consumo.",
+    "pick_goes_with": "Marida con: {meal}",
+    "pick_open_it": "Abrir esta",
+    "meal_red_meat": "Carne roja",
+    "meal_poultry": "Aves",
+    "meal_fish": "Pescado",
+    "meal_seafood": "Marisco",
+    "meal_pasta": "Pasta",
+    "meal_spicy": "Picante",
+    "meal_vegetables": "Verduras",
+    "meal_cheese": "Queso",
+    "meal_dessert": "Postre",
+    "meal_aperitif": "Aperitivo",
+    "transfer_title": "Importar y exportar",
+    "export_title": "Exportar",
+    "export_hint": "Todas las botellas, el historial y la lista de deseos en un archivo CSV. No incluye las fotos.",
+    "export_button": "Descargar CSV",
+    "import_title": "Importar",
+    "import_hint": "Un archivo CSV de esta tarjeta, CellarTracker, Vivino o una hoja de cálculo. Verá lo que contiene antes de añadir nada.",
+    "import_choose": "Elegir un archivo",
+    "import_other_file": "Elegir otro archivo",
+    "import_too_large": "El archivo supera los 3 MB. Divídalo en archivos más pequeños.",
+    "import_format_own": "Un archivo exportado desde esta tarjeta",
+    "import_format_cellartracker": "Un archivo de CellarTracker",
+    "import_format_vivino": "Un archivo de Vivino",
+    "import_format_other": "Una tabla con vinos",
+    "import_n_bottles_one": "{n} botella",
+    "import_n_bottles_other": "{n} botellas",
+    "import_n_drunk_one": "{n} entrada del historial",
+    "import_n_drunk_other": "{n} entradas del historial",
+    "import_n_wishes_one": "{n} vino para la lista de deseos",
+    "import_n_wishes_other": "{n} vinos para la lista de deseos",
+    "import_nothing": "Nada nuevo que añadir",
+    "import_already_one": "{n} ya está aquí y se omitirá",
+    "import_already_other": "{n} ya están aquí y se omitirán",
+    "import_similar_one": "{n} se parece a una botella que ya tiene",
+    "import_similar_other": "{n} se parecen a botellas que ya tiene",
+    "import_skipped_one": "No se puede leer {n} fila: {rows}",
+    "import_skipped_other": "No se pueden leer {n} filas: {rows}",
+    "import_unused": "No se usa: {columns}",
+    "import_currency": "Los precios están en {from} y su Home Assistant usa {to}. No se convierten.",
+    "import_examples": "Por ejemplo: {wines}",
+    "import_target": "Añadir como",
+    "import_target_file": "Lo que diga el archivo",
+    "import_target_bottles": "Botellas que tiene",
+    "import_where": "Poner las botellas en",
+    "import_where_hint": "Las botellas que no quepan en la bodega quedan en «En otro lugar».",
+    "import_go_one": "Añadir {n}",
+    "import_go_other": "Añadir {n}",
+    "import_done_one": "{n} vino añadido.",
+    "import_done_other": "{n} vinos añadidos.",
+    "import_no_room_one": "{n} no tenía posición libre y está en «En otro lugar».",
+    "import_no_room_other": "{n} no tenían posición libre y están en «En otro lugar».",
+    "winelist_title": "Carta de vinos para invitados",
+    "winelist_sub": "Para imprimir o guardar como PDF",
+    "winelist_default": "Carta de vinos",
+    "winelist_heading": "Encabezado",
+    "winelist_group": "Agrupar por",
+    "winelist_ready": "Solo vinos para beber ahora",
+    "winelist_prices": "Precios",
+    "winelist_notes": "Notas",
+    "winelist_print": "Imprimir",
+    "winelist_empty": "No hay vinos que mostrar.",
+    "temperature": "Temperatura",
+    "humidity": "Humedad",
+    "climate_title": "Temperatura y humedad",
+    "climate_hint": "Muestre sus sensores en la bodega",
+    "climate_none": "Sin sensor",
+    "climate_fine": "Buen rango",
+    "climate_min": "mínima",
+    "climate_max": "máxima",
+    "climate_cold": "muy fría",
+    "climate_warm": "muy cálida",
+    "climate_dry": "muy seca",
+    "climate_damp": "muy húmeda",
+    "climate_alert_hint": "Para recibir un mensaje cuando un valor siga fuera de rango, active los avisos de clima en las opciones de la integración.",
+    "delete_cellar_loses_one": "También se elimina su {n} botella. Esta acción no se puede deshacer.",
+    "delete_cellar_loses_other": "También se eliminan sus {n} botellas. Esta acción no se puede deshacer.",
+    "delete_cellar_keeps": "El historial conserva las botellas que bebió de ella.",
+    "cfg_cellar": "Mostrar solo esta bodega",
+    "cfg_cellar_hint": "Deje vacío para mostrar todas las bodegas.",
+    "cfg_background": "Fondo",
+    "cfg_interior": "Interior de las bodegas",
+    "cfg_empty_rows": "Filas vacías",
+    "cfg_bottle_cards": "Fichas de botella",
+    "cfg_rating": "Valoraciones",
+    "cfg_plain": "Liso",
+    "cfg_wood": "Madera",
+    "cfg_lit": "Oscuro e iluminado",
+    "cfg_theme": "Colores del tema",
+    "cfg_full": "Completo",
+    "cfg_condensed": "Compacto",
+    "cfg_short": "Corto",
+    "cfg_stars": "Estrellas, con medias",
+    "cfg_points": "Puntos sobre 100"
   },
   "it": {
     "cellars": "Cantine",
@@ -1958,7 +2922,6 @@ const WCM_TRANSLATIONS = {
     "global_error": "Errore: ",
     "bottle_s": "bottiglia/e",
     "cellar_name_required": "Il nome della cantina è obbligatorio.",
-    "add_cellar_short": "+ Cantina",
     "drink_now": "Da bere ora",
     "red": "Rosso",
     "white": "Bianco",
@@ -2008,7 +2971,6 @@ const WCM_TRANSLATIONS = {
     "clear_filters": "Cancella filtri",
     "no_bottles_yet": "Ancora nessuna bottiglia nelle tue cantine.",
     "add_bottle_short": "+ Bottiglia",
-    "all_slots_full": "Tutti i posti delle tue cantine sono occupati. Libera un posto, oppure aggiungi un ripiano o una cantina, per aggiungere una bottiglia.",
     "wine_details": "Dettagli del vino",
     "cellar_editor": "Editor cantina",
     "bottle_editor": "Editor bottiglia",
@@ -2025,9 +2987,8 @@ const WCM_TRANSLATIONS = {
     "keep_editing": "Continua a modificare",
     "discard": "Scarta",
     "delete_bottle_title": "Eliminare «{name}»?",
-    "delete_bottle_body": "La bottiglia viene eliminata definitivamente e non passa nella cronologia. L'operazione non può essere annullata.",
+    "delete_bottle_body": "La bottiglia viene eliminata definitivamente e non passa nel diario. L'operazione non può essere annullata.",
     "delete_cellar_title": "Eliminare la cantina «{name}»?",
-    "delete_cellar_body": "Verranno eliminate anche le sue {bottles} bottiglia/e, {history} voce/i della cronologia e le foto delle etichette. L'operazione non può essere annullata.",
     "delete_cellar_body_empty": "La cantina è vuota. L'operazione non può essere annullata.",
     "delete_cellar_confirm": "Elimina cantina",
     "merge_all_title": "Unire {n} coppia/e di grafie?",
@@ -2320,7 +3281,7 @@ const WCM_TRANSLATIONS = {
     "find_type_group": "Tipo di vino",
     "find_country_group": "Paese",
     "find_cellar_group": "Cantina",
-    "find_drink_now_hint": "Al culmine o oltre: da aprire per prime",
+    "find_drink_now_hint": "Ultimi anni della finestra di consumo, o già oltre: da aprire per prime",
     "find_remove": "Rimuovi filtro: {x}",
     "find_matches_one": "{n} risultato",
     "find_matches_other": "{n} risultati",
@@ -2349,8 +3310,7 @@ const WCM_TRANSLATIONS = {
     "find_crumb_pos": "#{pos}",
     "consume_done": "Gustata: {name}",
     "consume_restored": "Di nuovo al suo posto: {name}",
-    "consume_failed": "Impossibile segnare {name} come consumata: {error}",
-    "consume_undo_taken": "Impossibile rimettere {name} al suo posto: ora è occupato. Resta in Bevute di recente, nelle statistiche.",
+    "consume_undo_taken": "Impossibile rimettere {name}: ora il suo posto è occupato. La bottiglia resta nel diario.",
     "consume_undo_failed": "Impossibile rimettere {name} al suo posto: {error}",
     "delete_done": "Eliminata: {name}",
     "delete_failed": "Impossibile eliminare {name}: {error}",
@@ -2377,13 +3337,13 @@ const WCM_TRANSLATIONS = {
     "stats_now": "ora",
     "stats_year_bottles_one": "{year}: {n} bottiglia",
     "stats_year_bottles_other": "{year}: {n} bottiglie",
-    "stats_now_empty": "Niente di urgente: nessuna bottiglia è al culmine o oltre.",
+    "stats_now_empty": "Niente di urgente: nessuna bottiglia è vicina alla fine della finestra di consumo.",
     "stats_now_all_one": "Vedi {n} bottiglia in Tutte le bottiglie",
     "stats_now_all_other": "Vedi tutte le {n} in Tutte le bottiglie",
     "stats_bottle_word_one": "bottiglia",
     "stats_bottle_word_other": "bottiglie",
     "ready_to_drink": "Pronto da bere",
-    "find_ready_to_drink_hint": "Pronte o al culmine: buone da aprire",
+    "find_ready_to_drink_hint": "Nella finestra di consumo: buone da aprire ora",
     "toast_undo_keys": "Premi {keys} per annullare",
     "stats_recent_title": "Bevute di recente",
     "stats_recent_sub": "Segnata come bevuta per errore? Rimetti la bottiglia al suo posto.",
@@ -2392,12 +3352,257 @@ const WCM_TRANSLATIONS = {
     "stats_put_back_label": "Rimetti {name} al suo posto",
     "stats_recent_taken": "Il suo posto è occupato",
     "stats_recent_gone": "Il suo ripiano non esiste più",
-    "err_consumed_missing": "Questa bottiglia non è più nella cronologia. Potrebbe essere stata rimessa o eliminata altrove.",
+    "err_consumed_missing": "Questa bottiglia non è più nel diario. Potrebbe essere stata rimessa o eliminata altrove.",
     "consume_undo_noshelf": "Impossibile rimettere {name} al suo posto: il suo ripiano non esiste più.",
     "find_words_unfiltered_one": "{n} bottiglia corrisponde a «{q}» senza i filtri.",
     "find_words_unfiltered_other": "{n} bottiglie corrispondono a «{q}» senza i filtri.",
     "list_sorted_asc": "ordine crescente",
-    "list_sorted_desc": "ordine decrescente"
+    "list_sorted_desc": "ordine decrescente",
+    "journal": "Diario",
+    "status_soon": "Da bere presto",
+    "sheet_win_soon": "Da bere presto · buono fino al {y}",
+    "elsewhere": "Altrove",
+    "n_elsewhere_one": "{n} altrove",
+    "n_elsewhere_other": "{n} altrove",
+    "n_bottles_one": "{n} bottiglia",
+    "n_bottles_other": "{n} bottiglie",
+    "bottle_size": "Formato",
+    "size_standard": "Standard",
+    "size_piccolo": "Quartino",
+    "size_half": "Mezza bottiglia",
+    "size_clavelin": "Clavelin",
+    "size_magnum": "Magnum",
+    "size_double_magnum": "Doppio magnum",
+    "size_imperial": "Imperiale",
+    "purchased_at": "Comprata il",
+    "shop": "Negozio",
+    "shop_ph": "Dove l’hai comprata",
+    "bought": "Acquisto",
+    "sheet_peak": "Anni migliori",
+    "sheet_peak_hint": "Facoltativo, entro la finestra",
+    "window_peak": "Al meglio {from}–{to}",
+    "rate_of_5": "{n} su 5",
+    "err_points": "I punti vanno da 1 a 100.",
+    "err_date": "Questa data non è valida.",
+    "err_years_order": "Gli anni migliori devono rientrare nella finestra di consumo.",
+    "err_not_enough_slots": "Non ci sono abbastanza posti liberi.",
+    "err_climate_limits": "Il limite inferiore deve essere più basso di quello superiore.",
+    "err_wish_missing": "Questo vino non è più nella lista dei desideri.",
+    "err_import_format": "Questo non è un file CSV.",
+    "err_import_quotes": "Una virgoletta nel file non è chiusa o è fuori posto: non è possibile distinguere le righe.",
+    "err_import_empty": "Il file non ha righe.",
+    "err_import_column": "Il file non ha una colonna con il nome del vino.",
+    "err_import_many": "Il file ha troppe bottiglie. Dividilo in file più piccoli.",
+    "place_storage": "Tenuta altrove",
+    "place_storage_hint": "In cassa, da un amico o da un commerciante: non serve un posto.",
+    "place_ordered": "In arrivo",
+    "place_ordered_hint": "Ordinata ma non ancora consegnata: non conta tra quelle pronte da bere.",
+    "place_note": "Dove, o da chi",
+    "place_note_ph": "Cassa nel sottoscala, negozio online",
+    "place_expected": "Prevista il",
+    "place_due": "Prevista il {date}",
+    "place_was_due": "Era prevista il {date}",
+    "move_title": "Sposta in",
+    "move_to_cellar": "Metti in cantina",
+    "move_already_here": "Già qui",
+    "move_choose_slot": "Scegli tu il posto",
+    "move_next_free": "Le bottiglie vanno nei prossimi posti liberi, in ordine.",
+    "move_needs_free": "Scegli un posto libero: questa bottiglia non ha un posto da scambiare.",
+    "move_done_n": "{n} bottiglie spostate in {where}",
+    "consume_title": "Togli una bottiglia",
+    "consume_qty": "Quante su {n}",
+    "consume_why": "Che fine ha fatto",
+    "consume_how": "Com’era",
+    "consume_remove": "Togli",
+    "consume_removed": "Tolta: {name}",
+    "consumed_on": "Data",
+    "tasting_note": "Nota di degustazione",
+    "tasting_note_ph": "Ciliegia, un po’ di fumo, meglio dopo un’ora",
+    "occasion": "Occasione o compagnia",
+    "occasion_ph": "Cena con Ana",
+    "buy_again": "Ricompra",
+    "buy_again_hint": "La aggiunge alla lista dei desideri",
+    "restore_loose": "Rimetti senza posto",
+    "consume_restored_loose": "{name} è di nuovo qui, senza posto",
+    "reason_drank": "Bevuta",
+    "reason_gift": "Regalata",
+    "reason_cooking": "Usata in cucina",
+    "reason_corked": "Sa di tappo o guasta",
+    "reason_broken": "Rotta",
+    "reason_sold": "Venduta",
+    "reason_lost": "Persa",
+    "reason_other": "Altro",
+    "journal_open": "Apri il diario",
+    "journal_drunk": "Bevute",
+    "journal_search": "Cerca nel diario",
+    "journal_year": "Anno",
+    "journal_all_years": "Tutti gli anni",
+    "journal_all_reasons": "Tutti i motivi",
+    "journal_count_one": "{n} bottiglia bevuta",
+    "journal_count_other": "{n} bottiglie bevute",
+    "journal_other_one": "{n} uscita in altro modo",
+    "journal_other_other": "{n} uscite in altro modo",
+    "journal_average": "media {n}",
+    "journal_undated": "Senza data",
+    "journal_more": "Mostra altre {n}",
+    "journal_no_hits": "Nessun risultato nel diario.",
+    "journal_empty": "Il tuo diario è vuoto",
+    "journal_empty_sub": "Le bottiglie che consumi restano qui, con la tua valutazione e la nota di degustazione.",
+    "journal_add_again": "Aggiungi un’altra bottiglia",
+    "journal_delete_body": "La voce viene eliminata definitivamente dal diario. L’operazione non può essere annullata.",
+    "wish_list": "Lista dei desideri",
+    "wish_add": "Aggiungi un vino",
+    "wish_edit": "Modifica desiderio",
+    "wish_quantity": "Quante",
+    "wish_added": "{name} è nella lista dei desideri",
+    "wish_already": "{name} è già nella lista dei desideri",
+    "wish_deleted": "Rimosso dalla lista dei desideri",
+    "wish_bought": "Comprato",
+    "wish_bought_note": "Dati di {name} presi dalla lista dei desideri. Salvando, viene spuntato.",
+    "wish_done": "Comprati",
+    "wish_done_label": "{name}: comprato",
+    "wish_all_done": "Hai comprato tutto quello che c’era in lista.",
+    "wish_clear": "Rimuovili",
+    "wish_empty": "La tua lista dei desideri è vuota",
+    "wish_empty_sub": "Aggiungi i vini che vuoi provare o ricomprare.",
+    "wish_todo_hint": "La lista dei desideri è anche una lista di cose da fare in Home Assistant: la trovi nell’app e puoi usarla nelle automazioni.",
+    "select_start": "Seleziona",
+    "select_stop": "Fine",
+    "select_all": "Seleziona tutto",
+    "select_label": "Bottiglie selezionate",
+    "select_n_one": "{n} selezionata",
+    "select_n_other": "{n} selezionate",
+    "bulk_title": "Modifica più bottiglie",
+    "bulk_hint": "Cambiano solo i campi che compili. Tutto il resto rimane com’è.",
+    "bulk_keep": "Invariato",
+    "bulk_nothing": "Compila almeno un campo.",
+    "bulk_drink_from": "Bere dal",
+    "bulk_drink_to": "Bere fino al",
+    "bulk_peak_from": "Al meglio dal",
+    "bulk_peak_to": "Al meglio fino al",
+    "bulk_saved_one": "{n} bottiglia modificata",
+    "bulk_saved_other": "{n} bottiglie modificate",
+    "bulk_delete_title_one": "Eliminare {n} bottiglia?",
+    "bulk_delete_title_other": "Eliminare {n} bottiglie?",
+    "bulk_delete_body": "Vengono eliminate definitivamente e non passano nel diario. L’operazione non può essere annullata.",
+    "bulk_deleted_one": "{n} bottiglia eliminata",
+    "bulk_deleted_other": "{n} bottiglie eliminate",
+    "pick_title": "Cosa apro?",
+    "pick_short": "Cosa apro?",
+    "pick_sub": "Un suggerimento tra le tue bottiglie",
+    "pick_criteria": "Cosa cerchi?",
+    "pick_criteria_ph": "Qualcosa di speciale per i miei genitori, non troppo pesante, sotto i 40",
+    "pick_meal": "Con",
+    "pick_meal_any": "Qualsiasi cosa",
+    "pick_any": "Qualsiasi",
+    "pick_max_price": "Fino a",
+    "pick_taste": "I tuoi gusti",
+    "pick_taste_none": "Cosa l’IA deve sempre sapere",
+    "pick_taste_ph": "Amiamo i rossi terrosi e i bianchi secchi. Niente Chardonnay barricato.",
+    "pick_taste_hint": "Vale per ogni suggerimento, anche quando chiedi ad Assist.",
+    "pick_no_ai": "Configura un’IA nelle opzioni dell’integrazione per descrivere con parole tue cosa vuoi.",
+    "pick_ai_note": "La tua IA sceglie tra le tue bottiglie",
+    "pick_go": "Suggerisci",
+    "pick_again": "Suggerisci ancora",
+    "pick_busy": "Sto cercando…",
+    "pick_none": "Nessuna bottiglia a disposizione va bene. Prova con meno limiti.",
+    "pick_ai_failed": "L’IA non ha potuto rispondere ({error}). Queste scelte seguono il pasto e la finestra di consumo.",
+    "pick_by_ai": "Scelto dalla tua IA. Può sbagliarsi su un vino.",
+    "pick_by_rules": "Scelto in base a tipo, vitigno e finestra di consumo.",
+    "pick_goes_with": "Abbinamento: {meal}",
+    "pick_open_it": "Aprila",
+    "meal_red_meat": "Carne rossa",
+    "meal_poultry": "Pollame",
+    "meal_fish": "Pesce",
+    "meal_seafood": "Frutti di mare",
+    "meal_pasta": "Pasta",
+    "meal_spicy": "Piatti piccanti",
+    "meal_vegetables": "Verdure",
+    "meal_cheese": "Formaggi",
+    "meal_dessert": "Dolci",
+    "meal_aperitif": "Aperitivo",
+    "transfer_title": "Importa ed esporta",
+    "export_title": "Esporta",
+    "export_hint": "Tutte le bottiglie, il diario e la lista dei desideri in un unico file CSV. Le foto non sono incluse.",
+    "export_button": "Scarica CSV",
+    "import_title": "Importa",
+    "import_hint": "Un file CSV di questa scheda, di CellarTracker, di Vivino o di un foglio di calcolo. Vedi cosa contiene prima di aggiungere qualcosa.",
+    "import_choose": "Scegli un file",
+    "import_other_file": "Scegli un altro file",
+    "import_too_large": "Il file supera i 3 MB. Dividilo in file più piccoli.",
+    "import_format_own": "Un file esportato da questa scheda",
+    "import_format_cellartracker": "Un file CellarTracker",
+    "import_format_vivino": "Un file Vivino",
+    "import_format_other": "Una tabella di vini",
+    "import_n_bottles_one": "{n} bottiglia",
+    "import_n_bottles_other": "{n} bottiglie",
+    "import_n_drunk_one": "{n} voce del diario",
+    "import_n_drunk_other": "{n} voci del diario",
+    "import_n_wishes_one": "{n} vino per la lista dei desideri",
+    "import_n_wishes_other": "{n} vini per la lista dei desideri",
+    "import_nothing": "Niente di nuovo da aggiungere",
+    "import_already_one": "{n} c’è già e verrà saltato",
+    "import_already_other": "{n} ci sono già e verranno saltati",
+    "import_similar_one": "{n} somiglia a una bottiglia che hai già",
+    "import_similar_other": "{n} somigliano a bottiglie che hai già",
+    "import_skipped_one": "{n} riga illeggibile: {rows}",
+    "import_skipped_other": "{n} righe illeggibili: {rows}",
+    "import_unused": "Colonne non usate: {columns}",
+    "import_currency": "I prezzi sono in {from}, il tuo Home Assistant usa {to}. Non vengono convertiti.",
+    "import_examples": "Per esempio: {wines}",
+    "import_target": "Aggiungi come",
+    "import_target_file": "Come indica il file",
+    "import_target_bottles": "Bottiglie che hai",
+    "import_where": "Metti le bottiglie in",
+    "import_where_hint": "Le bottiglie che non entrano nella cantina finiscono in Altrove.",
+    "import_go_one": "Aggiungi {n}",
+    "import_go_other": "Aggiungi {n}",
+    "import_done_one": "Aggiunto {n} vino.",
+    "import_done_other": "Aggiunti {n} vini.",
+    "import_no_room_one": "{n} non aveva un posto libero ed è in Altrove.",
+    "import_no_room_other": "{n} non avevano un posto libero e sono in Altrove.",
+    "winelist_title": "Carta dei vini per gli ospiti",
+    "winelist_sub": "Da stampare o salvare in PDF",
+    "winelist_default": "Carta dei vini",
+    "winelist_heading": "Intestazione",
+    "winelist_group": "Raggruppati per",
+    "winelist_ready": "Solo vini da bere ora",
+    "winelist_prices": "Prezzi",
+    "winelist_notes": "Note",
+    "winelist_print": "Stampa",
+    "winelist_empty": "Nessun vino da mostrare.",
+    "temperature": "Temperatura",
+    "humidity": "Umidità",
+    "climate_title": "Temperatura e umidità",
+    "climate_hint": "Mostra i tuoi sensori sulla cantina",
+    "climate_none": "Nessun sensore",
+    "climate_fine": "Intervallo ideale",
+    "climate_min": "minima",
+    "climate_max": "massima",
+    "climate_cold": "troppo freddo",
+    "climate_warm": "troppo caldo",
+    "climate_dry": "troppo secco",
+    "climate_damp": "troppo umido",
+    "climate_alert_hint": "Per ricevere un messaggio quando un valore resta fuori intervallo, attiva gli avvisi sul clima nelle opzioni dell’integrazione.",
+    "delete_cellar_loses_one": "Viene eliminata anche la sua {n} bottiglia. L’operazione non può essere annullata.",
+    "delete_cellar_loses_other": "Vengono eliminate anche le sue {n} bottiglie. L’operazione non può essere annullata.",
+    "delete_cellar_keeps": "Il diario conserva le bottiglie di questa cantina che hai bevuto.",
+    "cfg_cellar": "Mostra solo questa cantina",
+    "cfg_cellar_hint": "Lascia vuoto per mostrare tutte le cantine.",
+    "cfg_background": "Sfondo",
+    "cfg_interior": "Interno delle cantine",
+    "cfg_empty_rows": "File vuote",
+    "cfg_bottle_cards": "Schede delle bottiglie",
+    "cfg_rating": "Valutazioni",
+    "cfg_plain": "Semplice",
+    "cfg_wood": "Legno",
+    "cfg_lit": "Scuro e illuminato",
+    "cfg_theme": "Colori del tema",
+    "cfg_full": "Complete",
+    "cfg_condensed": "Compatte",
+    "cfg_short": "Brevi",
+    "cfg_stars": "Stelle, anche mezze",
+    "cfg_points": "Punti su 100"
   },
   "nl": {
     "cellars": "Wijnkelders",
@@ -2438,7 +3643,6 @@ const WCM_TRANSLATIONS = {
     "global_error": "Fout: ",
     "bottle_s": "fles(sen)",
     "cellar_name_required": "De keldernaam is verplicht.",
-    "add_cellar_short": "+ Kelder",
     "drink_now": "Nu drinken",
     "red": "Rood",
     "white": "Wit",
@@ -2488,7 +3692,6 @@ const WCM_TRANSLATIONS = {
     "clear_filters": "Filters wissen",
     "no_bottles_yet": "Nog geen flessen in de kelders.",
     "add_bottle_short": "+ Fles",
-    "all_slots_full": "Alle plaatsen in de kelders zijn bezet. Maak een plaats vrij, of voeg een plank of kelder toe, om een fles toe te voegen.",
     "wine_details": "Wijngegevens",
     "cellar_editor": "Keldereditor",
     "bottle_editor": "Fleseditor",
@@ -2496,7 +3699,7 @@ const WCM_TRANSLATIONS = {
     "status_young": "Te jong",
     "status_ready": "Drinkklaar",
     "status_peak": "Op hoogtepunt",
-    "status_past": "Over hoogtepunt",
+    "status_past": "Over het hoogtepunt",
     "location": "Locatie",
     "no_shelves": "Geen planken geconfigureerd.",
     "add_first_cellar": "Voeg een eerste kelder toe om te beginnen!",
@@ -2505,9 +3708,8 @@ const WCM_TRANSLATIONS = {
     "keep_editing": "Verder bewerken",
     "discard": "Verwerpen",
     "delete_bottle_title": "“{name}” verwijderen?",
-    "delete_bottle_body": "De fles wordt definitief verwijderd en komt niet in de geschiedenis. Dit kan niet ongedaan worden gemaakt.",
+    "delete_bottle_body": "De fles wordt definitief verwijderd en komt niet in het logboek. Dit kan niet ongedaan worden gemaakt.",
     "delete_cellar_title": "Kelder “{name}” verwijderen?",
-    "delete_cellar_body": "Hiermee worden ook de {bottles} fles(sen), {history} geschiedenisitem(s) en hun etiketfoto's verwijderd. Dit kan niet ongedaan worden gemaakt.",
     "delete_cellar_body_empty": "De kelder is leeg. Dit kan niet ongedaan worden gemaakt.",
     "delete_cellar_confirm": "Kelder verwijderen",
     "merge_all_title": "{n} paar/paren schrijfwijzen samenvoegen?",
@@ -2531,7 +3733,7 @@ const WCM_TRANSLATIONS = {
     "err_cellar_missing": "Deze wijnkelder bestaat niet meer. Mogelijk is hij elders verwijderd.",
     "err_bottle_changed": "Deze fles is op een ander apparaat gewijzigd. Sluit dit formulier en open de fles opnieuw om de wijziging te zien; er is niets opgeslagen.",
     "err_cellar_changed": "Deze wijnkelder is op een ander apparaat gewijzigd. Sluit dit formulier en open hem opnieuw om de wijziging te zien; er is niets opgeslagen.",
-    "err_read_only": "Je Home Assistant-account is alleen-lezen en kan de wijnkelder dus niet wijzigen.",
+    "err_read_only": "Uw Home Assistant-account is alleen-lezen en kan de wijnkelder dus niet wijzigen.",
     "err_undo_stale": "Ongedaan maken lukt niet: de fles is sindsdien opnieuw verplaatst.",
     "err_image_too_large": "Deze foto is te groot om te uploaden, zelfs verkleind.",
     "sheet_note_barcode_unknown": "Er is geen wijn gevonden voor deze barcode.",
@@ -2682,7 +3884,7 @@ const WCM_TRANSLATIONS = {
     "sheet_win_young": "Te jong · drinkklaar vanaf {y}",
     "sheet_win_ready": "Drinkklaar · tot {y}",
     "sheet_win_peak": "Dit jaar op zijn hoogtepunt",
-    "sheet_win_past": "Over zijn hoogtepunt sinds {y}",
+    "sheet_win_past": "Over het hoogtepunt sinds {y}",
     "sheet_rating_none": "Geen",
     "sheet_link": "Productlink",
     "sheet_barcode": "Barcode",
@@ -2800,7 +4002,7 @@ const WCM_TRANSLATIONS = {
     "find_type_group": "Wijnsoort",
     "find_country_group": "Land",
     "find_cellar_group": "Kelder",
-    "find_drink_now_hint": "Op of over hun hoogtepunt: open deze eerst",
+    "find_drink_now_hint": "In de laatste jaren van het drinkvenster, of er al voorbij: open deze eerst",
     "find_remove": "Filter verwijderen: {x}",
     "find_matches_one": "{n} treffer",
     "find_matches_other": "{n} treffers",
@@ -2829,8 +4031,7 @@ const WCM_TRANSLATIONS = {
     "find_crumb_pos": "#{pos}",
     "consume_done": "Gedronken: {name}",
     "consume_restored": "Weer op zijn plek: {name}",
-    "consume_failed": "{name} kon niet als gedronken worden gemarkeerd: {error}",
-    "consume_undo_taken": "{name} kon niet worden teruggezet: de plek is intussen bezet. De fles blijft bij Onlangs gedronken, in Statistieken.",
+    "consume_undo_taken": "{name} kon niet worden teruggezet: de plek is nu bezet. De fles blijft in het logboek staan.",
     "consume_undo_failed": "{name} kon niet worden teruggezet: {error}",
     "delete_done": "Verwijderd: {name}",
     "delete_failed": "{name} kon niet worden verwijderd: {error}",
@@ -2857,13 +4058,13 @@ const WCM_TRANSLATIONS = {
     "stats_now": "nu",
     "stats_year_bottles_one": "{year}: {n} fles",
     "stats_year_bottles_other": "{year}: {n} flessen",
-    "stats_now_empty": "Niets dringends: geen enkele fles is op of over zijn hoogtepunt.",
+    "stats_now_empty": "Geen haast: van geen enkele fles loopt het drinkvenster bijna af.",
     "stats_now_all_one": "{n} fles tonen in Alle flessen",
     "stats_now_all_other": "Alle {n} tonen in Alle flessen",
     "stats_bottle_word_one": "fles",
     "stats_bottle_word_other": "flessen",
     "ready_to_drink": "Klaar om te drinken",
-    "find_ready_to_drink_hint": "Drinkklaar of op hun hoogtepunt: goed om te openen",
+    "find_ready_to_drink_hint": "Binnen het drinkvenster: nu goed om te openen",
     "toast_undo_keys": "Druk op {keys} om ongedaan te maken",
     "stats_recent_title": "Onlangs gedronken",
     "stats_recent_sub": "Per ongeluk als gedronken gemarkeerd? Zet de fles terug op haar plek.",
@@ -2872,12 +4073,257 @@ const WCM_TRANSLATIONS = {
     "stats_put_back_label": "{name} terugzetten op haar plek",
     "stats_recent_taken": "Haar plek is bezet",
     "stats_recent_gone": "Haar plank bestaat niet meer",
-    "err_consumed_missing": "Deze fles staat niet meer in de geschiedenis. Mogelijk is ze elders teruggezet of verwijderd.",
+    "err_consumed_missing": "Deze fles staat niet meer in het logboek. Mogelijk is ze elders teruggezet of verwijderd.",
     "consume_undo_noshelf": "{name} kon niet worden teruggezet: de plank bestaat niet meer.",
     "find_words_unfiltered_one": "{n} fles past bij „{q}” zonder de filters.",
     "find_words_unfiltered_other": "{n} flessen passen bij „{q}” zonder de filters.",
     "list_sorted_asc": "oplopend gesorteerd",
-    "list_sorted_desc": "aflopend gesorteerd"
+    "list_sorted_desc": "aflopend gesorteerd",
+    "journal": "Logboek",
+    "status_soon": "Snel drinken",
+    "sheet_win_soon": "Snel drinken · goed tot {y}",
+    "elsewhere": "Elders",
+    "n_elsewhere_one": "{n} elders",
+    "n_elsewhere_other": "{n} elders",
+    "n_bottles_one": "{n} fles",
+    "n_bottles_other": "{n} flessen",
+    "bottle_size": "Flesformaat",
+    "size_standard": "Standaard",
+    "size_piccolo": "Piccolo",
+    "size_half": "Halve fles",
+    "size_clavelin": "Clavelin",
+    "size_magnum": "Magnum",
+    "size_double_magnum": "Dubbele magnum",
+    "size_imperial": "Imperial",
+    "purchased_at": "Gekocht op",
+    "shop": "Winkel",
+    "shop_ph": "Waar u hem kocht",
+    "bought": "Gekocht",
+    "sheet_peak": "Beste jaren",
+    "sheet_peak_hint": "Optioneel, binnen het venster",
+    "window_peak": "Op z'n best {from}–{to}",
+    "rate_of_5": "{n} van 5",
+    "err_points": "Punten lopen van 1 tot 100.",
+    "err_date": "Dit is geen geldige datum.",
+    "err_years_order": "De beste jaren moeten binnen het drinkvenster vallen.",
+    "err_not_enough_slots": "Er zijn niet genoeg vrije plekken.",
+    "err_climate_limits": "De ondergrens moet onder de bovengrens liggen.",
+    "err_wish_missing": "Deze wijn staat niet meer op de verlanglijst.",
+    "err_import_format": "Dit is geen CSV-bestand.",
+    "err_import_quotes": "Een aanhalingsteken in het bestand is niet gesloten of staat op de verkeerde plek, waardoor de rijen niet te onderscheiden zijn.",
+    "err_import_empty": "Het bestand heeft geen rijen.",
+    "err_import_column": "Het bestand heeft geen kolom met de wijnnaam.",
+    "err_import_many": "Het bestand bevat te veel flessen. Splits het in kleinere bestanden.",
+    "place_storage": "Elders opgeslagen",
+    "place_storage_hint": "In een kist, bij vrienden of bij een wijnhandel: geen plek nodig.",
+    "place_ordered": "Onderweg",
+    "place_ordered_hint": "Besteld maar nog niet geleverd: telt niet als drinkklaar.",
+    "place_note": "Waar, of van wie",
+    "place_note_ph": "Kist onder de trap, webwinkel",
+    "place_expected": "Verwacht op",
+    "place_due": "Verwacht op {date}",
+    "place_was_due": "Werd verwacht op {date}",
+    "move_title": "Verplaatsen naar",
+    "move_to_cellar": "In een kelder leggen",
+    "move_already_here": "Al hier",
+    "move_choose_slot": "Zelf de plek kiezen",
+    "move_next_free": "De flessen gaan op volgorde naar de volgende vrije plekken.",
+    "move_needs_free": "Kies een vrije plek: deze fles heeft geen plek om te ruilen.",
+    "move_done_n": "{n} flessen verplaatst naar {where}",
+    "consume_title": "Een fles uitnemen",
+    "consume_qty": "Hoeveel van de {n}",
+    "consume_why": "Wat is ermee gebeurd?",
+    "consume_how": "Hoe was hij?",
+    "consume_remove": "Uitnemen",
+    "consume_removed": "Uitgenomen: {name}",
+    "consumed_on": "Datum",
+    "tasting_note": "Proefnotitie",
+    "tasting_note_ph": "Kersen, een beetje rook, beter na een uur",
+    "occasion": "Gelegenheid of gezelschap",
+    "occasion_ph": "Etentje met Ana",
+    "buy_again": "Opnieuw kopen",
+    "buy_again_hint": "Zet de wijn op de verlanglijst",
+    "restore_loose": "Terugzetten zonder plek",
+    "consume_restored_loose": "{name} is terug, zonder plek",
+    "reason_drank": "Gedronken",
+    "reason_gift": "Weggegeven",
+    "reason_cooking": "Gebruikt bij het koken",
+    "reason_corked": "Kurk of bedorven",
+    "reason_broken": "Gebroken",
+    "reason_sold": "Verkocht",
+    "reason_lost": "Kwijtgeraakt",
+    "reason_other": "Anders",
+    "journal_open": "Logboek openen",
+    "journal_drunk": "Gedronken",
+    "journal_search": "Zoeken in logboek",
+    "journal_year": "Jaar",
+    "journal_all_years": "Alle jaren",
+    "journal_all_reasons": "Alle redenen",
+    "journal_count_one": "{n} fles gedronken",
+    "journal_count_other": "{n} flessen gedronken",
+    "journal_other_one": "{n} om een andere reden weg",
+    "journal_other_other": "{n} om een andere reden weg",
+    "journal_average": "gemiddeld {n}",
+    "journal_undated": "Geen datum",
+    "journal_more": "Nog {n} tonen",
+    "journal_no_hits": "Niets gevonden in het logboek.",
+    "journal_empty": "Uw logboek is leeg",
+    "journal_empty_sub": "Flessen die u drinkt worden hier bewaard, met uw beoordeling en proefnotitie.",
+    "journal_add_again": "Nog een fles toevoegen",
+    "journal_delete_body": "De vermelding wordt definitief uit het logboek verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "wish_list": "Verlanglijst",
+    "wish_add": "Wijn toevoegen",
+    "wish_edit": "Wens bewerken",
+    "wish_quantity": "Aantal",
+    "wish_added": "{name} staat op de verlanglijst",
+    "wish_already": "{name} staat al op de verlanglijst",
+    "wish_deleted": "Van de verlanglijst verwijderd",
+    "wish_bought": "Gekocht",
+    "wish_bought_note": "Gegevens van {name} uit de verlanglijst. Bij het opslaan wordt de wens afgevinkt.",
+    "wish_done": "Gekocht",
+    "wish_done_label": "{name}: gekocht",
+    "wish_all_done": "Alles op de lijst is gekocht.",
+    "wish_clear": "Deze verwijderen",
+    "wish_empty": "Uw verlanglijst is leeg",
+    "wish_empty_sub": "Voeg wijnen toe die u wilt proeven of opnieuw wilt kopen.",
+    "wish_todo_hint": "De verlanglijst is ook een takenlijst in Home Assistant, dus ze staat in de app en is bruikbaar in automatiseringen.",
+    "select_start": "Selecteren",
+    "select_stop": "Klaar",
+    "select_all": "Alles selecteren",
+    "select_label": "Geselecteerde flessen",
+    "select_n_one": "{n} geselecteerd",
+    "select_n_other": "{n} geselecteerd",
+    "bulk_title": "Meerdere flessen bewerken",
+    "bulk_hint": "Alleen de velden die u invult, veranderen. Al het andere blijft zoals het is.",
+    "bulk_keep": "Niet wijzigen",
+    "bulk_nothing": "Vul minstens één veld in.",
+    "bulk_drink_from": "Drinken vanaf",
+    "bulk_drink_to": "Drinken tot",
+    "bulk_peak_from": "Best vanaf",
+    "bulk_peak_to": "Best tot",
+    "bulk_saved_one": "{n} fles gewijzigd",
+    "bulk_saved_other": "{n} flessen gewijzigd",
+    "bulk_delete_title_one": "{n} fles verwijderen?",
+    "bulk_delete_title_other": "{n} flessen verwijderen?",
+    "bulk_delete_body": "Ze worden definitief verwijderd en komen niet in het logboek. Dit kan niet ongedaan worden gemaakt.",
+    "bulk_deleted_one": "{n} fles verwijderd",
+    "bulk_deleted_other": "{n} flessen verwijderd",
+    "pick_title": "Wat zal ik openen?",
+    "pick_short": "Wat openen?",
+    "pick_sub": "Een suggestie uit uw eigen flessen",
+    "pick_criteria": "Waar bent u naar op zoek?",
+    "pick_criteria_ph": "Iets bijzonders voor mijn ouders, niet te zwaar, onder de 40",
+    "pick_meal": "Bij",
+    "pick_meal_any": "Maakt niet uit",
+    "pick_any": "Alle",
+    "pick_max_price": "Tot",
+    "pick_taste": "Uw smaak",
+    "pick_taste_none": "Wat de AI altijd moet weten",
+    "pick_taste_ph": "Wij houden van aardse rode en droge witte wijnen. Geen houtgerijpte Chardonnay.",
+    "pick_taste_hint": "Geldt voor elke suggestie, ook als u het aan Assist vraagt.",
+    "pick_no_ai": "Stel in de opties van de integratie een AI in om in uw eigen woorden te beschrijven wat u zoekt.",
+    "pick_ai_note": "Uw AI kiest uit uw flessen",
+    "pick_go": "Stel voor",
+    "pick_again": "Andere suggestie",
+    "pick_busy": "Zoeken…",
+    "pick_none": "Geen fles bij de hand past. Probeer het met minder beperkingen.",
+    "pick_ai_failed": "De AI kon niet antwoorden ({error}). Deze keuze is gebaseerd op de maaltijd en het drinkvenster.",
+    "pick_by_ai": "Gekozen door uw AI. Die kan zich in een wijn vergissen.",
+    "pick_by_rules": "Gekozen op type, druif en drinkvenster.",
+    "pick_goes_with": "Past bij: {meal}",
+    "pick_open_it": "Deze openen",
+    "meal_red_meat": "Rood vlees",
+    "meal_poultry": "Gevogelte",
+    "meal_fish": "Vis",
+    "meal_seafood": "Zeevruchten",
+    "meal_pasta": "Pasta",
+    "meal_spicy": "Pittig eten",
+    "meal_vegetables": "Groente",
+    "meal_cheese": "Kaas",
+    "meal_dessert": "Dessert",
+    "meal_aperitif": "Aperitief",
+    "transfer_title": "Importeren en exporteren",
+    "export_title": "Exporteren",
+    "export_hint": "Alle flessen, het logboek en de verlanglijst in één CSV-bestand. Foto’s zitten er niet bij.",
+    "export_button": "CSV downloaden",
+    "import_title": "Importeren",
+    "import_hint": "Een CSV-bestand uit deze kaart, CellarTracker, Vivino of een spreadsheet. U ziet wat erin staat voordat er iets wordt toegevoegd.",
+    "import_choose": "Bestand kiezen",
+    "import_other_file": "Ander bestand kiezen",
+    "import_too_large": "Het bestand is groter dan 3 MB. Splits het in kleinere bestanden.",
+    "import_format_own": "Een bestand geëxporteerd uit deze kaart",
+    "import_format_cellartracker": "Een CellarTracker-bestand",
+    "import_format_vivino": "Een Vivino-bestand",
+    "import_format_other": "Een tabel met wijnen",
+    "import_n_bottles_one": "{n} fles",
+    "import_n_bottles_other": "{n} flessen",
+    "import_n_drunk_one": "{n} logboekvermelding",
+    "import_n_drunk_other": "{n} logboekvermeldingen",
+    "import_n_wishes_one": "{n} wijn voor de verlanglijst",
+    "import_n_wishes_other": "{n} wijnen voor de verlanglijst",
+    "import_nothing": "Niets nieuws om toe te voegen",
+    "import_already_one": "{n} is er al en wordt overgeslagen",
+    "import_already_other": "{n} zijn er al en worden overgeslagen",
+    "import_similar_one": "{n} lijkt op een fles die u al hebt",
+    "import_similar_other": "{n} lijken op flessen die u al hebt",
+    "import_skipped_one": "{n} rij kan niet worden gelezen: {rows}",
+    "import_skipped_other": "{n} rijen kunnen niet worden gelezen: {rows}",
+    "import_unused": "Niet gebruikt: {columns}",
+    "import_currency": "De prijzen zijn in {from}, uw Home Assistant gebruikt {to}. Ze worden niet omgerekend.",
+    "import_examples": "Bijvoorbeeld: {wines}",
+    "import_target": "Toevoegen als",
+    "import_target_file": "Zoals in het bestand",
+    "import_target_bottles": "Flessen die u hebt",
+    "import_where": "Flessen leggen in",
+    "import_where_hint": "Flessen die niet in de kelder passen, komen onder “Elders”.",
+    "import_go_one": "{n} toevoegen",
+    "import_go_other": "{n} toevoegen",
+    "import_done_one": "{n} wijn toegevoegd.",
+    "import_done_other": "{n} wijnen toegevoegd.",
+    "import_no_room_one": "{n} had geen vrije plek en staat onder “Elders”.",
+    "import_no_room_other": "{n} hadden geen vrije plek en staan onder “Elders”.",
+    "winelist_title": "Wijnkaart voor gasten",
+    "winelist_sub": "Om af te drukken of als PDF op te slaan",
+    "winelist_default": "Wijnkaart",
+    "winelist_heading": "Kop",
+    "winelist_group": "Gegroepeerd op",
+    "winelist_ready": "Alleen wijnen om nu te drinken",
+    "winelist_prices": "Prijzen",
+    "winelist_notes": "Notities",
+    "winelist_print": "Afdrukken",
+    "winelist_empty": "Geen wijn om te tonen.",
+    "temperature": "Temperatuur",
+    "humidity": "Luchtvochtigheid",
+    "climate_title": "Temperatuur en luchtvochtigheid",
+    "climate_hint": "Toon uw sensoren op de kelder",
+    "climate_none": "Geen sensor",
+    "climate_fine": "Goed bereik",
+    "climate_min": "laagste",
+    "climate_max": "hoogste",
+    "climate_cold": "te koud",
+    "climate_warm": "te warm",
+    "climate_dry": "te droog",
+    "climate_damp": "te vochtig",
+    "climate_alert_hint": "Wilt u een bericht als een waarde buiten het bereik blijft? Zet dan klimaatmeldingen aan in de opties van de integratie.",
+    "delete_cellar_loses_one": "De {n} fles erin wordt ook verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "delete_cellar_loses_other": "De {n} flessen erin worden ook verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "delete_cellar_keeps": "Het logboek bewaart de flessen die u eruit hebt gedronken.",
+    "cfg_cellar": "Alleen deze kelder tonen",
+    "cfg_cellar_hint": "Laat leeg om alle kelders te tonen.",
+    "cfg_background": "Achtergrond",
+    "cfg_interior": "Binnenkant van de kelders",
+    "cfg_empty_rows": "Lege rijen",
+    "cfg_bottle_cards": "Fleskaarten",
+    "cfg_rating": "Beoordelingen",
+    "cfg_plain": "Effen",
+    "cfg_wood": "Hout",
+    "cfg_lit": "Donker en verlicht",
+    "cfg_theme": "Themakleuren",
+    "cfg_full": "Volledig",
+    "cfg_condensed": "Compact",
+    "cfg_short": "Kort",
+    "cfg_stars": "Sterren, ook halve",
+    "cfg_points": "Punten van 100"
   },
   "pt": {
     "cellars": "Adegas",
@@ -2918,7 +4364,6 @@ const WCM_TRANSLATIONS = {
     "global_error": "Erro: ",
     "bottle_s": "garrafa(s)",
     "cellar_name_required": "O nome da adega é obrigatório.",
-    "add_cellar_short": "+ Adega",
     "drink_now": "Beber agora",
     "red": "Tinto",
     "white": "Branco",
@@ -2968,7 +4413,6 @@ const WCM_TRANSLATIONS = {
     "clear_filters": "Limpar filtros",
     "no_bottles_yet": "Ainda não há garrafas nas suas adegas.",
     "add_bottle_short": "+ Garrafa",
-    "all_slots_full": "Todas as posições das suas adegas estão ocupadas. Esvazie uma posição, ou adicione uma prateleira ou uma adega, para adicionar uma garrafa.",
     "wine_details": "Detalhes do vinho",
     "cellar_editor": "Editor de adega",
     "bottle_editor": "Editor de garrafa",
@@ -2976,7 +4420,7 @@ const WCM_TRANSLATIONS = {
     "status_young": "Muito novo",
     "status_ready": "Pronto",
     "status_peak": "No auge",
-    "status_past": "Passou do auge",
+    "status_past": "Em declínio",
     "location": "Localização",
     "no_shelves": "Nenhuma prateleira configurada.",
     "add_first_cellar": "Adicione uma primeira adega para começar!",
@@ -2987,7 +4431,6 @@ const WCM_TRANSLATIONS = {
     "delete_bottle_title": "Excluir “{name}”?",
     "delete_bottle_body": "A garrafa é excluída definitivamente e não vai para o histórico. Isso não pode ser desfeito.",
     "delete_cellar_title": "Excluir a adega “{name}”?",
-    "delete_cellar_body": "Isso também exclui suas {bottles} garrafa(s), {history} registro(s) do histórico e as fotos dos rótulos. Isso não pode ser desfeito.",
     "delete_cellar_body_empty": "A adega está vazia. Isso não pode ser desfeito.",
     "delete_cellar_confirm": "Excluir adega",
     "merge_all_title": "Mesclar {n} par(es) de grafias?",
@@ -3162,7 +4605,7 @@ const WCM_TRANSLATIONS = {
     "sheet_win_young": "Muito novo · pronto a partir de {y}",
     "sheet_win_ready": "Pronto para beber · até {y}",
     "sheet_win_peak": "No auge este ano",
-    "sheet_win_past": "Passou do auge desde {y}",
+    "sheet_win_past": "Em declínio desde {y}",
     "sheet_rating_none": "Nenhuma",
     "sheet_link": "Link do produto",
     "sheet_barcode": "Código de barras",
@@ -3280,7 +4723,7 @@ const WCM_TRANSLATIONS = {
     "find_type_group": "Tipo de vinho",
     "find_country_group": "País",
     "find_cellar_group": "Adega",
-    "find_drink_now_hint": "No auge ou passadas: abra estas primeiro",
+    "find_drink_now_hint": "Nos últimos anos da janela de consumo, ou já fora dela: abra estas primeiro",
     "find_remove": "Remover filtro: {x}",
     "find_matches_one": "{n} resultado",
     "find_matches_other": "{n} resultados",
@@ -3309,8 +4752,7 @@ const WCM_TRANSLATIONS = {
     "find_crumb_pos": "#{pos}",
     "consume_done": "Apreciada: {name}",
     "consume_restored": "De volta à sua posição: {name}",
-    "consume_failed": "Não foi possível marcar {name} como consumida: {error}",
-    "consume_undo_taken": "Não foi possível devolver {name}: a posição agora está ocupada. Ela continua em Apreciadas recentemente, nas Estatísticas.",
+    "consume_undo_taken": "Não foi possível devolver {name}: a posição já está ocupada. Continua no histórico.",
     "consume_undo_failed": "Não foi possível devolver {name}: {error}",
     "delete_done": "Excluída: {name}",
     "delete_failed": "Não foi possível excluir {name}: {error}",
@@ -3337,13 +4779,13 @@ const WCM_TRANSLATIONS = {
     "stats_now": "agora",
     "stats_year_bottles_one": "{year}: {n} garrafa",
     "stats_year_bottles_other": "{year}: {n} garrafas",
-    "stats_now_empty": "Nada urgente: nenhuma garrafa está no auge ou passou dele.",
+    "stats_now_empty": "Sem pressa: nenhuma garrafa está perto do fim da janela de consumo.",
     "stats_now_all_one": "Ver {n} garrafa em Todas as garrafas",
     "stats_now_all_other": "Ver as {n} em Todas as garrafas",
     "stats_bottle_word_one": "garrafa",
     "stats_bottle_word_other": "garrafas",
     "ready_to_drink": "Pronto para beber",
-    "find_ready_to_drink_hint": "Prontas ou no auge: boas para abrir",
+    "find_ready_to_drink_hint": "Dentro da janela de consumo: bom momento para abrir",
     "toast_undo_keys": "Pressione {keys} para desfazer",
     "stats_recent_title": "Apreciadas recentemente",
     "stats_recent_sub": "Marcada como apreciada por engano? Devolva a garrafa à sua posição.",
@@ -3357,7 +4799,252 @@ const WCM_TRANSLATIONS = {
     "find_words_unfiltered_one": "{n} garrafa corresponde a “{q}” sem os filtros.",
     "find_words_unfiltered_other": "{n} garrafas correspondem a “{q}” sem os filtros.",
     "list_sorted_asc": "ordem crescente",
-    "list_sorted_desc": "ordem decrescente"
+    "list_sorted_desc": "ordem decrescente",
+    "journal": "Histórico",
+    "status_soon": "Beber em breve",
+    "sheet_win_soon": "Beber em breve · bom até {y}",
+    "elsewhere": "Outros locais",
+    "n_elsewhere_one": "{n} em outros locais",
+    "n_elsewhere_other": "{n} em outros locais",
+    "n_bottles_one": "{n} garrafa",
+    "n_bottles_other": "{n} garrafas",
+    "bottle_size": "Tamanho da garrafa",
+    "size_standard": "Normal",
+    "size_piccolo": "Piccolo",
+    "size_half": "Meia garrafa",
+    "size_clavelin": "Clavelin",
+    "size_magnum": "Magnum",
+    "size_double_magnum": "Magnum duplo",
+    "size_imperial": "Imperial",
+    "purchased_at": "Comprada em",
+    "shop": "Loja",
+    "shop_ph": "Onde você comprou",
+    "bought": "Compra",
+    "sheet_peak": "Melhores anos",
+    "sheet_peak_hint": "Opcional, dentro da janela",
+    "window_peak": "Ideal {from}–{to}",
+    "rate_of_5": "{n} de 5",
+    "err_points": "Os pontos vão de 1 a 100.",
+    "err_date": "Esta data não é válida.",
+    "err_years_order": "Os melhores anos devem estar dentro da janela de consumo.",
+    "err_not_enough_slots": "Não há posições livres suficientes.",
+    "err_climate_limits": "O limite inferior deve ser menor que o superior.",
+    "err_wish_missing": "Este vinho não está mais na lista de desejos.",
+    "err_import_format": "Este não é um arquivo CSV.",
+    "err_import_quotes": "Há aspas não fechadas ou fora do lugar no arquivo, por isso não é possível separar as linhas.",
+    "err_import_empty": "O arquivo não tem linhas.",
+    "err_import_column": "O arquivo não tem uma coluna com o nome do vinho.",
+    "err_import_many": "O arquivo tem garrafas demais. Divida-o em arquivos menores.",
+    "place_storage": "Guardada fora",
+    "place_storage_hint": "Numa caixa, na casa de um amigo ou num comerciante: não precisa de posição.",
+    "place_ordered": "A caminho",
+    "place_ordered_hint": "Encomendada, mas ainda não entregue: não conta como pronta para beber.",
+    "place_note": "Onde, ou de quem",
+    "place_note_ph": "Caixa debaixo da escada, loja online",
+    "place_expected": "Previsão de entrega",
+    "place_due": "Prevista: {date}",
+    "place_was_due": "Era esperada: {date}",
+    "move_title": "Mover para",
+    "move_to_cellar": "Levar à adega",
+    "move_already_here": "Já está aqui",
+    "move_choose_slot": "Escolher a posição",
+    "move_next_free": "As garrafas vão para as próximas posições livres, em ordem.",
+    "move_needs_free": "Escolha uma posição livre: esta garrafa não tem posição para trocar.",
+    "move_done_n": "{n} garrafas movidas para {where}",
+    "consume_title": "Retirar uma garrafa",
+    "consume_qty": "Quantas de {n}",
+    "consume_why": "O que aconteceu com ela",
+    "consume_how": "Como estava",
+    "consume_remove": "Retirar",
+    "consume_removed": "Retirada: {name}",
+    "consumed_on": "Data",
+    "tasting_note": "Nota de prova",
+    "tasting_note_ph": "Cereja, um pouco de fumo, melhor depois de uma hora",
+    "occasion": "Ocasião ou companhia",
+    "occasion_ph": "Jantar com a Ana",
+    "buy_again": "Comprar de novo",
+    "buy_again_hint": "Vai para a lista de desejos",
+    "restore_loose": "Devolver sem posição",
+    "consume_restored_loose": "De volta, sem posição: {name}",
+    "reason_drank": "Bebida",
+    "reason_gift": "Dada de presente",
+    "reason_cooking": "Usada para cozinhar",
+    "reason_corked": "Defeito de rolha ou estragada",
+    "reason_broken": "Quebrada",
+    "reason_sold": "Vendida",
+    "reason_lost": "Perdida",
+    "reason_other": "Outro",
+    "journal_open": "Abrir o histórico",
+    "journal_drunk": "Bebidas",
+    "journal_search": "Pesquisar no histórico",
+    "journal_year": "Ano",
+    "journal_all_years": "Todos os anos",
+    "journal_all_reasons": "Todos os motivos",
+    "journal_count_one": "{n} garrafa bebida",
+    "journal_count_other": "{n} garrafas bebidas",
+    "journal_other_one": "{n} saiu de outra forma",
+    "journal_other_other": "{n} saíram de outra forma",
+    "journal_average": "média {n}",
+    "journal_undated": "Sem data",
+    "journal_more": "Mostrar mais {n}",
+    "journal_no_hits": "Nada corresponde no histórico.",
+    "journal_empty": "Seu histórico está vazio",
+    "journal_empty_sub": "As garrafas consumidas ficam aqui, com sua avaliação e nota de prova.",
+    "journal_add_again": "Adicionar outra garrafa",
+    "journal_delete_body": "O registro é removido definitivamente do histórico. Isso não pode ser desfeito.",
+    "wish_list": "Lista de desejos",
+    "wish_add": "Adicionar um vinho",
+    "wish_edit": "Editar desejo",
+    "wish_quantity": "Quantas",
+    "wish_added": "{name} está na lista de desejos",
+    "wish_already": "{name} já está na lista de desejos",
+    "wish_deleted": "Removido da lista de desejos",
+    "wish_bought": "Comprado",
+    "wish_bought_note": "Dados de {name} da lista de desejos. Ao gravar, o item é marcado.",
+    "wish_done": "Comprados",
+    "wish_done_label": "{name}: comprado",
+    "wish_all_done": "Tudo na lista já foi comprado.",
+    "wish_clear": "Remover estes",
+    "wish_empty": "Sua lista de desejos está vazia",
+    "wish_empty_sub": "Adicione vinhos que queira provar ou comprar de novo.",
+    "wish_todo_hint": "A lista de desejos também é uma lista de tarefas no Home Assistant: aparece no aplicativo e pode ser usada em automações.",
+    "select_start": "Selecionar",
+    "select_stop": "Concluir",
+    "select_all": "Selecionar tudo",
+    "select_label": "Garrafas selecionadas",
+    "select_n_one": "{n} selecionada",
+    "select_n_other": "{n} selecionadas",
+    "bulk_title": "Editar várias garrafas",
+    "bulk_hint": "Só mudam os campos preenchidos. O resto fica como está.",
+    "bulk_keep": "Sem alteração",
+    "bulk_nothing": "Preencha pelo menos um campo.",
+    "bulk_drink_from": "Beber de",
+    "bulk_drink_to": "Beber até",
+    "bulk_peak_from": "Ideal de",
+    "bulk_peak_to": "Ideal até",
+    "bulk_saved_one": "{n} garrafa alterada",
+    "bulk_saved_other": "{n} garrafas alteradas",
+    "bulk_delete_title_one": "Remover {n} garrafa?",
+    "bulk_delete_title_other": "Remover {n} garrafas?",
+    "bulk_delete_body": "Elas são removidas definitivamente e não vão para o histórico. Isso não pode ser desfeito.",
+    "bulk_deleted_one": "{n} garrafa removida",
+    "bulk_deleted_other": "{n} garrafas removidas",
+    "pick_title": "O que devo abrir?",
+    "pick_short": "O que abrir?",
+    "pick_sub": "Uma sugestão entre as suas garrafas",
+    "pick_criteria": "O que você procura?",
+    "pick_criteria_ph": "Algo especial para os meus pais, não muito pesado, menos de 40",
+    "pick_meal": "Com",
+    "pick_meal_any": "Qualquer prato",
+    "pick_any": "Qualquer",
+    "pick_max_price": "Até",
+    "pick_taste": "Seu gosto",
+    "pick_taste_none": "O que a IA deve saber sempre",
+    "pick_taste_ph": "Adoramos tintos terrosos e brancos secos. Nada de Chardonnay muito amadeirado.",
+    "pick_taste_hint": "Usado em todas as sugestões, também quando você pergunta ao Assist.",
+    "pick_no_ai": "Configure uma IA nas opções da integração para descrever o que quer com suas palavras.",
+    "pick_ai_note": "Sua IA escolhe entre as suas garrafas",
+    "pick_go": "Sugerir",
+    "pick_again": "Sugerir de novo",
+    "pick_busy": "Procurando…",
+    "pick_none": "Nenhuma garrafa à mão serve. Tente com menos limites.",
+    "pick_ai_failed": "A IA não conseguiu responder ({error}). Estas sugestões seguem o prato e a janela de consumo.",
+    "pick_by_ai": "Escolhido pela sua IA. Ela pode errar sobre um vinho.",
+    "pick_by_rules": "Escolhido por tipo, uva e janela de consumo.",
+    "pick_goes_with": "Combina com: {meal}",
+    "pick_open_it": "Abrir esta",
+    "meal_red_meat": "Carne vermelha",
+    "meal_poultry": "Aves",
+    "meal_fish": "Peixe",
+    "meal_seafood": "Mariscos",
+    "meal_pasta": "Massas",
+    "meal_spicy": "Picante",
+    "meal_vegetables": "Legumes",
+    "meal_cheese": "Queijo",
+    "meal_dessert": "Sobremesa",
+    "meal_aperitif": "Aperitivo",
+    "transfer_title": "Importar e exportar",
+    "export_title": "Exportar",
+    "export_hint": "Todas as garrafas, o histórico e a lista de desejos em um arquivo CSV. As fotos não são incluídas.",
+    "export_button": "Exportar CSV",
+    "import_title": "Importar",
+    "import_hint": "Um arquivo CSV deste cartão, do CellarTracker, do Vivino ou de uma tabela. Você vê o conteúdo antes de adicionar qualquer coisa.",
+    "import_choose": "Escolher um arquivo",
+    "import_other_file": "Escolher outro arquivo",
+    "import_too_large": "O arquivo tem mais de 3 MB. Divida-o em arquivos menores.",
+    "import_format_own": "Um arquivo exportado deste cartão",
+    "import_format_cellartracker": "Um arquivo do CellarTracker",
+    "import_format_vivino": "Um arquivo do Vivino",
+    "import_format_other": "Uma tabela com vinhos",
+    "import_n_bottles_one": "{n} garrafa",
+    "import_n_bottles_other": "{n} garrafas",
+    "import_n_drunk_one": "{n} registro do histórico",
+    "import_n_drunk_other": "{n} registros do histórico",
+    "import_n_wishes_one": "{n} vinho para a lista de desejos",
+    "import_n_wishes_other": "{n} vinhos para a lista de desejos",
+    "import_nothing": "Nada de novo para adicionar",
+    "import_already_one": "{n} já está aqui e ficará de fora",
+    "import_already_other": "{n} já estão aqui e ficarão de fora",
+    "import_similar_one": "{n} parece uma garrafa que você já tem",
+    "import_similar_other": "{n} parecem garrafas que você já tem",
+    "import_skipped_one": "Não é possível ler {n} linha: {rows}",
+    "import_skipped_other": "Não é possível ler {n} linhas: {rows}",
+    "import_unused": "Não usado: {columns}",
+    "import_currency": "Os preços estão em {from} e o seu Home Assistant usa {to}. Eles não são convertidos.",
+    "import_examples": "Por exemplo: {wines}",
+    "import_target": "Adicionar como",
+    "import_target_file": "O que o arquivo indicar",
+    "import_target_bottles": "Garrafas que você tem",
+    "import_where": "Colocar as garrafas em",
+    "import_where_hint": "As garrafas que não couberem na adega ficam em “Outros locais”.",
+    "import_go_one": "Adicionar {n}",
+    "import_go_other": "Adicionar {n}",
+    "import_done_one": "{n} vinho adicionado.",
+    "import_done_other": "{n} vinhos adicionados.",
+    "import_no_room_one": "{n} ficou sem posição livre e está em “Outros locais”.",
+    "import_no_room_other": "{n} ficaram sem posição livre e estão em “Outros locais”.",
+    "winelist_title": "Carta de vinhos para convidados",
+    "winelist_sub": "Para imprimir ou gerar PDF",
+    "winelist_default": "Carta de vinhos",
+    "winelist_heading": "Cabeçalho",
+    "winelist_group": "Agrupar por",
+    "winelist_ready": "Só vinhos para beber agora",
+    "winelist_prices": "Preços",
+    "winelist_notes": "Notas",
+    "winelist_print": "Imprimir",
+    "winelist_empty": "Nenhum vinho para mostrar.",
+    "temperature": "Temperatura",
+    "humidity": "Umidade",
+    "climate_title": "Temperatura e umidade",
+    "climate_hint": "Mostre seus sensores na adega",
+    "climate_none": "Sem sensor",
+    "climate_fine": "Faixa boa",
+    "climate_min": "mínima",
+    "climate_max": "máxima",
+    "climate_cold": "muito fria",
+    "climate_warm": "muito quente",
+    "climate_dry": "muito seca",
+    "climate_damp": "muito úmida",
+    "climate_alert_hint": "Para receber uma mensagem quando um valor ficar fora da faixa, ative os alertas de clima nas opções da integração.",
+    "delete_cellar_loses_one": "A sua {n} garrafa também é removida. Isso não pode ser desfeito.",
+    "delete_cellar_loses_other": "As suas {n} garrafas também são removidas. Isso não pode ser desfeito.",
+    "delete_cellar_keeps": "O histórico mantém as garrafas dela que você bebeu.",
+    "cfg_cellar": "Mostrar só esta adega",
+    "cfg_cellar_hint": "Deixe vazio para mostrar todas as adegas.",
+    "cfg_background": "Fundo",
+    "cfg_interior": "Interior das adegas",
+    "cfg_empty_rows": "Filas vazias",
+    "cfg_bottle_cards": "Fichas das garrafas",
+    "cfg_rating": "Avaliações",
+    "cfg_plain": "Liso",
+    "cfg_wood": "Madeira",
+    "cfg_lit": "Escuro e iluminado",
+    "cfg_theme": "Cores do tema",
+    "cfg_full": "Completo",
+    "cfg_condensed": "Compacto",
+    "cfg_short": "Curto",
+    "cfg_stars": "Estrelas, com meias",
+    "cfg_points": "Pontos de 0 a 100"
   },
   "pl": {
     "cellars": "Piwnice",
@@ -3398,7 +5085,6 @@ const WCM_TRANSLATIONS = {
     "global_error": "Błąd: ",
     "bottle_s": "butelka(-ki)",
     "cellar_name_required": "Nazwa piwnicy jest wymagana.",
-    "add_cellar_short": "+ Piwnica",
     "drink_now": "Pij teraz",
     "red": "Czerwone",
     "white": "Białe",
@@ -3448,7 +5134,6 @@ const WCM_TRANSLATIONS = {
     "clear_filters": "Wyczyść filtry",
     "no_bottles_yet": "Brak butelek w Twoich piwnicach.",
     "add_bottle_short": "+ Butelka",
-    "all_slots_full": "Wszystkie miejsca w Twoich piwnicach są zajęte. Zwolnij miejsce albo dodaj półkę lub piwnicę, aby dodać butelkę.",
     "wine_details": "Szczegóły wina",
     "cellar_editor": "Edytor piwnicy",
     "bottle_editor": "Edytor butelki",
@@ -3456,7 +5141,7 @@ const WCM_TRANSLATIONS = {
     "status_young": "Za młode",
     "status_ready": "Gotowe",
     "status_peak": "W szczycie",
-    "status_past": "Po szczycie",
+    "status_past": "Po oknie picia",
     "location": "Lokalizacja",
     "no_shelves": "Brak skonfigurowanych półek.",
     "add_first_cellar": "Dodaj pierwszą piwnicę, aby rozpocząć!",
@@ -3465,9 +5150,8 @@ const WCM_TRANSLATIONS = {
     "keep_editing": "Edytuj dalej",
     "discard": "Odrzuć",
     "delete_bottle_title": "Usunąć „{name}”?",
-    "delete_bottle_body": "Butelka zostanie trwale usunięta i nie trafi do historii. Tej operacji nie można cofnąć.",
+    "delete_bottle_body": "Butelka zostanie trwale usunięta i nie trafi do dziennika. Tej operacji nie można cofnąć.",
     "delete_cellar_title": "Usunąć piwnicę „{name}”?",
-    "delete_cellar_body": "Zostaną też usunięte jej butelki ({bottles}), wpisy w historii ({history}) i zdjęcia etykiet. Tej operacji nie można cofnąć.",
     "delete_cellar_body_empty": "Piwnica jest pusta. Tej operacji nie można cofnąć.",
     "delete_cellar_confirm": "Usuń piwnicę",
     "merge_all_title": "Scalić pary pisowni ({n})?",
@@ -3642,7 +5326,7 @@ const WCM_TRANSLATIONS = {
     "sheet_win_young": "Za młode · gotowe od {y}",
     "sheet_win_ready": "Gotowe do picia · do {y}",
     "sheet_win_peak": "W szczycie w tym roku",
-    "sheet_win_past": "Po szczycie od {y}",
+    "sheet_win_past": "Po oknie picia od {y}",
     "sheet_rating_none": "Brak",
     "sheet_link": "Link do produktu",
     "sheet_barcode": "Kod kreskowy",
@@ -3764,7 +5448,7 @@ const WCM_TRANSLATIONS = {
     "find_type_group": "Rodzaj wina",
     "find_country_group": "Kraj",
     "find_cellar_group": "Piwnica",
-    "find_drink_now_hint": "W szczycie lub po nim: otwórz je najpierw",
+    "find_drink_now_hint": "Ostatnie lata okna picia albo już po nim: otwórz je najpierw",
     "find_remove": "Usuń filtr: {x}",
     "find_matches_one": "{n} wynik",
     "find_matches_other": "{n} wyniku",
@@ -3803,8 +5487,7 @@ const WCM_TRANSLATIONS = {
     "find_show_many": "Pokaż {n} butelek",
     "consume_done": "Wypita: {name}",
     "consume_restored": "Znów na swoim miejscu: {name}",
-    "consume_failed": "Nie udało się oznaczyć {name} jako wypitej: {error}",
-    "consume_undo_taken": "Nie udało się odłożyć {name}: to miejsce jest już zajęte. Butelka zostaje w sekcji Ostatnio wypite, w statystykach.",
+    "consume_undo_taken": "Nie udało się odłożyć {name}: to miejsce jest już zajęte. Butelka zostaje w dzienniku.",
     "consume_undo_failed": "Nie udało się odłożyć {name}: {error}",
     "delete_done": "Usunięto: {name}",
     "delete_failed": "Nie udało się usunąć {name}: {error}",
@@ -3831,7 +5514,7 @@ const WCM_TRANSLATIONS = {
     "stats_now": "teraz",
     "stats_year_bottles_one": "{year}: {n} butelka",
     "stats_year_bottles_other": "{year}: {n} butelki",
-    "stats_now_empty": "Nic pilnego: żadna butelka nie jest w szczycie ani po nim.",
+    "stats_now_empty": "Nic nie nagli: żadnej butelce nie kończy się okno picia.",
     "stats_now_all_one": "Pokaż w widoku Wszystkie butelki ({n})",
     "stats_now_all_other": "Pokaż w widoku Wszystkie butelki ({n})",
     "stats_bottle_word_one": "butelka",
@@ -3851,7 +5534,7 @@ const WCM_TRANSLATIONS = {
     "stats_bottle_word_few": "butelki",
     "stats_bottle_word_many": "butelek",
     "ready_to_drink": "Gotowe do picia",
-    "find_ready_to_drink_hint": "Gotowe lub w szczycie: dobre do otwarcia",
+    "find_ready_to_drink_hint": "W oknie picia: można już otwierać",
     "toast_undo_keys": "Naciśnij {keys}, aby cofnąć",
     "stats_recent_title": "Ostatnio wypite",
     "stats_recent_sub": "Oznaczona jako wypita przez pomyłkę? Odłóż butelkę na jej miejsce.",
@@ -3860,14 +5543,259 @@ const WCM_TRANSLATIONS = {
     "stats_put_back_label": "Odłóż {name} na jej miejsce",
     "stats_recent_taken": "Jej miejsce jest zajęte",
     "stats_recent_gone": "Jej półka już nie istnieje",
-    "err_consumed_missing": "Tej butelki nie ma już w historii. Mogła zostać odłożona lub usunięta w innym miejscu.",
+    "err_consumed_missing": "Tej butelki nie ma już w dzienniku. Mogła zostać odłożona lub usunięta w innym miejscu.",
     "consume_undo_noshelf": "Nie udało się odłożyć {name}: jej półka już nie istnieje.",
     "find_words_unfiltered_one": "{n} butelka pasuje do „{q}” bez filtrów.",
     "find_words_unfiltered_few": "{n} butelki pasują do „{q}” bez filtrów.",
     "find_words_unfiltered_many": "{n} butelek pasuje do „{q}” bez filtrów.",
     "find_words_unfiltered_other": "{n} butelki pasuje do „{q}” bez filtrów.",
     "list_sorted_asc": "sortowanie rosnąco",
-    "list_sorted_desc": "sortowanie malejąco"
+    "list_sorted_desc": "sortowanie malejąco",
+    "journal": "Dziennik",
+    "status_soon": "Wypij wkrótce",
+    "sheet_win_soon": "Wypij wkrótce · dobre do {y}",
+    "elsewhere": "Gdzie indziej",
+    "n_elsewhere_one": "{n} gdzie indziej",
+    "n_elsewhere_other": "{n} gdzie indziej",
+    "n_bottles_one": "{n} butelka",
+    "n_bottles_other": "Butelki: {n}",
+    "bottle_size": "Pojemność butelki",
+    "size_standard": "Standardowa",
+    "size_piccolo": "Piccolo",
+    "size_half": "Połówka",
+    "size_clavelin": "Clavelin",
+    "size_magnum": "Magnum",
+    "size_double_magnum": "Podwójne magnum",
+    "size_imperial": "Imperial",
+    "purchased_at": "Data zakupu",
+    "shop": "Sklep",
+    "shop_ph": "Gdzie kupiono",
+    "bought": "Kupione",
+    "sheet_peak": "Najlepsze lata",
+    "sheet_peak_hint": "Opcjonalnie, w obrębie okna",
+    "window_peak": "Najlepsze {from}–{to}",
+    "rate_of_5": "{n} na 5",
+    "err_points": "Punkty muszą mieścić się w przedziale od 1 do 100.",
+    "err_date": "To nie jest prawidłowa data.",
+    "err_years_order": "Najlepsze lata muszą mieścić się w oknie picia.",
+    "err_not_enough_slots": "Nie ma wystarczającej liczby wolnych miejsc.",
+    "err_climate_limits": "Dolna granica musi być niższa od górnej.",
+    "err_wish_missing": "Tego wina nie ma już na liście życzeń.",
+    "err_import_format": "To nie jest plik CSV.",
+    "err_import_quotes": "Cudzysłów w pliku nie jest zamknięty lub stoi w złym miejscu, więc nie można rozdzielić wierszy.",
+    "err_import_empty": "Plik nie ma żadnych wierszy.",
+    "err_import_column": "W pliku brakuje kolumny z nazwą wina.",
+    "err_import_many": "W pliku jest za dużo butelek. Podziel go na mniejsze pliki.",
+    "place_storage": "Przechowywane",
+    "place_storage_hint": "W skrzynce, u znajomych albo u sprzedawcy: miejsce w piwnicy nie jest potrzebne.",
+    "place_ordered": "W drodze",
+    "place_ordered_hint": "Zamówione, jeszcze niedostarczone: nie liczy się jako gotowe do picia.",
+    "place_note": "Gdzie lub od kogo",
+    "place_note_ph": "Skrzynka pod schodami, sklep internetowy",
+    "place_expected": "Spodziewana dostawa",
+    "place_due": "Spodziewane: {date}",
+    "place_was_due": "Spodziewane było: {date}",
+    "move_title": "Przenieś do",
+    "move_to_cellar": "Do piwnicy",
+    "move_already_here": "Już tutaj",
+    "move_choose_slot": "Wybierz miejsce samodzielnie",
+    "move_next_free": "Butelki trafią po kolei na następne wolne miejsca.",
+    "move_needs_free": "Wybierz wolne miejsce: ta butelka nie ma miejsca na zamianę.",
+    "move_done_n": "Przeniesiono butelki ({n}): {where}",
+    "consume_title": "Wyjmij butelkę",
+    "consume_qty": "Ile z {n}",
+    "consume_why": "Co się z nią stało",
+    "consume_how": "Jak smakowało",
+    "consume_remove": "Wyjmij",
+    "consume_removed": "Wyjęto: {name}",
+    "consumed_on": "Data",
+    "tasting_note": "Notatka degustacyjna",
+    "tasting_note_ph": "Wiśnia, trochę dymu, lepsze po godzinie",
+    "occasion": "Okazja lub towarzystwo",
+    "occasion_ph": "Kolacja z Anią",
+    "buy_again": "Kup ponownie",
+    "buy_again_hint": "Dodaje do listy życzeń",
+    "restore_loose": "Odłóż bez miejsca",
+    "consume_restored_loose": "{name}: z powrotem, bez miejsca",
+    "reason_drank": "Wypita",
+    "reason_gift": "Podarowana",
+    "reason_cooking": "Użyta do gotowania",
+    "reason_corked": "Korkowa lub zepsuta",
+    "reason_broken": "Stłuczona",
+    "reason_sold": "Sprzedana",
+    "reason_lost": "Zgubiona",
+    "reason_other": "Inne",
+    "journal_open": "Otwórz dziennik",
+    "journal_drunk": "Wypite",
+    "journal_search": "Szukaj w dzienniku",
+    "journal_year": "Rok",
+    "journal_all_years": "Wszystkie lata",
+    "journal_all_reasons": "Wszystkie powody",
+    "journal_count_one": "{n} wypita butelka",
+    "journal_count_other": "Wypite butelki: {n}",
+    "journal_other_one": "{n} ubyła inaczej",
+    "journal_other_other": "Ubyło inaczej: {n}",
+    "journal_average": "średnia {n}",
+    "journal_undated": "Bez daty",
+    "journal_more": "Pokaż więcej ({n})",
+    "journal_no_hits": "Nic w dzienniku nie pasuje.",
+    "journal_empty": "Dziennik jest pusty",
+    "journal_empty_sub": "Tu trafiają wypite butelki, z oceną i notatką degustacyjną.",
+    "journal_add_again": "Dodaj kolejną butelkę",
+    "journal_delete_body": "Wpis zostanie trwale usunięty z dziennika. Tej operacji nie można cofnąć.",
+    "wish_list": "Lista życzeń",
+    "wish_add": "Dodaj wino",
+    "wish_edit": "Edytuj życzenie",
+    "wish_quantity": "Ile",
+    "wish_added": "{name}: dodano do listy życzeń",
+    "wish_already": "{name}: już jest na liście życzeń",
+    "wish_deleted": "Usunięto z listy życzeń",
+    "wish_bought": "Kupione",
+    "wish_bought_note": "Dane z listy życzeń: {name}. Zapisanie odhaczy tę pozycję.",
+    "wish_done": "Kupione",
+    "wish_done_label": "{name}: kupione",
+    "wish_all_done": "Wszystko z listy jest kupione.",
+    "wish_clear": "Usuń je",
+    "wish_empty": "Lista życzeń jest pusta",
+    "wish_empty_sub": "Dodaj wina, które chcesz spróbować lub kupić ponownie.",
+    "wish_todo_hint": "Lista życzeń to także lista zadań w Home Assistant, więc jest dostępna w aplikacji i można jej używać w automatyzacjach.",
+    "select_start": "Wybierz",
+    "select_stop": "Gotowe",
+    "select_all": "Zaznacz wszystko",
+    "select_label": "Wybrane butelki",
+    "select_n_one": "Wybrane: {n}",
+    "select_n_other": "Wybrane: {n}",
+    "bulk_title": "Edytuj kilka butelek",
+    "bulk_hint": "Zmienią się tylko wypełnione pola. Reszta zostanie bez zmian.",
+    "bulk_keep": "Bez zmian",
+    "bulk_nothing": "Wypełnij co najmniej jedno pole.",
+    "bulk_drink_from": "Pić od",
+    "bulk_drink_to": "Pić do",
+    "bulk_peak_from": "Najlepsze od",
+    "bulk_peak_to": "Najlepsze do",
+    "bulk_saved_one": "Zmieniono {n} butelkę",
+    "bulk_saved_other": "Zmienione butelki: {n}",
+    "bulk_delete_title_one": "Usunąć {n} butelkę?",
+    "bulk_delete_title_other": "Usunąć butelki ({n})?",
+    "bulk_delete_body": "Zostaną trwale usunięte i nie trafią do dziennika. Tej operacji nie można cofnąć.",
+    "bulk_deleted_one": "Usunięto {n} butelkę",
+    "bulk_deleted_other": "Usunięte butelki: {n}",
+    "pick_title": "Co otworzyć?",
+    "pick_short": "Co otworzyć?",
+    "pick_sub": "Propozycja spośród Twoich butelek",
+    "pick_criteria": "Czego szukasz?",
+    "pick_criteria_ph": "Coś wyjątkowego dla rodziców, niezbyt ciężkie, do 40",
+    "pick_meal": "Do czego",
+    "pick_meal_any": "Cokolwiek",
+    "pick_any": "Dowolne",
+    "pick_max_price": "Cena do",
+    "pick_taste": "Twój gust",
+    "pick_taste_none": "Co AI ma zawsze wiedzieć",
+    "pick_taste_ph": "Lubimy ziemiste czerwone i wytrawne białe. Bez dębowego Chardonnay.",
+    "pick_taste_hint": "Uwzględniane przy każdej propozycji, także gdy pytasz Assist.",
+    "pick_no_ai": "Skonfiguruj AI w opcjach integracji, aby opisywać własnymi słowami, czego szukasz.",
+    "pick_ai_note": "AI wybiera spośród Twoich butelek",
+    "pick_go": "Zaproponuj",
+    "pick_again": "Zaproponuj ponownie",
+    "pick_busy": "Szukanie…",
+    "pick_none": "Żadna butelka pod ręką nie pasuje. Spróbuj z mniejszą liczbą ograniczeń.",
+    "pick_ai_failed": "AI nie udało się odpowiedzieć ({error}). Te propozycje uwzględniają danie i okno picia.",
+    "pick_by_ai": "Wybrane przez Twoje AI. Może się mylić co do wina.",
+    "pick_by_rules": "Wybrane według rodzaju, szczepu i okna picia.",
+    "pick_goes_with": "Pasuje do: {meal}",
+    "pick_open_it": "Otwórz ją",
+    "meal_red_meat": "Czerwone mięso",
+    "meal_poultry": "Drób",
+    "meal_fish": "Ryby",
+    "meal_seafood": "Owoce morza",
+    "meal_pasta": "Makaron",
+    "meal_spicy": "Ostre dania",
+    "meal_vegetables": "Warzywa",
+    "meal_cheese": "Sery",
+    "meal_dessert": "Deser",
+    "meal_aperitif": "Aperitif",
+    "transfer_title": "Import i eksport",
+    "export_title": "Eksport",
+    "export_hint": "Wszystkie butelki, dziennik i lista życzeń w jednym pliku CSV. Zdjęcia nie są dołączane.",
+    "export_button": "Pobierz CSV",
+    "import_title": "Import",
+    "import_hint": "Plik CSV z tej karty, z CellarTracker, Vivino lub z arkusza kalkulacyjnego. Zanim cokolwiek zostanie dodane, zobaczysz zawartość.",
+    "import_choose": "Wybierz plik",
+    "import_other_file": "Wybierz inny plik",
+    "import_too_large": "Plik jest większy niż 3 MB. Podziel go na mniejsze pliki.",
+    "import_format_own": "Plik wyeksportowany z tej karty",
+    "import_format_cellartracker": "Plik z CellarTracker",
+    "import_format_vivino": "Plik z Vivino",
+    "import_format_other": "Tabela z winami",
+    "import_n_bottles_one": "{n} butelka",
+    "import_n_bottles_other": "Butelki: {n}",
+    "import_n_drunk_one": "{n} wpis w dzienniku",
+    "import_n_drunk_other": "Wpisy w dzienniku: {n}",
+    "import_n_wishes_one": "{n} wino na listę życzeń",
+    "import_n_wishes_other": "Wina na listę życzeń: {n}",
+    "import_nothing": "Nie ma nic nowego do dodania",
+    "import_already_one": "Już tu jest i zostanie pominięte: {n}",
+    "import_already_other": "Już tu są i zostaną pominięte: {n}",
+    "import_similar_one": "Podobne do butelek, które już masz: {n}",
+    "import_similar_other": "Podobne do butelek, które już masz: {n}",
+    "import_skipped_one": "Nieczytelne wiersze ({n}): {rows}",
+    "import_skipped_other": "Nieczytelne wiersze ({n}): {rows}",
+    "import_unused": "Nieużywane: {columns}",
+    "import_currency": "Ceny są w {from}, a Twój Home Assistant używa {to}. Nie są przeliczane.",
+    "import_examples": "Na przykład: {wines}",
+    "import_target": "Dodaj jako",
+    "import_target_file": "Zgodnie z plikiem",
+    "import_target_bottles": "Posiadane butelki",
+    "import_where": "Umieść butelki w",
+    "import_where_hint": "Butelki, które nie zmieszczą się w piwnicy, trafią do grupy „Gdzie indziej”.",
+    "import_go_one": "Dodaj {n}",
+    "import_go_other": "Dodaj {n}",
+    "import_done_one": "Dodano {n} wino.",
+    "import_done_other": "Dodane wina: {n}.",
+    "import_no_room_one": "Bez wolnego miejsca, w grupie „Gdzie indziej”: {n}.",
+    "import_no_room_other": "Bez wolnego miejsca, w grupie „Gdzie indziej”: {n}.",
+    "winelist_title": "Karta win dla gości",
+    "winelist_sub": "Do druku lub zapisu jako PDF",
+    "winelist_default": "Karta win",
+    "winelist_heading": "Nagłówek",
+    "winelist_group": "Grupowanie według",
+    "winelist_ready": "Tylko wina do picia teraz",
+    "winelist_prices": "Ceny",
+    "winelist_notes": "Notatki",
+    "winelist_print": "Drukuj",
+    "winelist_empty": "Brak win do pokazania.",
+    "temperature": "Temperatura",
+    "humidity": "Wilgotność",
+    "climate_title": "Temperatura i wilgotność",
+    "climate_hint": "Pokaż swoje czujniki przy piwnicy",
+    "climate_none": "Brak czujnika",
+    "climate_fine": "Dobry zakres",
+    "climate_min": "najniższa",
+    "climate_max": "najwyższa",
+    "climate_cold": "za zimno",
+    "climate_warm": "za ciepło",
+    "climate_dry": "za sucho",
+    "climate_damp": "za wilgotno",
+    "climate_alert_hint": "Aby dostawać wiadomość, gdy wartość dłużej wykracza poza zakres, włącz alerty klimatyczne w opcjach integracji.",
+    "delete_cellar_loses_one": "Jej {n} butelka też zostanie usunięta. Tej operacji nie można cofnąć.",
+    "delete_cellar_loses_other": "Jej butelki ({n}) też zostaną usunięte. Tej operacji nie można cofnąć.",
+    "delete_cellar_keeps": "Dziennik zachowuje butelki wypite z tej piwnicy.",
+    "cfg_cellar": "Pokazuj tylko tę piwnicę",
+    "cfg_cellar_hint": "Pozostaw puste, aby pokazać wszystkie piwnice.",
+    "cfg_background": "Tło",
+    "cfg_interior": "Wnętrze piwnic",
+    "cfg_empty_rows": "Puste rzędy",
+    "cfg_bottle_cards": "Karty butelek",
+    "cfg_rating": "Oceny",
+    "cfg_plain": "Gładkie",
+    "cfg_wood": "Drewno",
+    "cfg_lit": "Ciemne z podświetleniem",
+    "cfg_theme": "Kolory motywu",
+    "cfg_full": "Pełne",
+    "cfg_condensed": "Zwarte",
+    "cfg_short": "Niskie",
+    "cfg_stars": "Gwiazdki z połówkami",
+    "cfg_points": "Punkty w skali 100"
   },
   "zh-hans": {
     "cellars": "酒窖",
@@ -3908,7 +5836,6 @@ const WCM_TRANSLATIONS = {
     "global_error": "错误：",
     "bottle_s": "瓶",
     "cellar_name_required": "酒窖名称为必填项。",
-    "add_cellar_short": "+ 酒窖",
     "drink_now": "尽快饮用",
     "red": "红葡萄酒",
     "white": "白葡萄酒",
@@ -3958,7 +5885,6 @@ const WCM_TRANSLATIONS = {
     "clear_filters": "清除筛选",
     "no_bottles_yet": "酒窖里还没有酒。",
     "add_bottle_short": "+ 酒款",
-    "all_slots_full": "所有酒窖的酒位都已占满。请腾出一个酒位，或添加层架或酒窖，然后再添加酒款。",
     "wine_details": "酒款详情",
     "cellar_editor": "酒窖编辑器",
     "bottle_editor": "酒款编辑器",
@@ -3966,7 +5892,7 @@ const WCM_TRANSLATIONS = {
     "status_young": "尚未成熟",
     "status_ready": "适饮",
     "status_peak": "巅峰期",
-    "status_past": "已过巅峰",
+    "status_past": "已过适饮期",
     "location": "位置",
     "no_shelves": "未配置层架。",
     "add_first_cellar": "添加第一个酒窖即可开始！",
@@ -3975,9 +5901,8 @@ const WCM_TRANSLATIONS = {
     "keep_editing": "继续编辑",
     "discard": "放弃",
     "delete_bottle_title": "删除“{name}”？",
-    "delete_bottle_body": "这瓶酒将被永久删除，不会进入历史记录。此操作无法撤销。",
+    "delete_bottle_body": "这瓶酒将被永久删除，不会进入出窖记录。此操作无法撤销。",
     "delete_cellar_title": "删除酒窖“{name}”？",
-    "delete_cellar_body": "这也会删除其中的 {bottles} 瓶酒、{history} 条历史记录及其酒标照片。此操作无法撤销。",
     "delete_cellar_body_empty": "该酒窖为空。此操作无法撤销。",
     "delete_cellar_confirm": "删除酒窖",
     "merge_all_title": "合并 {n} 组拼写？",
@@ -4152,7 +6077,7 @@ const WCM_TRANSLATIONS = {
     "sheet_win_young": "尚未成熟 · {y} 年起适饮",
     "sheet_win_ready": "适饮 · 至 {y} 年",
     "sheet_win_peak": "今年正值巅峰期",
-    "sheet_win_past": "自 {y} 年起已过巅峰",
+    "sheet_win_past": "{y} 年起已过适饮期",
     "sheet_rating_none": "无",
     "sheet_link": "产品链接",
     "sheet_barcode": "条形码",
@@ -4270,7 +6195,7 @@ const WCM_TRANSLATIONS = {
     "find_type_group": "葡萄酒类型",
     "find_country_group": "国家",
     "find_cellar_group": "酒窖",
-    "find_drink_now_hint": "正值或已过巅峰期：优先开瓶",
+    "find_drink_now_hint": "处于适饮期最后几年或已过适饮期：请先开这些",
     "find_remove": "移除筛选条件：{x}",
     "find_matches_one": "{n} 个匹配项",
     "find_matches_other": "{n} 个匹配项",
@@ -4299,8 +6224,7 @@ const WCM_TRANSLATIONS = {
     "find_crumb_pos": "#{pos}",
     "consume_done": "已享用 {name}",
     "consume_restored": "{name} 已放回原位",
-    "consume_failed": "无法将 {name} 标记为已饮用：{error}",
-    "consume_undo_taken": "无法放回 {name}：它的酒位现已被占用。它会保留在“统计”的“最近享用”中。",
+    "consume_undo_taken": "无法放回 {name}：它的酒位现已被占用。该酒仍保留在出窖记录中。",
     "consume_undo_failed": "无法放回 {name}：{error}",
     "delete_done": "已删除 {name}",
     "delete_failed": "无法删除 {name}：{error}",
@@ -4327,13 +6251,13 @@ const WCM_TRANSLATIONS = {
     "stats_now": "今年",
     "stats_year_bottles_one": "{year}：{n} 瓶",
     "stats_year_bottles_other": "{year}：{n} 瓶",
-    "stats_now_empty": "不必着急：没有正值或已过巅峰期的酒款。",
+    "stats_now_empty": "不用着急：没有酒款临近适饮期末尾。",
     "stats_now_all_one": "在“全部藏酒”中查看这 {n} 瓶",
     "stats_now_all_other": "在“全部藏酒”中查看全部 {n} 瓶",
     "stats_bottle_word_one": "瓶",
     "stats_bottle_word_other": "瓶",
     "ready_to_drink": "可以饮用",
-    "find_ready_to_drink_hint": "适饮或正值巅峰期：现在开瓶正好",
+    "find_ready_to_drink_hint": "处于适饮期：现在开瓶正合适",
     "toast_undo_keys": "按 {keys} 撤销",
     "stats_recent_title": "最近享用",
     "stats_recent_sub": "误标为已享用？把这瓶酒放回原位即可。",
@@ -4342,12 +6266,257 @@ const WCM_TRANSLATIONS = {
     "stats_put_back_label": "将 {name} 放回原位",
     "stats_recent_taken": "它的酒位已被占用",
     "stats_recent_gone": "它的层架已不存在",
-    "err_consumed_missing": "这瓶酒已不在历史记录中，可能已在其他地方被放回或删除。",
+    "err_consumed_missing": "这瓶酒已不在出窖记录中，可能已在其他地方被放回或删除。",
     "consume_undo_noshelf": "无法放回 {name}：它的层架已不存在。",
     "find_words_unfiltered_one": "不使用筛选条件时，有 {n} 瓶酒与“{q}”匹配。",
     "find_words_unfiltered_other": "不使用筛选条件时，有 {n} 瓶酒与“{q}”匹配。",
     "list_sorted_asc": "升序",
-    "list_sorted_desc": "降序"
+    "list_sorted_desc": "降序",
+    "journal": "出窖记录",
+    "status_soon": "尽快饮用",
+    "sheet_win_soon": "尽快饮用 · {y} 年前仍佳",
+    "elsewhere": "其他地方",
+    "n_elsewhere_one": "其他地方 {n} 瓶",
+    "n_elsewhere_other": "其他地方 {n} 瓶",
+    "n_bottles_one": "{n} 瓶",
+    "n_bottles_other": "{n} 瓶",
+    "bottle_size": "酒瓶容量",
+    "size_standard": "标准瓶",
+    "size_piccolo": "小瓶",
+    "size_half": "半瓶",
+    "size_clavelin": "克拉夫兰瓶",
+    "size_magnum": "马格南瓶",
+    "size_double_magnum": "双马格南瓶",
+    "size_imperial": "帝王瓶",
+    "purchased_at": "购买日期",
+    "shop": "商店",
+    "shop_ph": "在哪里买的",
+    "bought": "已购买",
+    "sheet_peak": "最佳年份",
+    "sheet_peak_hint": "选填，须在适饮期内",
+    "window_peak": "最佳 {from}–{to}",
+    "rate_of_5": "{n}/5",
+    "err_points": "分数范围为 1 到 100。",
+    "err_date": "日期无效。",
+    "err_years_order": "最佳年份必须在适饮期内。",
+    "err_not_enough_slots": "空酒位不足。",
+    "err_climate_limits": "下限必须低于上限。",
+    "err_wish_missing": "心愿单中已没有这款酒。",
+    "err_import_format": "这不是 CSV 文件。",
+    "err_import_quotes": "文件中有一个引号未闭合或位置不对，因此无法区分各行。",
+    "err_import_empty": "文件中没有任何行。",
+    "err_import_column": "文件中没有酒名列。",
+    "err_import_many": "文件中的酒太多。请拆分成较小的文件。",
+    "place_storage": "存放在别处",
+    "place_storage_hint": "装在箱中、放在朋友家或酒商处：无需酒位。",
+    "place_ordered": "运送途中",
+    "place_ordered_hint": "已订购但尚未送达：不计入适饮。",
+    "place_note": "在哪里或从谁那里",
+    "place_note_ph": "楼梯下的酒箱、网店",
+    "place_expected": "预计到货",
+    "place_due": "预计 {date} 到货",
+    "place_was_due": "原定 {date} 到货",
+    "move_title": "移至",
+    "move_to_cellar": "放入酒窖",
+    "move_already_here": "已在此处",
+    "move_choose_slot": "自行选择酒位",
+    "move_next_free": "酒会依次放入后续空酒位。",
+    "move_needs_free": "请选择空酒位：这瓶酒没有可交换的酒位。",
+    "move_done_n": "已将 {n} 瓶移至 {where}",
+    "consume_title": "取出酒瓶",
+    "consume_qty": "取几瓶（共 {n} 瓶）",
+    "consume_why": "这瓶酒的去向",
+    "consume_how": "味道如何",
+    "consume_remove": "取出",
+    "consume_removed": "已取出 {name}",
+    "consumed_on": "日期",
+    "tasting_note": "品鉴笔记",
+    "tasting_note_ph": "樱桃、少许烟熏味，醒一小时后更好",
+    "occasion": "场合或同饮者",
+    "occasion_ph": "和小安共进晚餐",
+    "buy_again": "再次购买",
+    "buy_again_hint": "加入心愿单",
+    "restore_loose": "放回但不占酒位",
+    "consume_restored_loose": "{name} 已放回，未分配酒位",
+    "reason_drank": "喝掉了",
+    "reason_gift": "送人了",
+    "reason_cooking": "做菜用了",
+    "reason_corked": "木塞味或变质",
+    "reason_broken": "打碎了",
+    "reason_sold": "卖掉了",
+    "reason_lost": "丢失了",
+    "reason_other": "其他",
+    "journal_open": "打开出窖记录",
+    "journal_drunk": "已喝",
+    "journal_search": "搜索记录",
+    "journal_year": "年份",
+    "journal_all_years": "所有年份",
+    "journal_all_reasons": "所有去向",
+    "journal_count_one": "喝掉 {n} 瓶",
+    "journal_count_other": "喝掉 {n} 瓶",
+    "journal_other_one": "{n} 瓶其他去向",
+    "journal_other_other": "{n} 瓶其他去向",
+    "journal_average": "平均 {n}",
+    "journal_undated": "无日期",
+    "journal_more": "再显示 {n} 条",
+    "journal_no_hits": "记录中没有匹配项。",
+    "journal_empty": "还没有出窖记录",
+    "journal_empty_sub": "喝掉的酒会连同评分和品鉴笔记保存在这里。",
+    "journal_add_again": "再添加一瓶",
+    "journal_delete_body": "该条目将从记录中永久删除。此操作无法撤销。",
+    "wish_list": "心愿单",
+    "wish_add": "添加酒款",
+    "wish_edit": "编辑心愿",
+    "wish_quantity": "数量",
+    "wish_added": "{name} 已加入心愿单",
+    "wish_already": "{name} 已在心愿单中",
+    "wish_deleted": "已从心愿单移除",
+    "wish_bought": "已购买",
+    "wish_bought_note": "来自心愿单的 {name} 信息。保存后即标记为已购。",
+    "wish_done": "已购买",
+    "wish_done_label": "{name}：已购买",
+    "wish_all_done": "清单上的酒都买到了。",
+    "wish_clear": "移除这些",
+    "wish_empty": "心愿单是空的",
+    "wish_empty_sub": "添加想尝试或想再次购买的酒。",
+    "wish_todo_hint": "心愿单同时也是 Home Assistant 中的待办清单，因此可在应用中查看，也能用于自动化。",
+    "select_start": "选择",
+    "select_stop": "完成",
+    "select_all": "全选",
+    "select_label": "已选酒款",
+    "select_n_one": "已选 {n} 项",
+    "select_n_other": "已选 {n} 项",
+    "bulk_title": "批量编辑",
+    "bulk_hint": "只修改您填写的字段，其余保持不变。",
+    "bulk_keep": "不更改",
+    "bulk_nothing": "请至少填写一个字段。",
+    "bulk_drink_from": "适饮起",
+    "bulk_drink_to": "适饮止",
+    "bulk_peak_from": "最佳起",
+    "bulk_peak_to": "最佳止",
+    "bulk_saved_one": "已修改 {n} 瓶",
+    "bulk_saved_other": "已修改 {n} 瓶",
+    "bulk_delete_title_one": "删除 {n} 瓶酒？",
+    "bulk_delete_title_other": "删除 {n} 瓶酒？",
+    "bulk_delete_body": "它们将被永久删除，不会进入出窖记录。此操作无法撤销。",
+    "bulk_deleted_one": "已删除 {n} 瓶",
+    "bulk_deleted_other": "已删除 {n} 瓶",
+    "pick_title": "开哪瓶好？",
+    "pick_short": "开哪瓶？",
+    "pick_sub": "从您现有的酒中推荐",
+    "pick_criteria": "您想找什么样的酒？",
+    "pick_criteria_ph": "送给父母的特别好酒，不要太浓重，40 以内",
+    "pick_meal": "搭配",
+    "pick_meal_any": "不限",
+    "pick_any": "不限",
+    "pick_max_price": "最高价",
+    "pick_taste": "您的口味",
+    "pick_taste_none": "希望 AI 始终了解的信息",
+    "pick_taste_ph": "我们喜欢带泥土气息的红酒和干白。不要橡木味重的霞多丽。",
+    "pick_taste_hint": "每次推荐都会参考，询问 Assist 时也一样。",
+    "pick_no_ai": "在集成选项中设置 AI 后，即可用自己的话描述需求。",
+    "pick_ai_note": "由您的 AI 从您的藏酒中挑选",
+    "pick_go": "推荐",
+    "pick_again": "换一批",
+    "pick_busy": "正在挑选…",
+    "pick_none": "手边没有合适的酒。请减少限制条件再试。",
+    "pick_ai_failed": "AI 无法回答（{error}）。以下推荐依据菜肴和适饮期。",
+    "pick_by_ai": "由您的 AI 挑选。它对酒的判断可能有误。",
+    "pick_by_rules": "按类型、葡萄品种和适饮期挑选。",
+    "pick_goes_with": "适合搭配：{meal}",
+    "pick_open_it": "开这瓶",
+    "meal_red_meat": "红肉",
+    "meal_poultry": "禽肉",
+    "meal_fish": "鱼类",
+    "meal_seafood": "海鲜",
+    "meal_pasta": "意面",
+    "meal_spicy": "辛辣菜",
+    "meal_vegetables": "蔬菜",
+    "meal_cheese": "奶酪",
+    "meal_dessert": "甜点",
+    "meal_aperitif": "餐前酒",
+    "transfer_title": "导入和导出",
+    "export_title": "导出",
+    "export_hint": "所有藏酒、出窖记录和心愿单汇总在一个 CSV 文件中。不包含照片。",
+    "export_button": "下载 CSV",
+    "import_title": "导入",
+    "import_hint": "来自本卡片、CellarTracker、Vivino 或电子表格的 CSV 文件。添加任何内容之前，您会先看到其中的内容。",
+    "import_choose": "选择文件",
+    "import_other_file": "选择其他文件",
+    "import_too_large": "文件超过 3 MB。请拆分成较小的文件。",
+    "import_format_own": "从本卡片导出的文件",
+    "import_format_cellartracker": "CellarTracker 文件",
+    "import_format_vivino": "Vivino 文件",
+    "import_format_other": "葡萄酒表格",
+    "import_n_bottles_one": "{n} 瓶酒",
+    "import_n_bottles_other": "{n} 瓶酒",
+    "import_n_drunk_one": "{n} 条出窖记录",
+    "import_n_drunk_other": "{n} 条出窖记录",
+    "import_n_wishes_one": "{n} 款酒加入心愿单",
+    "import_n_wishes_other": "{n} 款酒加入心愿单",
+    "import_nothing": "没有可添加的新内容",
+    "import_already_one": "{n} 项已存在，将略过",
+    "import_already_other": "{n} 项已存在，将略过",
+    "import_similar_one": "{n} 项与您已有的酒相似",
+    "import_similar_other": "{n} 项与您已有的酒相似",
+    "import_skipped_one": "{n} 行无法读取：{rows}",
+    "import_skipped_other": "{n} 行无法读取：{rows}",
+    "import_unused": "未使用：{columns}",
+    "import_currency": "价格单位为 {from}，而您的 Home Assistant 使用 {to}。价格不会换算。",
+    "import_examples": "例如：{wines}",
+    "import_target": "添加为",
+    "import_target_file": "按文件内容",
+    "import_target_bottles": "现有藏酒",
+    "import_where": "酒瓶放入",
+    "import_where_hint": "酒窖放不下的酒会归入“其他地方”。",
+    "import_go_one": "添加 {n} 项",
+    "import_go_other": "添加 {n} 项",
+    "import_done_one": "已添加 {n} 款酒。",
+    "import_done_other": "已添加 {n} 款酒。",
+    "import_no_room_one": "{n} 项没有空酒位，已归入“其他地方”。",
+    "import_no_room_other": "{n} 项没有空酒位，已归入“其他地方”。",
+    "winelist_title": "宾客酒单",
+    "winelist_sub": "可打印或存为 PDF",
+    "winelist_default": "酒单",
+    "winelist_heading": "标题",
+    "winelist_group": "分组方式",
+    "winelist_ready": "仅限现在适饮的酒",
+    "winelist_prices": "价格",
+    "winelist_notes": "备注",
+    "winelist_print": "打印",
+    "winelist_empty": "没有可显示的酒款。",
+    "temperature": "温度",
+    "humidity": "湿度",
+    "climate_title": "温度和湿度",
+    "climate_hint": "在酒窖上显示您的传感器",
+    "climate_none": "无传感器",
+    "climate_fine": "适宜范围",
+    "climate_min": "最低",
+    "climate_max": "最高",
+    "climate_cold": "过冷",
+    "climate_warm": "过热",
+    "climate_dry": "过干",
+    "climate_damp": "过湿",
+    "climate_alert_hint": "如需在数值持续超出范围时收到消息，请在集成选项中开启温湿度提醒。",
+    "delete_cellar_loses_one": "其中的 {n} 瓶酒也会被删除。此操作无法撤销。",
+    "delete_cellar_loses_other": "其中的 {n} 瓶酒也会被删除。此操作无法撤销。",
+    "delete_cellar_keeps": "出窖记录会保留从该酒窖喝掉的酒。",
+    "cfg_cellar": "仅显示此酒窖",
+    "cfg_cellar_hint": "留空则显示所有酒窖。",
+    "cfg_background": "背景",
+    "cfg_interior": "酒窖内部",
+    "cfg_empty_rows": "空排",
+    "cfg_bottle_cards": "酒款卡片",
+    "cfg_rating": "评分",
+    "cfg_plain": "素色",
+    "cfg_wood": "木纹",
+    "cfg_lit": "深色带灯光",
+    "cfg_theme": "主题颜色",
+    "cfg_full": "完整",
+    "cfg_condensed": "紧凑",
+    "cfg_short": "低矮",
+    "cfg_stars": "星级（含半星）",
+    "cfg_points": "百分制"
   }
 };
 
@@ -4555,17 +6724,42 @@ function _wcmBlobToBase64(blob) {
 // finishes of the cellar editor (the cellar colors that draw as a material,
 // see _WCM_MATERIALS; "" is the default graphite frame).
 // The details bottles of the same wine share (SHARED_DETAILS in const.py), each
-// with its label. "window" is both its years.
+// with its label. "window" is all its years.
 const _WCM_SAME_LABELS = {
   vintage: "vintage", producer: "producer", region: "region", country: "country", varietal: "varietal", wine_type: "type",
   price: "price", window: "sheet_window", notes: "notes", serving_temp: "serving_temp", alcohol_pct: "alcohol_pct",
   barcode: "sheet_barcode", saq_url: "sheet_link", image_path: "sheet_photo_ready"
 };
+const _WCM_WINDOW = ["aging_start_year", "aging_end_year", "peak_start_year", "peak_end_year"];
+function _wcmIsWindow(name) {
+  return _WCM_WINDOW.indexOf(name) >= 0;
+}
 const _WCM_SHEET_TYPES = ["red", "white", "rosé", "sparkling", "orange", "sweet", "other", "unset"];
 // The facets a search can be narrowed by (see _filterModel), the status
 // presets _setFacet accepts, and how many result chips the strip shows.
 const _WCM_FACETS = ["status", "type", "country", "cellar"];
-const _WCM_STATUS_PRESETS = { drink_now: ["peak", "past"], ready_to_drink: ["ready", "peak"] };
+const _WCM_STATUS_PRESETS = { drink_now: ["soon", "past"], ready_to_drink: ["ready", "peak", "soon"] };
+// The drinking stages, from too young to past. "At peak" only exists for
+// bottles whose peak years are known.
+const _WCM_STAGES = ["young", "ready", "peak", "soon", "past", "none"];
+// Why a bottle left the cellar, and where one without a slot can be (the
+// lists of const.py).
+const _WCM_PLACES = ["storage", "ordered"];
+const _WCM_REASONS = ["drank", "gift", "cooking", "corked", "broken", "sold", "lost", "other"];
+// Meals the pairing knows (MEALS in recommend.py).
+const _WCM_MEALS = ["red_meat", "poultry", "fish", "seafood", "pasta", "spicy", "vegetables", "cheese", "dessert", "aperitif"];
+// Bottle sizes offered, in ml; 750 is the usual one and not shown.
+const _WCM_SIZES = [187, 200, 375, 500, 620, 750, 1000, 1500, 3000, 4500, 6000, 9000, 12000, 15000];
+const _WCM_SIZE_NAMES = { 187: "size_piccolo", 375: "size_half", 620: "size_clavelin", 1500: "size_magnum", 3000: "size_double_magnum", 6000: "size_imperial" };
+// The climate limits of a cellar without its own, in °C and % (DEFAULT_CLIMATE
+// in const.py).
+const _WCM_CLIMATE = { temperature_min: 7, temperature_max: 18, humidity_min: 50, humidity_max: 80 };
+// The wine list for guests, in its dialog and on paper.
+const _WCM_WINE_LIST = ".wl{max-width:640px;margin:0 auto;font-family:ui-serif,'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:15px;line-height:1.4}" +
+  ".wl h1{margin:0 0 6px;text-align:center;font-size:30px;font-weight:600;line-height:1.2}.wl h2{margin:26px 0 8px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8a2a3f;break-after:avoid}" +
+  ".wl ul{margin:0;padding:0;list-style:none}.wl li{margin:0 0 11px;break-inside:avoid}.wl p{display:flex;align-items:baseline;gap:8px;margin:0}.wl p b{font-weight:600}.wl p i{flex:1 1 auto;min-width:16px;border-bottom:1px dotted #b9afa8}.wl p em{min-width:64px;text-align:right;font-style:normal}.wl small{display:block;font-size:13px;color:#6b625c}";
+// The switcher's tile for bottles without a slot.
+const _WCM_ELSEWHERE = "elsewhere";
 const _WCM_WHERE_CHIPS = 24;
 // All Bottles sorts by these columns (the header buttons, and the select of
 // narrow screens), each with its label.
@@ -4631,7 +6825,7 @@ const _WCM_WOOD_RAIL = "linear-gradient(180deg,#e0bc92 0,#c79a6c 1.5px,#b3875c 3
 // derived from the active Home Assistant theme so the card follows light/dark
 // mode and custom themes; only wine types and aging states use fixed colors.
 const _WCM_STYLES =
-        ":host{--wcm-surface:var(--ha-card-background,var(--card-background-color,#fff));--wcm-bg:var(--primary-background-color,#fafafa);--wcm-text:var(--primary-text-color,#212121);--wcm-muted:var(--secondary-text-color,#727272);--wcm-divider:var(--divider-color,rgba(127,127,127,.2));--wcm-border:var(--ha-card-border-color,var(--wcm-divider));--wcm-accent:var(--primary-color,#03a9f4);--wcm-on-accent:var(--text-primary-color,#fff);--wcm-danger:var(--error-color,#db4437);--wcm-radius:var(--ha-card-border-radius,12px);--wcm-dialog:var(--ha-dialog-surface-background,var(--mdc-theme-surface,var(--wcm-surface)));--wcm-tonal:color-mix(in srgb,var(--wcm-text) 7%,transparent);--wcm-tonal-strong:color-mix(in srgb,var(--wcm-text) 12%,transparent);--wcm-young:#7c6cf2;--wcm-ready:#22a55b;--wcm-peak:#e8961c;--wcm-past:#d44a3a;--wcm-none:color-mix(in srgb,var(--wcm-text) 34%,transparent);--wcm-star:#f5b400;--wcm-font-display:ui-serif,'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;--wcm-fs-xs:.75rem;--wcm-fs-sm:.8125rem;--wcm-fs-md:.875rem;--wcm-fs-base:1rem;--wcm-fs-lg:1.25rem;--wcm-fs-xl:1.5rem}" +
+        ":host{--wcm-surface:var(--ha-card-background,var(--card-background-color,#fff));--wcm-bg:var(--primary-background-color,#fafafa);--wcm-text:var(--primary-text-color,#212121);--wcm-muted:var(--secondary-text-color,#727272);--wcm-divider:var(--divider-color,rgba(127,127,127,.2));--wcm-border:var(--ha-card-border-color,var(--wcm-divider));--wcm-accent:var(--primary-color,#03a9f4);--wcm-on-accent:var(--text-primary-color,#fff);--wcm-danger:var(--error-color,#db4437);--wcm-radius:var(--ha-card-border-radius,12px);--wcm-dialog:var(--ha-dialog-surface-background,var(--mdc-theme-surface,var(--wcm-surface)));--wcm-tonal:color-mix(in srgb,var(--wcm-text) 7%,transparent);--wcm-tonal-strong:color-mix(in srgb,var(--wcm-text) 12%,transparent);--wcm-young:#7c6cf2;--wcm-ready:#22a55b;--wcm-peak:#0e93a8;--wcm-soon:#e8961c;--wcm-past:#d44a3a;--wcm-none:color-mix(in srgb,var(--wcm-text) 34%,transparent);--wcm-star:#f5b400;--wcm-font-display:ui-serif,'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;--wcm-fs-xs:.75rem;--wcm-fs-sm:.8125rem;--wcm-fs-md:.875rem;--wcm-fs-base:1rem;--wcm-fs-lg:1.25rem;--wcm-fs-xl:1.5rem}" +
         "*{box-sizing:border-box}" +
         ":host{display:flex !important;flex-direction:column !important;width:100% !important;box-sizing:border-box !important}" +
         /* In a Panel view (wcm-panel, see _syncPanelMode) the card fills the view below the header and
@@ -4639,7 +6833,7 @@ const _WCM_STYLES =
         ":host([wcm-panel]){position:absolute !important;top:var(--header-height, 56px) !important;left:0 !important;right:0 !important;bottom:0 !important;height:calc(100vh - var(--header-height, 56px)) !important}" +
         ":host(:not([wcm-panel])) .wrap{height:auto !important;overflow:visible !important}:host(:not([wcm-panel])) .main-scroll-content{overflow-y:visible !important;height:auto !important}" +
         /* Read-only users (Home Assistant's read-only group): no way to change the cellar is offered. */
-        ".wrap.read-only :is([data-add-bottle],[data-add-cellar],[data-list-add],[data-edit-cellar],[data-enter-edit],[data-consume-bottle],[data-delete-bottle],[data-delete-cellar],[data-move-bottle],[data-restore-consumed],[data-open-cleanup-tool],[data-copy-memory-btn],[data-bv-add-photo],[data-bv-complete],[data-bv-ai],[data-bv-crop],[data-bv-find]){display:none !important}" +
+        ".wrap.read-only :is([data-add-bottle],[data-add-cellar],[data-list-add],[data-edit-cellar],[data-enter-edit],[data-consume-bottle],[data-delete-bottle],[data-delete-cellar],[data-move-bottle],[data-restore-consumed],[data-open-cleanup-tool],[data-copy-memory-btn],[data-bv-add-photo],[data-bv-complete],[data-bv-ai],[data-bv-crop],[data-bv-find],[data-write]){display:none !important}" +
         ".wrap.read-only [data-new-bottle]{cursor:default}" +
         "ha-card{display:flex !important;flex-direction:column !important;flex:1 1 100% !important;height:100% !important;min-height:0 !important;border:none !important;box-shadow:none !important;border-radius:0 !important;background:transparent !important}" +
         ".wrap{color:var(--wcm-text);padding:16px;flex:1 1 100%;display:flex;flex-direction:column;gap:14px;overflow:hidden;height:100%}" +
@@ -4657,8 +6851,8 @@ const _WCM_STYLES =
         ".btn.primary:hover{filter:brightness(1.08)}" +
         ".btn.danger{background:color-mix(in srgb,var(--wcm-danger) 14%,transparent);color:var(--wcm-danger)}" +
         ".btn.danger:hover{background:color-mix(in srgb,var(--wcm-danger) 22%,transparent)}" +
-        ".btn.warning{background:color-mix(in srgb,var(--wcm-peak) 20%,transparent)}" +
-        ".btn.warning:hover{background:color-mix(in srgb,var(--wcm-peak) 30%,transparent)}" +
+        ".btn.warning{background:color-mix(in srgb,var(--wcm-soon) 20%,transparent)}" +
+        ".btn.warning:hover{background:color-mix(in srgb,var(--wcm-soon) 30%,transparent)}" +
         ".btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--wcm-divider)}" +
         ".btn.ghost:hover{background:var(--wcm-tonal)}" +
         ".btn svg{width:18px;height:18px;flex:0 0 auto;fill:currentColor}" +
@@ -4695,7 +6889,7 @@ const _WCM_STYLES =
         ".btn.tb-outline{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wcm-text) 22%,transparent)}" +
         ".btn.tb-outline:hover{background:var(--wcm-tonal)}" +
         ".tb-actions .btn.primary{padding:0 18px 0 14px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.18),0 4px 12px -6px color-mix(in srgb,var(--wcm-accent) 80%,transparent)}" +
-        ".toolbar-notice{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:12px;background:color-mix(in srgb,var(--wcm-peak) 18%,transparent);color:var(--wcm-text);font-size:.88rem;line-height:1.35}" +
+        ".toolbar-notice{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:12px;background:color-mix(in srgb,var(--wcm-soon) 18%,transparent);color:var(--wcm-text);font-size:.88rem;line-height:1.35}" +
         ".toolbar-notice span{flex:1 1 auto;min-width:0}" +
         /* Row 2: the search (340-470px) and the chips beside it; when the chips do not fit there (long
            languages) they take a row of their own, still one line. Clear all keeps its room while hidden,
@@ -4744,9 +6938,9 @@ const _WCM_STYLES =
         ".fchip.plain{padding-left:12px}" +
         ".fchip .bt-glyph{width:20px;height:20px}" +
         ".fchip .bt-glyph svg{width:12px;height:12px}" +
-        ".bt-glyph.is-soon{background:linear-gradient(135deg,color-mix(in srgb,var(--wcm-peak) 85%,#000),var(--wcm-past))}" +
+        ".bt-glyph.is-hurry{background:linear-gradient(135deg,color-mix(in srgb,var(--wcm-soon) 85%,#000),var(--wcm-past))}" +
         ".bt-glyph.is-drinkable{background:linear-gradient(135deg,color-mix(in srgb,var(--wcm-ready) 70%,#000),var(--wcm-ready))}" +
-        ".bt-glyph.is-soon svg,.bt-glyph.is-drinkable svg{width:13px;height:13px}" +
+        ".bt-glyph.is-hurry svg,.bt-glyph.is-drinkable svg{width:13px;height:13px}" +
         ".fchip.token{gap:6px;padding:0 4px 0 10px;background:color-mix(in srgb,var(--wcm-accent) 15%,var(--wcm-surface));box-shadow:inset 0 0 0 1.5px var(--wcm-accent);font-weight:600}" +
         ".fchip.token .x{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;opacity:.75}" +
         ".fchip.token .x svg{width:14px;height:14px}" +
@@ -5073,7 +7267,8 @@ const _WCM_STYLES =
         ".bt-glyph svg{width:10px;height:10px}" +
         ".bt-glyph.is-young{--bt-glyph-bg:color-mix(in srgb,var(--wcm-young) 88%,#000)}" +
         ".bt-glyph.is-ready{--bt-glyph-bg:color-mix(in srgb,var(--wcm-ready) 80%,#000)}" +
-        ".bt-glyph.is-peak{--bt-glyph-bg:color-mix(in srgb,var(--wcm-peak) 80%,#000)}" +
+        ".bt-glyph.is-peak{--bt-glyph-bg:color-mix(in srgb,var(--wcm-peak) 88%,#000)}" +
+        ".bt-glyph.is-soon{--bt-glyph-bg:color-mix(in srgb,var(--wcm-soon) 80%,#000)}" +
         ".bt-glyph.is-past{--bt-glyph-bg:var(--wcm-past)}" +
         ".bt-glyph.is-none{--bt-glyph-bg:color-mix(in srgb,var(--wcm-text) 40%,var(--wcm-surface))}" +
         ".bt-glyph.is-needs{--bt-glyph-bg:var(--wcm-accent);color:var(--wcm-on-accent)}" +
@@ -5170,7 +7365,7 @@ const _WCM_STYLES =
         /* All Bottles: one panel, its title (how many bottles it shows) and, on narrow widths, a sort select;
            a table grouped by type or cellar, with sortable headers. At 700px of its own width or less the
            rows become cards. Rows that do not match the search are hidden in place. */
-        ".bl,.st{--wcm-accent-ink:color-mix(in srgb,var(--wcm-accent) 62%,var(--wcm-text))}" +
+        ".bl,.st,.jr,.loose,.modal{--wcm-accent-ink:color-mix(in srgb,var(--wcm-accent) 62%,var(--wcm-text))}" +
         ".bl{container:bl / inline-size;background:var(--wcm-surface);border:1px solid var(--wcm-border);border-radius:var(--wcm-radius);box-shadow:var(--ha-card-box-shadow,none);overflow:clip}" +
         ".bl [hidden]{display:none !important}" +
         ".bl-bar{display:flex;align-items:center;gap:10px 14px;min-height:60px;padding:12px 16px 12px 20px;border-bottom:1px solid var(--wcm-divider)}" +
@@ -5234,12 +7429,15 @@ const _WCM_STYLES =
         ".bl-table .c-rv{color:var(--wcm-muted)}" +
         ".bl-table .c-price{padding-right:20px;text-align:right}" +
         ".bl-table thead .c-price{padding-right:14px;text-align:right}" +
-        ".wstars{color:var(--wcm-star);letter-spacing:1.5px;white-space:nowrap}" +
-        ".wstars .off{color:var(--wcm-text);opacity:.18}" +
+        /* --r stars of five in the star colour, the rest faint. */
+        ":is(.wstars,.rate-stars){color:transparent;background:linear-gradient(90deg,var(--wcm-star) calc(var(--r,0) * 20%),color-mix(in srgb,var(--wcm-text) 18%,transparent) 0);-webkit-background-clip:text;background-clip:text;white-space:nowrap}" +
+        ".wstars{letter-spacing:1.5px}" +
+        ".wpoints{display:inline-grid;place-items:center;min-width:34px;height:22px;padding:0 7px;border-radius:7px;background:color-mix(in srgb,var(--wcm-star) 20%,transparent);color:var(--wcm-text);font-size:var(--wcm-fs-sm);font-weight:700;font-variant-numeric:tabular-nums}" +
         ".wpill{--status:var(--wcm-none);--ink:color-mix(in srgb,var(--status) 52%,var(--wcm-text));display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 5px;border-radius:999px;background:color-mix(in srgb,var(--status) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--status) 28%,transparent);color:var(--ink);font-size:var(--wcm-fs-sm);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}" +
         ".wpill.is-young{--status:var(--wcm-young)}" +
         ".wpill.is-ready{--status:var(--wcm-ready)}" +
         ".wpill.is-peak{--status:var(--wcm-peak)}" +
+        ".wpill.is-soon{--status:var(--wcm-soon)}" +
         ".wpill.is-past{--status:var(--wcm-past)}" +
         ".wpill.is-none{background:transparent;box-shadow:inset 0 0 0 1px var(--wcm-divider);color:var(--wcm-muted);font-weight:500}" +
         ".wpill .bt-glyph{width:16px;height:16px}" +
@@ -5411,7 +7609,7 @@ const _WCM_STYLES =
         ".btn.solid-danger:hover{filter:brightness(1.08)}" +
         /* In-dialog confirmation, used instead of window.confirm() */
         ".dialog-confirm{position:sticky;bottom:0;z-index:2;display:grid;gap:6px;margin-top:14px;padding:16px;border-radius:14px;background:var(--wcm-dialog);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--wcm-danger) 55%,transparent),0 -10px 24px -14px rgba(0,0,0,.5)}" +
-        ".dialog-confirm.tone-warning{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--wcm-peak) 65%,transparent),0 -10px 24px -14px rgba(0,0,0,.5)}" +
+        ".dialog-confirm.tone-warning{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--wcm-soon) 65%,transparent),0 -10px 24px -14px rgba(0,0,0,.5)}" +
         ".dialog-confirm-title{margin:0;font-size:1.02rem;font-weight:600;color:var(--wcm-text)}" +
         ".dialog-confirm-body{margin:0;font-size:.9rem;line-height:1.4;color:var(--wcm-muted)}" +
         ".dialog-confirm-error{margin:0;font-size:.88rem;font-weight:600;color:var(--wcm-danger)}" +
@@ -5523,7 +7721,7 @@ const _WCM_STYLES =
         ".bv-actions.is-folded .bv-menu .btn{justify-content:flex-start;width:100%;height:44px;border-radius:10px;background:transparent;box-shadow:none;padding:0 12px}" +
         ".bv-actions.is-folded .bv-menu .btn:hover,.bv-actions.is-folded .bv-menu .btn:focus-visible{background:var(--wcm-tonal)}" +
         ".bv-actions.is-folded .bv-menu .btn.bv-danger{margin-top:3px;border-top:1px solid var(--wcm-divider);border-radius:0 0 10px 10px;color:var(--wcm-danger)}" +
-        "@media (max-width:600px){.bv-spacer{display:none}.bv-actions .bv-primary{flex:1 1 0}}" +
+        "@media (max-width:600px){.bv-spacer{display:none}.bv-actions .bv-primary{flex:1 1 auto;padding:0 12px}}" +
         "@media (max-width:420px){.bv-hero{height:184px;gap:10px}}" +
         "@media (prefers-reduced-motion:reduce){.bv-plate img,.bv-addphoto{transition:none}.bv-plate a:hover img{transform:none}}" +
 
@@ -5737,8 +7935,8 @@ const _WCM_STYLES =
         ".sheet-note .sheet-spin{border-color:color-mix(in srgb,var(--wcm-accent) 30%,transparent);border-top-color:var(--wcm-accent)}" +
         ".sheet-note-t{flex:1 1 auto;min-width:0}" +
         ".sheet-note .sheet-link{height:28px;margin:-4px 0;padding:0 10px}" +
-        ".sheet-note.is-warn{background:color-mix(in srgb,var(--wcm-peak) 11%,transparent);border-color:color-mix(in srgb,var(--wcm-peak) 32%,transparent)}" +
-        ".sheet-note.is-warn>svg{color:color-mix(in srgb,var(--wcm-peak) 70%,var(--wcm-text))}" +
+        ".sheet-note.is-warn{background:color-mix(in srgb,var(--wcm-soon) 11%,transparent);border-color:color-mix(in srgb,var(--wcm-soon) 32%,transparent)}" +
+        ".sheet-note.is-warn>svg{color:color-mix(in srgb,var(--wcm-soon) 70%,var(--wcm-text))}" +
         /* −/+ steppers (bottle quantity, shelf slots). */
         ".stepper{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet-field);border:1px solid var(--sheet-line)}" +
         ".stepper:focus-within{border-color:var(--wcm-accent)}" +
@@ -5808,8 +8006,8 @@ const _WCM_STYLES =
         ".pk-qty{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--sheet-line)}" +
         ".pk-qty-l{font-size:var(--wcm-fs-md);font-weight:500}" +
         ".pk-hint{font-size:var(--wcm-fs-sm);color:var(--wcm-muted);line-height:1.4}" +
-        ".pk-empty{display:grid;gap:10px;padding:16px;border-radius:14px;background:color-mix(in srgb,var(--wcm-peak) 9%,transparent);border:1px solid color-mix(in srgb,var(--wcm-peak) 30%,transparent)}" +
-        ".pk-empty>svg{width:20px;height:20px;color:color-mix(in srgb,var(--wcm-peak) 70%,var(--wcm-text))}" +
+        ".pk-empty{display:grid;gap:10px;padding:16px;border-radius:14px;background:color-mix(in srgb,var(--wcm-soon) 9%,transparent);border:1px solid color-mix(in srgb,var(--wcm-soon) 30%,transparent)}" +
+        ".pk-empty>svg{width:20px;height:20px;color:color-mix(in srgb,var(--wcm-soon) 70%,var(--wcm-text))}" +
         ".pk-empty b{display:block;font-size:.9375rem}" +
         ".pk-empty div>span{font-size:var(--wcm-fs-sm);color:var(--wcm-muted)}" +
         ".pk-empty-a{display:flex;gap:8px;flex-wrap:wrap}" +
@@ -5831,7 +8029,7 @@ const _WCM_STYLES =
         ".cb-hglyph{width:34px;height:44px;border-radius:6px;padding:4px}" +
         ".cb-hglyph i{display:block;height:100%;border-radius:3px;background:repeating-linear-gradient(#1c1512 0 8px,#8a5f3c 8px 10px),#1c1512;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}" +
         ".cb-grid{display:grid;grid-template-columns:minmax(0,1fr) 296px;align-items:start;gap:26px 30px;padding:22px 24px 28px}" +
-        ".cb-main{display:grid;gap:22px;min-width:0}" +
+        ".cb-main{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;min-width:0}" +
         ".cb-side{position:sticky;top:0;display:grid;gap:12px;justify-items:center;padding:16px 14px;border-radius:18px;background:var(--sheet-soft);border:1px solid var(--sheet-line)}" +
         ".cb-side .sheet-sec-t{justify-self:start}" +
         /* The preview and the row minis fit their box however long a row is: their slots shrink with the room (--span, the widest row). */
@@ -5961,6 +8159,181 @@ const _WCM_STYLES =
         /* The page scrolls, not the card, on small and on short screens (a phone held sideways), so the
            cellars get the whole screen once the toolbar has scrolled away. */
         "@media (max-width:780px),(max-height:500px){:host([wcm-panel]){position:static !important;height:auto !important}.wrap{height:auto !important;overflow:visible !important}.main-scroll-content{overflow-y:visible !important;height:auto !important}}" +
+        /* The toolbar's menu. */
+        ".tb-more{position:relative}" +
+        ".tb-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:12;display:grid;min-width:230px;padding:6px;border-radius:16px;background:var(--wcm-dialog);color:var(--wcm-text);box-shadow:0 12px 32px rgba(0,0,0,.28),0 0 0 1px var(--wcm-divider)}" +
+        ".tb-menu[hidden]{display:none}" +
+        ".tb-menu button{display:flex;align-items:center;gap:12px;min-height:42px;padding:6px 14px 6px 12px;border:0;border-radius:11px;background:none;color:inherit;font:inherit;font-size:var(--wcm-fs-md);text-align:left;white-space:nowrap;cursor:pointer}" +
+        ".tb-menu button:hover{background:var(--wcm-tonal)}" +
+        ".tb-menu button:focus-visible{outline:2px solid var(--wcm-accent-ink);outline-offset:-2px}" +
+        ".tb-menu svg{flex:0 0 auto;width:20px;height:20px;color:var(--wcm-muted)}" +
+        ".tb-actions .btn.tb-more-b{width:40px;padding:0}" +
+        "@media (max-width:600px){.tb-more{position:static}.tb-actions{position:relative}.tb-actions .btn.tb-more-b{width:36px}.tb-menu{max-width:calc(100vw - 32px)}.tb-row .seg-btn{padding:0 4px}}" +
+        /* The smaller dialogs: their body and its parts. */
+        ".modal.sheet.wd{width:min(620px,100%);height:auto;max-height:92vh;max-height:92dvh}" +
+        ".modal.sheet.wd-wide{width:min(760px,100%)}" +
+        ".wd-ico{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--wcm-accent) 14%,transparent);color:var(--wcm-accent-ink)}" +
+        ".wd-ico svg{width:24px;height:24px}" +
+        ".wd-remove .wd-ico{background:color-mix(in srgb,var(--wcm-danger) 14%,transparent);color:var(--wcm-danger)}" +
+        ".wd-body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:20px 22px 22px}" +
+        ".wd-body [hidden],.sheet-loose[hidden],.sheet-loose [hidden]{display:none !important}" +
+        ".wd textarea.sheet-in{height:auto;min-height:48px;padding:11px 14px;line-height:1.45;resize:vertical}" +
+        ".wd-3,.sheet-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}" +
+        "@media (max-width:600px){.sheet-3{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-3>:last-child{grid-column:1/-1}}" +
+        ".wd-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}" +
+        ".wd-hint{display:flex;gap:8px;margin:0;font-size:var(--wcm-fs-sm);line-height:1.45;color:var(--wcm-muted)}" +
+        ".wd-hint svg{flex:0 0 auto;width:17px;height:17px;margin-top:1px}" +
+        ".wd-none{margin:0;padding:26px 16px;text-align:center;color:var(--wcm-muted);font-size:var(--wcm-fs-md)}" +
+        ".wd-summary{margin:0;font-size:.9375rem;line-height:1.5}" +
+        ".wd-left{justify-self:start}" +
+        ".wd-sec{display:grid;gap:10px}.wd-sec+.wd-sec{padding-top:18px;border-top:1px solid var(--wcm-divider)}" +
+        ".wd-sub{display:block;font-size:var(--wcm-fs-sm);line-height:1.35;color:var(--wcm-muted)}" +
+        ".wd-name{margin:0;padding:0;border:0;border-radius:4px;background:none;color:var(--wcm-text);font-family:var(--wcm-font-display);font-size:1.0625rem;font-weight:600;line-height:1.25;text-align:left;cursor:pointer}" +
+        ".wd-name:hover{text-decoration:underline;text-underline-offset:3px}" +
+        ".wd-ro{display:grid;gap:18px;margin:0;padding:0;border:0;min-width:0}" +
+        ".wd-actions{display:flex;flex-wrap:wrap;gap:8px}" +
+        ".wd-actions .btn,.bv-slot{box-shadow:inset 0 0 0 1px var(--wcm-divider)}" +
+        ".wd-facts{display:flex;align-items:center;gap:14px}" +
+        ".wd-facts .wthumb{width:48px;height:66px}" +
+        ".wd-facts p{display:flex;flex-wrap:wrap;gap:2px 0;margin:0;font-size:var(--wcm-fs-md);line-height:1.45}" +
+        ".wd-facts span+span::before{content:'·';margin:0 7px;color:var(--wcm-muted)}" +
+        ".wd-facts em{flex:1 0 100%;color:var(--wcm-muted)}" +
+        ".wd-check{display:flex;align-items:flex-start;gap:11px;font-size:var(--wcm-fs-md);line-height:1.4;cursor:pointer}" +
+        ".wd-check input{flex:0 0 auto;width:19px;height:19px;margin:1px 0 0;accent-color:var(--wcm-accent)}" +
+        ".wd-check b{font-weight:500}.wd-check small{display:block;font-size:var(--wcm-fs-sm);color:var(--wcm-muted)}" +
+        ".wd-checks{display:flex;flex-wrap:wrap;gap:10px 22px}" +
+        ".wd-qty{justify-content:space-between}" +
+        ".sheet-select{position:relative;display:grid}" +
+        ".sheet-select select,.sheet-sel select{-webkit-appearance:none;appearance:none;padding-right:38px;text-overflow:ellipsis;cursor:pointer}" +
+        ".sheet-select svg{position:absolute;right:12px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--wcm-muted);pointer-events:none}" +
+        ".sheet-select option,.sheet-sel option,.jr-find option{background:var(--wcm-dialog);color:var(--wcm-text)}" +
+        ".sheet-in[type=date]{min-width:0;-webkit-appearance:none;appearance:none;text-align:left}" +
+        ".sheet-type.plain{padding:0 14px}" +
+        ".sheet-type.off{opacity:.45;cursor:default}" +
+        ".wd-rows{display:grid;gap:8px}" +
+        ".wd-row{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:52px;padding:8px 16px 8px 14px;border:1px solid var(--sheet-line);border-radius:14px;cursor:pointer}" +
+        ".wd-row:hover{border-color:var(--sheet-line-2)}" +
+        ".wd-row b{font-size:.9375rem;font-weight:600;overflow:hidden;text-overflow:ellipsis}" +
+        ".wd-row small{max-width:300px;font-size:var(--wcm-fs-sm);color:var(--wcm-muted);text-align:right}" +
+        ".wd-row.on{border-color:var(--wcm-accent);background:color-mix(in srgb,var(--wcm-accent) 10%,transparent);box-shadow:inset 0 0 0 1px var(--wcm-accent)}" +
+        ".wd-row.off{opacity:.5;cursor:default}" +
+        ".wd-row:has(input:focus-visible){outline:2px solid var(--wcm-accent);outline-offset:2px}" +
+        ".wd-row-i{display:grid;place-items:center;color:var(--wcm-muted)}.wd-row-i svg{width:24px;height:24px}.wd-row-i .mat-chip{width:18px;height:24px;border-radius:4px}" +
+        ".wd-found{display:grid;gap:4px;padding:14px 16px;border-radius:14px;background:var(--sheet-field);font-size:var(--wcm-fs-md);overflow-wrap:anywhere}" +
+        ".wd-found>span{color:var(--wcm-muted);font-size:var(--wcm-fs-sm)}" +
+        ".wd-list{display:grid;gap:4px;margin:8px 0;padding:0 0 0 18px;line-height:1.4}" +
+        ".wd-list .is-warn::marker{color:var(--wcm-soon)}" +
+        ".wd-results:empty{display:none}" +
+        ".wd-results{display:grid;gap:14px;padding-top:18px;border-top:1px solid var(--wcm-divider);scroll-margin-top:0}" +
+        /* A rating: a slider under the stars it fills. */
+        ".rate{display:flex;align-items:center;gap:12px;min-height:44px}" +
+        ".rate-box{position:relative;display:inline-block;border-radius:10px;touch-action:none}" +
+        ".rate-stars{display:block;font-size:34px;line-height:1.15;letter-spacing:4px;margin-right:-4px}" +
+        ".rate-box input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}" +
+        ".rate-box:has(input:focus-visible){outline:2px solid var(--wcm-accent);outline-offset:4px}" +
+        ".rate-v{font-size:var(--wcm-fs-md);font-weight:600;font-variant-numeric:tabular-nums;color:var(--wcm-muted)}" +
+        ".rate .rate-x{width:32px;height:32px;padding:0}.rate .rate-x[hidden]{display:none}.rate-x svg{width:16px;height:16px}" +
+        ".rate-points{width:150px}.rate-points .sheet-in{padding-right:62px}" +
+        /* What to open: the picks. */
+        ".pick-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}" +
+        ".pick{display:flex;gap:16px;padding:16px;border:1px solid var(--sheet-line);border-radius:16px;background:var(--sheet-soft)}" +
+        ".pick>.wthumb{width:54px;height:76px;border-radius:9px}" +
+        ".pick-t{flex:1 1 auto;min-width:0;display:grid;gap:3px;justify-items:start}" +
+        ".pick-why{margin:5px 0 3px;font-size:var(--wcm-fs-md);line-height:1.5}" +
+        ".pick-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:var(--wcm-fs-sm);color:var(--wcm-muted)}" +
+        ".pick-m .st-now-loc{margin:0}" +
+        ".pick-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}" +
+        /* The journal and the wish list. */
+        ".jr{container:jr/inline-size;border:1px solid var(--wcm-border);border-radius:var(--wcm-radius);background:var(--wcm-surface);overflow:clip}" +
+        ".jr .bl-bar{flex-wrap:wrap;padding:12px 16px}" +
+        ".jr-tabs .seg-btn{height:32px}" +
+        ".jr-n{margin-left:4px;font-variant-numeric:tabular-nums;opacity:.75}" +
+        ".jr-find{display:flex;flex:1 1 300px;gap:8px;min-width:0;justify-content:flex-end}" +
+        ".jr-find .jr-search{flex:1 1 auto;min-width:0;max-width:360px;height:38px}" +
+        ".jr-find select{height:38px;max-width:150px;padding:0 10px;border:0;border-radius:999px;background:var(--wcm-tonal);color:var(--wcm-text);font:inherit;font-size:var(--wcm-fs-sm);cursor:pointer}" +
+        ".jr-find select:focus-visible{outline:2px solid var(--wcm-accent-ink);outline-offset:1px}" +
+        ".jr-add{margin-left:auto}" +
+        ".jr-sum{margin:0;padding:14px 20px 0;font-size:var(--wcm-fs-sm);color:var(--wcm-muted);font-variant-numeric:tabular-nums}" +
+        ".jr-month{display:flex;align-items:center;justify-content:space-between;margin:0;padding:20px 20px 6px;font-size:var(--wcm-fs-xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--wcm-muted)}" +
+        ".jr-month .sheet-link{--sheet-link:var(--wcm-accent-ink);letter-spacing:0;text-transform:none}" +
+        ".jr-list{margin:0;padding:0 8px;list-style:none}" +
+        ".jr-item{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:9px 12px;border-radius:12px}" +
+        ".jr-item+.jr-item::before{content:'';position:absolute;top:0;left:58px;right:12px;height:1px;background:var(--wcm-divider)}" +
+        ".jr-wish+.jr-wish::before{left:98px}" +
+        ".jr-item:hover,.loose-i:hover{background:var(--wcm-tonal)}" +
+        ".jr-item:focus-within:has(.st-now-name:focus-visible),.loose-i:has(.st-now-name:focus-visible){outline:2px solid var(--wcm-accent-ink);outline-offset:-2px}" +
+        ".jr-t{flex:1 1 auto;min-width:0;display:grid;gap:2px;justify-items:start}" +
+        ".jr-note{margin:3px 0 0;font-size:var(--wcm-fs-md);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}" +
+        ".jr-r{flex:0 0 auto;display:grid;gap:3px;justify-items:end;font-size:var(--wcm-fs-sm);color:var(--wcm-muted);white-space:nowrap}" +
+        ".jr-r .wstars{font-size:.9375rem}" +
+        ".jr-why{padding:2px 9px;border-radius:999px;background:var(--wcm-tonal);font-size:var(--wcm-fs-xs);font-weight:600}" +
+        ".jr-more{display:flex;margin:14px auto 4px}" +
+        ".jr>div:last-child,.jr-hint{padding-bottom:16px}" +
+        ".jr-hint{padding:18px 20px}" +
+        ".jr-tick{position:relative;z-index:1;flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;padding:0;border:2px solid color-mix(in srgb,var(--wcm-text) 38%,transparent);border-radius:50%;background:none;color:transparent;cursor:pointer}" +
+        ".jr-tick::after{content:'';position:absolute;inset:-9px}" +
+        ".jr-tick svg{width:16px;height:16px}" +
+        ".jr-tick:hover{border-color:var(--wcm-accent)}" +
+        ".jr-tick[aria-checked=true]{border-color:var(--wcm-accent);background:var(--wcm-accent);color:var(--wcm-on-accent)}" +
+        ".jr-tick:focus-visible{outline:2px solid var(--wcm-accent-ink);outline-offset:2px}" +
+        ".jr-tick:disabled{cursor:default;opacity:.6}" +
+        ".jr-got{position:relative;z-index:1}" +
+        ".jr-wish.is-done .st-now-name{text-decoration:line-through;color:var(--wcm-muted)}" +
+        ".jr-wish.is-done .wthumb{opacity:.55}" +
+        "@container jr (max-width:620px){.jr-find{flex:1 1 100%;flex-wrap:wrap;justify-content:stretch}.jr-find .jr-search{flex:1 1 100%;max-width:none}.jr-find select{flex:1 1 0;max-width:none}.jr-tabs{flex:1 1 auto}.jr-tabs .seg-btn{flex:1 1 auto}.jr-item{align-items:flex-start;gap:11px;padding:10px 8px}.jr-item .st-now-name{white-space:normal}.jr-item+.jr-item::before{left:50px}.jr-wish{flex-wrap:wrap}.jr-wish .jr-got{margin-left:80px}.jr-tick{margin-top:8px}}" +
+        /* Bottles without a slot. */
+        ".loose{margin-top:14px;padding:16px;border:1px solid var(--wcm-border);border-radius:var(--wcm-radius);background:var(--wcm-surface)}" +
+        ".loose-head{display:flex;align-items:baseline;gap:12px}" +
+        ".loose-head h3{margin:0;font-family:var(--wcm-font-display);font-size:var(--wcm-fs-lg);font-weight:600}" +
+        ".loose-head span{font-size:var(--wcm-fs-sm);color:var(--wcm-muted);font-variant-numeric:tabular-nums}" +
+        ".loose-t{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:var(--wcm-fs-xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--wcm-muted)}" +
+        ".loose-t svg{width:18px;height:18px}" +
+        ".loose-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:0 14px;margin:0;padding:0;list-style:none}" +
+        ".loose-i{position:relative;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 10px;border-radius:12px;outline:none}" +
+        ".loose-i.pulse{animation:wcm-ping 1.8s ease-out 2}" +
+        ".loose-n{flex:0 0 auto;font-size:.9375rem;font-variant-numeric:tabular-nums}" +
+        ".loose-p{flex:0 0 auto}" +
+        ".loose-a{position:relative;z-index:1;flex:0 0 auto}" +
+        ".loose-due{font-size:var(--wcm-fs-sm);color:var(--wcm-muted)}.loose-due.is-late{color:color-mix(in srgb,var(--wcm-soon) 60%,var(--wcm-text));font-weight:600}" +
+        "@media (max-width:600px){.loose{padding:12px}.loose-i{padding:8px 4px}.loose-p{display:none}.loose-a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.loose-a{width:40px;padding:0}}" +
+        ".sw-box{flex:0 0 auto;display:grid;place-items:center;width:52px;height:52px;border-radius:9px;background:var(--wcm-tonal);color:var(--wcm-muted)}.sw-box svg{width:28px;height:28px}" +
+        /* Temperature and humidity of a cellar. */
+        ".climate{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}" +
+        ".climate-i{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 8px;border-radius:999px;background:var(--wcm-tonal);font-size:var(--wcm-fs-sm);font-weight:600;font-variant-numeric:tabular-nums}" +
+        ".climate-i svg{width:17px;height:17px;color:var(--wcm-muted)}" +
+        ".climate-i.is-wrong{background:color-mix(in srgb,var(--wcm-soon) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wcm-soon) 45%,transparent)}" +
+        ".climate-i.is-wrong svg{color:color-mix(in srgb,var(--wcm-soon) 75%,var(--wcm-text))}" +
+        ".climate-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}" +
+        ".climate-l{display:flex;align-items:center;gap:8px}.climate-l .sheet-affix{width:92px}.climate-l .sheet-in{padding:0 34px 0 12px}" +
+        "@media (max-width:600px){.climate-f{grid-template-columns:minmax(0,1fr)}.climate-l .sheet-affix{flex:1 1 0;width:auto}}" +
+        /* All Bottles: choosing several. */
+        ".bl-row.is-picked{background:color-mix(in srgb,var(--wcm-accent) 12%,transparent)}" +
+        ".is-selecting .bl-row{cursor:pointer}" +
+        ".is-selecting .bl-row .c-thumb{display:grid;justify-content:start}" +
+        ".is-selecting .c-thumb>*{grid-area:1/1}" +
+        ".bl-tick{place-self:center;background:var(--wcm-surface);box-shadow:0 0 0 3px var(--wcm-surface)}" +
+        ".is-selecting .bl-row .wthumb{opacity:.35}" +
+        ".sel-bar{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--wcm-divider);background:var(--wcm-surface);box-shadow:0 -12px 24px -20px rgba(0,0,0,.5);--sheet-link:var(--wcm-accent-ink)}" +
+        ".sel-bar b{font-size:var(--wcm-fs-md);font-variant-numeric:tabular-nums}" +
+        ":host([wcm-panel]) .sel-bar{bottom:-16px}" +
+        "@media (max-width:780px),(max-height:500px){:host([wcm-panel]) .sel-bar{bottom:0}}" +
+        ".sel-a{display:flex;gap:6px;margin-left:auto}" +
+        ".sel-a .btn:disabled{opacity:.4;cursor:default}" +
+        "@container bl (max-width:700px){.sel-a{flex:1 1 100%;min-width:0;margin:0}.sel-a .btn{flex:1 1 auto;flex-direction:column;gap:3px;min-width:0;height:50px;padding:0 6px;border-radius:12px;font-size:var(--wcm-fs-xs);line-height:1.2}.sel-a .btn span{max-width:100%;overflow:hidden;text-overflow:ellipsis}}" +
+        /* The sheet: a bottle without a slot, the best years. */
+        ".sheet-loose{display:grid;gap:14px;margin-top:14px}" +
+        ".pk-tab.is-place svg{width:18px;height:18px;color:var(--wcm-muted)}" +
+        ".sheet-peak{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:var(--wcm-fs-sm)}" +
+        ".sheet-peak>span:first-child{margin-right:6px;font-weight:600}" +
+        ".sheet-peak small{color:var(--wcm-muted);font-size:var(--wcm-fs-sm)}" +
+        ".tl-peak{position:absolute;top:0;bottom:0;border-radius:4px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 2px,transparent 2px 5px)}" +
+        ".window-peak{font-size:var(--wcm-fs-sm);color:var(--wcm-muted)}" +
+        ".bv-slot{margin-top:12px}" +
+        ".cb-climate .climate-f+.climate-f{margin-top:0}" +
+        /* The wine list, as it will print. */
+        ".wl-paper{max-height:46vh;overflow:auto;padding:26px 28px;border-radius:12px;background:#fdfbf7;color:#1d1a18;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}" +
+        _WCM_WINE_LIST +
+        "@media (max-width:600px){.wd-body{padding:16px 16px 20px}.wd-4{grid-template-columns:repeat(2,minmax(0,1fr))}.wd-row small{display:none}.pick{gap:12px;padding:12px}.wd .sheet-foot-l:not(:empty){display:none}.wl-paper{padding:18px 16px}}" +
         /* iOS zooms the page into any field whose text is under 16px. */
         "@media (max-width:780px),(pointer:coarse){.sheet-in,.stepper-v,.tb-search input{font-size:16px}}";
 
@@ -6000,6 +8373,17 @@ const _WCM_ICONS = {
   tune: _wcmLineIcon('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
   cabinetPlus: _wcmLineIcon('<rect x="3.5" y="3.5" width="12" height="17" rx="2"/><path d="M3.5 9.3h12M3.5 14.7h12M19.8 8.5v6M16.8 11.5h6"/>'),
   searchOff: _wcmLineIcon('<circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.6-4.6M8.2 10.8h5.2"/>'),
+  // The journal, the wish list, the wine list, files, places and sensors.
+  wish: _wcmLineIcon('<path d="M12 19.8S4.2 15.4 4.2 9.6a4.2 4.2 0 0 1 7.8-2.1 4.2 4.2 0 0 1 7.8 2.1c0 5.8-7.8 10.2-7.8 10.2z"/>'),
+  print: _wcmLineIcon('<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="1.8"/><path d="M7 14.5h10V20H7z"/>'),
+  swap: _wcmLineIcon('<path d="M8 20V5M4.5 8.5 8 5l3.5 3.5M16 4v15M12.5 15.5 16 19l3.5-3.5"/>'),
+  download: _wcmLineIcon('<path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 19.5h14"/>'),
+  upload: _wcmLineIcon('<path d="M12 15.3V4.5M7.5 8.8 12 4.3l4.5 4.5M5 19.5h14"/>'),
+  truck: _wcmLineIcon('<path d="M3 6.5h11v10H3zM14 10h4l3 3.2v3.3h-7"/><circle cx="7.3" cy="17.3" r="1.9"/><circle cx="17.3" cy="17.3" r="1.9"/>'),
+  box: _wcmLineIcon('<path d="M4 8l8-4 8 4v8.5l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8.5"/>'),
+  select: _wcmLineIcon('<rect x="3.8" y="4.5" width="6" height="6" rx="1.4"/><rect x="3.8" y="13.5" width="6" height="6" rx="1.4"/><path d="M13 7.5h7.2M13 16.5h7.2M5.4 7.6l1 1 1.8-2"/>'),
+  temperature: _wcmLineIcon('<path d="M9.7 13.6V5.8a2.3 2.3 0 0 1 4.6 0v7.8a4 4 0 1 1-4.6 0z"/><path d="M12 9v7.2"/>'),
+  humidity: _wcmLineIcon('<path d="M12 3.8s5.8 6 5.8 10.2a5.8 5.8 0 0 1-11.6 0C6.2 9.8 12 3.8 12 3.8z"/>'),
   right: _wcmLineIcon('<path d="m9.5 6.5 5.5 5.5-5.5 5.5"/>'),
   // "Show in cellar": a crosshair on the bottle's spot.
   crosshair: _wcmLineIcon('<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.8v3.4M12 17.8v3.4M2.8 12h3.4M17.8 12h3.4"/>'),
@@ -6030,12 +8414,14 @@ const _WCM_BOTTLE_GHOST =
   '<svg class="bottle-ghost" viewBox="0 0 40 100" aria-hidden="true"><path d="' + _WCM_BOTTLE_PATH + '"/></svg>';
 
 // Status glyphs, the one vocabulary used wherever a status is shown: too
-// young, ready, at peak, past peak, no drinking window, and needs details.
+// young, ready, at peak, drink soon, past, no drinking window, and needs details.
 // Drawn white on the status color, so status never relies on color alone.
 const _WCM_GLYPHS = {
   young: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.6V8h3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   ready: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.4 8.4l3 3 6.2-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   peak: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.8l1.9 4 4.4.5-3.3 3 .9 4.4L8 11.5l-3.9 2.2.9-4.4-3.3-3 4.4-.5z" fill="currentColor"/></svg>',
+  // An hourglass: its last good year.
+  soon: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.2 2.6h7.6M4.2 13.4h7.6M5.4 2.8c0 3 2.6 3.6 2.6 5.2s-2.6 2.2-2.6 5.2M10.6 2.8c0 3-2.6 3.6-2.6 5.2s2.6 2.2 2.6 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   past: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v6.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="8" cy="12.6" r="1.4" fill="currentColor"/></svg>',
   none: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 8h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   needs: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.6 6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.7v.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8" cy="13" r="1.2" fill="currentColor"/></svg>'
@@ -6052,7 +8438,7 @@ const _WCM_ICON_STYLES =
   ".bl-loc::before,.st-now-loc::before{--wcm-icon:" + _wcmIconMask(_WCM_ICONS.pin) + ";width:15px;height:15px;color:var(--wcm-muted)}" +
   ".bl-locate::before{--wcm-icon:" + _wcmIconMask(_WCM_ICONS.crosshair) + ";width:18px;height:18px}" +
   ".bt-glyph:empty::before{content:'';width:10px;height:10px;background:currentColor;-webkit-mask:var(--wcm-glyph) center/contain no-repeat;mask:var(--wcm-glyph) center/contain no-repeat}" +
-  ["young", "ready", "peak", "past", "none", "needs"].map(function (status) {
+  _WCM_STAGES.concat("needs").map(function (status) {
     return ".bt-glyph.is-" + status + ":empty::before{--wcm-glyph:" + _wcmIconMask(_WCM_GLYPHS[status]) + "}";
   }).join("");
 
@@ -6221,8 +8607,6 @@ class WineCellarCard extends HTMLElement {
     this._toastShown = 0;
     this._toastTimer = null;
     this._pendingPulse = null;
-    // A Consume on its way to the server (a second press waits for it).
-    this._consuming = false;
     // Tap-to-move: the lifted bottle, whether it takes focus on the next
     // paint, and the long press that lifts one on touch screens.
     this._moveSource = null;
@@ -6414,6 +8798,7 @@ class WineCellarCard extends HTMLElement {
     this._hass = hass;
     _wcmSetLang(hass && hass.language);
     this._ensureLiveUpdates();
+    this._syncClimate();
     // Hass updates come often: after a failed load, try again every 30 s
     // at most instead of on each one.
     if (this._loadFailedAt && Date.now() - this._loadFailedAt < 30000) return;
@@ -6481,8 +8866,8 @@ class WineCellarCard extends HTMLElement {
   // confirmation, or a bottle being dragged.
   _liveRefreshBlocked() {
     var m = this._modal;
-    if (m && (m.type === "cellar" || (m.type === "bottle" && m.mode !== "view"))) return true;
-    return !!(this._dragActive || this._viewingDuplicateManager || this._dialogConfirm);
+    if (m && !(m.type === "bottle" && m.mode === "view")) return true;
+    return !!((this._selecting && this._view === "list") || this._menuOpen || this._dragActive || this._viewingDuplicateManager || this._dialogConfirm);
   }
 
   // A refresh that waited (see above) runs once nothing is in the way.
@@ -6523,6 +8908,35 @@ class WineCellarCard extends HTMLElement {
     return {};
   }
 
+  // The visual editor: Home Assistant draws this form.
+  static async getConfigForm() {
+    var app = document.querySelector("home-assistant");
+    var hass = app && app.hass;
+    if (hass) _wcmSetLang(hass.language);
+    var cellars = [];
+    try {
+      cellars = ((await hass.callWS({ type: "wine_cellar_manager/data" })).cellars || []).map(function (c) { return c.name; }).filter(Boolean);
+    } catch (err) {
+      console.warn("Wine Cellar: no list of cellars for the card editor", err);
+    }
+    function choice(name, options) {
+      return { name: name, selector: { select: { mode: "dropdown", options: options.map(function (o) { return { value: o[0], label: _T(o[1]) }; }) } } };
+    }
+    return {
+      schema: [
+        { name: "title", selector: { text: {} } },
+        { name: "cellar", selector: { select: { mode: "dropdown", custom_value: true, options: cellars.map(function (name) { return { value: name, label: name }; }) } } },
+        choice("background", [["plain", "cfg_plain"], ["wood", "cfg_wood"]]),
+        choice("interior", [["lit", "cfg_lit"], ["theme", "cfg_theme"]]),
+        choice("empty_rows", [["full", "cfg_full"], ["condensed", "cfg_condensed"]]),
+        choice("bottle_cards", [["full", "cfg_full"], ["short", "cfg_short"]]),
+        choice("rating", [["stars", "cfg_stars"], ["points", "cfg_points"]])
+      ],
+      computeLabel: function (field) { return field.name === "title" ? _T("winelist_title") + " · " + _T("winelist_heading") : _T("cfg_" + field.name); },
+      computeHelper: function (field) { return field.name === "cellar" ? _T("cfg_cellar_hint") : undefined; }
+    };
+  }
+
   async _callWS(msg) {
     try {
       return await this._hass.connection.sendMessagePromise(msg);
@@ -6544,6 +8958,8 @@ class WineCellarCard extends HTMLElement {
       // values, Stats) stays valid; _dataVersion counts real changes.
       var json = JSON.stringify(fresh);
       if (!this._data || json !== this._dataJson) {
+        // Every bottle, those without a slot included.
+        fresh.everywhere = (fresh.loose_bottles || []).length ? fresh.bottles.concat(fresh.loose_bottles) : fresh.bottles;
         this._data = fresh;
         this._dataJson = json;
         this._dataVersion = (this._dataVersion || 0) + 1;
@@ -6584,15 +9000,36 @@ class WineCellarCard extends HTMLElement {
       data: Object.assign({}, data, {
         cellars: cellar ? [cellar] : [],
         bottles: (data.bottles || []).filter(here),
-        consumed_bottles: (data.consumed_bottles || []).filter(here)
+        consumed_bottles: (data.consumed_bottles || []).filter(here),
+        loose_bottles: [],
+        wishlist: []
       })
     };
+    this._viewDataCache.data.everywhere = this._viewDataCache.data.bottles;
     return this._viewDataCache.data;
   }
 
-  // The switcher is there to choose between cellars: from two on.
+  // Every bottle the views, the search and the counts are about; with "all",
+  // whatever the card is tied to.
+  _everywhere(all) {
+    var data = (all ? this._data : this._viewData()) || {};
+    return data.everywhere || data.bottles || [];
+  }
+
+  _loose() {
+    return this._viewData().loose_bottles || [];
+  }
+
+  // A bottle by id, wherever it is; its journal entry once it is gone.
+  _findBottle(id) {
+    function byId(b) { return String(b.id) === String(id); }
+    return this._everywhere(true).find(byId) || ((this._data && this._data.consumed_bottles) || []).find(byId) || null;
+  }
+
+  // The switcher is there to choose between places: from two cellars on, or
+  // one cellar and bottles without a slot.
   _hasSwitcher() {
-    return !this._pinnedName() && this._viewData().cellars.length > 1;
+    return !this._pinnedName() && this._viewData().cellars.length + (this._loose().length ? 1 : 0) > 1;
   }
 
   // The one cellar on show, "" for all. A chosen cellar that was deleted
@@ -6601,7 +9038,8 @@ class WineCellarCard extends HTMLElement {
     var cellars = this._viewData().cellars || [];
     if (this._pinnedName()) return cellars.length ? String(cellars[0].id) : "";
     var id = this._cellar;
-    return id && cellars.length > 1 && cellars.some(function (c) { return String(c.id) === id; }) ? id : "";
+    if (id === _WCM_ELSEWHERE) return this._hasSwitcher() && this._loose().length ? id : "";
+    return id && this._hasSwitcher() && cellars.some(function (c) { return String(c.id) === id; }) ? id : "";
   }
 
   // Shows the cellar a bottle stands in, when another one is on show. True
@@ -6609,9 +9047,10 @@ class WineCellarCard extends HTMLElement {
   _revealCellarOf(bottleId) {
     var shown = this._shownCellarId();
     if (!shown || this._pinnedName()) return false;
-    var bottle = ((this._data && this._data.bottles) || []).find(function (b) { return String(b.id) === String(bottleId); });
-    if (!bottle || String(bottle.cellar_id) === shown) return false;
-    this._cellar = String(bottle.cellar_id);
+    var bottle = this._everywhere(true).find(function (b) { return String(b.id) === String(bottleId); });
+    var home = bottle && (String(bottle.cellar_id || "") || _WCM_ELSEWHERE);
+    if (!bottle || home === shown) return false;
+    this._cellar = home;
     return true;
   }
 
@@ -6627,7 +9066,7 @@ class WineCellarCard extends HTMLElement {
   _restoreView() {
     try {
       var saved = JSON.parse(window.localStorage.getItem(this._viewKey()) || "null") || {};
-      if (["cellars", "compact", "list", "stats"].indexOf(saved.view) >= 0) this._view = saved.view;
+      if (["cellars", "compact", "list", "journal", "stats"].indexOf(saved.view) >= 0) this._view = saved.view;
       this._cellar = typeof saved.cellar === "string" ? saved.cellar : "";
     } catch (err) { /* storage unavailable, or not a value of ours */ }
     this._savedView = JSON.stringify({ view: this._view, cellar: this._cellar });
@@ -6806,6 +9245,15 @@ class WineCellarCard extends HTMLElement {
       [/bottle was changed elsewhere/i, "err_bottle_changed"],
       [/cellar was changed elsewhere/i, "err_cellar_changed"],
       [/wine name is required/i, "sheet_err_name"],
+      [/not enough free slots/i, "err_not_enough_slots"],
+      [/years are not in order/i, "err_years_order"],
+      [/lower limit must be below/i, "err_climate_limits"],
+      [/no longer on the wish list/i, "err_wish_missing"],
+      [/not a csv file/i, "err_import_format"],
+      [/quotation mark in the file/i, "err_import_quotes"],
+      [/no rows/i, "err_import_empty"],
+      [/no column with the (name of the )?wine/i, "err_import_column"],
+      [/more than \d+ bottles/i, "err_import_many"],
       [/^unauthorized:/i, "err_read_only"],
       [/^no_entry:/i, "err_no_entry"]
     ];
@@ -6856,24 +9304,22 @@ class WineCellarCard extends HTMLElement {
     return onWhite >= onInk ? "#ffffff" : "#1f1f1f";
   }
 
+  // The drinking stage, as drink_stage() in drinking.py works it out.
   _agingStatus(bottle) {
-    var currentYear = new Date().getFullYear();
-    var rawStart = bottle.aging_start_year;
-    var rawStop = bottle.aging_end_year;
-
-    if (rawStart === null || rawStart === undefined || rawStart === "") return "none";
-    if (rawStop === null || rawStop === undefined || rawStop === "") return "none";
-
-    var start = Number(rawStart);
-    var stop = Number(rawStop);
-
-    if (!Number.isFinite(start) || !Number.isFinite(stop)) return "none";
-
-    if (currentYear < start) return "young";
-    if (currentYear === stop) return "peak";
-    if (currentYear > stop) return "past";
-    if (currentYear >= start && currentYear < stop) return "ready";
-    return "none";
+    var year = new Date().getFullYear();
+    function known(value) {
+      return value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? null : Number(value);
+    }
+    var start = known(bottle.aging_start_year);
+    var stop = known(bottle.aging_end_year);
+    if (start === null || stop === null) return "none";
+    if (year < start) return "young";
+    if (year > stop) return "past";
+    var best = known(bottle.peak_start_year);
+    var last = known(bottle.peak_end_year);
+    if (year === stop || (last !== null && year > last)) return "soon";
+    if ((best !== null || last !== null) && year >= (best || start)) return "peak";
+    return "ready";
   }
 
   _agingStatusLabel(status) {
@@ -6921,14 +9367,14 @@ class WineCellarCard extends HTMLElement {
   }
 
   _countSimilarBottles(targetBottle) {
-    if (!targetBottle || !this._data || !Array.isArray(this._data.bottles)) return 0;
+    if (!targetBottle || !this._data) return 0;
 
     var targetName = this._normalizeCompareValue(targetBottle.wine_name);
     var targetProducer = this._normalizeCompareValue(targetBottle.producer);
 
     if (!targetName) return 0;
 
-    return this._data.bottles.filter((b) => {
+    return this._everywhere(true).filter((b) => {
       var name = this._normalizeCompareValue(b.wine_name);
       var producer = this._normalizeCompareValue(b.producer);
 
@@ -7034,7 +9480,7 @@ class WineCellarCard extends HTMLElement {
   _filterModel() {
     var self = this;
     var data = this._viewData();
-    var bottles = data.bottles || [];
+    var bottles = this._everywhere();
     var terms = this._searchTerms();
     var key = _wcmLang + "\u0001" + terms.join(" ") + "\u0001" + this._facetKey();
     var cache = this._filterCache;
@@ -7126,7 +9572,7 @@ class WineCellarCard extends HTMLElement {
   // spelling; the vocabulary "Did you mean" draws from.
   _searchVocabulary() {
     var self = this;
-    var bottles = this._viewData().bottles || [];
+    var bottles = this._everywhere();
     if (this._vocabCache && this._vocabCache.bottles === bottles) return this._vocabCache.words;
     var words = new Map();
     bottles.forEach(function (b) {
@@ -7160,7 +9606,7 @@ class WineCellarCard extends HTMLElement {
   // closest combinations first.
   _suggestSearch() {
     var self = this;
-    var bottles = this._viewData().bottles || [];
+    var bottles = this._everywhere();
     var terms = this._searchTerms();
     if (!terms.length || !bottles.length) return [];
     var key = this._search + "\u0001" + this._facetKey();
@@ -7339,7 +9785,7 @@ class WineCellarCard extends HTMLElement {
   // places (Austria / Australia).
   _computeSyntaxDuplicates() {
     var self = this;
-    var bottles = (this._data && this._data.bottles) || [];
+    var bottles = this._everywhere(true);
     var fields = ["wine_name", "producer", "varietal", "region", "country"];
     var chosen = {};
     (this._foundSyntaxDuplicates || []).forEach(function (item) {
@@ -7438,85 +9884,25 @@ class WineCellarCard extends HTMLElement {
     }
   }
 
-  // Shared payload builder for both merge paths: the server requires the full
-  // bottle record on every save, so this mirrors the save_bottle schema.
-  _buildBottleSavePayload(b, field, value) {
-    var payload = {
-      type: "wine_cellar_manager/save_bottle",
-      bottle_id: String(b.id),
-      cellar_id: String(b.cellar_id),
-      shelf_id: String(b.shelf_id),
-      lane: String(b.lane || "front"),
-      position: b.position != null ? Math.trunc(Number(b.position)) : null,
-      wine_name: String(b.wine_name || "").trim(),
-      saq_url: b.saq_url ? String(b.saq_url).trim() : (b.url_saq ? String(b.url_saq).trim() : ""),
-      producer: String(b.producer || "").trim(),
-      region: String(b.region || "").trim(),
-      country: String(b.country || "").trim(),
-      varietal: String(b.varietal || "").trim(),
-      vintage: b.vintage != null ? Math.trunc(Number(b.vintage)) : null,
-      wine_type: String(b.wine_type || "other").trim(),
-      price: b.price != null ? Number(b.price) : null,
-      image_path: String(b.image_path || "").trim(),
-      barcode: String(b.barcode || "").trim(),
-      aging_start_year: b.aging_start_year != null ? Math.trunc(Number(b.aging_start_year)) : null,
-      aging_end_year: b.aging_end_year != null ? Math.trunc(Number(b.aging_end_year)) : null,
-      rating: b.rating != null ? Math.trunc(Number(b.rating)) : null,
-      notes: String(b.notes || "").trim(),
-      serving_temp: b.serving_temp != null ? Number(b.serving_temp) : null,
-      alcohol_pct: b.alcohol_pct != null ? Number(b.alcohol_pct) : null
-    };
-
-    if (field) payload[field] = value;
-    return payload;
-  }
-
-  // Run the saves a few at a time: fully serial is needlessly slow, while
-  // firing hundreds at once would swamp the websocket connection.
-  async _sendBottleUpdates(payloads, onProgress) {
-    var CONCURRENCY = 4;
-    var index = 0;
-    var completed = 0;
-    var failure = null;
-    var self = this;
-
-    // The first error stops the others from starting new saves; it is thrown
-    // once every save already sent has answered, so none is left running.
-    async function worker() {
-      while (!failure && index < payloads.length) {
-        var current = payloads[index++];
-        try {
-          await self._callWS(current);
-        } catch (err) {
-          failure = failure || err;
-          return;
-        }
-        completed++;
-        if (onProgress) onProgress(completed, payloads.length);
-      }
-    }
-
-    var workers = [];
-    for (var w = 0; w < Math.min(CONCURRENCY, payloads.length); w++) {
-      workers.push(worker());
-    }
-    await Promise.all(workers);
-    if (failure) throw failure;
-  }
-
-  // Merges send whole records, so they run one at a time, each built from
-  // the bottles as last loaded: two at once could each put back what the
-  // other changed. Whatever happens, the pairs are scanned again after.
-  async _runSyntaxMerge(message, build, onProgress) {
+  // changes: { "field": { "kept spelling": [bottle ids] } }. Whatever
+  // happens, the pairs are scanned again after.
+  async _runSyntaxMerge(message, items) {
     if (this._merging) return;
     this._merging = true;
-    var self = this;
     try {
       this._setActionMessage(message);
-      var latest = new Map(((this._data && this._data.bottles) || []).map(function (b) { return [b.id, b]; }));
-      await this._sendBottleUpdates(build(function (b) { return latest.get(b.id) || b; }), onProgress);
+      // One message for each spelling kept: the bottles that get it.
+      var calls = new Map();
+      items.forEach(function (item) {
+        var key = item.field + "\u0001" + item.selectedValue;
+        if (!calls.has(key)) calls.set(key, { field: item.field, value: item.selectedValue, ids: new Set() });
+        ((item.selectedValue === item.valueA ? item.bottlesB : item.bottlesA) || []).forEach(function (b) { calls.get(key).ids.add(String(b.id)); });
+      });
+      for (var call of calls.values()) {
+        await this._callWS({ type: "wine_cellar_manager/update_bottles", bottle_ids: Array.from(call.ids), changes: { [call.field]: String(call.value) } });
+      }
     } catch (err) {
-      this._setFormError(_T("update_failed") + (err.message || err));
+      this._setFormError(_T("update_failed") + this._friendlyError(err));
     } finally {
       this._merging = false;
       this._clearActionMessage();
@@ -7527,41 +9913,18 @@ class WineCellarCard extends HTMLElement {
       } catch (err) {
         console.error("Wine Cellar: rescan after merge failed", err);
       }
-      self.render(false);
+      this.render(false);
     }
   }
 
   _executeSyntaxMerge(item) {
-    var self = this;
-    return this._runSyntaxMerge(_T("updating_field"), function (latest) {
-      var bottlesToUpdate = item.selectedValue === item.valueA ? item.bottlesB : item.bottlesA;
-      return (bottlesToUpdate || []).map(function (b) {
-        return self._buildBottleSavePayload(latest(b), item.field, item.selectedValue);
-      });
-    });
+    return this._runSyntaxMerge(_T("updating_field"), [item]);
   }
 
   // Merge All applies only the sure pairs (case, accents, spacing,
   // punctuation); pairs marked for checking are left to the user.
   _executeMergeAllSyntax() {
-    var self = this;
-    return this._runSyntaxMerge(_T("merging_all_selections"), function (latest) {
-      var items = (self._foundSyntaxDuplicates || []).filter(function (item) { return item.certain; });
-      // One save per bottle carrying every field it is merged on: two
-      // full-record saves of the same bottle would undo each other.
-      var byBottle = new Map();
-      items.forEach(function (item) {
-        var bottlesToUpdate = item.selectedValue === item.valueA ? item.bottlesB : item.bottlesA;
-        (bottlesToUpdate || []).forEach(function (b) {
-          var payload = byBottle.get(b.id) || self._buildBottleSavePayload(latest(b));
-          payload[item.field] = item.selectedValue;
-          byBottle.set(b.id, payload);
-        });
-      });
-      return Array.from(byBottle.values());
-    }, function (done, total) {
-      self._setActionMessage(_T("merging_all_selections") + " (" + done + "/" + total + ")");
-    });
+    return this._runSyntaxMerge(_T("merging_all_selections"), (this._foundSyntaxDuplicates || []).filter(function (item) { return item.certain; }));
   }
 
   _renderCleanUpModal() {
@@ -7654,7 +10017,7 @@ class WineCellarCard extends HTMLElement {
   // many bottles share it.
   _uncheckedPhotos() {
     var photos = {};
-    ((this._data && this._data.bottles) || []).forEach(function (b) {
+    this._everywhere(true).forEach(function (b) {
       if (!/^\/local\/wine_labels\//.test(b.image_path || "")) return;
       var photo = photos[b.image_path] || (photos[b.image_path] = {
         path: b.image_path, name: (b.wine_name || _T("unnamed_wine")) + (b.vintage ? " " + b.vintage : ""), checked: false
@@ -7796,7 +10159,7 @@ class WineCellarCard extends HTMLElement {
     pairs.forEach(function (pair) { photos[pair[0]] = pair[1]; });
     await this._callWS({ type: "wine_cellar_manager/replace_label_images", photos: photos });
     // Until the data is loaded again, which waits while the tool is open.
-    ((this._data && this._data.bottles) || []).forEach(function (b) {
+    this._everywhere(true).forEach(function (b) {
       if (b.image_path && photos[b.image_path] === "") b.label_checked = true;
     });
   }
@@ -7872,8 +10235,7 @@ class WineCellarCard extends HTMLElement {
     var m = this._modal;
     if (!m || m.type !== "bottle" || m.mode !== "view" || !m.bottle || !m.bottle.id || !data) return;
     var id = m.bottle.id;
-    function byId(b) { return b.id === id; }
-    var current = (data.bottles || []).find(byId) || (data.consumed_bottles || []).find(byId);
+    var current = this._findBottle(id);
     if (current) m.bottle = current;
   }
 
@@ -7951,7 +10313,7 @@ class WineCellarCard extends HTMLElement {
     var m = this._modal;
     if (!m) return null;
     if (!m.uid) m.uid = ++this._modalSeq;
-    if (m.type === "cellar") return m.uid + ":cellar";
+    if (m.type !== "bottle") return m.uid + ":" + m.type;
     return m.uid + ":" + (m.bottle && m.bottle.id && m.mode === "view" ? "view" : "edit");
   }
 
@@ -8055,9 +10417,15 @@ class WineCellarCard extends HTMLElement {
   // Remembers the control a click lands on in a way that survives a
   // re-render; the one that opened a dialog gets focus back when it closes.
   _rememberActivator(target) {
-    var attrs = ["data-edit-bottle", "data-new-bottle", "data-edit-cellar", "data-add-bottle", "data-add-cellar", "data-open-cleanup-tool"];
+    var attrs = ["data-edit-bottle", "data-new-bottle", "data-edit-cellar", "data-add-bottle", "data-add-cellar", "data-open-cleanup-tool", "data-do"];
     var el = target && target.closest ? target.closest("[" + attrs.join("],[") + "]") : null;
     if (!el || el.closest(".modal-backdrop")) return;
+    var tab = '.toolbar [data-view="' + (this._view || "cellars") + '"]';
+    if (el.closest(".tb-menu")) {
+      // The menu closes behind it: back to the button that opens it.
+      this._lastActivator = { attr: "data-do", value: "menu", home: tab };
+      return;
+    }
     for (var i = 0; i < attrs.length; i++) {
       if (!el.hasAttribute(attrs[i])) continue;
       var entry = { attr: attrs[i], value: el.getAttribute(attrs[i]), loc: null };
@@ -8078,6 +10446,7 @@ class WineCellarCard extends HTMLElement {
         entry.near = [list[at + 1], list[at - 1]].filter(Boolean).map(function (b) { return b.getAttribute("data-edit-bottle"); });
         entry.home = el.closest("[data-list]") ? "[data-list-title]" : '.toolbar [data-view="' + (this._view || "stats") + '"]';
       }
+      if (attrs[i] === "data-do") Object.assign(entry, { id: el.getAttribute("data-id"), home: tab });
       this._lastActivator = entry;
       return;
     }
@@ -8088,7 +10457,7 @@ class WineCellarCard extends HTMLElement {
     if (!root || !entry) return null;
     var found = null;
     root.querySelectorAll("[" + entry.attr + "]").forEach(function (el) {
-      if (!found && el.getAttribute(entry.attr) === entry.value && !el.closest(".modal-backdrop")) found = el;
+      if (!found && el.getAttribute(entry.attr) === entry.value && (!entry.id || el.getAttribute("data-id") === entry.id) && !el.closest(".modal-backdrop")) found = el;
     });
     if (!found && entry.loc) {
       var loc = entry.loc;
@@ -8231,7 +10600,7 @@ class WineCellarCard extends HTMLElement {
   _isDialogDirty() {
     var dialog = this._topDialog();
     var form = dialog && dialog.querySelector("form[data-modal-key]");
-    if (!form || this._dialogBaseline === null) return false;
+    if (!form || this._dialogBaseline === null || (this._modal && this._modal.casual)) return false;
     if (this._modal && this._modal.photo && this._modal.photo.busy) return true;
     return JSON.stringify(this._readModalForm(form)) !== this._dialogBaseline;
   }
@@ -8360,7 +10729,7 @@ class WineCellarCard extends HTMLElement {
   }
 
   _bottleTitle(id) {
-    var bottle = ((this._data && this._data.bottles) || []).find(function (b) { return b.id === id; });
+    var bottle = this._findBottle(id);
     var name = (bottle && bottle.wine_name) || _T("unnamed_wine");
     return bottle && bottle.vintage ? name + " " + bottle.vintage : name;
   }
@@ -8421,51 +10790,11 @@ class WineCellarCard extends HTMLElement {
     });
   }
 
-  // Consume acts at once: the bottle goes to the history, the dialog closes
-  // and a toast offers Undo (also Ctrl+Z), which puts the very same bottle
-  // back in its slot (restore_consumed_bottle). Once the toast has gone,
-  // Stats › Recently enjoyed still offers Put back.
-  async _consumeBottle(id) {
-    var self = this;
-    if (this._consuming) return;
-    var name = this._bottleTitle(id);
-    var button = this.shadowRoot && this.shadowRoot.querySelector("[data-consume-bottle]");
-    if (button) button.disabled = true;
-    this._consuming = true;
-    var result;
-    try {
-      result = await this._callWS({ type: "wine_cellar_manager/consume_bottle", bottle_id: id });
-    } catch (err) {
-      if (button && button.isConnected) button.disabled = false;
-      this._showToast(_T("consume_failed", { name: name, error: this._friendlyError(err) }), { kind: "warn" });
-      return;
-    } finally {
-      this._consuming = false;
-    }
-    // Only this bottle's dialog closes: one opened on another bottle while
-    // the call ran (it can be slow) stays open, edits and all.
-    var modal = this._modal;
-    if (modal && modal.type === "bottle" && modal.bottle && String(modal.bottle.id) === String(id)) {
-      await this._closeModal();
-    } else {
-      await this.render(true);
-    }
-    var consumedId = result && result.consumed_id;
-    this._showToast(_T("consume_done", { name: name }), consumedId ? {
-      icon: "glass",
-      action: {
-        label: _T("undo"),
-        undo: true,
-        run: function () { return self._undoConsume(consumedId, name); }
-      }
-    } : { icon: "glass" });
-  }
-
   // Undo of Consume, and Put back in Stats › Recently enjoyed. If the slot
   // was filled meanwhile (or its shelf is gone), the bottle stays in the
   // history and the toast says so. opts.near: history entries to give focus
-  // to (Put back leaves the list).
-  async _undoConsume(consumedId, name, opts) {
+  // to (Put back leaves the list). opts.loose: back without a slot.
+  async _undoConsume(consumedIds, name, opts) {
     opts = opts || {};
     var self = this;
     var root = this.shadowRoot;
@@ -8475,14 +10804,25 @@ class WineCellarCard extends HTMLElement {
     var active = root && root.activeElement;
     var focus = !active || active.classList.contains("slot") || !!(active.matches && active.matches(".main-scroll-content [data-edit-bottle], [data-restore-consumed]"));
     var result;
+    var ids = [].concat(consumedIds);
+    var done = 0;
     try {
-      result = await this._callWS({ type: "wine_cellar_manager/restore_consumed_bottle", consumed_id: String(consumedId) });
+      for (; done < ids.length; done++) {
+        var msg = { type: "wine_cellar_manager/restore_consumed_bottle", consumed_id: String(ids[done]) };
+        if (opts.loose) msg.without_slot = true;
+        result = await this._callWS(msg);
+      }
     } catch (err) {
       var raw = err && err.message ? err.message : "";
       var text = /already occupied|position_occupied|out of range|no back lane/i.test(raw) ? _T("consume_undo_taken", { name: name })
         : /shelf not found|cellar not found/i.test(raw) ? _T("consume_undo_noshelf", { name: name })
         : _T("consume_undo_failed", { name: name, error: this._friendlyError(err) });
-      this._showToast(text, { kind: "warn" });
+      if (done) await this.render(true);
+      // No slot to go back to: it can still be kept without one.
+      this._showToast(text, { kind: "warn", action: /occupied|out of range|no back lane|not found/i.test(raw) && !/consumed/i.test(raw) ? {
+        label: _T("restore_loose"),
+        run: function () { return self._undoConsume(ids.slice(done), name, Object.assign({}, opts, { loose: true })); }
+      } : null });
       return;
     }
     var id = result && result.bottle_id ? String(result.bottle_id) : "";
@@ -8502,7 +10842,8 @@ class WineCellarCard extends HTMLElement {
         }
       }
     }
-    this._showToast(_T("consume_restored", { name: name }));
+    var back = id && this._findBottle(id);
+    this._showToast(_T(back && !back.cellar_id ? "consume_restored_loose" : "consume_restored", { name: name }));
   }
 
   // Delete cellar asks inside the dialog first, then acts and closes the
@@ -8515,7 +10856,7 @@ class WineCellarCard extends HTMLElement {
     var history = (data.consumed_bottles || []).filter(function (b) { return b.cellar_id === id; }).length;
     this._showDialogConfirm({
       title: _T("delete_cellar_title", { name: cellar.name || _T("cellar") }),
-      body: bottles || history ? _T("delete_cellar_body", { bottles: bottles, history: history }) : _T("delete_cellar_body_empty"),
+      body: bottles ? _TN("delete_cellar_loses", bottles) + (history ? " " + _T("delete_cellar_keeps") : "") : _T("delete_cellar_body_empty"),
       confirmLabel: _T("delete_cellar_confirm"),
       onConfirm: async function () {
         await self._callWS({ type: "wine_cellar_manager/delete_cellar", cellar_id: id });
@@ -8532,10 +10873,10 @@ class WineCellarCard extends HTMLElement {
     var self = this;
     var data = this._viewData();
     var view = this._view || "cellars";
-    var finding = view !== "stats";
+    var finding = view !== "stats" && view !== "journal";
     function esc(value) { return self._escape(value); }
 
-    var tabs = [["cellars", _T("cellars")], ["compact", _T("compact")], ["list", _T("all_bottles")], ["stats", _T("stats")]].map(function (v) {
+    var tabs = [["cellars", _T("cellars")], ["compact", _T("compact")], ["list", _T("all_bottles")], ["journal", _T("journal")], ["stats", _T("stats")]].map(function (v) {
       var on = view === v[0];
       // "All Bottles" becomes "Bottles" where room is short.
       var label = v[0] === "list"
@@ -8547,7 +10888,10 @@ class WineCellarCard extends HTMLElement {
 
     var capacity = this._cellarCapacity();
     var total = (data.bottles || []).length;
-    var cleanup = esc(_T("cleanup_btn"));
+    var elsewhere = this._loose().length;
+    function item(icon, label, attrs) {
+      return '<button type="button" ' + attrs + ">" + _WCM_ICONS[icon] + "<span>" + esc(label) + "</span></button>";
+    }
     var html = [
       '<div class="toolbar" data-toolbar>',
       '<div class="tb-row">',
@@ -8555,12 +10899,18 @@ class WineCellarCard extends HTMLElement {
       // Each part keeps its number and words together; a narrow row breaks
       // between the two parts only.
       '<span class="tb-inv"><span>' + _TN("list_title", total, { n: "<strong>" + total + "</strong>" }) + '</span><i aria-hidden="true"></i><span>' +
-        _TN("stats_free", Math.max(0, capacity - total), { n: "<strong>" + Math.max(0, capacity - total) + "</strong>" }) + "</span></span>",
+        _TN("stats_free", Math.max(0, capacity - total), { n: "<strong>" + Math.max(0, capacity - total) + "</strong>" }) + "</span>" +
+        (elsewhere ? '<i aria-hidden="true"></i><span>' + _TN("n_elsewhere", elsewhere, { n: "<strong>" + elsewhere + "</strong>" }) + "</span>" : "") + "</span>",
       '<div class="tb-actions">',
-      '<button class="btn tb-quiet" type="button" data-open-cleanup-tool title="' + cleanup + '">' + _WCM_ICONS.sparkle + '<span class="tb-lbl">' + cleanup + "</span></button>",
-      // A card tied to one cellar would not show a new one.
-      this._pinnedName() ? "" : '<button class="btn tb-outline" type="button" data-add-cellar aria-label="' + esc(_T("builder_title_new")) + '" title="' + esc(_T("builder_title_new")) + '">' +
-        _WCM_ICONS.cabinetPlus + '<span class="tb-lbl">' + esc(_T("add_cellar_short").replace(/^\+\s*/, "")) + "</span></button>",
+      '<div class="tb-more"><button class="btn tb-quiet tb-more-b" type="button" data-do="menu" aria-expanded="false" aria-controls="wcm-menu" aria-label="' + esc(_T("bt_more_actions")) + '" title="' + esc(_T("bt_more_actions")) + '">' + _WCM_ICONS.more + "</button>",
+      '<div class="tb-menu" id="wcm-menu" role="group" aria-label="' + esc(_T("bt_more_actions")) + '" hidden>' +
+        // A card tied to one cellar has no wish list, and would not show a new cellar.
+        (this._pinnedName() ? "" : item("wish", _T("wish_list"), 'data-do="journal-tab" data-value="wishes"')) +
+        item("print", _T("winelist_title"), 'data-do="winelist"') +
+        item("swap", _T("transfer_title"), 'data-do="transfer"') +
+        item("sparkle", _T("cleanup_btn"), "data-open-cleanup-tool") +
+        (this._pinnedName() ? "" : item("cabinetPlus", _T("builder_title_new"), "data-add-cellar")) + "</div></div>",
+      '<button class="btn tb-outline" type="button" data-do="pick" aria-label="' + esc(_T("pick_title")) + '" title="' + esc(_T("pick_title")) + '">' + _WCM_ICONS.glass + '<span class="tb-lbl">' + esc(_T("pick_short")) + "</span></button>",
       '<button class="btn primary" type="button" data-add-bottle title="' + esc(_T("sheet_add_title")) + '">' + _WCM_ICONS.plus +
         '<span class="tb-lbl">' + esc(_T("add_bottle_short").replace(/^\+\s*/, "")) + "</span></button>",
       "</div>",
@@ -8616,8 +10966,8 @@ class WineCellarCard extends HTMLElement {
 
   // The status chips beside the search: the legend of the glyphs drawn on
   // the bottles, each with how many bottles it would show, and the fastest
-  // filter (press one or several). Two presets come first: Drink now (At
-  // peak and Past peak) and Ready to drink (Ready and At peak).
+  // filter (press one or several). Two presets come first: Drink now (Drink
+  // soon and Past peak) and Ready to drink (Ready, At peak and Drink soon).
   // Then the type, country and cellar filters in use, as tokens that remove
   // themselves, and Clear all outside the scrolling row, always in reach.
   _renderSummary() {
@@ -8632,8 +10982,8 @@ class WineCellarCard extends HTMLElement {
       this._statusChip("ready_to_drink", model, ""),
       '<span class="tb-sep" aria-hidden="true"></span>'
     ];
-    ["young", "ready", "peak", "past", "none"].forEach(function (status) {
-      if (status === "none" && !model.present.status.none && !facets.status.has("none")) return;
+    _WCM_STAGES.forEach(function (status) {
+      if ((status === "none" || status === "peak") && !model.present.status[status] && !facets.status.has(status)) return;
       html.push(self._statusChip(status, model, ""));
     });
     html.push("</div>");
@@ -8654,7 +11004,7 @@ class WineCellarCard extends HTMLElement {
       facets.cellar.forEach(function (id) {
         var cellar = self._cellarById(id);
         var color = cellar && self._safeColor(cellar.bg_color);
-        token("cellar", id, cellar ? (cellar.name || _T("cellar")) : _T("unknown_cellar"), '<span class="fp-cdot"' + (color ? ' style="--cellar:' + color + '"' : "") + "></span>");
+        token("cellar", id, cellar ? (cellar.name || _T("cellar")) : _T(id ? "unknown_cellar" : "elsewhere"), '<span class="fp-cdot"' + (color ? ' style="--cellar:' + color + '"' : "") + "></span>");
       });
       if (tokens.length) html.push('<span class="tb-sep" aria-hidden="true"></span>' + tokens.join(""));
     }
@@ -8678,7 +11028,7 @@ class WineCellarCard extends HTMLElement {
       n = preset.reduce(function (sum, s) { return sum + (model.counts.status[s] || 0); }, 0);
       pressed = facets.status.size === preset.length && preset.every(function (s) { return facets.status.has(s); });
       label = _T(status);
-      glyph = '<i class="bt-glyph ' + (status === "drink_now" ? "is-soon" : "is-drinkable") + '" aria-hidden="true">' + _WCM_ICONS.glass + "</i>";
+      glyph = '<i class="bt-glyph ' + (status === "drink_now" ? "is-hurry" : "is-drinkable") + '" aria-hidden="true">' + _WCM_ICONS.glass + "</i>";
       title = _T(status === "drink_now" ? "find_drink_now_hint" : "find_ready_to_drink_hint");
     } else {
       n = model.counts.status[status] || 0;
@@ -8712,8 +11062,8 @@ class WineCellarCard extends HTMLElement {
       return '<div class="fp-group' + (extra || "") + '" role="group" aria-labelledby="wcm-fp-' + id + '"><div class="fp-label" id="wcm-fp-' + id + '">' + esc(label) + "</div>" +
         '<div class="fp-chips">' + chips.join("") + "</div></div>";
     }
-    var status = ["drink_now", "ready_to_drink", "young", "ready", "peak", "past", "none"].filter(function (s) {
-      return s !== "none" || model.present.status.none || facets.status.has("none");
+    var status = ["drink_now", "ready_to_drink"].concat(_WCM_STAGES).filter(function (s) {
+      return (s !== "none" && s !== "peak") || model.present.status[s] || facets.status.has(s);
     }).map(function (s) { return self._statusChip(s, model, "p:"); });
     var types = _WCM_SHEET_TYPES.filter(function (t) { return model.present.type[t] || facets.type.has(t); }).map(function (t) {
       return chip("type", t, self._wineTypeLabel(t), model.counts.type[t], '<span class="fp-swatch" style="--type:' + self._wineSurfaceColor(t) + '"></span>');
@@ -8727,6 +11077,7 @@ class WineCellarCard extends HTMLElement {
       var color = self._safeColor(c.bg_color);
       return chip("cellar", String(c.id), c.name || _T("cellar"), model.counts.cellar[String(c.id)], '<span class="fp-cdot"' + (color ? ' style="--cellar:' + color + '"' : "") + "></span>");
     });
+    if (this._loose().length) cellars.push(chip("cellar", "", _T("elsewhere"), model.counts.cellar[""], '<span class="fp-cdot"></span>'));
     var shown = model.filtering ? model.hits.length : model.total;
     return '<div class="fp-head"><span class="fp-grip" aria-hidden="true"></span><h2 class="fp-title" id="wcm-fp-title" tabindex="-1">' + esc(_T("find_filters")) + "</h2>" +
       (model.filtering ? '<button type="button" class="tb-clear" data-find-clear="all" data-key="p:clear">' + esc(_T("find_clear_all")) + "</button>" : "") + "</div>" +
@@ -8739,11 +11090,48 @@ class WineCellarCard extends HTMLElement {
       '<div class="fp-foot"><button type="button" class="btn primary" data-filter-close data-key="p:done">' + esc(_TN("find_show", shown)) + "</button></div>";
   }
 
+  // The place of a bottle in a word: its cellar, "Stored elsewhere" or "On
+  // its way".
+  _placeName(bottle) {
+    if (!bottle.cellar_id) return _T(bottle.place === "ordered" ? "place_ordered" : "place_storage");
+    var cellar = this._cellarById(bottle.cellar_id);
+    return cellar ? cellar.name || _T("cellar") : bottle.cellar_name || _T("unknown_cellar");
+  }
+
+  // A day ("2026-03-04", or a moment) in the card's language.
+  _formatDay(value, long) {
+    var text = this._str(value);
+    var at = /^\d{4}-\d{2}-\d{2}$/.test(text) ? new Date(text + "T12:00:00") : new Date(text);
+    if (!text || isNaN(at.getTime())) return "";
+    var options = { day: "numeric", month: long ? "long" : "short" };
+    if (long || at.getFullYear() !== new Date().getFullYear()) options.year = "numeric";
+    try {
+      return at.toLocaleDateString(_wcmLang, options);
+    } catch (err) {
+      return at.toISOString().slice(0, 10);
+    }
+  }
+
+  // "2026-03-04" of a moment, on this device's clock.
+  _isoDay(value) {
+    var at = value ? new Date(value) : new Date();
+    if (isNaN(at.getTime())) at = new Date();
+    return at.getFullYear() + "-" + String(at.getMonth() + 1).padStart(2, "0") + "-" + String(at.getDate()).padStart(2, "0");
+  }
+
   // Where a bottle stands, as a result chip names it: "Kitchen › Reds
   // (shelf 3) › Back #1", with "Shelf 3" in place of the shelf on phones;
   // text is the same place in words, for screen readers.
   _bottlePlace(bottle) {
     var self = this;
+    if (!bottle.cellar_id) {
+      var note = this._str(bottle.place_note).trim();
+      var due = bottle.place === "ordered" && bottle.expected_at ? this._formatDay(bottle.expected_at) : "";
+      return {
+        html: "<b>" + this._escape(this._placeName(bottle)) + "</b>" + [note, due].filter(Boolean).map(function (part) { return '<span class="cs-part">' + self._escape(part) + "</span>"; }).join(""),
+        text: [this._placeName(bottle), note, due].filter(Boolean).join(", ")
+      };
+    }
     var cellar = this._cellarById(bottle.cellar_id);
     var shelves = cellar ? this._getSortedShelves(cellar) : [];
     var n = 0;
@@ -8815,7 +11203,7 @@ class WineCellarCard extends HTMLElement {
     var cellarIds = [];
     hits.forEach(function (b) { if (cellarIds.indexOf(b.cellar_id) === -1) cellarIds.push(b.cellar_id); });
     var where = cellarIds.length === 1
-      ? _T("find_in_cellar", { name: (this._cellarById(cellarIds[0]) || {}).name || _T("cellar") })
+      ? (cellarIds[0] ? _T("find_in_cellar", { name: this._placeName(hits[0]) }) : _T("elsewhere"))
       : _TN("find_in_cellars", cellarIds.length);
     var cursor = this._matchCursor;
     var shown = hits.slice(0, _WCM_WHERE_CHIPS);
@@ -8842,7 +11230,7 @@ class WineCellarCard extends HTMLElement {
     // The words find bottles, only not with the filters on: say so, rather
     // than suggest a spelling.
     var terms = q && this._facetCount() ? this._searchTerms() : [];
-    var words = terms.length ? (this._viewData().bottles || []).filter(function (b) { return self._matchesTerms(b, terms); }).length : 0;
+    var words = terms.length ? this._everywhere().filter(function (b) { return self._matchesTerms(b, terms); }).length : 0;
     if (words) {
       sub = esc(_TN("find_words_unfiltered", words, { q: q.length > 40 ? q.slice(0, 40) + "…" : q }));
     } else if (q) {
@@ -8898,6 +11286,8 @@ class WineCellarCard extends HTMLElement {
     // the search box itself. Then the matches on the cellars' tiles.
     this._paintFindBar(model);
     this._paintSwitcher(model);
+
+    this._paintLoose(model);
 
     // Cellars and Compact: the same classes and labels a full render sets.
     var grid = root.querySelector(".main-scroll-content .cellars-grid");
@@ -9104,12 +11494,14 @@ class WineCellarCard extends HTMLElement {
     // Never move the page behind an open dialog.
     if (this._modal || this._viewingDuplicateManager) return;
     var found = root && this._hasActiveFilters() ? root.querySelectorAll(".main-scroll-content .slot.filled.match") : [];
+    // Only bottles without a slot match: their list below the cellars.
+    if (!found.length && root && this._hasActiveFilters()) found = root.querySelectorAll(".main-scroll-content .loose-i");
     if (!found.length) {
       this._lastLocatedId = null;
       return;
     }
     var first = found[0];
-    var id = first.getAttribute("data-edit-bottle");
+    var id = first.getAttribute("data-edit-bottle") || first.getAttribute("data-loose-ids");
     var main = root.querySelector(".main-scroll-content");
     var mainScrolls = !!main && main.scrollHeight > main.clientHeight + 1 && getComputedStyle(main).overflowY !== "visible";
     // Narrow layout (the page scrolls, not the card): scrolling while the
@@ -9283,8 +11675,8 @@ class WineCellarCard extends HTMLElement {
   }
 
   // Sets one facet's values ([] or "" clears it) and applies the result. The
-  // status facet also takes "drink_now" (At peak + Past peak) and
-  // "ready_to_drink" (Ready + At peak); countries may be spelled any way.
+  // status facet also takes "drink_now" (Drink soon + Past peak) and
+  // "ready_to_drink" (Ready + At peak + Drink soon); countries may be spelled any way.
   _setFacet(name, values) {
     var self = this;
     var set = this._facets[name];
@@ -9951,7 +12343,7 @@ class WineCellarCard extends HTMLElement {
 
   _startMove(id) {
     if (this._readOnly()) return;
-    var bottle = ((this._data && this._data.bottles) || []).find(function (b) { return b.id === id; });
+    var bottle = this._everywhere(true).find(function (b) { return b.id === id; });
     if (!bottle) return;
     this._moveSource = {
       bottle_id: bottle.id,
@@ -9964,7 +12356,13 @@ class WineCellarCard extends HTMLElement {
     this._moveFocus = true;
     var redraw = this._view !== "cellars" && this._view !== "compact";
     if (redraw) this._view = "cellars";
-    if (this._revealCellarOf(bottle.id)) redraw = true;
+    if (!bottle.cellar_id) {
+      // Any cellar will do: all of them, unless one is on show.
+      if (this._shownCellarId() === _WCM_ELSEWHERE) {
+        this._cellar = "";
+        redraw = true;
+      }
+    } else if (this._revealCellarOf(bottle.id)) redraw = true;
     if (this._modal) this._closeModal();
     else if (redraw) this.render(false);
     else this._syncMoveMode();
@@ -9998,7 +12396,7 @@ class WineCellarCard extends HTMLElement {
     var source = this._moveSource;
     // Leaving the cellars, or the bottle going away meanwhile, puts it down.
     var here = this._view === "cellars" || this._view === "compact";
-    var bottles = (this._data && this._data.bottles) || [];
+    var bottles = this._everywhere(true);
     if (source && (!here || !bottles.some(function (b) { return b.id === source.bottle_id; }))) {
       this._moveSource = null;
       source = null;
@@ -10049,6 +12447,10 @@ class WineCellarCard extends HTMLElement {
     var other = el.getAttribute("data-edit-bottle");
     if (other === source.bottle_id) {
       this._cancelMove();
+      return;
+    }
+    if (other && !source.cellar_id) {
+      this._showToast(_T("move_needs_free"), { kind: "warn" });
       return;
     }
     this._moveSource = null;
@@ -10108,14 +12510,14 @@ class WineCellarCard extends HTMLElement {
 
   async _relocateBottleNow(source, dest, swapWith, focus, stay) {
     var self = this;
-    var bottles = (this._data && this._data.bottles) || [];
+    var bottles = this._everywhere(true);
     var moving = bottles.find(function (b) { return b.id === source.bottle_id; }) || source;
     var name = moving.wine_name || source.name || _T("unnamed_wine");
     var from = { cellar_id: moving.cellar_id, shelf_id: moving.shelf_id, lane: moving.lane || "front", position: Number(moving.position) };
     // Undo only puts things back while they are where this move left them:
     // after another move (here or on another device) it would scramble them.
     function current(id) {
-      return ((self._data && self._data.bottles) || []).find(function (b) { return b.id === id; }) || null;
+      return self._everywhere(true).find(function (b) { return b.id === id; }) || null;
     }
     function stale() { return Object.assign(new Error(_T("err_undo_stale")), { undoStale: true }); }
     var text;
@@ -10144,6 +12546,9 @@ class WineCellarCard extends HTMLElement {
         undo = async function () {
           await self._loadData(true);
           if (!self._sameSlot(current(source.bottle_id), dest)) throw stale();
+          if (!moving.cellar_id) {
+            return self._callWS({ type: "wine_cellar_manager/move_bottles", bottle_ids: [String(source.bottle_id)], place: moving.place || "storage", place_note: moving.place_note || "", expected_at: moving.expected_at || "" });
+          }
           return self._callWS({
             type: "wine_cellar_manager/move_bottle",
             bottle_id: String(source.bottle_id),
@@ -10839,7 +13244,7 @@ class WineCellarCard extends HTMLElement {
     });
 
     if (!cellars.length) {
-      return '<div class="empty-state">' + this._escape(_T("add_first_cellar")) + "</div>";
+      return '<div class="empty-state">' + this._escape(_T("add_first_cellar")) + '<br><button type="button" class="btn primary" data-write data-do="add-cellar">' + _WCM_ICONS.cabinetPlus + "<span>" + this._escape(_T("builder_title_new")) + "</span></button></div>" + this._renderLoose();
     }
 
     var search = this._searchDepth();
@@ -10853,6 +13258,7 @@ class WineCellarCard extends HTMLElement {
     // One cellar at a time: its tile already says its name, how full it is
     // and how many bottles match, and has its Edit button.
     var only = this._hasSwitcher() ? this._shownCellarId() : "";
+    if (only === _WCM_ELSEWHERE) return this._renderLoose();
     if (only) cellars = cellars.filter(function (c) { return String(c.id) === only; });
     var gridClasses = "cellars-grid" + (compact ? " compact" : this._shortCards() ? " short" : "") + (opts.filtering ? " filtering" : "") +
       (search.count > 0 && search.count <= 6 ? " few-matches" : "") + (this._slide ? " slide-" + this._slide : "");
@@ -10890,11 +13296,11 @@ class WineCellarCard extends HTMLElement {
         "</div>" +
         '<span class="cellar-hits' + (hits ? "" : " none") + '"' + (opts.filtering ? "" : " hidden") + ">" + self._escape(self._hitsText(hits)) + "</span>" +
         '<button class="icon-btn" type="button" data-edit-cellar="' + self._escape(cellar.id) + '" title="' + editLabel + '" aria-label="' + editLabel + '">' + _WCM_ICONS.pencil + "</button>" +
-        "</header>") +
+        "</header>") + self._climateHtml(cellar) +
         (shelfHtml ? self._renderCabinet(cellar, shelfHtml) : '<div class="empty-state">' + self._escape(_T("no_shelves")) + "</div>") +
         "</section>"
       );
-    }).join("") + "</div>";
+    }).join("") + "</div>" + (only ? "" : this._renderLoose());
   }
 
   /* The switcher: a tile for all cellars and one for each, above the Cellars
@@ -10916,12 +13322,12 @@ class WineCellarCard extends HTMLElement {
     var capacity = 0;
     function tile(id, picture, name, n, slots) {
       var on = id === shown;
-      var hits = id ? model.perCellar[id] || 0 : model.hits.length;
+      var hits = self._tileHits(model, id);
       return '<div class="sw-cell' + (on ? " on" : "") + (model.filtering && !hits ? " none" : "") + '">' +
         '<button type="button" class="sw-tile" data-show-cellar="' + esc(id) + '" aria-pressed="' + on + '">' + picture +
-        '<span class="sw-t"><b>' + esc(name) + '</b><small data-n="' + n + " / " + slots + '">' + esc(model.filtering ? self._hitsText(hits) : n + " / " + slots) + "</small>" +
-        '<span class="meter" aria-hidden="true"><span style="width:' + (slots ? Math.round((n / slots) * 100) : 0) + '%"></span></span></span></button>' +
-        (on && id ? '<button class="icon-btn" type="button" data-edit-cellar="' + esc(id) + '" title="' + editLabel + '" aria-label="' + editLabel + '">' + _WCM_ICONS.pencil + "</button>" : "") +
+        '<span class="sw-t"><b>' + esc(name) + '</b><small data-n="' + (slots ? n + " / " + slots : n) + '">' + esc(model.filtering ? self._hitsText(hits) : slots ? n + " / " + slots : n) + "</small>" +
+        (slots ? '<span class="meter" aria-hidden="true"><span style="width:' + Math.round((n / slots) * 100) + '%"></span></span>' : "") + "</span></button>" +
+        (on && id && id !== _WCM_ELSEWHERE ? '<button class="icon-btn" type="button" data-edit-cellar="' + esc(id) + '" title="' + editLabel + '" aria-label="' + editLabel + '">' + _WCM_ICONS.pencil + "</button>" : "") +
         "</div>";
     }
     var tiles = cellars.map(function (cellar) {
@@ -10936,7 +13342,13 @@ class WineCellarCard extends HTMLElement {
       return '<i class="' + self._cabinetMaterial(color) + '"' + (color ? ' style="--cellar:' + color + '"' : "") + "></i>";
     }).join("");
     return '<div class="sw' + (model.filtering ? " finding" : "") + '" data-switcher role="group" aria-label="' + esc(_T("cellars")) + '"><div class="sw-list x-fade">' +
-      tile("", '<span class="sw-all" aria-hidden="true">' + frames + "</span>", _T("sw_all"), stored, capacity) + tiles.join("") + "</div></div>";
+      tile("", '<span class="sw-all" aria-hidden="true">' + frames + "</span>", _T("sw_all"), stored, capacity) + tiles.join("") +
+      (this._loose().length ? tile(_WCM_ELSEWHERE, '<span class="sw-box" aria-hidden="true">' + _WCM_ICONS.box + "</span>", _T("elsewhere"), this._loose().length, 0) : "") + "</div></div>";
+  }
+
+  // How many matches a tile stands for: all ("") or one place's.
+  _tileHits(model, id) {
+    return id ? model.perCellar[id === _WCM_ELSEWHERE ? "" : id] || 0 : model.hits.length;
   }
 
   // A cellar in small: its frame and a dot per slot, in the color of the wine
@@ -10982,7 +13394,7 @@ class WineCellarCard extends HTMLElement {
     bar.classList.toggle("finding", model.filtering);
     bar.querySelectorAll("[data-show-cellar]").forEach(function (tile) {
       var id = tile.getAttribute("data-show-cellar");
-      var hits = id ? model.perCellar[id] || 0 : model.hits.length;
+      var hits = self._tileHits(model, id);
       var line = tile.querySelector("small");
       var text = model.filtering ? self._hitsText(hits) : line.getAttribute("data-n");
       if (line.textContent !== text) line.textContent = text;
@@ -11028,7 +13440,7 @@ class WineCellarCard extends HTMLElement {
   // Shows one cellar, or all ("").
   _showCellar(id, focus) {
     var self = this;
-    var ids = [""].concat(this._sortedCellars().map(function (c) { return String(c.id); }));
+    var ids = [""].concat(this._sortedCellars().map(function (c) { return String(c.id); }), this._loose().length ? [_WCM_ELSEWHERE] : []);
     var from = ids.indexOf(this._shownCellarId());
     var to = ids.indexOf(String(id || ""));
     if (to === -1 || to === from) return;
@@ -11059,7 +13471,8 @@ class WineCellarCard extends HTMLElement {
     ["dragenter", "dragover"].forEach(function (type) {
       root.addEventListener(type, function (e) {
         var tile = tileOf(e);
-        if (!tile || !self._dragActive || !tile.getAttribute("data-show-cellar")) return;
+        var to = tile && tile.getAttribute("data-show-cellar");
+        if (!to || to === _WCM_ELSEWHERE || !self._dragActive) return;
         e.preventDefault();
         tile.parentNode.classList.add("drag-over");
       });
@@ -11120,7 +13533,7 @@ class WineCellarCard extends HTMLElement {
   // cellar on show, where the next bottle to move may be.
   _moveToCellar(id, cellarId) {
     var bottle = ((this._data && this._data.bottles) || []).find(function (b) { return String(b.id) === id; });
-    if (!bottle || !cellarId || String(bottle.cellar_id) === cellarId) return;
+    if (!bottle || !cellarId || cellarId === _WCM_ELSEWHERE || String(bottle.cellar_id) === cellarId) return;
     var slot = this._findFreeSlot(cellarId);
     if (!slot) {
       var cellar = this._sortedCellars().find(function (c) { return String(c.id) === cellarId; }) || {};
@@ -11355,6 +13768,7 @@ class WineCellarCard extends HTMLElement {
         if (!el && slot.getAttribute("data-edit-bottle") === String(id)) el = slot;
       });
     }
+    if (!el && root) el = root.querySelector('.main-scroll-content [data-loose-ids~="' + this._cssEscape(id) + '"]');
     if (!el) {
       // It stands in a cellar not on show: shown first, then the bottle.
       if (!this._revealCellarOf(id)) return false;
@@ -11532,7 +13946,7 @@ class WineCellarCard extends HTMLElement {
      rows become cards, sorted with a select and a direction toggle. */
   _renderList(data) {
     var self = this;
-    var bottles = (data && data.bottles) || [];
+    var bottles = this._everywhere();
     function esc(value) { return self._escape(value); }
 
     // Nothing yet: a way to start (the first bottle, or first a cellar).
@@ -11583,9 +13997,10 @@ class WineCellarCard extends HTMLElement {
       ";--w-rate:" + chars("rating", true) + ";--w-win:" + chars("aging", true) + ";--w-price:" + chars("price", true) + ";--n-cost:" + cost;
 
     var html = [
-      '<section class="bl" data-list aria-labelledby="bl-title">',
+      '<section class="bl' + (this._selecting ? " is-selecting" : "") + '" data-list aria-labelledby="bl-title">',
       '<div class="bl-bar">',
       '<h2 class="bl-title" id="bl-title" data-list-title tabindex="-1">' + esc(this._listTitle(visible, bottles.length, model.filtering)) + "</h2>",
+      this._readOnly() ? "" : '<button type="button" class="btn small-btn ghost" data-do="select" aria-pressed="' + !!this._selecting + '">' + (this._selecting ? _WCM_ICONS.close : _WCM_ICONS.select) + "<span>" + esc(_T(this._selecting ? "select_stop" : "select_start")) + "</span></button>",
       '<div class="bl-sortbox" data-list-sortbox' + (visible ? "" : " hidden") + ">",
       '<select data-list-sort aria-label="' + esc(_T("list_sort_by")) + '">' + _WCM_LIST_SORTS.map(function (key) {
         return '<option value="' + key + '"' + (key === col ? " selected" : "") + ">" + esc(_T(_WCM_LIST_SORT_LABELS[key])) + "</option>";
@@ -11623,7 +14038,7 @@ class WineCellarCard extends HTMLElement {
         "</tbody>"
       );
     });
-    html.push("</table></section>");
+    html.push("</table>", this._selecting ? this._renderSelectBar() : "", "</section>");
     return html.join("");
   }
 
@@ -11653,9 +14068,12 @@ class WineCellarCard extends HTMLElement {
       ? '<button type="button" class="bl-locate" data-list-locate="' + id + '" tabindex="-1" aria-label="' + esc(_T("bt_show_in_cellar") + ": " + (bottle.vintage ? name + " " + bottle.vintage : name)) +
         '" title="' + esc(_T("bt_show_in_cellar")) + '"></button>'
       : "";
-    return '<tr class="bl-row" role="row" data-bottle-row="' + id + '"' + (visible ? "" : " hidden") + ">" +
-      '<td role="cell" class="c-thumb">' + this._bottleThumb(bottle) + "</td>" +
-      '<td role="cell" class="c-wine"><button type="button" class="bl-name" data-edit-bottle="' + id + '">' + esc(name) + "</button>" +
+    var picked = this._selecting && this._selected.has(String(bottle.id));
+    if (bottle.size_ml) sub += (sub ? " · " : "") + esc(this._sizeLabel(bottle.size_ml));
+    return '<tr class="bl-row' + (picked ? " is-picked" : "") + '" role="row" data-bottle-row="' + id + '"' + (visible ? "" : " hidden") + ">" +
+      '<td role="cell" class="c-thumb">' + this._bottleThumb(bottle) +
+        (this._selecting ? '<button type="button" class="jr-tick bl-tick" role="checkbox" aria-checked="' + picked + '" aria-label="' + esc(name) + '" data-do="select-row" data-id="' + id + '">' + _WCM_ICONS.check + "</button>" : "") + "</td>" +
+      '<td role="cell" class="c-wine">' + (this._selecting ? '<span class="bl-name">' + esc(name) + "</span>" : '<button type="button" class="bl-name" data-edit-bottle="' + id + '">' + esc(name) + "</button>") +
         (sub ? '<span class="bl-sub">' + sub + "</span>" : "") + "</td>" +
       '<td role="cell" class="c-loc"><span class="bl-loc"><span class="bl-crumb">' + this._bottlePlace(bottle).html + "</span>" + locate + "</span></td>" +
       '<td role="cell" class="c-vin">' + (vintage ? esc(vintage) : dash) + "</td>" +
@@ -11686,7 +14104,7 @@ class WineCellarCard extends HTMLElement {
         group("c:" + c.id, c.name || _T("cellar"), self._safeColor(c.bg_color) || "var(--wcm-muted)");
       });
       bottles.forEach(function (b) {
-        (byKey["c:" + b.cellar_id] || group("c:?", _T("unknown_cellar"), "var(--wcm-muted)")).rows.push(b);
+        (byKey["c:" + b.cellar_id] || group("c:?", _T("elsewhere"), "var(--wcm-muted)")).rows.push(b);
       });
       if (desc) groups.reverse();
     } else {
@@ -11700,8 +14118,8 @@ class WineCellarCard extends HTMLElement {
   // The value a bottle is sorted by in one column, or null when it has none
   // (those rows go last, whichever the direction). Location is the order the
   // bottles stand in: cellar, shelf from the top, back row before the front
-  // row, position. The drinking window sorts by urgency: past peak, at peak,
-  // ready, too young, each by the year the window ends.
+  // row, position. The drinking window sorts by urgency: past, drink
+  // soon, at peak, ready, too young, each by the year the window ends.
   _listKey(bottle, col) {
     var text;
     if (col === "wine_name" || col === "producer") {
@@ -11720,7 +14138,7 @@ class WineCellarCard extends HTMLElement {
     if (col === "aging") {
       var status = this._agingStatus(bottle);
       if (status === "none") return null;
-      return { past: 0, peak: 1, ready: 2, young: 3 }[status] * 1e8 + Number(bottle.aging_end_year) * 1e4 + Number(bottle.aging_start_year);
+      return { past: 0, soon: 1, peak: 2, ready: 3, young: 4 }[status] * 1e8 + Number(bottle.aging_end_year) * 1e4 + Number(bottle.aging_start_year);
     }
     // location
     var at = this._listPlaces();
@@ -11834,7 +14252,7 @@ class WineCellarCard extends HTMLElement {
         // A click anywhere else on a row opens its bottle, through the name
         // (the row's one tab stop, which focus returns to).
         var row = e.target && e.target.closest ? e.target.closest("tr[data-bottle-row]") : null;
-        var name = row && !e.target.closest("button,a,input,select") ? row.querySelector("[data-edit-bottle]") : null;
+        var name = row && !e.target.closest("button,a,input,select") ? row.querySelector("[data-edit-bottle],[role=checkbox]") : null;
         if (name) name.click();
         return;
       }
@@ -11924,10 +14342,10 @@ class WineCellarCard extends HTMLElement {
   }
 
   _starsHtml(rating) {
-    var n = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+    var n = Math.max(0, Math.min(5, Number(rating) || 0));
     if (!n) return "";
-    return '<span class="wstars" role="img" aria-label="' + this._escape(_T("bt_stars", { n: n })) + '">' + "★".repeat(n) +
-      '<span class="off">' + "★".repeat(5 - n) + "</span></span>";
+    if (this._usesPoints()) return '<span class="wpoints" title="' + Math.round(n * 20) + ' / 100">' + Math.round(n * 20) + "</span>";
+    return '<span class="wstars" role="img" aria-label="' + this._escape(_T("bt_stars", { n: this._number(n, 2) })) + '" style="--r:' + n + '">★★★★★</span>';
   }
 
   _hasPrice(bottle) {
@@ -11942,11 +14360,13 @@ class WineCellarCard extends HTMLElement {
      filtered to them. */
   _statsModel(data) {
     var self = this;
-    var bottles = (data && data.bottles) || [];
+    var all = this._everywhere();
     var now = new Date().getFullYear();
     // Worked out once per data load (and language, and year).
     var cache = this._statsCache;
-    if (cache && cache.bottles === bottles && cache.cellars === (data && data.cellars) && cache.lang === _wcmLang && cache.now === now) return cache.model;
+    if (cache && cache.bottles === all && cache.cellars === (data && data.cellars) && cache.lang === _wcmLang && cache.now === now) return cache.model;
+    // What is still to be delivered cannot be drunk.
+    var bottles = all.filter(function (b) { return b.place !== "ordered"; });
     var wines = new Set();
     var producers = new Set();
     var ageSum = 0;
@@ -11987,7 +14407,7 @@ class WineCellarCard extends HTMLElement {
       }
       var status = self._agingStatus(b);
       if (status === "none") return;
-      if (status === "peak" || status === "past") drinkNow.push(b);
+      if (status === "soon" || status === "past") drinkNow.push(b);
       var from = Math.max(Number(b.aging_start_year), now);
       var to = Math.min(Number(b.aging_end_year), now + _WCM_STATS_YEARS);
       for (var year = from; year <= to; year++) {
@@ -11996,7 +14416,7 @@ class WineCellarCard extends HTMLElement {
         row.types[type] = (row.types[type] || 0) + 1;
       }
     });
-    // Most urgent first: past peak (the longest past first), then at peak.
+    // Most urgent first: past (the longest past first), then drink soon.
     drinkNow.sort(function (a, b) {
       var pa = self._agingStatus(a) === "past" ? 0 : 1;
       var pb = self._agingStatus(b) === "past" ? 0 : 1;
@@ -12012,7 +14432,7 @@ class WineCellarCard extends HTMLElement {
     var model = {
       now: now,
       total: bottles.length,
-      free: Math.max(0, capacity - bottles.length),
+      free: Math.max(0, capacity - ((data && data.bottles) || []).length),
       capacity: capacity,
       wines: wines.size,
       producers: producers.size,
@@ -12025,7 +14445,7 @@ class WineCellarCard extends HTMLElement {
       countries: countryList.slice(0, _WCM_STATS_COUNTRIES),
       drinkNow: drinkNow
     };
-    this._statsCache = { bottles: bottles, cellars: data && data.cellars, lang: _wcmLang, now: now, model: model };
+    this._statsCache = { bottles: all, cellars: data && data.cellars, lang: _wcmLang, now: now, model: model };
     return model;
   }
 
@@ -12078,7 +14498,7 @@ class WineCellarCard extends HTMLElement {
   _renderRecentlyEnjoyed(data) {
     var self = this;
     function esc(value) { return self._escape(value); }
-    var history = ((data && data.consumed_bottles) || []).slice().sort(function (a, b) {
+    var history = ((data && data.consumed_bottles) || []).filter(function (b) { return self._reasonOf(b) === "drank"; }).sort(function (a, b) {
       return String(b.consumed_at || "").localeCompare(String(a.consumed_at || ""));
     }).slice(0, _WCM_STATS_RECENT);
     if (!history.length) return "";
@@ -12115,7 +14535,7 @@ class WineCellarCard extends HTMLElement {
         action + "</li>";
     }).join("");
     return '<section class="st-panel st-hist" aria-labelledby="st-hist-t"><div class="st-head"><h3 class="st-title" id="st-hist-t">' + esc(_T("stats_recent_title")) + "</h3>" +
-      '<p class="st-sub">' + esc(_T("stats_recent_sub")) + '</p></div><ul class="st-hist-list">' + items + "</ul></section>";
+      '<p class="st-sub">' + esc(_T("stats_recent_sub")) + '</p></div><ul class="st-hist-list">' + items + '</ul><button type="button" class="st-more" data-do="journal-tab" data-value="drunk">' + esc(_T("journal_open")) + _WCM_ICONS.right + "</button></section>";
   }
 
   // Bottles inside their drinking window, year by year from this year, each
@@ -12170,7 +14590,7 @@ class WineCellarCard extends HTMLElement {
       '<figcaption class="st-legend" aria-hidden="true">' + legend + "</figcaption>" + table + "</figure></section>";
   }
 
-  // At peak and past peak, the most urgent first, each with where it stands:
+  // Drink soon and past, the most urgent first, each with where it stands:
   // a click opens the bottle, the crosshair shows it in its cellar, and the
   // footer opens them all in All Bottles.
   _renderDrinkNow(m) {
@@ -12342,14 +14762,17 @@ class WineCellarCard extends HTMLElement {
     var lo = Math.min(start, now) - 1;
     var hi = Math.max(stop, now) + 1;
     var years = hi - lo + 1;
+    var peak = this._peakYears(bottle.peak_start_year, bottle.peak_end_year, start, stop);
     function pct(offset) { return ((offset / years) * 100).toFixed(2) + "%"; }
 
     return [
       '<div class="window-block" style="--status:var(--wcm-' + status + ')">',
       label,
-      '  <div class="window-head"><span class="window-years">' + start + " → " + stop + "</span></div>",
+      '  <div class="window-head"><span class="window-years">' + start + " → " + stop + "</span>" +
+        (peak ? '<span class="window-peak">' + this._escape(_T("window_peak", { from: peak[0], to: peak[1] })) + "</span>" : "") + "</div>",
       '  <div class="window-track">',
-      '    <span class="window-span" style="left:' + pct(start - lo) + ";width:" + pct(stop - start + 1) + '"></span>',
+      '    <span class="window-span" style="left:' + pct(start - lo) + ";width:" + pct(stop - start + 1) + '"></span>' +
+        (peak ? '<span class="tl-peak" style="left:' + pct(peak[0] - lo) + ";width:" + pct(peak[1] - peak[0] + 1) + '"></span>' : ""),
       '    <span class="window-now" style="left:' + pct(now - lo + 0.5) + '"></span>',
       "  </div>",
       '  <div class="window-scale"><span>' + lo + "</span><span>" + hi + '</span><b style="left:' + pct(now - lo + 0.5) + '">' + now + "</b></div>",
@@ -12372,7 +14795,6 @@ class WineCellarCard extends HTMLElement {
     var needs = this._bottleNeedsDetails(bottle);
     var imagePath = bottle.image_path ? this._normalizeImagePath(bottle.image_path) : "";
     var name = bottle.wine_name || _T("unnamed_wine");
-    var rating = Math.max(0, Math.min(5, Math.trunc(Number(bottle.rating) || 0)));
     var similar = this._countSimilarBottles(bottle);
     function esc(value) { return self._escape(value); }
 
@@ -12386,9 +14808,7 @@ class WineCellarCard extends HTMLElement {
       ? '<span class="bv-status" style="--status:var(--wcm-' + status + ')">' + this._bottleGlyph(status) +
         "<span>" + esc(this._agingStatusLabel(status)) + '</span><span class="bv-years">' + esc(bottle.aging_start_year) + "–" + esc(bottle.aging_end_year) + "</span></span>"
       : '<span class="bv-status">' + this._bottleGlyph("none") + "<span>" + esc(_T("bt_no_window_long")) + "</span></span>";
-    var starsHtml = rating
-      ? '<span class="bv-stars" role="img" aria-label="' + esc(_T("bt_stars", { n: rating })) + '">' + "★".repeat(rating) + '<span class="off">' + "★".repeat(5 - rating) + "</span></span>"
-      : "";
+    var starsHtml = this._starsHtml(bottle.rating);
 
     // Hero. A saved photo that cannot be loaded shows as unavailable (with a
     // way to replace it), not as a missing one; the drawn bottle keeps its
@@ -12423,14 +14843,20 @@ class WineCellarCard extends HTMLElement {
       : "";
 
     var cellar = ((data && data.cellars) || []).find(function (c) { return c.id === bottle.cellar_id; });
+    var loose = !bottle.cellar_id;
+    var due = bottle.place === "ordered" && bottle.expected_at ? _T("place_due", { date: this._formatDay(bottle.expected_at, true) }) : "";
     var location =
       '<section class="bv-location" aria-label="' + esc(_T("physical_location")) + '">' +
-      '<div class="bv-where">' + _WCM_ICONS.pin + "<div>" +
-      '<div class="bv-where-main">' + esc(cellar ? (cellar.name || _T("cellar")) : _T("unknown_cellar")) +
+      '<div class="bv-where">' + _WCM_ICONS[!loose ? "pin" : bottle.place === "ordered" ? "truck" : "box"] + "<div>" +
+      (loose
+        ? '<div class="bv-where-main">' + esc(this._placeName(bottle)) + "</div>" + ([this._str(bottle.place_note).trim(), due].filter(Boolean).length
+          ? '<div class="bv-where-sub">' + esc([this._str(bottle.place_note).trim(), due].filter(Boolean).join(" · ")) + "</div>" : "") + "</div></div>" +
+          '<button type="button" class="btn small-btn ghost bv-slot" data-write data-do="move" data-id="' + id + '">' + _WCM_ICONS.move + "<span>" + esc(_T("move_to_cellar")) + "</span></button>"
+        : '<div class="bv-where-main">' + esc(cellar ? (cellar.name || _T("cellar")) : _T("unknown_cellar")) +
       '<span class="bv-sep" aria-hidden="true">›</span>' + esc(this._getShelfName(bottle.cellar_id, bottle.shelf_id) || _T("shelf")) + "</div>" +
       '<div class="bv-where-sub">' + esc(_T(bottle.lane === "back" ? "bt_back_row_pos" : "bt_front_row_pos", { pos: bottle.position || "—" })) + "</div>" +
       "</div></div>" +
-      '<div class="bv-map">' + this._renderLocationMap(bottle) + "</div>" +
+      '<div class="bv-map">' + this._renderLocationMap(bottle) + "</div>") +
       '<div class="bv-similar"><span>' +
       (similar > 1 ? esc(_T("bt_in_cellars", { n: "\u0000" })).replace("\u0000", "<b>" + similar + "</b>") : esc(_T("bt_only_one"))) + "</span>" +
       (similar > 1 ? '<button type="button" class="btn small-btn ghost" data-bv-find-similar>' + _WCM_ICONS.search + "<span>" + esc(_T("bt_find_all")) + "</span></button>" : "") +
@@ -12442,7 +14868,9 @@ class WineCellarCard extends HTMLElement {
     }
     var hasPrice = bottle.price !== null && bottle.price !== undefined && bottle.price !== "";
     var metas = [
+      bottle.size_ml ? meta(_T("bottle_size"), this._sizeLabel(bottle.size_ml)) : "",
       hasPrice ? meta(_T("price"), this._formatPrice(bottle.price)) : "",
+      bottle.purchased_at || bottle.shop ? meta(_T("bought"), [bottle.purchased_at ? this._formatDay(bottle.purchased_at) : "", bottle.shop].filter(Boolean).join(" · ")) : "",
       bottle.serving_temp != null ? meta(this._t("serving_temp"), bottle.serving_temp + " °C") : "",
       bottle.alcohol_pct != null ? meta(this._t("alcohol_pct"), bottle.alcohol_pct + " %") : ""
     ].join("");
@@ -12476,6 +14904,7 @@ class WineCellarCard extends HTMLElement {
         ? '        <button class="btn bv-quiet" type="button" data-locate-bottle="' + id + '">' + _WCM_ICONS.pin + "<span>" + esc(_T("bt_show_in_cellar")) + "</span></button>" +
           '        <button class="btn bv-quiet" type="button" data-move-bottle="' + id + '">' + _WCM_ICONS.move + "<span>" + esc(_T("move_action")) + "</span></button>"
         : "",
+      '        <button class="btn bv-quiet" type="button" data-write data-do="wish-bottle" data-id="' + id + '">' + _WCM_ICONS.wish + "<span>" + esc(_T("buy_again")) + "</span></button>",
       '        <button class="btn bv-quiet" type="button" data-copy-memory-btn>' + _WCM_ICONS.copy + "<span>" + esc(_T("copy")) + "</span></button>",
       '        <button class="btn bv-danger" type="button" data-delete-bottle="' + id + '">' + _WCM_ICONS.trash + "<span>" + esc(_T("delete")) + "</span></button>",
       "      </div>",
@@ -12585,8 +15014,10 @@ class WineCellarCard extends HTMLElement {
     function esc(value) { return self._escape(value == null ? "" : value); }
 
     // Where it goes: the requested slot when it is free, else the next free
-    // one (a bottle being edited keeps its own slot).
+    // one (a bottle being edited keeps its own slot), or a place without
+    // slots.
     var ownId = isEdit ? bottle.id : null;
+    var place = this._str(typed ? typed.place : isEdit ? (bottle.cellar_id ? "" : bottle.place || "storage") : preset.place);
     var loc = {
       cellar_id: String(v("cellar_id", "") || ""),
       shelf_id: String(v("shelf_id", "") || ""),
@@ -12595,7 +15026,9 @@ class WineCellarCard extends HTMLElement {
     };
     if (!this._cellarById(loc.cellar_id)) loc.cellar_id = "";
     var slotOk = !!loc.cellar_id && this._slotOrder(loc.cellar_id, ownId).some(function (s) { return s.free && self._sameSlot(s, loc); });
-    if (!slotOk && !isEdit) {
+    if (place) {
+      loc = { cellar_id: "", shelf_id: "", lane: "front", position: 0, place: place, place_note: v("place_note", "") };
+    } else if (!slotOk && !isEdit) {
       var next = (loc.cellar_id && this._planSlots(loc.cellar_id, loc, 1)[0]) || this._findFreeSlot();
       loc = next
         ? { cellar_id: next.cellar_id, shelf_id: next.shelf_id, lane: next.lane, position: next.position }
@@ -12666,13 +15099,7 @@ class WineCellarCard extends HTMLElement {
       return '<label class="sheet-type' + (t === type ? " on" : "") + '"><input class="sr-only" type="radio" name="wine_type" value="' + esc(t) + '"' + (t === type ? " checked" : "") + ">" +
         '<span class="sheet-type-dot" style="--sw:' + self._wineSurfaceColor(t) + '"></span>' + esc(t === "unset" ? _T("sheet_type_unset") : self._wineTypeLabel(t)) + "</label>";
     }).join("") + "</div>";
-    var rating = Math.max(0, Math.min(5, parseInt(v("rating", 0), 10) || 0));
-    var stars = '<div class="sheet-stars" role="radiogroup" aria-labelledby="wcm-l-rating">' +
-      '<label class="sheet-star-none' + (rating ? "" : " on") + '"><input class="sr-only" type="radio" name="rating" value="0"' + (rating ? "" : " checked") + ">" + esc(_T("sheet_rating_none")) + "</label>" +
-      [1, 2, 3, 4, 5].map(function (n) {
-        return '<label class="sheet-star' + (n <= rating ? " on" : "") + '" title="' + esc(_T("bt_stars", { n: n })) + '"><input class="sr-only" type="radio" name="rating" value="' + n + '"' +
-          (n === rating ? " checked" : "") + ' aria-label="' + esc(_T("bt_stars", { n: n })) + '">' + _WCM_ICONS.star + "</label>";
-      }).join("") + "</div>";
+    var stars = this._ratingInput(this._draftStars(isEdit ? bottle.rating : preset.rating));
 
     var mainSec =
       '<div class="sheet-main">' +
@@ -12697,14 +15124,25 @@ class WineCellarCard extends HTMLElement {
       '<span class="sheet-chev" aria-hidden="true">' + _WCM_ICONS.down + "</span></summary>" +
       '<div class="sheet-more-b">' +
       '<div class="sheet-2">' + field("region", _T("region"), combo("region")) + field("country", _T("country"), combo("country")) + "</div>" +
-      '<div class="sheet-2">' + field("varietal", _T("varietal"), combo("varietal")) + field("price", _T("price"), decimal("price", this._currency(), "0.01")) + "</div>" +
+      '<div class="sheet-2">' + field("varietal", _T("varietal"), combo("varietal")) +
+        field("size_ml", _T("bottle_size"), '<div class="sheet-sel"><select id="wcm-f-size_ml" class="sheet-in" name="size_ml">' + this._sizeOptions(v("size_ml", "")).map(function (o) {
+          return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(v("size_ml", "") || "") ? " selected" : "") + ">" + esc(o[1]) + "</option>";
+        }).join("") + "</select></div>") + "</div>" +
+      '<div class="sheet-3">' + field("price", _T("price"), decimal("price", this._currency(), "0.01")) +
+        field("purchased_at", _T("purchased_at"), '<input id="wcm-f-purchased_at" class="sheet-in" type="date" name="purchased_at" max="' + this._isoDay(new Date()) + '" value="' + esc(v("purchased_at", "")) + '">') +
+        field("shop", _T("shop"), combo("shop", "", _T("shop_ph"))) + "</div>" +
       '<div class="sheet-fld" data-f="window"><div class="sheet-lrow"><span class="sheet-lbl" id="wcm-l-win">' + esc(_T("sheet_window")) + '</span><span class="sheet-mark"></span></div>' +
       '<div class="sheet-win" role="group" aria-labelledby="wcm-l-win"><div class="sheet-win-in">' +
       '<label class="sr-only" for="wcm-f-aging_start_year">' + esc(_T("sheet_from")) + "</label>" + year("aging_start_year", _T("sheet_from"), "sheet-year") +
       '<span class="sheet-win-dash" aria-hidden="true">–</span>' +
       '<label class="sr-only" for="wcm-f-aging_end_year">' + esc(_T("sheet_to")) + "</label>" + year("aging_end_year", _T("sheet_to"), "sheet-year") +
-      '</div><div data-sheet-win>' + this._renderWindowTimeline(v("aging_start_year", ""), v("aging_end_year", "")) + "</div></div>" + errorBox("window") + "</div>" +
-      '<div class="sheet-fld" data-f="rating"><div class="sheet-lrow"><span class="sheet-lbl" id="wcm-l-rating">' + esc(_T("rating")) + '</span><span class="sheet-mark"></span></div>' + stars + "</div>" +
+      '</div><div data-sheet-win>' + this._renderWindowTimeline(v("aging_start_year", ""), v("aging_end_year", ""), v("peak_start_year", ""), v("peak_end_year", "")) + "</div></div>" +
+      '<div class="sheet-peak" role="group" aria-labelledby="wcm-l-peak"><span id="wcm-l-peak">' + esc(_T("sheet_peak")) + "</span>" +
+      '<label class="sr-only" for="wcm-f-peak_start_year">' + esc(_T("sheet_from")) + "</label>" + year("peak_start_year", _T("sheet_from"), "sheet-year") +
+      '<span class="sheet-win-dash" aria-hidden="true">–</span>' +
+      '<label class="sr-only" for="wcm-f-peak_end_year">' + esc(_T("sheet_to")) + "</label>" + year("peak_end_year", _T("sheet_to"), "sheet-year") +
+      "<small>" + esc(_T("sheet_peak_hint")) + "</small></div>" + errorBox("window") + "</div>" +
+      '<div class="sheet-fld" data-f="rating"><div class="sheet-lrow"><span class="sheet-lbl">' + esc(_T("rating")) + '</span><span class="sheet-mark"></span></div>' + stars + errorBox("rating") + "</div>" +
       field("notes", _T("notes"), '<textarea id="wcm-f-notes" class="sheet-in" name="notes" rows="3" maxlength="500">' + esc(v("notes", "")) + "</textarea>") +
       '<div class="sheet-2 sheet-keep">' + field("serving_temp", _T("serving_temp"), decimal("serving_temp", "°C", "0.5")) + field("alcohol_pct", _T("alcohol_pct"), decimal("alcohol_pct", "%", "0.1")) + "</div>" +
       '<div class="sheet-2">' +
@@ -12720,6 +15158,13 @@ class WineCellarCard extends HTMLElement {
       '<section class="sheet-place" aria-labelledby="wcm-sheet-place">' +
       '<h3 class="sheet-sec-t" id="wcm-sheet-place">' + _WCM_ICONS.pin + esc(_T("sheet_sec_place")) + "</h3>" +
       '<div data-sheet-picker>' + this._renderSlotPicker({ cellarId: loc.cellar_id, sel: loc, qty: qty, ownId: ownId, from: isEdit ? bottle : null }) + "</div>" +
+      '<div class="sheet-loose" data-sheet-loose' + (place ? "" : " hidden") + ">" +
+      field("place_note", _T("place_note"), '<input id="wcm-f-place_note" class="sheet-in" name="place_note" maxlength="200" autocomplete="off" placeholder="' + esc(_T("place_note_ph")) + '" value="' + esc(v("place_note", "")) + '">') +
+      '<div class="sheet-2"><div data-loose-ordered' + (place === "ordered" ? "" : " hidden") + ">" +
+        field("expected_at", _T("place_expected"), '<input id="wcm-f-expected_at" class="sheet-in" type="date" name="expected_at" value="' + esc(v("expected_at", "")) + '">') + "</div>" +
+      (isEdit ? "" : field("loose_qty", _T("pick_bottles"), '<input id="wcm-f-loose_qty" class="sheet-in sheet-num" type="number" inputmode="numeric" min="1" max="240" step="1" name="loose_qty" value="' + qty + '">')) +
+      "</div></div>" +
+      '<input type="hidden" name="place" value="' + esc(place) + '">' +
       '<input type="hidden" name="cellar_id" value="' + esc(loc.cellar_id) + '"><input type="hidden" name="shelf_id" value="' + esc(loc.shelf_id) + '">' +
       '<input type="hidden" name="lane" value="' + esc(loc.lane) + '"><input type="hidden" name="position" value="' + esc(loc.position || "") + '">' +
       '<input type="hidden" name="qty" value="' + qty + '">' +
@@ -12766,7 +15211,10 @@ class WineCellarCard extends HTMLElement {
   // or "Editing · …".
   _sheetDestText(loc, qty, isEdit) {
     var dest = "";
-    if (loc && loc.shelf_id) {
+    if (loc && loc.place) {
+      dest = this._placeName(loc) + (this._str(loc.place_note).trim() ? " › " + this._str(loc.place_note).trim() : "");
+      if (qty > 1 && !isEdit) dest = _T("sheet_plan_n", { n: qty, where: dest });
+    } else if (loc && loc.shelf_id) {
       var planned = qty > 1 && !isEdit ? this._planSlots(loc.cellar_id, loc, qty) : [];
       dest = qty > 1 ? _T("sheet_plan_n", { n: qty, where: planned.length ? this._plannedWhere(planned) : this._slotWhere(loc, true) }) : this._slotWhere(loc);
     }
@@ -12836,13 +15284,29 @@ class WineCellarCard extends HTMLElement {
     var self = this;
     var esc = this._escape.bind(this);
     var cellars = this._sortedCellars();
+    var place = (o.sel && o.sel.place) || "";
+    var places = _WCM_PLACES.map(function (p) {
+      return '<button type="button" aria-pressed="' + (p === place) + '" class="pk-tab is-place' + (p === place ? " on" : "") + '" data-pick-place="' + p + '">' +
+        _WCM_ICONS[p === "ordered" ? "truck" : "box"] + esc(_T("place_" + p)) + "</button>";
+    }).join("");
     if (!cellars.length) {
-      return '<div class="pk-empty">' + _WCM_ICONS.alert + "<div><b>" + esc(_T("add_first_cellar")) + "</b></div>" +
+      if (place) return '<div class="pk"><div class="pk-tabs" role="group" aria-label="' + esc(_T("sheet_sec_place")) + '">' + places + '</div><div class="pk-hint">' + esc(_T("place_" + place + "_hint")) + "</div></div>";
+      return '<div class="pk-tabs" role="group" aria-label="' + esc(_T("sheet_sec_place")) + '">' + places + '</div><div class="pk-empty">' + _WCM_ICONS.alert + "<div><b>" + esc(_T("add_first_cellar")) + "</b></div>" +
         '<div class="pk-empty-a"><button type="button" class="btn primary" data-sheet-new-cellar>' + _WCM_ICONS.plus + "<span>" + esc(_T("pick_new_cellar")) + "</span></button></div></div>";
     }
     var cellar = this._cellarById(o.cellarId) || cellars[0];
+    // Every cellar as a chip with its free slots, none pressed for a place.
+    var tabs = '<div class="pk-tabs" role="group" aria-label="' + esc(_T("sheet_sec_place")) + '">' + cellars.map(function (c) {
+      var free = self._slotOrder(c.id, o.ownId).filter(function (s) { return s.free; }).length;
+      var on = !place && c.id === cellar.id;
+      var color = self._safeColor(c.bg_color);
+      return '<button type="button" aria-pressed="' + on + '" class="pk-tab' + (on ? " on" : "") + '" data-pick-cellar="' + esc(c.id) + '"' + (free || on ? "" : " disabled") + ">" +
+        '<span class="mat-chip ' + self._cabinetMaterial(color) + '"' + (color ? ' style="--cellar:' + color + '"' : "") + "></span>" + esc(c.name || _T("cellar")) +
+        '<span class="pk-tab-n">' + esc(free ? _TN("pick_free", free) : _T("pick_full")) + "</span></button>";
+    }).join("") + places + "</div>";
+    if (place) return '<div class="pk">' + tabs + '<div class="pk-hint">' + esc(_T("place_" + place + "_hint")) + "</div></div>";
     if (!o.ownId && !this._findFreeSlot()) {
-      return '<div class="pk-empty"><div><b>' + esc(_T("pick_no_free")) + "</b><span>" + esc(_T("pick_no_free_sub")) + '</span></div><div class="pk-empty-a">' +
+      return tabs + '<div class="pk-empty"><div><b>' + esc(_T("pick_no_free")) + "</b><span>" + esc(_T("pick_no_free_sub")) + '</span></div><div class="pk-empty-a">' +
         '<button type="button" class="btn" data-sheet-edit-cellar="' + esc(cellar.id) + '">' + _WCM_ICONS.plus + "<span>" + esc(_T("pick_add_shelves_to", { name: cellar.name || _T("cellar") })) + "</span></button>" +
         '<button type="button" class="btn" data-sheet-new-cellar>' + _WCM_ICONS.plus + "<span>" + esc(_T("pick_new_cellar")) + "</span></button></div></div>";
     }
@@ -12855,15 +15319,6 @@ class WineCellarCard extends HTMLElement {
     // The one slot in the Tab order (arrow keys reach the others).
     var firstFree = order.find(function (s) { return s.free; });
     var focusKey = plan.length ? this._slotKey(plan[0]) : firstFree ? this._slotKey(firstFree) : "";
-
-    var tabs = '<div class="pk-tabs" role="group" aria-label="' + esc(_T("cellar")) + '">' + cellars.map(function (c) {
-      var free = self._slotOrder(c.id, o.ownId).filter(function (s) { return s.free; }).length;
-      var on = c.id === cellar.id;
-      var color = self._safeColor(c.bg_color);
-      return '<button type="button" aria-pressed="' + on + '" class="pk-tab' + (on ? " on" : "") + '" data-pick-cellar="' + esc(c.id) + '"' + (free || on ? "" : " disabled") + ">" +
-        '<span class="mat-chip ' + self._cabinetMaterial(color) + '"' + (color ? ' style="--cellar:' + color + '"' : "") + "></span>" + esc(c.name || _T("cellar")) +
-        '<span class="pk-tab-n">' + esc(free ? _TN("pick_free", free) : _T("pick_full")) + "</span></button>";
-    }).join("") + "</div>";
 
     var slotIndex = new Map();
     order.forEach(function (s) { if (s.occupant) slotIndex.set(self._slotKey(s), s.occupant); });
@@ -12943,7 +15398,7 @@ class WineCellarCard extends HTMLElement {
 
   // The drinking window as a small timeline, with the status glyph and a
   // plain sentence.
-  _renderWindowTimeline(from, to) {
+  _renderWindowTimeline(from, to, peakFrom, peakTo) {
     var esc = this._escape.bind(this);
     var now = new Date().getFullYear();
     var start = /^\d{4}$/.test(String(from).trim()) ? Number(from) : null;
@@ -12952,7 +15407,8 @@ class WineCellarCard extends HTMLElement {
       return '<div class="sheet-tl is-none" style="--status:var(--wcm-none)"><div class="sheet-tl-track"></div>' +
         '<div class="sheet-tl-st">' + this._bottleGlyph("none") + "<span>" + esc(_T("sheet_win_none")) + "</span></div></div>";
     }
-    var status = this._agingStatus({ aging_start_year: start, aging_end_year: stop });
+    var status = this._agingStatus({ aging_start_year: start, aging_end_year: stop, peak_start_year: Number(peakFrom) || null, peak_end_year: Number(peakTo) || null });
+    var peak = this._peakYears(peakFrom, peakTo, start, stop);
     var lo = Math.min(start, now) - 1;
     var hi = Math.max(stop, now) + 1;
     var span = hi - lo + 1;
@@ -12961,12 +15417,21 @@ class WineCellarCard extends HTMLElement {
     var text = status === "young" ? _T("sheet_win_young", { y: start })
       : status === "ready" ? _T("sheet_win_ready", { y: stop })
       : status === "peak" ? _T("sheet_win_peak")
+      : status === "soon" ? _T("sheet_win_soon", { y: stop })
       : _T("sheet_win_past", { y: stop });
     return '<div class="sheet-tl" style="--status:var(--wcm-' + status + ')">' +
       '<div class="sheet-tl-track"><span class="sheet-tl-span" style="left:' + pct(start - lo) + ";width:" + pct(stop - start + 1) + '"></span>' +
+      (peak ? '<span class="tl-peak" style="left:' + pct(peak[0] - lo) + ";width:" + pct(peak[1] - peak[0] + 1) + '"></span>' : "") +
       '<span class="sheet-tl-now" style="left:' + nowAt.toFixed(2) + '%"></span></div>' +
       '<div class="sheet-tl-scale"><span>' + (nowAt < 16 ? "" : lo) + '</span><b style="left:' + nowAt.toFixed(2) + '%">' + now + "</b><span>" + (nowAt > 84 ? "" : hi) + "</span></div>" +
       '<div class="sheet-tl-st">' + this._bottleGlyph(status) + "<span>" + esc(text) + "</span></div></div>";
+  }
+
+  // The peak years when they lie within the window, else null.
+  _peakYears(from, to, start, stop) {
+    from = Number(from) || 0;
+    to = Number(to) || 0;
+    return from && to && from <= to && from >= start && to <= stop ? [from, to] : null;
   }
 
   /* The sheet on screen. These update it in place (no re-render), so what
@@ -13001,7 +15466,7 @@ class WineCellarCard extends HTMLElement {
   }
 
   _sheetFieldBox(form, name) {
-    var key = name === "aging_start_year" || name === "aging_end_year" ? "window" : name;
+    var key = _wcmIsWindow(name) ? "window" : name;
     return form.querySelector('.sheet-fld[data-f="' + key + '"]');
   }
 
@@ -13010,7 +15475,9 @@ class WineCellarCard extends HTMLElement {
       cellar_id: this._sheetField(form, "cellar_id").value,
       shelf_id: this._sheetField(form, "shelf_id").value,
       lane: this._sheetField(form, "lane").value || "front",
-      position: Number(this._sheetField(form, "position").value) || 0
+      position: Number(this._sheetField(form, "position").value) || 0,
+      place: this._sheetField(form, "place").value,
+      place_note: this._sheetField(form, "place_note").value
     };
   }
 
@@ -13024,19 +15491,14 @@ class WineCellarCard extends HTMLElement {
     if (sheet) sheet.style.setProperty("--sheet-type", this._wineSurfaceColor((control && control.value) || "unset"));
   }
 
-  _syncSheetStars(form, hover) {
-    var value = Number((this._sheetField(form, "rating") || {}).value || 0);
-    form.querySelectorAll(".sheet-star").forEach(function (el, i) {
-      el.classList.toggle("on", hover ? false : i + 1 <= value);
-      el.classList.toggle("hov", !!hover && i + 1 <= hover);
-    });
-    var none = form.querySelector(".sheet-star-none");
-    if (none) none.classList.toggle("on", !value);
+  _syncSheetStars(form) {
+    var box = form.querySelector("[data-rate]");
+    if (box) this._syncRate(box, true);
   }
 
   _syncSheetWindow(form) {
     var box = form.querySelector("[data-sheet-win]");
-    if (box) box.innerHTML = this._renderWindowTimeline(this._sheetField(form, "aging_start_year").value, this._sheetField(form, "aging_end_year").value);
+    if (box) box.innerHTML = this._renderWindowTimeline.apply(this, _WCM_WINDOW.map(function (name) { return form.elements.namedItem(name).value; }));
   }
 
   // "More details" says how many of its fields are filled.
@@ -13044,7 +15506,7 @@ class WineCellarCard extends HTMLElement {
     var self = this;
     var hint = form.querySelector("[data-sheet-more-h]");
     if (!hint) return;
-    var n = ["region", "country", "varietal", "price", "aging_start_year", "notes", "serving_temp", "alcohol_pct", "barcode", "saq_url"].filter(function (name) {
+    var n = ["region", "country", "varietal", "price", "size_ml", "purchased_at", "shop", "aging_start_year", "notes", "serving_temp", "alcohol_pct", "barcode", "saq_url"].filter(function (name) {
       var el = self._sheetField(form, name);
       return el && String(el.value || "").trim();
     }).length;
@@ -13060,7 +15522,7 @@ class WineCellarCard extends HTMLElement {
     var name = this._normalizeCompareValue(this._sheetField(form, "wine_name").value);
     var producer = this._sheetField(form, "producer").value;
     var ownId = this._sheetField(form, "bottle_id").value;
-    var hits = name ? ((this._data && this._data.bottles) || []).filter(function (b) {
+    var hits = name ? this._everywhere(true).filter(function (b) {
       return b.id !== ownId && self._normalizeCompareValue(b.wine_name) === name && self._producersFit(b.producer, producer);
     }) : [];
     if (!hits.length) {
@@ -13069,8 +15531,8 @@ class WineCellarCard extends HTMLElement {
     }
     var where = [];
     hits.forEach(function (b) {
-      var cellar = self._cellarById(b.cellar_id);
-      if (cellar && where.indexOf(cellar.name) < 0) where.push(cellar.name);
+      var place = self._placeName(b);
+      if (where.indexOf(place) < 0) where.push(place);
     });
     box.innerHTML = _WCM_ICONS.info + "<span>" + this._escape(_T("sheet_dup", { n: hits.length, where: where.join(", ") })) + "</span>";
     box.hidden = false;
@@ -13087,6 +15549,7 @@ class WineCellarCard extends HTMLElement {
       dest.textContent = this._sheetDestText(this._sheetLocation(form), qty, isEdit);
       dest.parentNode.hidden = !dest.textContent;
     }
+    this._syncSheetLoose(form);
     var label = form.querySelector("[data-sheet-save-label]");
     if (label && !m.saving) label.textContent = this._sheetSaveLabel(isEdit, qty);
   }
@@ -13116,12 +15579,13 @@ class WineCellarCard extends HTMLElement {
     });
     var from = String(get("aging_start_year") || "").trim();
     var to = String(get("aging_end_year") || "").trim();
-    out.window = from || to ? from + "–" + to : "";
+    var peak = [get("peak_start_year"), get("peak_end_year")].map(function (y) { return String(y || "").trim(); });
+    out.window = from || to ? from + "–" + to + (peak[0] || peak[1] ? " / " + peak.join("–") : "") : "";
     return out;
   }
 
   _sheetDetails(form) {
-    var values = this._sheetValues(form, Object.keys(_WCM_SAME_LABELS).concat("aging_start_year", "aging_end_year"));
+    var values = this._sheetValues(form, Object.keys(_WCM_SAME_LABELS).concat(_WCM_WINDOW));
     return this._sameDetails(function (key) { return values[key]; });
   }
 
@@ -13147,7 +15611,7 @@ class WineCellarCard extends HTMLElement {
     var name = this._normalizeCompareValue(this._sheetField(form, "wine_name").value);
     if (!name) return [];
     function typeOf(b) { return (b.wine_type || "unset") === "unset" ? "" : b.wine_type; }
-    var found = ((this._data && this._data.bottles) || []).filter(function (b) {
+    var found = this._everywhere(true).filter(function (b) {
       if (b.id === ownId || self._normalizeCompareValue(b.wine_name) !== name) return false;
       // Bottles entered without a vintage still belong together when one of
       // them just got it.
@@ -13261,7 +15725,7 @@ class WineCellarCard extends HTMLElement {
         if (!best || votes[value] > best.votes) best = { votes: votes[value], bottle: b };
       });
       if (!best) return;
-      (key === "window" ? ["aging_start_year", "aging_end_year"] : [key]).forEach(function (name) { suggestion[name] = best.bottle[name]; });
+      (key === "window" ? _WCM_WINDOW : [key]).forEach(function (name) { suggestion[name] = best.bottle[name]; });
     });
     var before = this._sheetValues(form, Object.keys(suggestion));
     this._sheetFilling = true;
@@ -13385,21 +15849,9 @@ class WineCellarCard extends HTMLElement {
     var ui = this._modal && this._modal.ui;
     var box = this._sheetFieldBox(form, name);
     if (box) box.classList.remove("is-filled", "is-invalid", "is-shimmer");
-    var aging = name === "aging_start_year" || name === "aging_end_year";
-    if (ui && ui.marks) {
-      delete ui.marks[name];
-      if (aging) {
-        delete ui.marks.aging_start_year;
-        delete ui.marks.aging_end_year;
-      }
-    }
-    if (edited && ui && ui.undo) {
-      delete ui.undo.values[name];
-      if (aging) {
-        delete ui.undo.values.aging_start_year;
-        delete ui.undo.values.aging_end_year;
-      }
-    }
+    var names = _wcmIsWindow(name) ? _WCM_WINDOW : [name];
+    if (ui && ui.marks) names.forEach(function (n) { delete ui.marks[n]; });
+    if (edited && ui && ui.undo) names.forEach(function (n) { delete ui.undo.values[n]; });
   }
 
   // The note above the wine's fields: label reading in progress, what was
@@ -13434,7 +15886,7 @@ class WineCellarCard extends HTMLElement {
   // An error next to its field (opened, scrolled to and focused). Returns
   // false so a validator can `return this._sheetFieldError(...)`.
   _sheetFieldError(form, name, message) {
-    var key = name === "aging_start_year" || name === "aging_end_year" ? "window" : name;
+    var key = _wcmIsWindow(name) ? "window" : name;
     var box = form.querySelector('[data-err-for="' + key + '"]');
     var input = name === "place"
       ? form.querySelector(".mm-dot.sel, button.mm-dot.free, [data-pick-cellar]")
@@ -13475,9 +15927,15 @@ class WineCellarCard extends HTMLElement {
     if (!overwrite && from && to && Number(from.value || suggestion.aging_start_year || 0) > Number(to.value || suggestion.aging_end_year || Infinity)) {
       suggestion = Object.assign({}, suggestion, { aging_start_year: null, aging_end_year: null });
     }
+    // Peak years only come along with the window they lie in.
+    var opens = Number((!overwrite && from && from.value) || suggestion.aging_start_year || 0);
+    var closes = Number((!overwrite && to && to.value) || suggestion.aging_end_year || 0);
+    if (!opens || !closes || !(suggestion.peak_start_year >= opens && suggestion.peak_end_year <= closes && suggestion.peak_start_year <= suggestion.peak_end_year)) {
+      suggestion = Object.assign({}, suggestion, { peak_start_year: null, peak_end_year: null });
+    }
     [
       "wine_name", "producer", "region", "country", "varietal", "vintage", "wine_type", "price", "serving_temp", "alcohol_pct",
-      "image_path", "aging_start_year", "aging_end_year", "rating", "notes", "saq_url", "barcode"
+      "image_path", "aging_start_year", "aging_end_year", "peak_start_year", "peak_end_year", "size_ml", "rating", "notes", "saq_url", "barcode"
     ].forEach(function (name) {
       var incoming = suggestion[name];
       if (incoming === undefined || incoming === null || String(incoming).trim() === "") return;
@@ -13491,7 +15949,8 @@ class WineCellarCard extends HTMLElement {
         next = next.toLowerCase() === "rose" ? "rosé" : next.toLowerCase();
         if (_WCM_SHEET_TYPES.indexOf(next) < 0) next = "other";
       }
-      if (name === "rating") next = String(Math.max(0, Math.min(5, parseInt(next, 10) || 0)));
+      if (name === "rating") next = String(Math.max(0, Math.min(5, Number(next) || 0)) * (self._usesPoints() ? 20 : 1));
+      if (name === "size_ml" && (next === "750" || !control.querySelector('option[value="' + self._cssEscape(next) + '"]'))) return;
       if (current === next) return;
       var target = self._setSheetField(form, name, next);
       if (target) {
@@ -13512,9 +15971,9 @@ class WineCellarCard extends HTMLElement {
   _comboSuggestions(field, query) {
     var self = this;
     var data = this._data || {};
-    var consumed = data.consumed_bottles || [];
-    var activeCount = (data.bottles || []).length;
-    var all = (data.bottles || []).concat(consumed);
+    var here = this._everywhere(true);
+    var activeCount = here.length;
+    var all = here.concat(data.consumed_bottles || [], field === "shop" ? [] : this._wishes());
     var q = this._foldSearchText(query);
     if (!q) return [];
     function rank(a, b, key) {
@@ -13669,7 +16128,8 @@ class WineCellarCard extends HTMLElement {
     var suggestion = {
       producer: source.producer, region: source.region, country: source.country, varietal: source.varietal, vintage: source.vintage,
       wine_type: source.wine_type, price: source.price, image_path: source.image_path, aging_start_year: source.aging_start_year,
-      aging_end_year: source.aging_end_year, serving_temp: source.serving_temp, alcohol_pct: source.alcohol_pct, saq_url: source.saq_url
+      aging_end_year: source.aging_end_year, peak_start_year: source.peak_start_year, peak_end_year: source.peak_end_year,
+      serving_temp: source.serving_temp, alcohol_pct: source.alcohol_pct, saq_url: source.saq_url
     };
     var before = this._sheetValues(form, Object.keys(suggestion));
     input.value = item.name;
@@ -13687,11 +16147,11 @@ class WineCellarCard extends HTMLElement {
   }
 
   // How many of the sheet's fields a fill changed, as the user sees them
-  // (the drinking window's two years are one field, the photo is not one).
+  // (the drinking window's years are one field, the photo is not one).
   _filledCount(changed) {
     var seen = {};
     changed.forEach(function (name) {
-      if (name !== "image_path") seen[/^aging_/.test(name) ? "window" : name] = true;
+      if (name !== "image_path") seen[_wcmIsWindow(name) ? "window" : name] = true;
     });
     return Object.keys(seen).length;
   }
@@ -14337,7 +16797,7 @@ class WineCellarCard extends HTMLElement {
     var self = this;
     this._clearSheetErrors(form);
     if (!String(this._sheetField(form, "wine_name").value || "").trim()) return this._sheetFieldError(form, "wine_name", _T("sheet_err_name"));
-    var years = ["vintage", "aging_start_year", "aging_end_year"];
+    var years = ["vintage"].concat(_WCM_WINDOW);
     for (var i = 0; i < years.length; i++) {
       var year = String(this._sheetField(form, years[i]).value || "").trim();
       if (year && !/^\d{4}$/.test(year)) return this._sheetFieldError(form, years[i], _T("sheet_err_year"));
@@ -14345,17 +16805,22 @@ class WineCellarCard extends HTMLElement {
     var from = String(this._sheetField(form, "aging_start_year").value || "").trim();
     var to = String(this._sheetField(form, "aging_end_year").value || "").trim();
     if (from && to && Number(from) > Number(to)) return this._sheetFieldError(form, "aging_end_year", _T("sheet_err_window"));
-    var bad = ["price", "serving_temp", "alcohol_pct"].find(function (name) {
+    var line = _WCM_WINDOW.map(function (name) { return Number(self._sheetField(form, name).value) || 0; });
+    line = [line[0], line[2], line[3], line[1]].filter(Boolean);
+    if (line.some(function (year, n) { return n && year < line[n - 1]; })) return this._sheetFieldError(form, "peak_start_year", _T("err_years_order"));
+    if (this._readRate(form) === false) return this._sheetFieldError(form, "rating", _T("err_points"));
+    var bad = ["price", "serving_temp", "alcohol_pct", "purchased_at", "expected_at"].find(function (name) {
       var el = self._sheetField(form, name);
-      return el && ((el.validity && el.validity.badInput) || (String(el.value).trim() && !Number.isFinite(Number(el.value))));
+      return el && ((el.validity && el.validity.badInput) || (el.type !== "date" && String(el.value).trim() && !Number.isFinite(Number(el.value))));
     });
-    if (bad) return this._sheetFieldError(form, bad, _T("sheet_err_number"));
-    if (!this._sheetField(form, "shelf_id").value) return this._sheetFieldError(form, "place", _T("sheet_err_no_slot"));
+    if (bad) return this._sheetFieldError(form, bad, _T(/_at$/.test(bad) ? "err_date" : "sheet_err_number"));
+    if (!this._sheetField(form, "place").value && !this._sheetField(form, "shelf_id").value) return this._sheetFieldError(form, "place", _T("sheet_err_no_slot"));
     return true;
   }
 
   // The slot and the essentials of a bottle about to be saved; "" when fine.
   _validateBottlePayload(payload) {
+    if (payload.place) return "";
     if (!payload.cellar_id || !payload.shelf_id || (payload.lane !== "front" && payload.lane !== "back") ||
         !Number.isInteger(payload.position) || payload.position < 1) return _T("sheet_err_no_slot");
     if (!payload.wine_name || !String(payload.wine_name).trim()) return _T("sheet_err_name");
@@ -14427,11 +16892,21 @@ class WineCellarCard extends HTMLElement {
       aging_start_year: this._intOrNull(fd.get("aging_start_year")),
       aging_end_year: this._intOrNull(fd.get("aging_end_year")),
       // "None" is no rating at all, as a bottle never rated has.
-      rating: this._intOrNull(fd.get("rating")) || null,
+      rating: this._readRate(form) || null,
+      peak_start_year: this._intOrNull(fd.get("peak_start_year")),
+      peak_end_year: this._intOrNull(fd.get("peak_end_year")),
+      size_ml: this._intOrNull(fd.get("size_ml")),
+      purchased_at: text("purchased_at"),
+      shop: text("shop"),
       notes: text("notes")
     };
     var isEdit = !!base.bottle_id;
     if (!isEdit) delete base.bottle_id;
+    var place = text("place");
+    if (place) {
+      Object.assign(base, { cellar_id: "", shelf_id: "", lane: "front", position: 1, place: place, place_note: text("place_note") });
+      base.expected_at = place === "ordered" ? text("expected_at") : "";
+    }
     var expected = text("expected_updated_at");
     if (isEdit && expected) base.expected_updated_at = expected;
     if (base.image_path && this._isSheetPhotoChecked(base.image_path)) base.label_checked = true;
@@ -14440,10 +16915,17 @@ class WineCellarCard extends HTMLElement {
     var sharedWith = same ? same.touched : 0;
     var qty = isEdit ? 1 : Math.max(1, parseInt(fd.get("qty"), 10) || 1);
     var start = { cellar_id: base.cellar_id, shelf_id: base.shelf_id, lane: base.lane, position: base.position };
-    var slots = isEdit ? [start] : this._planSlots(base.cellar_id, start, qty);
-    if (!isEdit && slots.length < qty) {
+    // Bottles without a slot are saved together, in one call.
+    var slots = isEdit || place ? [start] : this._planSlots(base.cellar_id, start, qty);
+    if (place && qty > 1) base.quantity = qty;
+    var before = new Set(this._everywhere(true).map(function (b) { return b.id; }));
+    if (!isEdit && !place && slots.length < qty) {
       var cellar = this._cellarById(base.cellar_id);
       return this._sheetFieldError(form, "place", _TN("sheet_err_not_enough", slots.length, { cellar: cellar ? cellar.name : "" }));
+    }
+    function whereText(done) {
+      if (place) return self._sheetDestText(base, 1, false);
+      return done.length > 1 ? self._plannedWhere(done.map(at)) : self._slotWhere(at(done[0]));
     }
     function at(slot) {
       return { cellar_id: slot.cellar_id || base.cellar_id, shelf_id: slot.shelf_id, lane: slot.lane, position: Number(slot.position) };
@@ -14499,8 +16981,17 @@ class WineCellarCard extends HTMLElement {
       }
     }
     // Fewer free slots were left than bottles to save.
-    if (!failure && saved.length < qty) failure = lastTaken || new Error(_T("unknown_error"));
+    if (!failure && !place && saved.length < qty) failure = lastTaken || new Error(_T("unknown_error"));
     m.saving = false;
+    // Bought: off the wish list. The bottle is saved either way.
+    if (saved.length && m.wishId) {
+      try {
+        await this._callWS({ type: "wine_cellar_manager/save_wish", wish_id: m.wishId, done: true });
+      } catch (err) {
+        console.error("Wine Cellar: could not tick off the wish", err);
+      }
+      m.wishId = "";
+    }
     var reloaded = false;
     try {
       await this._loadData(true);
@@ -14514,9 +17005,9 @@ class WineCellarCard extends HTMLElement {
     if (this._modal !== m) {
       await this.render(!reloaded);
       if (saved.length) {
-        var whereSaved = saved.length > 1 ? this._plannedWhere(saved.map(at)) : this._slotWhere(at(saved[0]));
+        var whereSaved = whereText(saved);
         this._showToast(isEdit ? savedText
-          : saved.length > 1 ? _T("sheet_saved_n", { n: saved.length, where: whereSaved })
+          : saved.length > 1 || base.quantity ? _T("sheet_saved_n", { n: base.quantity || saved.length, where: whereSaved })
           : _T("sheet_saved_one", { name: base.wine_name, where: whereSaved }));
       } else {
         this._showToast(_T("sheet_err_save", { error: this._friendlyError(failure) }), { kind: "warn" });
@@ -14548,8 +17039,8 @@ class WineCellarCard extends HTMLElement {
       return;
     }
 
-    var bottles = (this._data && this._data.bottles) || [];
-    var ids = saved.map(function (p) {
+    var bottles = this._everywhere(true);
+    var ids = place && !isEdit ? bottles.filter(function (b) { return !before.has(b.id) && !b.cellar_id; }).map(function (b) { return b.id; }) : saved.map(function (p) {
       if (p.bottle_id) return p.bottle_id;
       var found = bottles.find(function (b) {
         return b.cellar_id === p.cellar_id && b.shelf_id === p.shelf_id && String(b.lane) === String(p.lane) && Number(b.position) === p.position;
@@ -14586,13 +17077,13 @@ class WineCellarCard extends HTMLElement {
       this._setFormError(_TN("sheet_err_partial_left", left, { i: saved.length, total: qty, error: this._friendlyError(failure) }));
       return;
     }
-    var where = saved.length > 1 ? this._plannedWhere(saved.map(at)) : this._slotWhere(at(saved[0]));
-    var message = saved.length > 1 ? _T("sheet_saved_n", { n: saved.length, where: where }) : _T("sheet_saved_one", { name: base.wine_name, where: where });
+    var where = whereText(saved);
+    var message = saved.length > 1 || base.quantity ? _T("sheet_saved_n", { n: base.quantity || saved.length, where: where }) : _T("sheet_saved_one", { name: base.wine_name, where: where });
     var kind = "ok";
     var view = ids.length ? {
       label: _T("view"),
       run: function () {
-        var b = ((self._data && self._data.bottles) || []).find(function (x) { return x.id === ids[0]; });
+        var b = self._everywhere(true).find(function (x) { return x.id === ids[0]; });
         // The next sheet may already hold a new bottle: ask before leaving it.
         if (b) self._confirmDiscard(function () { self._openBottleModal(b); });
       }
@@ -14600,9 +17091,10 @@ class WineCellarCard extends HTMLElement {
     this._pendingPulse = { ids: ids, focus: false };
     if (opts.another) {
       var last = saved[saved.length - 1];
-      var next2 = this._nextFreeSlot(base.cellar_id, at(last));
-      this._openBottleModal(null, Object.assign({ wine_type: "unset", rating: 0 },
-        next2 ? { cellar_id: next2.cellar_id, shelf_id: next2.shelf_id, lane: next2.lane, position: next2.position } : { cellar_id: base.cellar_id }));
+      var next2 = place ? null : this._nextFreeSlot(base.cellar_id, at(last));
+      this._openBottleModal(null, Object.assign({ wine_type: "unset", rating: 0 }, place
+        ? { place: place, place_note: base.place_note, expected_at: base.expected_at, purchased_at: base.purchased_at, shop: base.shop }
+        : next2 ? { cellar_id: next2.cellar_id, shelf_id: next2.shelf_id, lane: next2.lane, position: next2.position } : { cellar_id: base.cellar_id }));
       if (manual) this._modal.ui.stage = "review";
       this._modal.focusName = true;
     } else {
@@ -14685,10 +17177,27 @@ class WineCellarCard extends HTMLElement {
     this._refreshSlotPicker(form, '[data-pick-slot="' + this._cssEscape(key) + '"]');
   }
 
+  // Kept without a slot: in storage, or still to be delivered.
+  _pickSheetPlace(form, place) {
+    this._sheetField(form, "place").value = place;
+    ["cellar_id", "shelf_id", "position"].forEach(function (name) { form.elements.namedItem(name).value = ""; });
+    this._refreshSlotPicker(form, '[data-pick-place="' + place + '"]');
+  }
+
+  // The fields of a bottle without a slot, shown while it has none.
+  _syncSheetLoose(form) {
+    var place = this._sheetField(form, "place").value;
+    form.querySelector("[data-sheet-loose]").hidden = !place;
+    form.querySelector("[data-loose-ordered]").hidden = place !== "ordered";
+    var qty = this._sheetField(form, "loose_qty");
+    if (qty && this.shadowRoot.activeElement !== qty) qty.value = this._sheetField(form, "qty").value || 1;
+  }
+
   _pickSheetCellar(form, cellarId) {
     var m = this._modal;
     var own = m.bottle && m.bottle.id && m.bottle.cellar_id === cellarId ? m.bottle : null;
     var slot = own || this._findFreeSlot(cellarId);
+    this._sheetField(form, "place").value = "";
     this._sheetField(form, "cellar_id").value = cellarId;
     this._sheetField(form, "shelf_id").value = slot ? slot.shelf_id : "";
     this._sheetField(form, "lane").value = slot ? slot.lane : "front";
@@ -14818,6 +17327,9 @@ class WineCellarCard extends HTMLElement {
       } else if ((el = t.closest("[data-pick-cellar]"))) {
         e.preventDefault();
         if (!el.disabled) self._pickSheetCellar(form, el.getAttribute("data-pick-cellar"));
+      } else if ((el = t.closest("[data-pick-place]"))) {
+        e.preventDefault();
+        self._pickSheetPlace(form, el.getAttribute("data-pick-place"));
       } else if ((el = t.closest("[data-pick-slot]"))) {
         e.preventDefault();
         self._pickSheetSlot(form, el.getAttribute("data-pick-slot"));
@@ -14858,7 +17370,7 @@ class WineCellarCard extends HTMLElement {
       if (!name) return;
       if (!self._sheetFilling) {
         self._unmarkSheetField(form, name, true);
-        var error = form.querySelector('[data-err-for="' + (name.indexOf("aging_") === 0 ? "window" : name) + '"]');
+        var error = form.querySelector('[data-err-for="' + (_wcmIsWindow(name) ? "window" : name) + '"]');
         if (error) error.hidden = true;
         t.removeAttribute("aria-invalid");
         if (t.hasAttribute("data-combo")) self._openCombo(form, t);
@@ -14867,7 +17379,9 @@ class WineCellarCard extends HTMLElement {
         clearTimeout(dupTimer);
         dupTimer = setTimeout(function () { self._syncSheetDuplicate(form); }, 150);
       }
-      if (name === "aging_start_year" || name === "aging_end_year") self._syncSheetWindow(form);
+      if (_wcmIsWindow(name)) self._syncSheetWindow(form);
+      if (name === "loose_qty") self._sheetField(form, "qty").value = Math.max(1, Math.min(240, parseInt(t.value, 10) || 1));
+      if (name === "loose_qty" || name === "place_note") self._syncSheetPlace(form);
       self._syncSheetMore(form);
       clearTimeout(sameTimer);
       sameTimer = setTimeout(function () { self._syncSheetSame(form); }, 200);
@@ -14889,7 +17403,6 @@ class WineCellarCard extends HTMLElement {
       }
       if (t.name === "rating") {
         if (!self._sheetFilling) self._unmarkSheetField(form, "rating", true);
-        self._syncSheetStars(form);
         self._syncSheetMore(form);
       }
     }, true);
@@ -14925,8 +17438,6 @@ class WineCellarCard extends HTMLElement {
       }, 120);
     }, true);
     form.addEventListener("mouseover", function (e) {
-      var star = e.target.closest && e.target.closest(".sheet-star");
-      if (star) self._syncSheetStars(form, Array.prototype.indexOf.call(form.querySelectorAll(".sheet-star"), star) + 1);
       var taken = e.target.closest && e.target.closest("[data-occupant]");
       var read = form.querySelector("[data-pick-read]");
       if (taken && read) {
@@ -14935,7 +17446,6 @@ class WineCellarCard extends HTMLElement {
       }
     }, true);
     form.addEventListener("mouseout", function (e) {
-      if (e.target.closest && e.target.closest(".sheet-star")) self._syncSheetStars(form);
       if (e.target.closest && e.target.closest("[data-occupant]")) {
         var read = form.querySelector("[data-pick-read]");
         if (!read) return;
@@ -15227,6 +17737,7 @@ class WineCellarCard extends HTMLElement {
       '<ol class="cb-rows" data-shelf-rows>' + this._renderShelfEditorRows(rows, color) + "</ol>" +
       '<button type="button" class="cb-add" data-add-shelf-row>' + _WCM_ICONS.plus + esc(_T("add_shelf")) + "</button>" +
       '<div class="sheet-err" id="wcm-err-shelves" data-err-for="shelves" hidden></div></div>' +
+      this._climateFields(cellar, typed) +
       "</div>";
 
     var side = '<aside class="cb-side" aria-label="' + esc(_T("builder_preview")) + '"><div class="sheet-sec-t">' + esc(_T("builder_preview")) + "</div>" +
@@ -15250,6 +17761,60 @@ class WineCellarCard extends HTMLElement {
       '<input type="hidden" name="expected_updated_at" value="' + esc(cellar.updated_at || "") + '">' +
       '<div class="sheet-scroll" data-dialog-scroll><div class="cb-grid">' + main + side + "</div></div>" + foot +
       "</form></div></div>";
+  }
+
+  // Temperature and humidity: sensors of this home and what is fine for the
+  // wine. The limits are shown in the home's unit and stored in °C.
+  _climateFields(cellar, typed) {
+    var self = this;
+    var esc = this._escape.bind(this);
+    var states = (this._hass && this._hass.states) || {};
+    var fahrenheit = this._usesFahrenheit();
+    function limit(key) {
+      if (typed && typed[key] !== undefined) return typed[key];
+      var value = self._climateLimit(cellar, key);
+      return /^temp/.test(key) && fahrenheit ? Math.round(value * 1.8 + 32) : value;
+    }
+    function part(kind, unit) {
+      var key = kind + "_entity";
+      var chosen = typed && typed[key] !== undefined ? typed[key] : cellar[key] || "";
+      var list = Object.keys(states).filter(function (id) {
+        return id.indexOf("sensor.") === 0 && (states[id].attributes || {}).device_class === kind;
+      }).map(function (id) { return [id, (states[id].attributes || {}).friendly_name || id]; });
+      if (chosen && !list.some(function (o) { return o[0] === chosen; })) list.push([chosen, chosen]);
+      list.sort(function (a, b) { return String(a[1]).localeCompare(String(b[1])); });
+      function bound(which) {
+        var name = kind + "_" + which;
+        return '<div class="sheet-affix"><input class="sheet-in sheet-num" type="number" step="0.5" name="' + name + '" value="' + esc(limit(name)) + '" aria-label="' + esc(_T(kind) + ", " + _T("climate_" + which)) + '"><b>' + unit + "</b></div>";
+      }
+      return '<div class="climate-f" data-f="' + kind + '">' + self._field(key, _T(kind), self._select(key, chosen, [["", _T("climate_none")]].concat(list))) +
+        '<div class="climate-l" role="group" aria-label="' + esc(_T("climate_fine")) + '">' + bound("min") + '<span aria-hidden="true">–</span>' + bound("max") + "</div></div>";
+    }
+    var open = !!(cellar.temperature_entity || cellar.humidity_entity || (typed && (typed.temperature_entity || typed.humidity_entity)));
+    return '<details class="sheet-more cb-climate"' + (open ? " open" : "") + '><summary><span class="sheet-more-t">' + esc(_T("climate_title")) + '</span><span class="sheet-more-h">' + esc(_T("climate_hint")) +
+      '</span><span class="sheet-chev" aria-hidden="true">' + _WCM_ICONS.down + '</span></summary><div class="sheet-more-b">' +
+      part("temperature", fahrenheit ? "°F" : "°C") + part("humidity", "%") +
+      '<p class="wd-hint">' + esc(_T("climate_alert_hint")) + '</p><div class="sheet-err" id="wcm-err-climate" data-err-for="climate" hidden></div></div></details>';
+  }
+
+  // What the editor's climate fields say, limits in °C; null when a limit is
+  // no number or above the other one.
+  _climateValues(form) {
+    var self = this;
+    var out = {};
+    var fine = ["temperature", "humidity"].every(function (kind) {
+      out[kind + "_entity"] = self._sheetField(form, kind + "_entity").value;
+      var limits = ["min", "max"].map(function (which) {
+        var name = kind + "_" + which;
+        var value = parseFloat(self._sheetField(form, name).value);
+        if (kind === "temperature" && self._usesFahrenheit()) value = Math.round((value - 32) / 0.18) / 10;
+        // The usual limit is not the cellar's own.
+        out[name] = Math.abs(value - _WCM_CLIMATE[name]) < 0.3 ? null : value;
+        return value;
+      });
+      return limits[0] < limits[1];
+    });
+    return fine ? out : null;
   }
 
   // Adds a shelf row like the last one, shows it and puts the cursor in its
@@ -15384,6 +17949,10 @@ class WineCellarCard extends HTMLElement {
       if (front < minFront) return self._builderRowError(form, row, _T("err_shelf_front_min", { shelf: name, n: minFront }), '[name="capacity_front[]"]');
       if (back < minBack) return self._builderRowError(form, row, _T("err_shelf_back_min", { shelf: name, n: minBack }), '[name="capacity_back[]"]');
     }
+    if (!this._climateValues(form)) {
+      form.querySelector(".cb-climate").open = true;
+      return this._sheetFieldError(form, "climate", _T("err_climate_limits"));
+    }
     return true;
   }
 
@@ -15408,6 +17977,7 @@ class WineCellarCard extends HTMLElement {
         shelves: this._parseShelvesFromForm(form),
         display_order: order.own,
         bg_color: String(fd.get("bg_color") || "").trim(),
+        climate: this._climateValues(form),
         // An edit is refused when the cellar changed on another device since
         // this form opened, instead of undoing that change.
         expected_updated_at: fd.get("cellar_id") ? String(fd.get("expected_updated_at") || "") : undefined
@@ -15566,6 +18136,1466 @@ class WineCellarCard extends HTMLElement {
     this._syncCellarBuilder(form);
   }
 
+  /* Actions. A button with data-do="name" runs _act(name, button), wherever
+     it is drawn: these listeners are on the shadow root, which outlives every
+     paint. Capture phase, as a dialog's buttons stop their own clicks. */
+
+  _bindActions(root) {
+    var self = this;
+    function closest(e, selector) { return e.target && e.target.closest ? e.target.closest(selector) : null; }
+    root.addEventListener("click", function (e) {
+      var el = closest(e, "[data-do]");
+      if (el && !el.disabled) {
+        e.preventDefault();
+        e.stopPropagation();
+        self._rememberActivator(el);
+        self._act(el.getAttribute("data-do"), el, e);
+      }
+      if (!closest(e, ".tb-more")) self._setToolbarMenu(false);
+    }, true);
+    root.addEventListener("submit", function (e) {
+      if (!closest(e, "form[data-panel]")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      self._submitPanel();
+    }, true);
+    root.addEventListener("change", function (e) {
+      var form = closest(e, "form[data-panel], form[data-save-bottle], form[data-save-cellar]");
+      if (e.target.type === "radio" && closest(e, "[data-radios]")) self._syncRadios(e.target.closest("[data-radios]"));
+      if (form && form.hasAttribute("data-panel")) self._onPanelChange(form, e.target);
+      else if (closest(e, "[data-journal]")) self._onJournalFilter(e.target);
+    }, true);
+    root.addEventListener("input", function (e) {
+      if (closest(e, "[data-rate]")) self._syncRate(e.target.closest("[data-rate]"));
+      if (e.target.hasAttribute && e.target.hasAttribute("data-journal-search")) self._onJournalFilter(e.target);
+    }, true);
+    // Stars: a press or a drag sets them, the left third of a star is a half.
+    ["pointerdown", "pointermove"].forEach(function (type) {
+      root.addEventListener(type, function (e) {
+        var stars = closest(e, ".rate-stars");
+        if (!stars || (type === "pointermove" && !(e.buttons & 1))) return;
+        var box = stars.getBoundingClientRect();
+        var at = Math.max(0, Math.min(4.999, ((e.clientX - box.left) / box.width) * 5));
+        var input = stars.parentNode.querySelector("input");
+        var value = Math.floor(at) + (at % 1 < 0.35 ? 0.5 : 1);
+        if (Number(input.value) !== value) {
+          input.value = value;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        if (type === "pointerdown") input.focus({ preventScroll: true });
+      }, true);
+    });
+    root.addEventListener("focusout", function (e) {
+      var to = e.relatedTarget;
+      if (self._menuOpen && closest(e, ".tb-more") && to && to.closest && !to.closest(".tb-more")) self._setToolbarMenu(false);
+    }, true);
+    root.addEventListener("keydown", function (e) {
+      var menu = closest(e, ".tb-more");
+      if (!menu) return;
+      var items = Array.prototype.filter.call(menu.querySelectorAll(".tb-menu button"), function (b) { return b.getClientRects().length; });
+      var at = items.indexOf(root.activeElement);
+      if ((e.key === "Escape" || e.key === "Esc") && self._menuOpen) {
+        e.preventDefault();
+        e.stopPropagation();
+        self._setToolbarMenu(false, true);
+      } else if (self._menuOpen && (e.key === "ArrowDown" || e.key === "ArrowUp") && items.length) {
+        e.preventDefault();
+        (items[at + (e.key === "ArrowDown" ? 1 : -1)] || items[e.key === "ArrowDown" ? 0 : items.length - 1]).focus();
+      }
+    }, true);
+  }
+
+  _act(name, el) {
+    var self = this;
+    var id = el.getAttribute("data-id") || "";
+    var m = this._modal || {};
+    var ids = id ? id.split(" ") : [];
+    switch (name) {
+      case "menu": this._setToolbarMenu(!this._menuOpen); return;
+      case "add-cellar": this._openCellarModal(); return;
+      case "pick": this._openPanel("pick", { casual: true }); return;
+      case "transfer": this._openPanel("transfer", { casual: true }); return;
+      case "winelist": this._openPanel("winelist", { casual: true }); return;
+      case "close": this._requestCloseDialog(); return;
+      case "view": this._openBottleModal(this._findBottle(id)); return;
+      case "show": this._showInCellar(id); return;
+      case "consume": this._openConsume(ids); return;
+      case "move": this._openMove(ids); return;
+      case "move-slot": this._startMove(ids[0]); return;
+      case "qty": this._stepPanelQty(Number(el.getAttribute("data-step"))); return;
+      case "rate-none": this._setRate(el.closest("[data-rate]"), null); return;
+      // The journal and the wish list.
+      case "journal-tab": this._showJournal(el.getAttribute("data-value")); return;
+      case "journal-more":
+        var seen = this._journalShown || 60;
+        this._journalShown = seen + 120;
+        this._paintJournal();
+        var next = this.shadowRoot.querySelectorAll("[data-journal-list] .jr-item .st-now-name")[seen];
+        if (next) next.focus({ preventScroll: true });
+        return;
+      case "entry": this._openPanel("entry", { entry: this._findEntry(id) }); return;
+      case "entry-restore": this._confirmDiscard(function () { return self._restoreEntry(m.entry); }); return;
+      case "entry-delete": this._deleteEntry(m.entry); return;
+      case "again": this._confirmDiscard(function () { return self._openLike(self._findBottle(id) || m.entry); }); return;
+      case "wish-bottle": this._wishFor(this._findBottle(id) || m.entry); return;
+      case "wish": this._openPanel("wish", { wish: this._wishes().find(function (w) { return w.id === id; }) || null }); return;
+      case "wish-done": this._setWishDone(id, el.getAttribute("aria-checked") !== "true"); return;
+      case "wish-bought": this._openLike(this._wishes().find(function (w) { return w.id === (id || (m.wish || {}).id); }), true); return;
+      case "wish-delete": this._deleteWishes([m.wish.id]); return;
+      case "wish-clear": this._deleteWishes(this._wishes().filter(function (w) { return w.done; }).map(function (w) { return w.id; })); return;
+      // Several bottles in All Bottles.
+      case "select": this._setSelecting(!this._selecting); return;
+      case "select-row": this._toggleSelected(id); return;
+      case "select-all": this._selectShown(); return;
+      case "bulk-edit": this._openPanel("bulk", { ids: this._selectedIds() }); return;
+      case "bulk-move": this._openMove(this._selectedIds()); return;
+      case "bulk-consume": this._openConsume(this._selectedIds()); return;
+      case "bulk-delete": this._openPanel("remove", { ids: this._selectedIds(), casual: true }); return;
+      case "import-file": this.shadowRoot.querySelector("[data-import-file]").click(); return;
+      case "export": this._downloadExport(el); return;
+      case "print": this._printWineList(); return;
+      default: console.error("Wine Cellar: unknown action", name);
+    }
+  }
+
+  // The toolbar's "More" menu.
+  _setToolbarMenu(open, focus) {
+    if (!this._menuOpen && !open) return;
+    this._menuOpen = !!open;
+    var root = this.shadowRoot;
+    var menu = root.querySelector(".tb-menu");
+    var toggle = root.querySelector('[data-do="menu"]');
+    if (!menu || !toggle) return;
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(!!open));
+    if (open) {
+      var first = Array.prototype.find.call(menu.querySelectorAll("button"), function (b) { return b.getClientRects().length; });
+      if (first) first.focus({ preventScroll: true });
+    } else {
+      if (focus) toggle.focus({ preventScroll: true });
+      this._flushLiveRefresh();
+    }
+  }
+
+  // Draws the card again for something only the card knows (a result that
+  // came in, a selection), which the data does not show.
+  _repaint() {
+    this._uiRevision = (this._uiRevision || 0) + 1;
+    return this.render(false);
+  }
+
+  /* Panels: the smaller dialogs. this._modal holds the type and what it is
+     about; _renderPanel draws it and _submitPanel does what its main button
+     says. The values typed in survive a repaint through the dialog draft. */
+
+  _openPanel(type, props) {
+    this._formError = "";
+    this._actionMessage = "";
+    this._dialogConfirm = null;
+    this._releaseSheetPhoto();
+    this._moveSource = null;
+    this._setToolbarMenu(false);
+    this._modal = Object.assign({ type: type, uid: ++this._modalSeq, ui: {} }, props);
+    return this.render(false);
+  }
+
+  _panelForm() {
+    var form = this.shadowRoot && this.shadowRoot.querySelector("form[data-panel]");
+    return form && this._modal && form.getAttribute("data-modal-key") === this._modalKey() ? form : null;
+  }
+
+  // What is typed in an open panel (before its first paint: what it starts
+  // with); a checkbox is true or false.
+  _panelValues(defaults) {
+    var draft = this._modalDraft();
+    if (!draft) return Object.assign({}, defaults);
+    var values = {};
+    Object.keys(defaults).forEach(function (key) {
+      if (typeof defaults[key] === "boolean") values[key] = draft.values[key] !== undefined;
+      else values[key] = draft.values[key] !== undefined ? draft.values[key] : defaults[key];
+    });
+    return values;
+  }
+
+  _renderPanel() {
+    var m = this._modal;
+    var parts = {
+      pick: this._pickPanel, consume: this._consumePanel, entry: this._entryPanel, wish: this._wishPanel, bulk: this._bulkPanel,
+      move: this._movePanel, remove: this._removePanel, transfer: this._transferPanel, winelist: this._wineListPanel
+    }[m.type].call(this, m);
+    var esc = this._escape.bind(this);
+    return '<div class="modal-backdrop sheet-backdrop" data-dialog-backdrop>' +
+      '<div class="modal sheet wd wd-' + m.type + (parts.wide ? " wd-wide" : "") + '" role="dialog" aria-modal="true" aria-labelledby="wcm-dialog-title">' +
+      '<header class="sheet-head"><span class="wd-ico" aria-hidden="true">' + _WCM_ICONS[parts.icon] + '</span><div class="sheet-htext"><h2 class="sheet-title" id="wcm-dialog-title" tabindex="-1" data-dialog-title>' +
+      esc(parts.title) + "</h2>" + (parts.sub ? '<div class="sheet-dest"><span>' + esc(parts.sub) + "</span></div>" : "") + "</div>" +
+      '<button class="icon-btn" type="button" data-close-modal aria-label="' + esc(_T("close")) + '">' + _WCM_ICONS.close + "</button></header>" +
+      '<form class="sheet-form" data-panel="' + m.type + '" data-modal-key="' + esc(this._modalKey()) + '" novalidate autocomplete="off">' +
+      '<div class="sheet-scroll" data-dialog-scroll><div class="wd-body">' + parts.body + "</div></div>" +
+      '<footer class="sheet-foot"><div class="form-error" role="alert"' + (this._formError ? "" : ' style="display:none"') + ">" + esc(this._formError) + "</div>" +
+      '<div class="sheet-foot-row">' + parts.foot + "</div></footer></form></div></div>";
+  }
+
+  _panelCancel(key) {
+    return '<button type="button" class="btn ghost sheet-cancel" data-close-modal>' + this._escape(_T(key || "cancel")) + "</button>";
+  }
+
+  _panelSubmit(label, icon, disabled) {
+    var busy = !!this._modal.busy;
+    return '<button type="submit" class="btn primary" data-panel-submit' + (disabled || busy ? " disabled" : "") + ">" +
+      (busy ? '<span class="sheet-spin" aria-hidden="true"></span>' : _WCM_ICONS[icon || "check"]) + "<span>" + this._escape(label) + "</span></button>";
+  }
+
+  // The parts the panels are made of.
+  _field(name, label, inner, cls) {
+    return '<div class="sheet-fld' + (cls ? " " + cls : "") + '" data-f="' + name + '"><div class="sheet-lrow"><label class="sheet-lbl" for="wcm-p-' + name + '">' + this._escape(label) + "</label></div>" + inner + "</div>";
+  }
+
+  _input(name, value, attrs) {
+    return '<input id="wcm-p-' + name + '" class="sheet-in" name="' + name + '" value="' + this._escape(value) + '" ' + (attrs || "") + ">";
+  }
+
+  _textarea(name, value, attrs) {
+    return '<textarea id="wcm-p-' + name + '" class="sheet-in" name="' + name + '" ' + (attrs || 'rows="3" maxlength="500"') + ">" + this._escape(value) + "</textarea>";
+  }
+
+  // options: [value, label, disabled].
+  _select(name, value, options, attrs) {
+    var self = this;
+    return '<div class="sheet-select"><select id="wcm-p-' + name + '" class="sheet-in" name="' + name + '" ' + (attrs || "") + ">" + options.map(function (o) {
+      return '<option value="' + self._escape(o[0]) + '"' + (String(o[0]) === String(value) ? " selected" : "") + (o[2] ? " disabled" : "") + ">" + self._escape(o[1]) + "</option>";
+    }).join("") + "</select>" + _WCM_ICONS.down + "</div>";
+  }
+
+  // options: [value, label, lead, disabled], drawn as chips.
+  _radios(name, value, options, label) {
+    var self = this;
+    return '<div class="sheet-types" role="radiogroup" data-radios aria-label="' + this._escape(label) + '">' + options.map(function (o) {
+      var on = String(o[0]) === String(value);
+      return '<label class="sheet-type' + (o[2] ? "" : " plain") + (on ? " on" : "") + (o[3] ? " off" : "") + '"><input class="sr-only" type="radio" name="' + name + '" value="' + self._escape(o[0]) + '"' +
+        (on ? " checked" : "") + (o[3] ? " disabled" : "") + ">" + (o[2] || "") + self._escape(o[1]) + "</label>";
+    }).join("") + "</div>";
+  }
+
+  _syncRadios(group) {
+    group.querySelectorAll("label").forEach(function (label) { label.classList.toggle("on", label.querySelector("input").checked); });
+  }
+
+  _check(name, on, label, hint) {
+    return '<label class="wd-check"><input type="checkbox" name="' + name + '"' + (on ? " checked" : "") + "><span><b>" + this._escape(label) + "</b>" + (hint ? "<small>" + this._escape(hint) + "</small>" : "") + "</span></label>";
+  }
+
+  _typeOptions(first) {
+    var self = this;
+    return [["", first]].concat(_WCM_SHEET_TYPES.filter(function (t) { return t !== "unset"; }).map(function (t) { return [t, self._wineTypeLabel(t)]; }));
+  }
+
+  _stepper(qty, max, label) {
+    var esc = this._escape.bind(this);
+    return '<div class="pk-qty wd-qty"><span class="pk-qty-l">' + esc(label) + '</span><div class="stepper" role="group" aria-label="' + esc(label) + '">' +
+      '<button type="button" class="stepper-b" data-do="qty" data-step="-1" aria-label="' + esc(_T("pick_qty_less")) + '"' + (qty <= 1 ? " disabled" : "") + ">" + _WCM_ICONS.minus + "</button>" +
+      '<output class="stepper-v" aria-live="polite">' + qty + "</output>" +
+      '<button type="button" class="stepper-b" data-do="qty" data-step="1" aria-label="' + esc(_T("pick_qty_more")) + '"' + (qty >= max ? " disabled" : "") + ">" + _WCM_ICONS.plus + "</button></div>" +
+      '<input type="hidden" name="qty" data-max="' + max + '" value="' + qty + '"></div>';
+  }
+
+  _stepPanelQty(step) {
+    var form = this._panelForm();
+    var input = form && form.querySelector('input[name="qty"]');
+    if (!input) return;
+    var qty = Math.max(1, Math.min(Number(input.getAttribute("data-max")), Number(input.value) + step));
+    input.value = qty;
+    form.querySelector(".wd-qty .stepper-v").textContent = qty;
+    form.querySelector('[data-step="-1"]').disabled = qty <= 1;
+    form.querySelector('[data-step="1"]').disabled = qty >= Number(input.getAttribute("data-max"));
+  }
+
+  /* Ratings: stars with halves, or points out of 100 with the card option
+     "rating: points". Kept as stars either way: 92 points are 4.6. */
+
+  _usesPoints() {
+    return !!(this.config && String(this.config.rating || "").toLowerCase() === "points");
+  }
+
+  _number(value, digits) {
+    try {
+      return Number(value).toLocaleString(_wcmLang, { maximumFractionDigits: digits === undefined ? 1 : digits });
+    } catch (err) {
+      return String(value);
+    }
+  }
+
+  // value: stars, null without a rating.
+  _ratingInput(value) {
+    var esc = this._escape.bind(this);
+    var stars = Math.max(0, Math.min(5, Number(value) || 0));
+    if (this._usesPoints()) {
+      return '<div class="sheet-affix rate-points" data-rate><input class="sheet-in sheet-num" type="number" inputmode="numeric" min="1" max="100" step="1" name="rating" data-points data-exact="' + stars + '" value="' + (stars ? Math.round(stars * 20) : "") +
+        '" aria-label="' + esc(_T("rating")) + '"><b>/ 100</b></div>';
+    }
+    return '<div class="rate" data-rate><span class="rate-box"><span class="rate-stars" aria-hidden="true" style="--r:' + stars + '">★★★★★</span>' +
+      '<input type="range" min="0" max="5" step="0.5" name="rating" value="' + Math.round(stars * 2) / 2 + '" data-exact="' + stars + '" aria-label="' + esc(_T("rating")) + '" aria-valuetext="' + esc(this._rateText(stars)) + '"></span>' +
+      '<output class="rate-v">' + esc(this._rateText(stars)) + "</output>" +
+      '<button type="button" class="icon-btn rate-x" data-do="rate-none" aria-label="' + esc(_T("sheet_rating_none")) + '" title="' + esc(_T("sheet_rating_none")) + '"' + (stars ? "" : " hidden") + ">" + _WCM_ICONS.close + "</button></div>";
+  }
+
+  _rateText(stars) {
+    return stars ? _T("rate_of_5", { n: this._number(stars, 2) }) : _T("sheet_rating_none");
+  }
+
+  // keep: the slider was set by the card, not moved: a rating between its
+  // steps (4.6) stays as it is.
+  _syncRate(box, keep) {
+    var input = box.querySelector("input");
+    if (input.hasAttribute("data-points")) return;
+    var stars = Number(input.value);
+    var exact = Number(input.getAttribute("data-exact"));
+    if (keep && Math.round(exact * 2) / 2 === stars) stars = exact;
+    else input.removeAttribute("data-exact");
+    box.querySelector(".rate-stars").style.setProperty("--r", stars);
+    box.querySelector(".rate-v").textContent = this._rateText(stars);
+    input.setAttribute("aria-valuetext", this._rateText(stars));
+    box.querySelector(".rate-x").hidden = !stars;
+  }
+
+  _setRate(box, stars) {
+    var input = box.querySelector("input");
+    input.value = input.hasAttribute("data-points") ? (stars ? stars * 20 : "") : stars || 0;
+    this._syncRate(box);
+    input.focus({ preventScroll: true });
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  // The rating in a form, as stars; null without one, false when it is not a
+  // rating.
+  _readRate(form) {
+    var input = form.querySelector('input[name="rating"]');
+    if (!input) return null;
+    var value = Number(input.value);
+    if (!input.hasAttribute("data-points")) return Number(input.getAttribute("data-exact")) || value || null;
+    if (input.validity && input.validity.badInput) return false;
+    if (!input.value) return null;
+    var exact = Number(input.getAttribute("data-exact"));
+    if (Math.round(exact * 20) === value) return exact;
+    return value >= 1 && value <= 100 ? value / 20 : false;
+  }
+
+  /* Bottle sizes. */
+
+  _sizeLabel(ml) {
+    ml = Number(ml) || 750;
+    var volume = ml < 1000 ? ml + " ml" : this._number(ml / 1000, 2) + " l";
+    return _WCM_SIZE_NAMES[ml] ? _T(_WCM_SIZE_NAMES[ml]) + " · " + volume : volume;
+  }
+
+  _sizeOptions(value, first) {
+    var self = this;
+    var sizes = _WCM_SIZES.slice();
+    if (Number(value) && sizes.indexOf(Number(value)) < 0) sizes.push(Number(value));
+    var list = sizes.sort(function (a, b) { return a - b; }).map(function (ml) {
+      return [ml === 750 && !first ? "" : ml, ml === 750 ? _T("size_standard") + " · 750 ml" : self._sizeLabel(ml)];
+    });
+    return first ? [["", first]].concat(list) : list;
+  }
+
+  /* What should I open? By the meal, the price and, with an AI, whatever the
+     user writes; it picks from the bottles at hand (recommend.py). */
+
+  _canAskAi() {
+    return this._analysisAvailable() && !this._readOnly();
+  }
+
+  _pickPanel(m) {
+    var self = this;
+    var esc = this._escape.bind(this);
+    var ai = this._canAskAi();
+    var taste = (this._data && this._data.taste) || "";
+    var v = this._panelValues({ criteria: "", meal: "", wine_type: "", max_price: "", cellar_id: "", taste: taste });
+    var cellars = this._viewData().cellars || [];
+    var body =
+      (ai
+        ? this._field("criteria", _T("pick_criteria"), this._textarea("criteria", v.criteria, 'rows="2" maxlength="600" placeholder="' + esc(_T("pick_criteria_ph")) + '" data-autofocus'))
+        : "") +
+      '<div class="sheet-fld"><div class="sheet-lrow"><span class="sheet-lbl">' + esc(_T("pick_meal")) + "</span></div>" +
+      this._radios("meal", v.meal, [["", _T("pick_meal_any")]].concat(_WCM_MEALS.map(function (meal) { return [meal, _T("meal_" + meal)]; })), _T("pick_meal")) + "</div>" +
+      '<div class="wd-3">' +
+      this._field("wine_type", _T("type"), this._select("wine_type", v.wine_type, this._typeOptions(_T("pick_any")))) +
+      this._field("max_price", _T("pick_max_price"), '<div class="sheet-affix">' + this._input("max_price", v.max_price, 'type="number" min="0" step="1" inputmode="decimal"') + "<b>" + esc(this._currency()) + "</b></div>") +
+      (cellars.length > 1 && !this._pinnedName()
+        ? this._field("cellar_id", _T("cellar"), this._select("cellar_id", v.cellar_id, [["", _T("sw_all")]].concat(this._sortedCellars().map(function (c) { return [c.id, c.name || _T("cellar")]; }))))
+        : "") +
+      "</div>" +
+      (ai
+        ? '<details class="sheet-more"' + (m.ui.tasteOpen ? " open" : "") + '><summary><span class="sheet-more-t">' + esc(_T("pick_taste")) + '</span><span class="sheet-more-h">' + esc(taste || _T("pick_taste_none")) +
+          '</span><span class="sheet-chev" aria-hidden="true">' + _WCM_ICONS.down + '</span></summary><div class="sheet-more-b">' +
+          this._textarea("taste", v.taste, 'rows="3" maxlength="1000" placeholder="' + esc(_T("pick_taste_ph")) + '" aria-label="' + esc(_T("pick_taste")) + '"') +
+          '<p class="wd-hint">' + esc(_T("pick_taste_hint")) + "</p></div></details>"
+        : this._readOnly() ? "" : '<p class="wd-hint">' + _WCM_ICONS.sparkle + "<span>" + esc(_T("pick_no_ai")) + "</span></p>") +
+      '<div class="wd-results" data-pick-results aria-live="polite">' + this._pickResults(m) + "</div>";
+    return {
+      icon: "glass", title: _T("pick_title"), sub: _T("pick_sub"), body: body, wide: true,
+      foot: '<div class="sheet-foot-l">' + (ai ? _WCM_ICONS.sparkle + "<span>" + esc(_T("pick_ai_note")) + "</span>" : "") + "</div>" + this._panelCancel("close") +
+        this._panelSubmit(m.busy ? _T("pick_busy") : _T(m.result ? "pick_again" : "pick_go"), "glass")
+    };
+  }
+
+  _pickResults(m) {
+    var self = this;
+    var esc = this._escape.bind(this);
+    var r = m.result;
+    if (!r || m.busy) return "";
+    var picks = r.picks.map(function (pick) { return { pick: pick, bottle: self._findBottle(pick.bottle_id) }; }).filter(function (p) { return p.bottle; });
+    return (r.error ? '<div class="sheet-note is-warn">' + _WCM_ICONS.alert + '<span class="sheet-note-t">' + esc(_T("pick_ai_failed", { error: this._friendlyError(r.error) })) + "</span></div>" : "") +
+      (r.summary ? '<p class="wd-summary">' + esc(r.summary) + "</p>" : "") +
+      (picks.length ? '<ol class="pick-list">' + picks.map(function (p) {
+        var b = p.bottle;
+        var n = p.pick.bottle_ids.length;
+        var reason = p.pick.reason || (r.meal ? _T("pick_goes_with", { meal: _T("meal_" + r.meal) }) : "");
+        return '<li class="pick">' + self._bottleThumb(b) + '<div class="pick-t"><button type="button" class="wd-name" data-do="view" data-id="' + esc(b.id) + '">' + esc(b.wine_name || _T("unnamed_wine")) +
+          (b.vintage ? ' <span class="st-now-vin">' + esc(b.vintage) + "</span>" : "") + "</button>" +
+          (b.producer ? '<span class="wd-sub">' + esc(b.producer) + "</span>" : "") +
+          (reason ? '<p class="pick-why">' + esc(reason) + "</p>" : "") +
+          '<div class="pick-m">' + self._statusPill(b, true) + '<span class="st-now-loc"><span class="bl-crumb">' + self._bottlePlace(b).html + "</span></span>" +
+          (n > 1 ? "<span>" + esc(_TN("list_title", n)) + "</span>" : "") + (self._hasPrice(b) ? "<span>" + esc(self._formatPrice(b.price)) + "</span>" : "") + "</div>" +
+          '<div class="pick-a"><button type="button" class="btn small-btn" data-write data-do="consume" data-id="' + esc(b.id) + '">' + _WCM_ICONS.glass + "<span>" + esc(_T("pick_open_it")) + "</span></button>" +
+          (self._isBottleDrawn(b) ? '<button type="button" class="btn small-btn ghost" data-do="show" data-id="' + esc(b.id) + '">' + _WCM_ICONS.pin + "<span>" + esc(_T("bt_show_in_cellar")) + "</span></button>" : "") +
+          "</div></div></li>";
+      }).join("") + "</ol>" : '<p class="wd-none">' + esc(_T("pick_none")) + "</p>") +
+      (picks.length ? '<p class="wd-hint">' + esc(_T(r.source === "ai" ? "pick_by_ai" : "pick_by_rules")) + "</p>" : "");
+  }
+
+  async _submitPick(form, m) {
+    var data = new FormData(form);
+    var pinned = this._pinnedName() ? this._shownCellarId() : "";
+    var price = this._floatOrNull(data.get("max_price"));
+    var msg = {
+      type: "wine_cellar_manager/recommend",
+      criteria: this._str(data.get("criteria")).trim(),
+      meal: this._str(data.get("meal")),
+      wine_type: this._str(data.get("wine_type")),
+      cellar_id: pinned || this._str(data.get("cellar_id")),
+      language: _wcmLang
+    };
+    if (price !== null && price > 0) msg.max_price = price;
+    var taste = data.has("taste") ? this._str(data.get("taste")).trim() : null;
+    var more = form.querySelector("details");
+    m.ui.tasteOpen = !!more && more.open;
+    m.busy = true;
+    await this._repaint();
+    try {
+      if (taste !== null && taste !== ((this._data && this._data.taste) || "")) {
+        await this._callWS({ type: "wine_cellar_manager/save_taste", taste: taste });
+        if (this._data) this._data.taste = taste;
+      }
+      m.result = Object.assign(await this._callWS(msg), { meal: msg.meal });
+    } finally {
+      m.busy = false;
+    }
+    if (this._modal !== m) return;
+    await this._repaint();
+    var results = this.shadowRoot.querySelector("[data-pick-results]");
+    if (results) results.scrollIntoView({ block: "start", behavior: this._prefersReducedMotion() ? "auto" : "smooth" });
+  }
+
+  /* Taking bottles out: why, how it was, when and with whom; all of it can be
+     left as it is. */
+
+  // The bottles of the very same wine (vintage and size too), this one first.
+  _sameBottles(bottle) {
+    var self = this;
+    function key(b) { return [self._foldSearchText(b.wine_name), self._foldSearchText(b.producer), b.vintage || "", b.size_ml || ""].join("|"); }
+    var own = key(bottle);
+    return [bottle].concat(this._everywhere(true).filter(function (b) { return b.id !== bottle.id && b.place !== "ordered" && key(b) === own; }));
+  }
+
+  // One bottle offers the others like it too; ids of several are all meant.
+  _openConsume(ids, only) {
+    var self = this;
+    var bottles = ids.map(function (id) { return self._everywhere(true).find(function (b) { return String(b.id) === String(id); }); }).filter(Boolean);
+    if (!bottles.length && ids.length) this._showToast(_T("err_bottle_missing"), { kind: "warn" });
+    if (!bottles.length || this._readOnly()) return;
+    var picked = bottles.length === 1 && !only;
+    this._openPanel("consume", { ids: (picked ? this._sameBottles(bottles[0]) : bottles).map(function (b) { return b.id; }), all: !picked, first: bottles[0] });
+  }
+
+  _journalFields(v, stars) {
+    var esc = this._escape.bind(this);
+    var known = {};
+    ((this._data && this._data.consumed_bottles) || []).forEach(function (b) { if (b.occasion) known[b.occasion] = true; });
+    return '<div class="sheet-fld"><div class="sheet-lrow"><span class="sheet-lbl">' + esc(_T("consume_why")) + "</span></div>" +
+      this._radios("reason", v.reason, _WCM_REASONS.map(function (r) { return [r, _T("reason_" + r)]; }), _T("consume_why")) + "</div>" +
+      '<div class="sheet-fld"><div class="sheet-lrow"><span class="sheet-lbl">' + esc(_T("consume_how")) + "</span></div>" + this._ratingInput(stars) + "</div>" +
+      this._field("tasting_note", _T("tasting_note"), this._textarea("tasting_note", v.tasting_note, 'rows="3" maxlength="1000" placeholder="' + esc(_T("tasting_note_ph")) + '"')) +
+      '<div class="sheet-2">' +
+      this._field("occasion", _T("occasion"), this._input("occasion", v.occasion, 'maxlength="200" list="wcm-occasions" placeholder="' + esc(_T("occasion_ph")) + '"') +
+        '<datalist id="wcm-occasions">' + Object.keys(known).slice(-30).map(function (o) { return '<option value="' + esc(o) + '">'; }).join("") + "</datalist>") +
+      this._field("consumed_at", _T("consumed_on"), this._input("consumed_at", v.consumed_at, 'type="date" max="' + this._isoDay() + '"')) + "</div>";
+  }
+
+  // The rating a journal form shows: what was typed, else the stored one.
+  _draftStars(stored) {
+    var draft = this._modalDraft();
+    if (!draft || draft.values.rating === undefined) return Number(stored) || 0;
+    var typed = Number(draft.values.rating) || 0;
+    if (this._usesPoints()) return typed / 20;
+    return Math.round((Number(stored) || 0) * 2) / 2 === typed ? Number(stored) || 0 : typed;
+  }
+
+  _consumePanel(m) {
+    var bottle = m.first;
+    var v = this._panelValues({ reason: "drank", tasting_note: "", occasion: "", consumed_at: this._isoDay(), qty: "1", buy_again: false });
+    var one = m.ids.length === 1;
+    var name = this._bottleTitle(bottle.id);
+    return {
+      icon: "glass",
+      title: _T("consume_title"),
+      sub: m.all && !one ? _TN("n_bottles", m.ids.length) : [name, bottle.producer].filter(Boolean).join(" · "),
+      body: (m.all || one ? "" : this._stepper(Math.min(Number(v.qty) || 1, m.ids.length), m.ids.length, _T("consume_qty", { n: m.ids.length }))) +
+        this._journalFields(v, this._draftStars(m.all && !one ? 0 : bottle.rating)) +
+        (m.all && !one ? "" : this._check("buy_again", v.buy_again, _T("buy_again"), _T("buy_again_hint"))),
+      foot: '<div class="sheet-foot-l"></div>' + this._panelCancel() + this._panelSubmit(_T(v.reason === "drank" ? "consume" : "consume_remove"), "glass")
+    };
+  }
+
+  _journalValues(form) {
+    var data = new FormData(form);
+    var rating = this._readRate(form);
+    if (rating === false) throw Object.assign(new Error(_T("err_points")), { local: true });
+    var today = this._isoDay();
+    var day = this._str(data.get("consumed_at"));
+    return {
+      reason: this._str(data.get("reason")) || "drank",
+      rating: rating,
+      tasting_note: this._str(data.get("tasting_note")).trim(),
+      occasion: this._str(data.get("occasion")).trim(),
+      // Today: the server notes the time too.
+      consumed_at: day === today ? "" : day,
+      day: day
+    };
+  }
+
+  async _submitConsume(form, m) {
+    var self = this;
+    var data = new FormData(form);
+    var v = this._journalValues(form);
+    var ids = m.all ? m.ids : m.ids.slice(0, Number(data.get("qty")) || 1);
+    var msg = { reason: v.reason, tasting_note: v.tasting_note, occasion: v.occasion, consumed_at: v.consumed_at };
+    // None given for several wines leaves each one its own.
+    if (v.rating !== null || !m.all || m.ids.length === 1) msg.rating = v.rating;
+    var name = ids.length > 1 ? _TN("n_bottles", ids.length) : this._bottleTitle(ids[0]);
+    var gone;
+    if (ids.length > 1) gone = (await this._callWS(Object.assign({ type: "wine_cellar_manager/consume_bottles", bottle_ids: ids }, msg))).consumed_ids;
+    else gone = [(await this._callWS(Object.assign({ type: "wine_cellar_manager/consume_bottle", bottle_id: ids[0] }, msg))).consumed_id];
+    var wish = data.has("buy_again") ? await this._wishFor(m.first, true) : null;
+    this._forgetSelected(ids);
+    await this._panelDone(m);
+    this._showToast(_T(v.reason === "drank" ? "consume_done" : "consume_removed", { name: name }), {
+      icon: "glass",
+      action: { label: _T("undo"), undo: true, run: async function () {
+        if (wish) await self._callWS({ type: "wine_cellar_manager/delete_wish", wish_ids: [wish] }).catch(function (err) { console.warn("Wine Cellar: the wish stays", err); });
+        return self._undoConsume(gone, name);
+      } }
+    });
+  }
+
+  /* The journal: every bottle that left, with what was thought of it; and the
+     wish list, the same wines on their way back. */
+
+  _wishes() {
+    return (this._data && this._data.wishlist) || [];
+  }
+
+  _findEntry(id) {
+    return ((this._data && this._data.consumed_bottles) || []).find(function (b) { return String(b.id) === String(id); }) || null;
+  }
+
+  _showJournal(tab) {
+    this._journalTab = tab === "wishes" ? "wishes" : "drunk";
+    this._setToolbarMenu(false);
+    var move = this._view !== "journal";
+    this._view = "journal";
+    return Promise.resolve(this._repaint()).then(() => {
+      var button = this.shadowRoot.querySelector('.jr-tabs [data-value="' + this._journalTab + '"]');
+      if (button) button.focus({ preventScroll: !move });
+    });
+  }
+
+  _renderJournal(data) {
+    var esc = this._escape.bind(this);
+    var tab = this._pinnedName() ? "drunk" : this._journalTab || "drunk";
+    var entries = (data && data.consumed_bottles) || [];
+    var wishes = this._wishes().filter(function (w) { return !w.done; }).length;
+    var tabs = this._pinnedName() ? "" : '<div class="seg jr-tabs" role="group" aria-label="' + esc(_T("journal")) + '">' + [["drunk", _T("journal_drunk"), entries.length], ["wishes", _T("wish_list"), wishes]].map(function (t) {
+      return '<button type="button" class="seg-btn' + (t[0] === tab ? " active" : "") + '" aria-pressed="' + (t[0] === tab) + '" data-do="journal-tab" data-value="' + t[0] + '">' + esc(t[1]) + ' <span class="jr-n">' + t[2] + "</span></button>";
+    }).join("") + "</div>";
+    return '<section class="jr" data-journal>' + (tab === "wishes" ? this._renderWishes(tabs) : this._renderDrunk(entries, tabs)) + "</section>";
+  }
+
+  _yearOf(entry) {
+    var at = new Date(entry.consumed_at || "");
+    return isNaN(at.getTime()) ? 0 : at.getFullYear();
+  }
+
+  _reasonOf(entry) {
+    return entry.consumed_reason || "drank";
+  }
+
+  _renderDrunk(entries, tabs) {
+    var self = this;
+    var esc = this._escape.bind(this);
+    if (!entries.length) {
+      return '<div class="bl-bar">' + tabs + '</div><div class="bl-start"><span class="bl-start-art" aria-hidden="true">' + _WCM_ICONS.glass + '</span><h2 class="bl-title">' + esc(_T("journal_empty")) + '</h2><p class="bl-start-sub">' + esc(_T("journal_empty_sub")) + "</p></div>";
+    }
+    var f = this._journalFilter || (this._journalFilter = { q: "", reason: "", year: "" });
+    var years = {};
+    var reasons = {};
+    entries.forEach(function (b) {
+      if (self._yearOf(b)) years[self._yearOf(b)] = true;
+      reasons[self._reasonOf(b)] = true;
+    });
+    // The last entry of a year or reason was changed or deleted.
+    if (!years[f.year]) f.year = "";
+    if (!reasons[f.reason]) f.reason = "";
+    function select(name, value, options, label) {
+      return '<select name="' + name + '" data-journal-filter aria-label="' + esc(label) + '">' + options.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(value) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>";
+    }
+    return '<div class="bl-bar">' + tabs + '<div class="jr-find"><label class="tb-search jr-search">' + _WCM_ICONS.search + '<input type="search" data-journal-search autocomplete="off" spellcheck="false" placeholder="' + esc(_T("journal_search")) + '" aria-label="' + esc(_T("journal_search")) + '" value="' + esc(f.q) + '"></label>' +
+      select("year", f.year, [["", _T("journal_all_years")]].concat(Object.keys(years).sort().reverse().map(function (y) { return [y, y]; })), _T("journal_year")) +
+      (Object.keys(reasons).length > 1 ? select("reason", f.reason, [["", _T("journal_all_reasons")]].concat(_WCM_REASONS.filter(function (r) { return reasons[r]; }).map(function (r) { return [r, _T("reason_" + r)]; })), _T("consume_why")) : "") +
+      '</div></div><div data-journal-list>' + this._journalList(entries) + "</div>";
+  }
+
+  _journalHits(entries) {
+    var self = this;
+    var f = this._journalFilter || {};
+    var terms = this._foldSearchText(f.q || "").split(/\s+/).filter(Boolean);
+    return entries.filter(function (b) {
+      if (f.year && String(self._yearOf(b)) !== String(f.year)) return false;
+      if (f.reason && self._reasonOf(b) !== f.reason) return false;
+      if (!terms.length) return true;
+      var text = self._bottleSearchText(b) + " " + self._foldSearchText([b.tasting_note, b.occasion, b.shop, _T("reason_" + self._reasonOf(b))].join(" "));
+      return terms.every(function (t) { return text.indexOf(t) >= 0; });
+    }).sort(function (a, b) { return String(b.consumed_at || "").localeCompare(String(a.consumed_at || "")); });
+  }
+
+  _journalList(entries) {
+    var self = this;
+    var esc = this._escape.bind(this);
+    var hits = this._journalHits(entries);
+    if (!hits.length) return '<p class="wd-none">' + esc(_T("journal_no_hits")) + "</p>";
+    var shown = hits.slice(0, this._journalShown || 60);
+    var drunk = hits.filter(function (b) { return self._reasonOf(b) === "drank"; });
+    var rated = drunk.filter(function (b) { return Number(b.rating) > 0; });
+    var average = rated.reduce(function (sum, b) { return sum + Number(b.rating); }, 0) / (rated.length || 1);
+    var month = "";
+    var html = '<p class="jr-sum">' + esc(_TN("journal_count", drunk.length)) + (hits.length > drunk.length ? " · " + esc(_TN("journal_other", hits.length - drunk.length)) : "") +
+      (rated.length > 1 ? " · " + esc(_T("journal_average", { n: this._usesPoints() ? Math.round(average * 20) + "/100" : this._number(average) + " ★" })) : "") + "</p>";
+    var lists = [];
+    shown.forEach(function (b) {
+      var at = new Date(b.consumed_at || "");
+      var label = isNaN(at.getTime()) ? _T("journal_undated") : at.toLocaleDateString(_wcmLang, { month: "long", year: "numeric" });
+      if (label !== month) {
+        if (month) lists.push("</ul>");
+        lists.push('<h3 class="jr-month">' + esc(label) + '</h3><ul class="jr-list">');
+        month = label;
+      }
+      var reason = self._reasonOf(b);
+      var sub = [b.producer, b.size_ml ? self._sizeLabel(b.size_ml) : "", b.occasion].filter(Boolean).join(" · ");
+      lists.push('<li class="jr-item">' + self._bottleThumb(b) + '<div class="jr-t"><button type="button" class="st-now-name" data-do="entry" data-id="' + esc(b.id) + '">' + esc(b.wine_name || _T("unnamed_wine")) +
+        (b.vintage ? ' <span class="st-now-vin">' + esc(b.vintage) + "</span>" : "") + "</button>" + (sub ? '<span class="wd-sub">' + esc(sub) + "</span>" : "") +
+        (b.tasting_note ? '<p class="jr-note">' + esc(b.tasting_note) + "</p>" : "") + '</div><div class="jr-r"><span>' + esc(self._formatDay(b.consumed_at)) + "</span>" +
+        (reason === "drank" ? self._starsHtml(b.rating) : '<span class="jr-why">' + esc(_T("reason_" + reason)) + "</span>") + "</div></li>");
+    });
+    html += lists.join("") + "</ul>";
+    if (hits.length > shown.length) html += '<button type="button" class="btn jr-more" data-do="journal-more">' + esc(_T("journal_more", { n: hits.length - shown.length })) + "</button>";
+    return html;
+  }
+
+  _onJournalFilter(el) {
+    var f = this._journalFilter || (this._journalFilter = { q: "", reason: "", year: "" });
+    if (el.hasAttribute("data-journal-search")) f.q = el.value;
+    else if (el.hasAttribute("data-journal-filter")) f[el.name] = el.value;
+    else return;
+    this._journalShown = 60;
+    this._paintJournal();
+  }
+
+  // The list alone: the search box keeps its focus.
+  _paintJournal() {
+    var box = this.shadowRoot.querySelector("[data-journal-list]");
+    if (box) box.innerHTML = this._journalList(this._viewData().consumed_bottles || []);
+  }
+
+  _entryPanel(m) {
+    var esc = this._escape.bind(this);
+    var b = m.entry || {};
+    var v = this._panelValues({ reason: this._reasonOf(b), tasting_note: b.tasting_note || "", occasion: b.occasion || "", consumed_at: b.consumed_at ? this._isoDay(b.consumed_at) : "" });
+    var facts = [
+      b.vintage, b.producer, [b.region, b.country].filter(Boolean).join(", "), b.varietal, b.size_ml ? this._sizeLabel(b.size_ml) : "",
+      this._hasPrice(b) ? this._formatPrice(b.price) : "", b.cellar_name || (this._cellarById(b.cellar_id) || {}).name
+    ].filter(Boolean);
+    return {
+      icon: "history", title: b.wine_name || _T("unnamed_wine"), sub: this._reasonOf(b) === "drank" ? _T("stats_recent_on", { date: this._formatDay(b.consumed_at, true) }) : _T("reason_" + this._reasonOf(b)) + " · " + this._formatDay(b.consumed_at, true),
+      body: '<div class="wd-facts">' + this._bottleThumb(b) + "<p>" + facts.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + (b.notes ? "<em>" + esc(b.notes) + "</em>" : "") + "</p></div>" +
+        '<div class="wd-actions" data-write>' +
+        '<button type="button" class="btn small-btn ghost" data-do="entry-restore">' + _WCM_ICONS.history + "<span>" + esc(_T("stats_put_back")) + "</span></button>" +
+        '<button type="button" class="btn small-btn ghost" data-do="wish-bottle">' + _WCM_ICONS.wish + "<span>" + esc(_T("buy_again")) + "</span></button>" +
+        '<button type="button" class="btn small-btn ghost" data-do="again">' + _WCM_ICONS.plus + "<span>" + esc(_T("journal_add_again")) + "</span></button></div>" +
+        (this._readOnly() ? '<fieldset class="wd-ro" disabled>' : "") + this._journalFields(v, this._draftStars(b.rating)) + (this._readOnly() ? "</fieldset>" : ""),
+      foot: '<button type="button" class="sheet-danger" data-write data-do="entry-delete">' + _WCM_ICONS.trash + '<span class="sheet-danger-t">' + esc(_T("delete")) + '</span></button><div class="sheet-foot-l"></div>' +
+        this._panelCancel(this._readOnly() ? "close" : "cancel") + (this._readOnly() ? "" : this._panelSubmit(_T("save")))
+    };
+  }
+
+  async _submitEntry(form, m) {
+    var v = this._journalValues(form);
+    var b = m.entry;
+    var msg = this._changesOnly({
+      consumed_reason: this._reasonOf(b), rating: Number(b.rating) || null, tasting_note: this._str(b.tasting_note).trim(), occasion: this._str(b.occasion).trim(),
+      consumed_at: b.consumed_at ? this._isoDay(b.consumed_at) : ""
+    }, { consumed_reason: v.reason, rating: v.rating, tasting_note: v.tasting_note, occasion: v.occasion, consumed_at: v.day });
+    // An emptied date is none to save.
+    if (!msg.consumed_at) delete msg.consumed_at;
+    if (Object.keys(msg).length) await this._callWS(Object.assign({ type: "wine_cellar_manager/update_consumed", consumed_id: b.id }, msg));
+    await this._panelDone(m);
+    this._showToast(_T("sheet_saved_edit"));
+  }
+
+  // The values that differ from what the form opened with: only those are
+  // saved, so that a change made meanwhile on another device stays.
+  _changesOnly(was, now) {
+    var changes = {};
+    Object.keys(now).forEach(function (key) { if (now[key] !== was[key]) changes[key] = now[key]; });
+    return changes;
+  }
+
+  // After saving: closes the dialog it was saved from, and leaves alone
+  // another one opened while a slow connection was saving.
+  _panelDone(m) {
+    return this._modal && this._modal === m ? this._closeModal() : this.render(true);
+  }
+
+  async _restoreEntry(entry) {
+    await this._closeModal(true);
+    return this._undoConsume(entry.id, entry.vintage ? entry.wine_name + " " + entry.vintage : entry.wine_name);
+  }
+
+  _deleteEntry(entry) {
+    var self = this;
+    var m = this._modal;
+    var name = entry.wine_name || _T("unnamed_wine");
+    this._showDialogConfirm({
+      title: _T("delete_bottle_title", { name: name }),
+      body: _T("journal_delete_body"),
+      confirmLabel: _T("delete"),
+      onConfirm: async function () {
+        await self._callWS({ type: "wine_cellar_manager/delete_bottles", bottle_ids: [entry.id] });
+        await self._panelDone(m);
+        self._showToast(_T("delete_done", { name: name }), { icon: "trash" });
+      }
+    });
+  }
+
+  // The add sheet with the details of a wine drunk or wished for.
+  _openLike(wine, bought) {
+    if (!wine) return;
+    var slot = this._nextSlotToFill();
+    var preset = Object.assign({ wine_type: "unset", rating: 0 }, slot
+      ? { cellar_id: slot.cellar_id, shelf_id: slot.shelf_id, lane: slot.lane, position: slot.position }
+      : { place: "storage" });
+    ["wine_name", "producer", "vintage", "region", "country", "varietal", "wine_type", "price", "size_ml", "image_path", "barcode", "saq_url", "serving_temp", "alcohol_pct",
+      "aging_start_year", "aging_end_year", "peak_start_year", "peak_end_year"].forEach(function (key) {
+      if (wine[key] !== null && wine[key] !== undefined && wine[key] !== "") preset[key] = wine[key];
+    });
+    if (bought && wine.quantity > 1) preset.qty = wine.quantity;
+    this._openBottleModal(null, preset, _T(bought ? "wish_bought_note" : "pasted_details", { name: wine.wine_name }));
+    if (bought && this._modal) this._modal.wishId = wine.id;
+  }
+
+  _renderWishes(tabs) {
+    var self = this;
+    var esc = this._escape.bind(this);
+    var wishes = this._wishes();
+    var open = wishes.filter(function (w) { return !w.done; });
+    var done = wishes.filter(function (w) { return w.done; });
+    var add = '<button type="button" class="btn small-btn jr-add" data-write data-do="wish">' + _WCM_ICONS.plus + "<span>" + esc(_T("wish_add")) + "</span></button>";
+    if (!wishes.length) {
+      return '<div class="bl-bar">' + tabs + '</div><div class="bl-start"><span class="bl-start-art" aria-hidden="true">' + _WCM_ICONS.wish + '</span><h2 class="bl-title">' + esc(_T("wish_empty")) + '</h2><p class="bl-start-sub">' + esc(_T("wish_empty_sub")) + '</p><button type="button" class="btn primary" data-write data-do="wish">' + _WCM_ICONS.plus + "<span>" + esc(_T("wish_add")) + "</span></button></div>";
+    }
+    function row(w) {
+      var name = w.wine_name + (w.vintage ? " " + w.vintage : "");
+      var sub = [w.producer, w.quantity > 1 ? _TN("n_bottles", w.quantity) : "", w.size_ml ? self._sizeLabel(w.size_ml) : "", self._hasPrice(w) ? self._formatPrice(w.price) : ""].filter(Boolean).join(" · ");
+      return '<li class="jr-item jr-wish' + (w.done ? " is-done" : "") + '"><button type="button" class="jr-tick" role="checkbox" aria-checked="' + !!w.done + '" aria-label="' + esc(_T("wish_done_label", { name: name })) + '"' + (self._readOnly() ? " disabled" : "") + ' data-do="wish-done" data-id="' + esc(w.id) + '">' + _WCM_ICONS.check + "</button>" +
+        self._bottleThumb(w) + '<div class="jr-t"><button type="button" class="st-now-name" data-do="wish" data-id="' + esc(w.id) + '">' + esc(w.wine_name) + (w.vintage ? ' <span class="st-now-vin">' + esc(w.vintage) + "</span>" : "") + "</button>" +
+        (sub ? '<span class="wd-sub">' + esc(sub) + "</span>" : "") + (w.notes ? '<p class="jr-note">' + esc(w.notes) + "</p>" : "") + "</div>" +
+        (w.done ? "" : '<button type="button" class="btn small-btn jr-got" data-write data-do="wish-bought" data-id="' + esc(w.id) + '">' + _WCM_ICONS.bottle + "<span>" + esc(_T("wish_bought")) + "</span></button>") + "</li>";
+    }
+    return '<div class="bl-bar">' + tabs + add + "</div>" +
+      (open.length ? '<ul class="jr-list">' + open.map(row).join("") + "</ul>" : '<p class="wd-none">' + esc(_T("wish_all_done")) + "</p>") +
+      (done.length ? '<h3 class="jr-month">' + esc(_T("wish_done")) + '<button type="button" class="sheet-link" data-write data-do="wish-clear">' + esc(_T("wish_clear")) + '</button></h3><ul class="jr-list">' + done.map(row).join("") + "</ul>" : "") +
+      '<p class="wd-hint jr-hint">' + _WCM_ICONS.info + "<span>" + esc(_T("wish_todo_hint")) + "</span></p>";
+  }
+
+  _wishPanel(m) {
+    var esc = this._escape.bind(this);
+    var w = m.wish || {};
+    var ro = this._readOnly();
+    var v = this._panelValues({
+      wine_name: w.wine_name || "", producer: w.producer || "", vintage: w.vintage || "", wine_type: w.wine_type && w.wine_type !== "unset" ? w.wine_type : "",
+      quantity: w.quantity || 1, price: this._hasPrice(w) ? w.price : "", size_ml: w.size_ml || "", notes: w.notes || "", saq_url: w.saq_url || ""
+    });
+    return {
+      icon: "wish", title: _T(w.id ? "wish_edit" : "wish_add"), sub: "",
+      body: (ro ? '<fieldset class="wd-ro" disabled>' : "") +
+        this._field("wine_name", _T("wine_name"), this._input("wine_name", v.wine_name, 'maxlength="200" required' + (w.id ? "" : " data-autofocus"))) +
+        '<div class="sheet-2 sheet-vint">' + this._field("producer", _T("producer"), this._input("producer", v.producer, 'maxlength="200"')) + this._field("vintage", _T("vintage"), this._input("vintage", v.vintage, 'inputmode="numeric" maxlength="4"')) + "</div>" +
+        '<div class="sheet-2">' + this._field("wine_type", _T("type"), this._select("wine_type", v.wine_type, this._typeOptions(_T("sheet_type_unset")))) + this._field("size_ml", _T("bottle_size"), this._select("size_ml", v.size_ml, this._sizeOptions(v.size_ml))) + "</div>" +
+        '<div class="sheet-2">' + this._field("quantity", _T("wish_quantity"), this._input("quantity", v.quantity, 'type="number" min="1" max="240" inputmode="numeric"')) +
+        this._field("price", _T("price"), '<div class="sheet-affix">' + this._input("price", v.price, 'type="number" min="0" step="0.01" inputmode="decimal"') + "<b>" + esc(this._currency()) + "</b></div>") + "</div>" +
+        this._field("notes", _T("notes"), this._textarea("notes", v.notes)) +
+        this._field("saq_url", _T("sheet_link"), this._input("saq_url", v.saq_url, 'type="url" inputmode="url" placeholder="https://"')) + (ro ? "</fieldset>" : ""),
+      foot: (w.id ? '<button type="button" class="sheet-danger" data-write data-do="wish-delete">' + _WCM_ICONS.trash + '<span class="sheet-danger-t">' + esc(_T("delete")) + "</span></button>" : "") +
+        '<div class="sheet-foot-l"></div>' + this._panelCancel(ro ? "close" : "cancel") + (ro ? "" : this._panelSubmit(_T("save")))
+    };
+  }
+
+  async _submitWish(form, m) {
+    var data = new FormData(form);
+    var self = this;
+    function text(key) { return self._str(data.get(key)).trim(); }
+    if (!text("wine_name")) throw Object.assign(new Error(_T("sheet_err_name")), { local: true, field: "wine_name" });
+    if (text("vintage") && !/^\d{4}$/.test(text("vintage"))) throw Object.assign(new Error(_T("sheet_err_year")), { local: true, field: "vintage" });
+    var msg = {
+      type: "wine_cellar_manager/save_wish", wine_name: text("wine_name"), producer: text("producer"), vintage: this._intOrNull(text("vintage")), wine_type: text("wine_type") || "unset",
+      size_ml: this._intOrNull(text("size_ml")), quantity: Math.max(1, this._intOrNull(text("quantity")) || 1), price: this._floatOrNull(text("price")), notes: text("notes"), saq_url: text("saq_url")
+    };
+    var name = msg.wine_name;
+    if (m.wish) {
+      var w = m.wish;
+      msg = Object.assign(this._changesOnly({
+        type: msg.type, wine_name: w.wine_name, producer: w.producer || "", vintage: w.vintage || null, wine_type: w.wine_type || "unset", size_ml: w.size_ml || null,
+        quantity: w.quantity || 1, price: this._hasPrice(w) ? Number(w.price) : null, notes: w.notes || "", saq_url: w.saq_url || ""
+      }, msg), { type: msg.type, wish_id: w.id });
+    }
+    await this._callWS(msg);
+    await this._panelDone(m);
+    this._showToast(m.wish ? _T("sheet_saved_edit") : _T("wish_added", { name: name }), { icon: "wish" });
+  }
+
+  // "Buy again": the wine of a bottle goes on the wish list, once.
+  async _wishFor(bottle, quiet) {
+    var self = this;
+    if (!bottle) return;
+    var name = bottle.wine_name || _T("unnamed_wine");
+    function key(b) { return self._foldSearchText(b.wine_name) + "|" + self._foldSearchText(b.producer); }
+    if (this._wishes().some(function (w) { return !w.done && key(w) === key(bottle); })) {
+      if (!quiet) this._showToast(_T("wish_already", { name: name }), { icon: "wish" });
+      return;
+    }
+    // A second press while the first is being saved.
+    if (this._wishing === key(bottle)) return;
+    this._wishing = key(bottle);
+    var msg = { type: "wine_cellar_manager/save_wish", wine_name: name };
+    ["producer", "vintage", "wine_type", "varietal", "region", "country", "size_ml", "price", "image_path", "barcode", "saq_url"].forEach(function (k) {
+      if (bottle[k] !== null && bottle[k] !== undefined && bottle[k] !== "") msg[k] = bottle[k];
+    });
+    try {
+      var id = (await this._callWS(msg)).wish_id;
+      if (quiet) return id;
+      await this.render(true);
+      this._showToast(_T("wish_added", { name: name }), { icon: "wish", action: { label: _T("undo"), undo: true, run: function () { return self._deleteWishes([id], true); } } });
+    } catch (err) {
+      this._showToast(_T("action_failed", { error: this._friendlyError(err) }), { kind: "warn" });
+    } finally {
+      this._wishing = null;
+    }
+  }
+
+  async _setWishDone(id, done) {
+    try {
+      await this._callWS({ type: "wine_cellar_manager/save_wish", wish_id: id, done: done });
+      await this.render(true);
+      var tick = this.shadowRoot.querySelector('[data-do="wish-done"][data-id="' + this._cssEscape(id) + '"]');
+      if (tick) tick.focus({ preventScroll: true });
+    } catch (err) {
+      this._showToast(_T("action_failed", { error: this._friendlyError(err) }), { kind: "warn" });
+    }
+  }
+
+  async _deleteWishes(ids, undoing) {
+    var self = this;
+    var m = this._modal;
+    var gone = this._wishes().filter(function (w) { return ids.indexOf(w.id) >= 0; });
+    try {
+      await this._callWS({ type: "wine_cellar_manager/delete_wish", wish_ids: ids });
+      if (m && !undoing) await this._panelDone(m);
+      else await this.render(true);
+      this._showToast(_T(undoing ? "undone" : "wish_deleted"), undoing ? { icon: "undo" } : {
+        icon: "trash", action: { label: _T("undo"), undo: true, run: function () { return self._putWishesBack(gone); } }
+      });
+      var tab = this.shadowRoot.querySelector('.jr-tabs [data-value="wishes"]');
+      if (tab && !this._modal && !this.shadowRoot.activeElement) tab.focus({ preventScroll: true });
+    } catch (err) {
+      this._showToast(_T("action_failed", { error: this._friendlyError(err) }), { kind: "warn" });
+    }
+  }
+
+  async _putWishesBack(wishes) {
+    try {
+      for (var i = 0; i < wishes.length; i++) {
+        var msg = { type: "wine_cellar_manager/save_wish" };
+        ["wine_name", "producer", "vintage", "wine_type", "varietal", "region", "country", "size_ml", "price", "image_path", "barcode", "saq_url", "notes", "quantity", "done"].forEach(function (key) {
+          if (wishes[i][key] !== null && wishes[i][key] !== undefined) msg[key] = wishes[i][key];
+        });
+        await this._callWS(msg);
+      }
+      await this.render(true);
+      this._showToast(_T("undone"), { icon: "undo" });
+    } catch (err) {
+      await this.render(true);
+      this._showToast(_T("action_failed", { error: this._friendlyError(err) }), { kind: "warn" });
+    }
+  }
+
+  /* Bottles without a slot (stored elsewhere, on their way): a list under
+     the cellars, or on its own when chosen in the switcher. */
+
+  _renderLoose() {
+    if (!this._loose().length) return "";
+    return '<section class="loose" data-loose aria-labelledby="wcm-loose-t">' + this._looseHtml(this._filterModel()) + "</section>";
+  }
+
+  _paintLoose(model) {
+    var box = this.shadowRoot.querySelector("[data-loose]");
+    var html = box ? this._looseHtml(model) : "";
+    if (box && box._html !== html) box.innerHTML = box._html = html;
+  }
+
+  _looseHtml(model) {
+    var self = this;
+    var esc = this._escape.bind(this);
+    var bottles = this._loose().filter(function (b) { return !model.filtering || model.ids.has(String(b.id)); });
+    var html = '<header class="loose-head"><h3 id="wcm-loose-t">' + esc(_T("elsewhere")) + '</h3><span>' + esc(model.filtering ? this._hitsText(bottles.length) : _TN("list_title", bottles.length)) + "</span></header>";
+    ["ordered", "storage"].forEach(function (place) {
+      var groups = {};
+      bottles.filter(function (b) { return (b.place === "ordered") === (place === "ordered"); }).forEach(function (b) {
+        var key = [self._foldSearchText(b.wine_name), self._foldSearchText(b.producer), b.vintage, b.size_ml, b.place_note, b.expected_at].join("|");
+        (groups[key] || (groups[key] = [])).push(b);
+      });
+      var rows = Object.keys(groups).map(function (key) { return groups[key]; });
+      if (!rows.length) return;
+      rows.sort(function (a, b) { return String(a[0].expected_at || "9").localeCompare(String(b[0].expected_at || "9")) || self._collator().compare(self._str(a[0].wine_name), self._str(b[0].wine_name)); });
+      html += '<h4 class="loose-t">' + (place === "ordered" ? _WCM_ICONS.truck : _WCM_ICONS.box) + esc(_T("place_" + place)) + '</h4><ul class="loose-list">' + rows.map(function (group) {
+        var b = group[0];
+        var ids = group.map(function (x) { return x.id; }).join(" ");
+        var due = b.expected_at ? _T(b.expected_at < self._isoDay() ? "place_was_due" : "place_due", { date: self._formatDay(b.expected_at) }) : "";
+        var sub = [b.producer, b.size_ml ? self._sizeLabel(b.size_ml) : "", b.place_note].filter(Boolean).join(" · ");
+        return '<li class="loose-i" data-loose-ids="' + esc(ids) + '" tabindex="-1">' + self._bottleThumb(b) + '<div class="jr-t"><button type="button" class="st-now-name" data-do="view" data-id="' + esc(b.id) + '">' + esc(b.wine_name || _T("unnamed_wine")) +
+          (b.vintage ? ' <span class="st-now-vin">' + esc(b.vintage) + "</span>" : "") + "</button>" + (sub ? '<span class="wd-sub">' + esc(sub) + "</span>" : "") +
+          (due ? '<span class="loose-due' + (b.expected_at < self._isoDay() ? " is-late" : "") + '">' + esc(due) + "</span>" : "") + "</div>" +
+          (group.length > 1 ? '<b class="loose-n">×' + group.length + "</b>" : "") + '<span class="loose-p">' + self._statusPill(b, false) + "</span>" +
+          '<button type="button" class="btn small-btn loose-a" data-write data-do="move" data-id="' + esc(ids) + '">' + _WCM_ICONS.move + "<span>" + esc(_T("move_to_cellar")) + "</span></button></li>";
+      }).join("") + "</ul>";
+    });
+    return html;
+  }
+
+  /* Moving bottles to a cellar's next free slots, or out of the cellars. */
+
+  _openMove(ids) {
+    var self = this;
+    var wanted = ids.length;
+    ids = ids.filter(function (id) { return self._everywhere(true).some(function (b) { return String(b.id) === String(id); }); });
+    if (wanted && !ids.length) this._showToast(_T("err_bottle_missing"), { kind: "warn" });
+    if (ids.length && !this._readOnly()) this._openPanel("move", { ids: ids, casual: true });
+  }
+
+  _movePanel(m) {
+    var self = this;
+    var esc = this._escape.bind(this);
+    var bottles = m.ids.map(function (id) { return self._findBottle(id); }).filter(Boolean);
+    var rows = this._sortedCellars().map(function (c) {
+      var free = self._slotOrder(c.id).filter(function (s) { return s.free; }).length;
+      var coming = bottles.filter(function (b) { return b.cellar_id !== c.id; }).length;
+      var color = self._safeColor(c.bg_color);
+      return {
+        value: "c:" + c.id, label: c.name || _T("cellar"), hint: coming ? (free ? _TN("pick_free", free) : _T("pick_full")) : _T("move_already_here"), off: !coming || free < coming,
+        lead: '<span class="mat-chip ' + self._cabinetMaterial(color) + '"' + (color ? ' style="--cellar:' + color + '"' : "") + "></span>"
+      };
+    }).concat([
+      { value: "storage", label: _T("place_storage"), hint: _T("place_storage_hint"), lead: _WCM_ICONS.box },
+      { value: "ordered", label: _T("place_ordered"), hint: _T("place_ordered_hint"), lead: _WCM_ICONS.truck }
+    ]);
+    var first = bottles[0] || {};
+    var v = this._panelValues({ dest: (rows.find(function (r) { return !r.off; }) || {}).value, place_note: first.cellar_id ? "" : first.place_note || "", expected_at: first.expected_at || "" });
+    var out = v.dest === "storage" || v.dest === "ordered";
+    return {
+      icon: "move", title: _T("move_title"), sub: bottles.length > 1 ? _TN("n_bottles", bottles.length) : this._bottleTitle(first.id),
+      body: '<div class="wd-rows" role="radiogroup" data-radios aria-label="' + esc(_T("move_title")) + '">' + rows.map(function (r) {
+        var on = r.value === v.dest;
+        return '<label class="wd-row' + (on ? " on" : "") + (r.off ? " off" : "") + '"><input class="sr-only" type="radio" name="dest" value="' + esc(r.value) + '"' + (on ? " checked" : "") + (r.off ? " disabled" : "") + '><span class="wd-row-i" aria-hidden="true">' + r.lead + "</span><b>" + esc(r.label) + "</b><small>" + esc(r.hint) + "</small></label>";
+      }).join("") + "</div>" +
+        '<div class="sheet-2" data-when="out"' + (out ? "" : " hidden") + ">" + this._field("place_note", _T("place_note"), this._input("place_note", v.place_note, 'maxlength="200" placeholder="' + esc(_T("place_note_ph")) + '"')) +
+        '<div data-when="ordered"' + (v.dest === "ordered" ? "" : " hidden") + ">" + this._field("expected_at", _T("place_expected"), this._input("expected_at", v.expected_at, 'type="date"')) + "</div></div>" +
+        (bottles.length === 1 && this._findFreeSlot() ? '<button type="button" class="sheet-link wd-left" data-do="move-slot" data-id="' + esc(first.id) + '">' + _WCM_ICONS.crosshair + esc(_T("move_choose_slot")) + "</button>" : '<p class="wd-hint">' + esc(_T("move_next_free")) + "</p>"),
+      foot: '<div class="sheet-foot-l"></div>' + this._panelCancel() + this._panelSubmit(_T("move_action"), "move")
+    };
+  }
+
+  async _submitMove(form, m) {
+    var self = this;
+    var data = new FormData(form);
+    var dest = this._str(data.get("dest"));
+    if (!dest) throw Object.assign(new Error(_T("sheet_err_no_slot")), { local: true });
+    var before = m.ids.map(function (id) { return Object.assign({}, self._findBottle(id)); });
+    var msg = { type: "wine_cellar_manager/move_bottles", bottle_ids: m.ids };
+    if (dest.indexOf("c:") === 0) msg.cellar_id = dest.slice(2);
+    else Object.assign(msg, { place: dest, place_note: this._str(data.get("place_note")).trim(), expected_at: dest === "ordered" ? this._str(data.get("expected_at")) : "" });
+    await this._callWS(msg);
+    this._forgetSelected(m.ids);
+    if (msg.cellar_id && (this._view === "cellars" || this._view === "compact")) this._pendingPulse = { ids: m.ids.map(String), focus: false };
+    await this._panelDone(m);
+    var where = msg.cellar_id ? (this._cellarById(msg.cellar_id) || {}).name || _T("cellar") : _T("place_" + dest);
+    this._showToast(m.ids.length > 1 ? _T("move_done_n", { n: m.ids.length, where: where }) : _T("move_done", { name: before[0].wine_name, where: where }), {
+      action: { label: _T("undo"), undo: true, run: function () { return self._moveBack(before); } }
+    });
+  }
+
+  // Undo of a move: each bottle to where it was. One's old slot can hold
+  // another of them, which then goes back first.
+  async _moveBack(bottles) {
+    var left = bottles.slice();
+    var failure = null;
+    while (left.length) {
+      var stuck = [];
+      for (var i = 0; i < left.length; i++) {
+        var b = left[i];
+        try {
+          await this._callWS(b.cellar_id
+            ? { type: "wine_cellar_manager/move_bottle", bottle_id: b.id, cellar_id: b.cellar_id, shelf_id: b.shelf_id, lane: b.lane, position: Number(b.position) }
+            : { type: "wine_cellar_manager/move_bottles", bottle_ids: [b.id], place: b.place || "storage", place_note: b.place_note || "", expected_at: b.expected_at || "" });
+        } catch (err) {
+          failure = err;
+          stuck.push(b);
+        }
+      }
+      if (stuck.length === left.length) break;
+      left = stuck;
+    }
+    await this.render(true);
+    if (left.length) this._showToast(_T("move_failed", { error: this._friendlyError(failure) }), { kind: "warn" });
+    else this._showToast(_T("undone"), { icon: "undo" });
+  }
+
+  /* All Bottles: choosing several, to change, move, take out or delete them. */
+
+  _setSelecting(on) {
+    this._selecting = !!on && !this._readOnly();
+    this._selected = new Set();
+    return Promise.resolve(this._repaint()).then(() => {
+      var button = this.shadowRoot.querySelector('.bl-bar [data-do="select"]');
+      if (button) button.focus({ preventScroll: true });
+    });
+  }
+
+  _selectedIds() {
+    var chosen = this._selected || new Set();
+    return this._everywhere().filter(function (b) { return chosen.has(String(b.id)); }).map(function (b) { return b.id; });
+  }
+
+  _toggleSelected(id) {
+    if (this._selected.has(id)) this._selected.delete(id);
+    else this._selected.add(id);
+    this._paintSelection();
+  }
+
+  // Every bottle on show; once they all are, none.
+  _selectShown() {
+    var self = this;
+    var ids = Array.prototype.map.call(this.shadowRoot.querySelectorAll("[data-list] tbody:not([hidden]) tr[data-bottle-row]:not([hidden])"), function (row) { return row.getAttribute("data-bottle-row"); });
+    var all = ids.every(function (id) { return self._selected.has(id); });
+    ids.forEach(function (id) {
+      if (all) self._selected.delete(id);
+      else self._selected.add(id);
+    });
+    this._paintSelection();
+  }
+
+  _forgetSelected(ids) {
+    if (!this._selecting) return;
+    var chosen = this._selected;
+    ids.forEach(function (id) { chosen.delete(String(id)); });
+    if (!chosen.size) this._selecting = false;
+  }
+
+  _paintSelection() {
+    var self = this;
+    var root = this.shadowRoot;
+    root.querySelectorAll("[data-list] tr[data-bottle-row]").forEach(function (row) {
+      var on = self._selected.has(row.getAttribute("data-bottle-row"));
+      if (row.classList.contains("is-picked") === on) return;
+      row.classList.toggle("is-picked", on);
+      row.querySelector('[role="checkbox"]').setAttribute("aria-checked", String(on));
+    });
+    var bar = root.querySelector("[data-select-bar]");
+    if (!bar) return;
+    var n = this._selectedIds().length;
+    bar.querySelector("[data-select-n]").textContent = _TN("select_n", n);
+    bar.querySelectorAll('[data-do^="bulk-"]').forEach(function (b) { b.disabled = !n; });
+  }
+
+  _renderSelectBar() {
+    var esc = this._escape.bind(this);
+    var n = this._selectedIds().length;
+    function button(action, icon, label, cls) {
+      return '<button type="button" class="btn small-btn ' + (cls || "ghost") + '" data-do="' + action + '" title="' + esc(label) + '"' + (n ? "" : " disabled") + ">" + _WCM_ICONS[icon] + "<span>" + esc(label) + "</span></button>";
+    }
+    return '<div class="sel-bar" data-select-bar role="toolbar" aria-label="' + esc(_T("select_label")) + '"><b data-select-n aria-live="polite">' + esc(_TN("select_n", n)) + "</b>" +
+      '<button type="button" class="sheet-link" data-do="select-all">' + esc(_T("select_all")) + '</button><span class="sel-a">' +
+      button("bulk-edit", "pencil", _T("edit")) + button("bulk-move", "move", _T("move_action")) + button("bulk-consume", "glass", _T("consume")) + button("bulk-delete", "trash", _T("delete"), "danger") + "</span></div>";
+  }
+
+  _bulkPanel(m) {
+    var esc = this._escape.bind(this);
+    var keep = _T("bulk_keep");
+    var v = this._panelValues({
+      wine_name: "", producer: "", vintage: "", wine_type: "", region: "", country: "", varietal: "", price: "", size_ml: "", shop: "", purchased_at: "",
+      aging_start_year: "", aging_end_year: "", peak_start_year: "", peak_end_year: ""
+    });
+    var self = this;
+    function text(name, label, attrs) { return self._field(name, label, self._input(name, v[name], 'maxlength="200" placeholder="' + esc(keep) + '" ' + (attrs || ""))); }
+    function year(name, label) { return self._field(name, label, self._input(name, v[name], 'inputmode="numeric" maxlength="4" placeholder="' + esc(keep) + '"')); }
+    return {
+      icon: "pencil", title: _T("bulk_title"), sub: _TN("n_bottles", m.ids.length),
+      body: '<p class="wd-hint">' + _WCM_ICONS.info + "<span>" + esc(_T("bulk_hint")) + "</span></p>" +
+        '<div class="sheet-2">' + text("producer", _T("producer")) + year("vintage", _T("vintage")) + "</div>" +
+        '<div class="sheet-2">' + this._field("wine_type", _T("type"), this._select("wine_type", v.wine_type, this._typeOptions(keep))) + text("varietal", _T("varietal")) + "</div>" +
+        '<div class="sheet-2">' + text("region", _T("region")) + text("country", _T("country")) + "</div>" +
+        '<div class="sheet-2">' + this._field("price", _T("price"), '<div class="sheet-affix">' + this._input("price", v.price, 'type="number" min="0" step="0.01" inputmode="decimal" placeholder="' + esc(keep) + '"') + "<b>" + esc(this._currency()) + "</b></div>") +
+        this._field("size_ml", _T("bottle_size"), this._select("size_ml", v.size_ml, this._sizeOptions(v.size_ml, keep))) + "</div>" +
+        '<div class="sheet-2">' + text("shop", _T("shop")) + this._field("purchased_at", _T("purchased_at"), this._input("purchased_at", v.purchased_at, 'type="date"')) + "</div>" +
+        '<div class="wd-4">' + year("aging_start_year", _T("bulk_drink_from")) + year("peak_start_year", _T("bulk_peak_from")) + year("peak_end_year", _T("bulk_peak_to")) + year("aging_end_year", _T("bulk_drink_to")) + "</div>",
+      foot: '<div class="sheet-foot-l"></div>' + this._panelCancel() + this._panelSubmit(_T("sheet_save_changes"))
+    };
+  }
+
+  async _submitBulk(form, m) {
+    var self = this;
+    var data = new FormData(form);
+    var changes = {};
+    data.forEach(function (value, key) {
+      value = self._str(value).trim();
+      if (!value) return;
+      if (/year$|^vintage$/.test(key)) {
+        if (!/^\d{4}$/.test(value)) throw Object.assign(new Error(_T("sheet_err_year")), { local: true, field: key });
+        changes[key] = Number(value);
+      } else if (key === "price") changes[key] = Number(value);
+      else if (key === "size_ml") changes[key] = Number(value);
+      else changes[key] = value;
+    });
+    if (!Object.keys(changes).length) throw Object.assign(new Error(_T("bulk_nothing")), { local: true });
+    var result = await this._callWS({ type: "wine_cellar_manager/update_bottles", bottle_ids: m.ids, changes: changes });
+    this._selecting = false;
+    await this._panelDone(m);
+    this._showToast(_TN("bulk_saved", result.changed));
+  }
+
+  _removePanel(m) {
+    var esc = this._escape.bind(this);
+    return {
+      icon: "trash", title: _TN("bulk_delete_title", m.ids.length), sub: "",
+      body: '<p class="wd-summary">' + esc(_T("bulk_delete_body")) + "</p>",
+      foot: '<div class="sheet-foot-l"></div>' + this._panelCancel() + '<button type="submit" class="btn solid-danger" data-panel-submit>' + _WCM_ICONS.trash + "<span>" + esc(_T("delete")) + "</span></button>"
+    };
+  }
+
+  async _submitRemove(form, m) {
+    await this._callWS({ type: "wine_cellar_manager/delete_bottles", bottle_ids: m.ids });
+    this._selecting = false;
+    await this._panelDone(m);
+    this._showToast(_TN("bulk_deleted", m.ids.length), { icon: "trash" });
+  }
+
+  /* Import and export (transfer.py reads and writes the files). */
+
+  _transferPanel(m) {
+    var self = this;
+    var esc = this._escape.bind(this);
+    var f = m.found;
+    var ro = this._readOnly();
+    var body = '<section class="wd-sec"><h3 class="sheet-sec-t">' + _WCM_ICONS.download + esc(_T("export_title")) + '</h3><p class="wd-hint">' + esc(_T("export_hint")) + "</p>" +
+      '<button type="button" class="btn wd-left" data-do="export">' + _WCM_ICONS.download + "<span>" + esc(_T("export_button")) + "</span></button></section>";
+    if (!ro) {
+      body += '<section class="wd-sec"><h3 class="sheet-sec-t">' + _WCM_ICONS.upload + esc(_T("import_title")) + '</h3><p class="wd-hint">' + esc(_T("import_hint")) + "</p>" +
+        '<input type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" data-import-file hidden>' +
+        '<button type="button" class="btn wd-left" data-do="import-file"' + (m.busy ? " disabled" : "") + ">" + _WCM_ICONS.upload + "<span>" + esc(_T(f ? "import_other_file" : "import_choose")) + "</span></button>";
+      if (f) {
+        var total = Object.keys(f.counts).reduce(function (sum, key) { return sum + f.counts[key]; }, 0);
+        var v = this._panelValues({ target: "", cellar_id: "" });
+        var facts = [["bottles", "import_n_bottles"], ["loose_bottles", "import_n_bottles"], ["consumed_bottles", "import_n_drunk"], ["wishlist", "import_n_wishes"]];
+        var sums = {};
+        facts.forEach(function (x) { sums[x[1]] = (sums[x[1]] || 0) + f.counts[x[0]]; });
+        body += '<div class="wd-found"><b>' + esc(m.fileName) + "</b><span>" + esc(_T("import_format_" + f.format)) + '</span><ul class="wd-list">' +
+          Object.keys(sums).filter(function (key) { return sums[key]; }).map(function (key) { return "<li>" + esc(_TN(key, sums[key])) + "</li>"; }).join("") +
+          (total ? "" : "<li>" + esc(_T("import_nothing")) + "</li>") +
+          (f.already_here ? "<li>" + esc(_TN("import_already", f.already_here)) + "</li>" : "") +
+          (f.similar ? '<li class="is-warn">' + esc(_TN("import_similar", f.similar)) + "</li>" : "") +
+          (f.skipped_count ? '<li class="is-warn">' + esc(_TN("import_skipped", f.skipped_count, { rows: f.skipped.map(function (s) { return s.row; }).join(", ") + (f.skipped_count > f.skipped.length ? "…" : "") })) + "</li>" : "") +
+          (f.unused_columns.length ? "<li>" + esc(_T("import_unused", { columns: f.unused_columns.join(", ") })) + "</li>" : "") +
+          (f.currency && f.currency !== this._currency() ? '<li class="is-warn">' + esc(_T("import_currency", { from: f.currency, to: this._currency() })) + "</li>" : "") + "</ul>" +
+          (f.examples.length ? '<p class="wd-hint">' + esc(_T("import_examples", { wines: f.examples.join(" · ") })) + "</p>" : "") + "</div>";
+        if (total) {
+          body += '<div class="sheet-2">' + this._field("target", _T("import_target"), this._select("target", v.target, [["", _T("import_target_file")], ["bottles", _T("import_target_bottles")], ["consumed_bottles", _T("journal")], ["wishlist", _T("wish_list")]])) +
+            '<div data-when="place"' + (v.target === "" || v.target === "bottles" ? "" : " hidden") + ">" + this._field("cellar_id", _T("import_where"), this._select("cellar_id", v.cellar_id, [["", _T("place_storage")]].concat(this._sortedCellars().map(function (c) {
+              return [c.id, (c.name || _T("cellar")) + " · " + _TN("pick_free", self._slotOrder(c.id).filter(function (s) { return s.free; }).length)];
+            })))) + "</div></div>" + '<p class="wd-hint">' + esc(_T("import_where_hint")) + "</p>";
+        }
+        m.total = total;
+      }
+      body += "</section>";
+    }
+    return {
+      icon: "swap", title: _T("transfer_title"), sub: "", body: body,
+      foot: '<div class="sheet-foot-l"></div>' + this._panelCancel("close") + (f && m.total ? this._panelSubmit(_TN("import_go", m.total), "upload") : "")
+    };
+  }
+
+  // Reads the chosen file and asks what is in it. Excel saves CSV files in
+  // the Windows character set, or as UTF-16 with tabs.
+  async _readImport(file) {
+    var m = this._modal;
+    this._setFormError("");
+    if (!file) return;
+    m.found = null;
+    try {
+      if (file.size > 3 * 1024 * 1024) throw Object.assign(new Error(_T("import_too_large")), { local: true });
+      var bytes = new Uint8Array(await file.arrayBuffer());
+      if (bytes[0] === 0xff && bytes[1] === 0xfe) m.text = new TextDecoder("utf-16le").decode(bytes);
+      else {
+        try {
+          m.text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+        } catch (err) {
+          m.text = new TextDecoder("windows-1252").decode(bytes);
+        }
+      }
+      m.fileName = file.name;
+      m.busy = true;
+      await this._repaint();
+      m.found = await this._callWS({ type: "wine_cellar_manager/import", text: m.text, preview: true });
+    } catch (err) {
+      m.failure = err.local ? err.message : this._friendlyError(err);
+    }
+    m.busy = false;
+    if (this._modal !== m) return;
+    await this._repaint();
+    if (m.failure) this._setFormError(m.failure);
+    m.failure = "";
+  }
+
+  async _submitTransfer(form, m) {
+    var data = new FormData(form);
+    if (!m.found || !m.total) return;
+    var target = this._str(data.get("target"));
+    m.busy = true;
+    await this._repaint();
+    var added;
+    try {
+      added = await this._callWS({ type: "wine_cellar_manager/import", text: m.text, target: target, cellar_id: this._str(data.get("cellar_id")) });
+    } finally {
+      m.busy = false;
+    }
+    await this._panelDone(m);
+    var n = added.bottles + added.loose_bottles + added.consumed_bottles + added.wishlist;
+    this._showToast(_TN("import_done", n) + (added.loose_bottles && this._str(data.get("cellar_id")) ? " " + _TN("import_no_room", added.loose_bottles) : ""));
+  }
+
+  // A signed address, so the browser (or the app) can save the file itself.
+  async _downloadExport(button) {
+    button.disabled = true;
+    try {
+      var signed = await this._callWS({ type: "auth/sign_path", path: "/api/wine_cellar_manager/export.csv" });
+      var link = document.createElement("a");
+      link.href = signed.path;
+      link.download = "wine-cellar-" + this._isoDay() + ".csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (err) {
+      this._setFormError(_T("action_failed", { error: this._friendlyError(err) }));
+    }
+    if (button.isConnected) button.disabled = false;
+  }
+
+  /* The wine list for guests: shown in the dialog, and printed from it. */
+
+  _wineListValues() {
+    return this._panelValues({ list_title: this.config && this.config.title && this.config.title !== "Wine Cellar" ? this.config.title : _T("winelist_default"), group: "type", ready: false, prices: false, notes: false });
+  }
+
+  _wineListPanel() {
+    var esc = this._escape.bind(this);
+    var v = this._wineListValues();
+    return {
+      icon: "print", title: _T("winelist_title"), sub: _T("winelist_sub"), wide: true,
+      body: '<div class="sheet-2">' + this._field("list_title", _T("winelist_heading"), this._input("list_title", v.list_title, 'maxlength="80"')) +
+        this._field("group", _T("winelist_group"), this._select("group", v.group, [["type", _T("type")], ["country", _T("country")], ["cellar", _T("cellar")]])) + "</div>" +
+        '<div class="wd-checks">' + this._check("ready", v.ready, _T("winelist_ready")) + this._check("prices", v.prices, _T("winelist_prices")) + this._check("notes", v.notes, _T("winelist_notes")) + "</div>" +
+        '<div class="wl-paper"><div class="wl" data-wine-list>' + this._wineListHtml(v) + "</div></div>",
+      foot: '<div class="sheet-foot-l"></div>' + this._panelCancel("close") + '<button type="button" class="btn primary" data-do="print">' + _WCM_ICONS.print + "<span>" + esc(_T("winelist_print")) + "</span></button>"
+    };
+  }
+
+  _wineListHtml(v) {
+    var self = this;
+    var esc = this._escape.bind(this);
+    var wines = {};
+    var groups = {};
+    this._everywhere().forEach(function (b) {
+      if (b.place === "ordered" || (v.ready && ["ready", "peak", "soon", "none"].indexOf(self._agingStatus(b)) < 0)) return;
+      var group = v.group === "country" ? self._str(b.country).trim() || _T("not_specified") : v.group === "cellar" ? self._placeName(b) : self._wineTypeLabel(self._typeKey(b.wine_type));
+      var key = [self._foldSearchText(group), self._foldSearchText(b.wine_name), self._foldSearchText(b.producer), b.vintage, b.size_ml].join("|");
+      if (wines[key]) return;
+      wines[key] = b;
+      (groups[group] || (groups[group] = [])).push(b);
+    });
+    var names = Object.keys(groups);
+    if (v.group === "type") names.sort(function (a, b) { return _WCM_SHEET_TYPES.indexOf(self._typeKey(groups[a][0].wine_type)) - _WCM_SHEET_TYPES.indexOf(self._typeKey(groups[b][0].wine_type)); });
+    else names.sort(this._collator().compare);
+    return "<h1>" + esc(v.list_title) + "</h1>" + (names.length ? names.map(function (name) {
+      var list = groups[name].sort(function (a, b) {
+        return self._collator().compare(self._str(a.country), self._str(b.country)) || self._collator().compare(self._str(a.region), self._str(b.region)) || self._collator().compare(self._str(a.wine_name), self._str(b.wine_name)) || (Number(a.vintage) || 0) - (Number(b.vintage) || 0);
+      });
+      return "<h2>" + esc(name) + "</h2><ul>" + list.map(function (b) {
+        var where = [b.region, v.group === "country" ? "" : b.country].map(function (x) { return self._str(x).trim(); }).filter(Boolean);
+        var sub = [b.producer, where.filter(function (x, i) { return where.indexOf(x) === i; }).join(", "), b.varietal, b.size_ml ? self._sizeLabel(b.size_ml) : ""].filter(Boolean).join(" · ");
+        return "<li><p><b>" + esc(b.wine_name || _T("unnamed_wine")) + "</b><i></i>" + (b.vintage ? "<span>" + esc(b.vintage) + "</span>" : "") + (v.prices && self._hasPrice(b) ? "<em>" + esc(self._formatPrice(b.price)) + "</em>" : "") + "</p>" +
+          (sub ? "<small>" + esc(sub) + "</small>" : "") + (v.notes && b.notes ? "<small>" + esc(b.notes) + "</small>" : "") + "</li>";
+      }).join("") + "</ul>";
+    }).join("") : '<p class="wd-none">' + esc(_T("winelist_empty")) + "</p>");
+  }
+
+  // Printed from a page of its own, so nothing of the dashboard is on it.
+  _printWineList() {
+    var list = this.shadowRoot.querySelector("[data-wine-list]");
+    if (!list) return;
+    if (this._printFrame) this._printFrame.remove();
+    var frame = this._printFrame = document.createElement("iframe");
+    frame.setAttribute("aria-hidden", "true");
+    frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+    frame.srcdoc = '<!doctype html><html lang="' + this._escape(_wcmLang) + '"><head><meta charset="utf-8"><title>' + this._escape((list.querySelector("h1") || {}).textContent || "") + "</title><style>@page{margin:18mm 20mm}body{margin:0;background:#fff;color:#1d1a18}" +
+      _WCM_WINE_LIST + '</style></head><body><div class="wl">' + list.innerHTML + "</div></body></html>";
+    frame.onload = function () {
+      frame.contentWindow.onafterprint = function () { setTimeout(function () { frame.remove(); }, 500); };
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+    };
+    document.body.appendChild(frame);
+  }
+
+  /* What a panel's fields change in it while it is open, and its button. */
+
+  _onPanelChange(form, target) {
+    var m = this._modal;
+    if (!m) return;
+    if (target.hasAttribute("data-import-file")) {
+      this._readImport(target.files && target.files[0]);
+      return;
+    }
+    function show(when, on) { form.querySelectorAll('[data-when="' + when + '"]').forEach(function (el) { el.hidden = !on; }); }
+    if (m.type === "move" && target.name === "dest") {
+      show("out", target.value === "storage" || target.value === "ordered");
+      show("ordered", target.value === "ordered");
+    } else if (m.type === "transfer" && target.name === "target") {
+      show("place", target.value === "" || target.value === "bottles");
+    } else if (m.type === "consume" && target.name === "reason") {
+      form.querySelector("[data-panel-submit] span").textContent = _T(target.value === "drank" ? "consume" : "consume_remove");
+    } else if (m.type === "winelist") {
+      this._captureModalDraft();
+      form.querySelector("[data-wine-list]").innerHTML = this._wineListHtml(this._wineListValues());
+    }
+  }
+
+  async _submitPanel() {
+    var form = this._panelForm();
+    var m = this._modal;
+    var run = form && {
+      pick: this._submitPick, consume: this._submitConsume, entry: this._submitEntry, wish: this._submitWish, bulk: this._submitBulk,
+      move: this._submitMove, remove: this._submitRemove, transfer: this._submitTransfer
+    }[m.type];
+    if (!run || m.busy || m.sending) return;
+    this._setFormError("");
+    m.sending = true;
+    var button = form.querySelector("[data-panel-submit]");
+    if (button) button.disabled = true;
+    try {
+      await run.call(this, form, m);
+    } catch (err) {
+      var text = err.local ? err.message : _T("action_failed", { error: this._friendlyError(err) });
+      if (!err.local) console.error("Wine Cellar: " + m.type + " failed", err);
+      if (this._modal !== m) {
+        this._showToast(text, { kind: "warn" });
+        return;
+      }
+      await this._repaint();
+      this._setFormError(text);
+      var field = err.field && this.shadowRoot.querySelector('form[data-panel] [name="' + err.field + '"]');
+      if (field) field.focus();
+    } finally {
+      m.sending = false;
+    }
+  }
+
+  /* The climate of a cellar, from the sensors chosen in its editor. */
+
+  // The sensor's value in °C or %, null without one.
+  _reading(cellar, kind) {
+    var id = cellar[kind + "_entity"];
+    var state = id && this._hass && this._hass.states && this._hass.states[id];
+    var value = state ? parseFloat(state.state) : NaN;
+    if (!Number.isFinite(value)) return null;
+    return kind === "temperature" && (state.attributes || {}).unit_of_measurement === "°F" ? (value - 32) / 1.8 : value;
+  }
+
+  _usesFahrenheit() {
+    var units = (this._hass && this._hass.config && this._hass.config.unit_system) || {};
+    return units.temperature === "°F";
+  }
+
+  _climateLimit(cellar, key) {
+    var value = cellar[key];
+    return value === null || value === undefined ? _WCM_CLIMATE[key] : Number(value);
+  }
+
+  _climateHtml(cellar) {
+    if (!cellar.temperature_entity && !cellar.humidity_entity) return "";
+    return '<div class="climate" data-climate="' + this._escape(cellar.id) + '">' + this._climateInner(cellar) + "</div>";
+  }
+
+  _climateInner(cellar) {
+    var self = this;
+    var esc = this._escape.bind(this);
+    return ["temperature", "humidity"].map(function (kind) {
+      if (!cellar[kind + "_entity"]) return "";
+      var value = self._reading(cellar, kind);
+      var text = value === null ? "—" : kind === "humidity" ? Math.round(value) + " %" : self._number(self._usesFahrenheit() ? value * 1.8 + 32 : value) + (self._usesFahrenheit() ? " °F" : " °C");
+      var wrong = value === null ? "" : value < self._climateLimit(cellar, kind + "_min") ? (kind === "humidity" ? "climate_dry" : "climate_cold") : value > self._climateLimit(cellar, kind + "_max") ? (kind === "humidity" ? "climate_damp" : "climate_warm") : "";
+      return '<span class="climate-i' + (wrong ? " is-wrong" : "") + '" title="' + esc(_T(kind)) + '">' + _WCM_ICONS[wrong ? "alert" : kind] + '<span class="sr-only">' + esc(_T(kind)) + " </span>" + esc(text) + (wrong ? " · " + esc(_T(wrong)) : "") + "</span>";
+    }).join("");
+  }
+
+  // Home Assistant tells the card about every state: only a reading that
+  // changed is drawn again.
+  _syncClimate() {
+    var self = this;
+    if (!this.shadowRoot) return;
+    this.shadowRoot.querySelectorAll("[data-climate]").forEach(function (el) {
+      var cellar = self._cellarById(el.getAttribute("data-climate"));
+      var html = cellar ? self._climateInner(cellar) : "";
+      if (el._html === html) return;
+      el._html = html;
+      el.innerHTML = html;
+    });
+  }
+
   // The styles of a render: the shared sheet, adopted once, or else a
   // <style> at the top of the markup.
   _styleTag() {
@@ -15655,6 +19685,7 @@ class WineCellarCard extends HTMLElement {
         duplicateManagerHasSearched: this._duplicateManagerHasSearched,
         copiedBottle: this._hasCopiedBottle(),
         toolbarNotice: this._toolbarNotice || "",
+        revision: this._uiRevision || 0,
         // The data by version (see _loadData): no need to serialize it again.
         data: data === this._data ? this._dataVersion || 0 : JSON.stringify(data)
       });
@@ -15690,10 +19721,12 @@ class WineCellarCard extends HTMLElement {
         body = this._renderCellars(shownData, "compact");
       } else if (view === "stats") {
         body = this._renderStats(shownData);
+      } else if (view === "journal") {
+        body = this._renderJournal(shownData);
       } else {
         body = this._renderList(shownData);
       }
-      var modal = this._modal ? (this._modal.type === "bottle" ? this._renderBottleModal(data) : this._renderCellarModal()) : "";
+      var modal = this._modal ? (this._modal.type === "bottle" ? this._renderBottleModal(data) : this._modal.type === "cellar" ? this._renderCellarModal() : this._renderPanel()) : "";
       var cleanupModal = this._renderCleanUpModal();
 
       // If the user is typing in the search box, give it back its focus and
@@ -15704,8 +19737,9 @@ class WineCellarCard extends HTMLElement {
         searchCaret = [focusedSearch.selectionStart, focusedSearch.selectionEnd];
       }
 
-      // Stats has no search row, so no Filters panel either.
-      if (view === "stats") this._filterPanelOpen = false;
+      // Stats and the journal have no search row, so no Filters panel either.
+      if (view === "stats" || view === "journal") this._filterPanelOpen = false;
+      this._menuOpen = false;
       this.shadowRoot.innerHTML =
         this._styleTag() +
         '<ha-card><div class="wrap' + (this.config && this.config.background === "wood" ? " wood" : "") + (this._readOnly() ? " read-only" : "") + '">' + _WCM_BOTTLE_SHADE + this._renderToolbar() + this._renderSwitcher() +
@@ -15886,11 +19920,15 @@ class WineCellarCard extends HTMLElement {
           e.preventDefault();
           e.stopPropagation();
 
-          // Preset the next free slot; when there is none, say so here
-          // instead of opening a form that could only fail on Save.
+          // Preset the next free slot; without a cellar, say so here.
           var freeSlot = self._nextSlotToFill();
+          if (!freeSlot && data.cellars && data.cellars.length) {
+            // Every slot is taken: a bottle can still be kept without one.
+            self._openBottleModal(null, { place: "storage", wine_type: "unset", rating: 0 });
+            return;
+          }
           if (!freeSlot) {
-            self._toolbarNotice = (data.cellars && data.cellars.length) ? _T("all_slots_full") : _T("add_first_cellar");
+            self._toolbarNotice = _T("add_first_cellar");
             self._renderKeepingFocus("[data-add-bottle]");
             return;
           }
@@ -15960,12 +19998,7 @@ class WineCellarCard extends HTMLElement {
         el.onclick = function (e) {
           e.preventDefault();
           e.stopPropagation();
-          var id = el.getAttribute("data-edit-bottle");
-          var bottle = null;
-          (data.bottles || []).forEach(function (b) {
-            if (b.id === id) bottle = b;
-          });
-          self._openBottleModal(bottle);
+          self._openBottleModal(self._findBottle(el.getAttribute("data-edit-bottle")));
         };
 
         el.addEventListener("dragstart", function (e) {
@@ -16262,14 +20295,13 @@ class WineCellarCard extends HTMLElement {
       var cellarForm = root.querySelector("form[data-save-cellar]");
       if (cellarForm) this._bindCellarBuilder(cellarForm);
 
-      // Consume acts at once (Undo in the toast); Delete asks inside the
-      // dialog first. The dialog closes once the action is done.
+      // Consume asks how it was; Delete asks inside the dialog first. The dialog closes once the action is done.
       var consumeBottle = root.querySelector("[data-consume-bottle]");
       if (consumeBottle) {
         consumeBottle.onclick = function (e) {
           e.preventDefault();
           e.stopPropagation();
-          self._consumeBottle(consumeBottle.getAttribute("data-consume-bottle"));
+          self._openConsume([consumeBottle.getAttribute("data-consume-bottle")]);
         };
       }
 
@@ -16436,6 +20468,7 @@ class WineCellarCard extends HTMLElement {
         this._dialogListenersBound = true;
         root.addEventListener("keydown", function (e) { self._onDialogKeydown(e); }, true);
         root.addEventListener("click", function (e) { self._rememberActivator(e.target); }, true);
+        this._bindActions(root);
         this._bindMoveMode(root);
         this._bindSwitcher(root);
         // The finding controls (chips, tokens, result strip, Filters, empty

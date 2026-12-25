@@ -12,7 +12,7 @@ from homeassistant.setup import async_setup_component
 
 from custom_components.wine_cellar_manager.options_flow import AI_TASK_READS_IMAGES
 
-from .common import DOMAIN, LABELS, add_photo, photo_exists
+from .common import DOMAIN, LABELS, add_photo, open_options, photo_exists
 
 if find_spec("homeassistant.components.ai_task") is None:
     pytest.skip("this Home Assistant has no AI Task", allow_module_level=True)
@@ -306,7 +306,7 @@ async def test_label_photos_can_be_browsed(hass: HomeAssistant, ai: Sommelier, l
 
 
 async def _options_fields(hass: HomeAssistant, entry) -> tuple[str, dict]:
-    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await open_options(hass, entry)
     return result["flow_id"], {str(key): value for key, value in result["data_schema"].schema.items()}
 
 
@@ -317,7 +317,7 @@ async def test_options_offer_only_ais_that_can_read_a_label(hass: HomeAssistant,
     hass.states.async_set("ai_task.no_images", "unknown", {"supported_features": 1})
     hass.states.async_set("ai_task.decision", "unknown", {"supported_features": 8 | 2})
     _, fields = await _options_fields(hass, entry)
-    assert list(fields) == ["ai_task_entity", "gemini_api_key", "gemini_model", "lookup_site", "picture_search"]
+    assert list(fields) == ["ai_task_entity", "gemini_api_key", "gemini_model", "lookup_site", "picture_search", "voice_lookup"]
     assert fields["ai_task_entity"].config["include_entities"] == [ENTITY_ID]
 
 

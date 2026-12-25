@@ -17,19 +17,41 @@
     "step": {
       "init": {
         "title": "Options du gestionnaire de cave à vin",
+        "menu_options": {
+          "ai": "Fonctions d’IA",
+          "messages": "Rappels et alertes"
+        }
+      },
+      "ai": {
+        "title": "Fonctions d’IA",
         "data": {
-          "ai_task_entity": "IA pour lire les étiquettes",
-          "gemini_api_key": "Clé d'API Gemini",
+          "ai_task_entity": "IA pour les étiquettes et les conseils",
+          "gemini_api_key": "Clé d’API Gemini",
           "gemini_model": "Modèle Gemini",
           "lookup_site": "Site web pour la recherche par code-barres",
-          "picture_search": "Rechercher des photos d’étiquettes en ligne"
+          "picture_search": "Rechercher des photos d’étiquettes en ligne",
+          "voice_lookup": "Laisser les assistants vocaux consulter vos vins"
         },
         "data_description": {
-          "ai_task_entity": "Toute entité de tâche IA (AI Task) de Home Assistant capable de lire des images. Laissez vide pour utiliser plutôt la clé d'API Gemini.",
-          "gemini_api_key": "Sert à lire les étiquettes et les codes-barres quand aucune IA de Home Assistant n'est sélectionnée.",
-          "gemini_model": "Laissez tel quel pour utiliser le modèle recommandé, qui suit les mises à jour de l'intégration.",
-          "lookup_site": "L'IA cherche d'abord ici le vin correspondant à un code-barres, puis ailleurs sur le web.",
-          "picture_search": "Ajoute un bouton Rechercher en ligne à la fiche d’une bouteille. L’IA cherche des pages web sur le vin, et Home Assistant télécharge les images de ces sites pour que vous choisissiez. Nécessite une IA capable de chercher sur le web."
+          "ai_task_entity": "Toute entité de tâche IA (AI Task) de Home Assistant capable de lire des images. Laissez vide pour utiliser plutôt la clé d’API Gemini.",
+          "gemini_api_key": "Sert à lire les étiquettes et les codes-barres quand aucune IA de Home Assistant n’est sélectionnée.",
+          "gemini_model": "Laissez tel quel pour utiliser le modèle recommandé, qui suit les mises à jour de l’intégration.",
+          "lookup_site": "L’IA cherche d’abord ici le vin correspondant à un code-barres, puis ailleurs sur le web.",
+          "picture_search": "Ajoute un bouton Rechercher en ligne à la fiche d’une bouteille. L’IA cherche des pages web sur le vin, et Home Assistant télécharge les images de ces sites pour que vous choisissiez. Nécessite une IA capable de chercher sur le web.",
+          "voice_lookup": "Permet à un assistant IA de Home Assistant de répondre à des questions comme « Quel rouge ouvrir avec un steak ? ». Il peut seulement lire. Les vins qu’il consulte sont envoyés à l’IA de cet assistant. Nécessite Home Assistant 2026.8 ou plus récent."
+        }
+      },
+      "messages": {
+        "title": "Rappels et alertes",
+        "data": {
+          "reminder": "Me rappeler les bouteilles à boire vite",
+          "climate_alerts": "M’avertir quand un cellier est trop chaud, froid, sec ou humide",
+          "notify": "Envoyer les messages à"
+        },
+        "data_description": {
+          "reminder": "Cite les bouteilles dans la dernière bonne année de leur fenêtre de dégustation, et celles qui l’ont dépassée. Envoyé à 10:00, et seulement s’il y en a.",
+          "climate_alerts": "Après une demi-heure hors des limites. Choisissez les capteurs et les limites d’un cellier en le modifiant dans la carte.",
+          "notify": "Par exemple votre téléphone. Laissez vide pour voir les messages dans Home Assistant."
         }
       }
     },
@@ -46,18 +68,313 @@
       },
       "total_cellar_capacity": {
         "name": "Capacité totale du cellier"
+      },
+      "ready_to_drink": {
+        "name": "Prêtes à boire"
+      },
+      "drink_soon": {
+        "name": "À boire vite"
+      },
+      "past_window": {
+        "name": "Fenêtre dépassée"
+      },
+      "too_young": {
+        "name": "Trop jeunes"
+      },
+      "cellar_value": {
+        "name": "Valeur totale"
+      },
+      "bottles_elsewhere": {
+        "name": "Bouteilles hors cellier"
+      },
+      "drunk_this_year": {
+        "name": "Bues cette année"
+      },
+      "bottles": {
+        "name": "Bouteilles"
+      },
+      "free_slots": {
+        "name": "Emplacements libres"
+      }
+    },
+    "binary_sensor": {
+      "climate_problem": {
+        "name": "Climat"
+      }
+    },
+    "calendar": {
+      "drinking_windows": {
+        "name": "Fenêtres de dégustation"
+      }
+    },
+    "todo": {
+      "wish_list": {
+        "name": "Liste d’envies"
       }
     }
   },
   "services": {
     "rebuild_ready": {
-      "name": "Recalculer « prêt à boire »",
-      "description": "Recalcule les valeurs dérivées « prêt à boire » de toutes les bouteilles."
+      "name": "Actualiser les cartes",
+      "description": "Actualise toutes les cartes ouvertes et les capteurs. Ne modifie aucune bouteille."
+    },
+    "add_bottle": {
+      "name": "Ajouter une bouteille",
+      "description": "Ajoute une ou plusieurs bouteilles d’un vin. Peut renvoyer leurs ID.",
+      "fields": {
+        "wine_name": {
+          "name": "Nom du vin",
+          "description": "Nom du vin, sans producteur ni millésime."
+        },
+        "producer": {
+          "name": "Vignoble",
+          "description": "Le domaine ou le château."
+        },
+        "vintage": {
+          "name": "Millésime",
+          "description": "Année de la récolte."
+        },
+        "wine_type": {
+          "name": "Type",
+          "description": "Couleur ou genre de vin."
+        },
+        "varietal": {
+          "name": "Cépage",
+          "description": "Un ou plusieurs cépages, séparés par des virgules."
+        },
+        "region": {
+          "name": "Région",
+          "description": "Par exemple Bordeaux."
+        },
+        "country": {
+          "name": "Pays",
+          "description": "Pays d’origine."
+        },
+        "size_ml": {
+          "name": "Format",
+          "description": "En millilitres. Laissez vide pour 750."
+        },
+        "price": {
+          "name": "Prix",
+          "description": "Prix d’une bouteille, dans la devise de Home Assistant."
+        },
+        "purchased_at": {
+          "name": "Date d’achat",
+          "description": "Quand elle a été achetée."
+        },
+        "shop": {
+          "name": "Magasin",
+          "description": "Où elle a été achetée."
+        },
+        "aging_start_year": {
+          "name": "Boire dès",
+          "description": "Première année de la fenêtre de dégustation."
+        },
+        "aging_end_year": {
+          "name": "Boire jusqu’en",
+          "description": "Dernière année de la fenêtre de dégustation."
+        },
+        "rating": {
+          "name": "Évaluation",
+          "description": "Étoiles sur 5 ; des valeurs comme 4.5 sont possibles."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "Tout ce qui mérite d’être retenu."
+        },
+        "quantity": {
+          "name": "Nombre de bouteilles",
+          "description": "Combien en ajouter."
+        },
+        "cellar": {
+          "name": "Cellier",
+          "description": "Nom du cellier. Les bouteilles vont dans ses prochains emplacements libres. Laissez vide pour les placer plus tard."
+        },
+        "place_note": {
+          "name": "Où elle se trouve",
+          "description": "Pour les bouteilles hors cellier, par exemple « Garage, carton 3 »."
+        }
+      }
+    },
+    "consume_bottle": {
+      "name": "Consommer une bouteille",
+      "description": "Sort une bouteille et l’inscrit dans le journal.",
+      "fields": {
+        "bottle_id": {
+          "name": "ID de la bouteille",
+          "description": "ID de la bouteille, fourni par l’action « Obtenir les bouteilles »."
+        },
+        "reason": {
+          "name": "Motif",
+          "description": "Pourquoi elle sort."
+        },
+        "rating": {
+          "name": "Évaluation",
+          "description": "Étoiles sur 5 ; des valeurs comme 4.5 sont possibles."
+        },
+        "tasting_note": {
+          "name": "Note de dégustation",
+          "description": "Comment elle était."
+        },
+        "occasion": {
+          "name": "Occasion",
+          "description": "Quand ou avec qui vous l’avez bue."
+        },
+        "consumed_at": {
+          "name": "Date",
+          "description": "Laissez vide pour aujourd’hui."
+        }
+      }
+    },
+    "move_bottle": {
+      "name": "Déplacer une bouteille",
+      "description": "Déplace des bouteilles vers les prochains emplacements libres d’un cellier, ou hors des celliers.",
+      "fields": {
+        "bottle_id": {
+          "name": "ID des bouteilles",
+          "description": "ID des bouteilles, fournis par l’action « Obtenir les bouteilles »."
+        },
+        "cellar": {
+          "name": "Cellier",
+          "description": "Nom du cellier. Laissez vide pour garder les bouteilles hors cellier."
+        },
+        "place_note": {
+          "name": "Où elle se trouve",
+          "description": "Pour les bouteilles hors cellier, par exemple « Garage, carton 3 »."
+        }
+      }
+    },
+    "get_bottles": {
+      "name": "Obtenir les bouteilles",
+      "description": "Renvoie vos bouteilles avec leurs détails, ID, stade de dégustation et emplacement, les plus urgentes en premier.",
+      "fields": {
+        "text": {
+          "name": "Recherche",
+          "description": "Mots à trouver dans n’importe quel détail."
+        },
+        "wine_type": {
+          "name": "Type",
+          "description": "Seulement ce type."
+        },
+        "stage": {
+          "name": "Stade de dégustation",
+          "description": "Seulement ces stades."
+        },
+        "cellar": {
+          "name": "Cellier",
+          "description": "Seulement ce cellier."
+        }
+      }
+    },
+    "recommend": {
+      "name": "Recommander un vin",
+      "description": "Renvoie jusqu’à trois de vos vins à ouvrir maintenant. Utilise votre IA si elle est configurée, sinon des règles d’accord simples.",
+      "fields": {
+        "criteria": {
+          "name": "Ce que vous cherchez",
+          "description": "Avec vos propres mots. Nécessite une IA ; sans elle, seuls les champs ci-dessous comptent."
+        },
+        "meal": {
+          "name": "Repas",
+          "description": "Ce que vous mangez."
+        },
+        "wine_type": {
+          "name": "Type",
+          "description": "Seulement ce type."
+        },
+        "max_price": {
+          "name": "Prix maximum",
+          "description": "Écarte les vins plus chers et ceux sans prix."
+        },
+        "cellar": {
+          "name": "Cellier",
+          "description": "Seulement ce cellier."
+        },
+        "count": {
+          "name": "Nombre de vins",
+          "description": "Combien en renvoyer."
+        }
+      }
     }
   },
   "exceptions": {
     "not_loaded": {
       "message": "Le gestionnaire de cave à vin n'est pas chargé."
+    },
+    "no_such_cellar": {
+      "message": "Aucun cellier ne s’appelle {cellar}."
     }
+  },
+  "selector": {
+    "reminder": {
+      "options": {
+        "off": "Jamais",
+        "weekly": "Chaque semaine",
+        "monthly": "Chaque mois"
+      }
+    },
+    "wine_type": {
+      "options": {
+        "red": "Rouge",
+        "white": "Blanc",
+        "rosé": "Rosé",
+        "sparkling": "Mousseux",
+        "orange": "Orange",
+        "sweet": "Sucré",
+        "other": "Autre",
+        "unset": "Je ne sais pas"
+      }
+    },
+    "stage": {
+      "options": {
+        "young": "Trop jeune",
+        "ready": "Prêt",
+        "peak": "À l’apogée",
+        "soon": "À boire vite",
+        "past": "Apogée passée",
+        "none": "Sans fenêtre de dégustation"
+      }
+    },
+    "reason": {
+      "options": {
+        "drank": "Bue",
+        "gift": "Offerte",
+        "cooking": "Utilisée en cuisine",
+        "corked": "Bouchonnée ou abîmée",
+        "broken": "Cassée",
+        "sold": "Vendue",
+        "lost": "Disparue",
+        "other": "Autre"
+      }
+    },
+    "meal": {
+      "options": {
+        "red_meat": "Viande rouge",
+        "poultry": "Volaille",
+        "fish": "Poisson",
+        "seafood": "Fruits de mer",
+        "pasta": "Pâtes ou pizza",
+        "spicy": "Plat épicé",
+        "vegetables": "Légumes",
+        "cheese": "Fromage",
+        "dessert": "Dessert",
+        "aperitif": "Apéritif"
+      }
+    }
+  },
+  "common": {
+    "calendar_ready": "Prêt à boire : {wine}",
+    "calendar_peak": "À son apogée : {wine}",
+    "calendar_last_year": "Dernière bonne année : {wine}",
+    "calendar_delivery": "Livraison : {wine}",
+    "reminder_title": "Vins à boire vite",
+    "reminder_soon": "À boire vite :",
+    "reminder_past": "Fenêtre dépassée :",
+    "reminder_more": "{n} de plus",
+    "climate_title": "Vérifiez {cellar}",
+    "climate_too_warm": "{cellar} : il fait trop chaud pour le vin ({value}).",
+    "climate_too_cold": "{cellar} : il fait trop froid pour le vin ({value}).",
+    "climate_too_dry": "{cellar} : l’air est trop sec pour le vin ({value}).",
+    "climate_too_damp": "{cellar} : l’air est trop humide pour le vin ({value})."
   }
 }

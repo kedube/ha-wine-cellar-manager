@@ -17,19 +17,41 @@
     "step": {
       "init": {
         "title": "Opties voor wijnkelderbeheer",
+        "menu_options": {
+          "ai": "AI-functies",
+          "messages": "Herinneringen en meldingen"
+        }
+      },
+      "ai": {
+        "title": "AI-functies",
         "data": {
-          "ai_task_entity": "AI om etiketten te lezen",
+          "ai_task_entity": "AI voor etiketten en aanbevelingen",
           "gemini_api_key": "Gemini API-sleutel",
           "gemini_model": "Gemini-model",
           "lookup_site": "Website om barcodes op te zoeken",
-          "picture_search": "Etiketfoto’s online zoeken"
+          "picture_search": "Etiketfoto’s online zoeken",
+          "voice_lookup": "Spraakassistenten uw wijn laten opzoeken"
         },
         "data_description": {
           "ai_task_entity": "Elke AI-taakentiteit (AI Task) in Home Assistant die afbeeldingen kan lezen. Laat leeg om in plaats daarvan de Gemini API-sleutel te gebruiken.",
           "gemini_api_key": "Wordt gebruikt om etiketten en barcodes te lezen als er geen AI van Home Assistant is gekozen.",
           "gemini_model": "Laat dit zo om het aanbevolen model te gebruiken, dat meegaat met updates van de integratie.",
           "lookup_site": "De AI zoekt hier eerst naar de wijn bij een barcode en daarna elders op het web.",
-          "picture_search": "Voegt de knop Online zoeken toe aan het formulier van een fles. De AI zoekt webpagina’s over de wijn en Home Assistant downloadt de afbeeldingen van die sites, zodat u kunt kiezen. Vereist een AI die op het web kan zoeken."
+          "picture_search": "Voegt de knop Online zoeken toe aan het formulier van een fles. De AI zoekt webpagina’s over de wijn en Home Assistant downloadt de afbeeldingen van die sites, zodat u kunt kiezen. Vereist een AI die op het web kan zoeken.",
+          "voice_lookup": "Hiermee kan een AI-assistent in Home Assistant vragen beantwoorden zoals “Welke rode wijn zal ik openen bij een biefstuk?”. Hij kan alleen lezen. De wijnen die hij opzoekt, worden naar de AI van die assistent gestuurd. Vereist Home Assistant 2026.8 of nieuwer."
+        }
+      },
+      "messages": {
+        "title": "Herinneringen en meldingen",
+        "data": {
+          "reminder": "Herinner mij aan flessen die snel op moeten",
+          "climate_alerts": "Klimaatmelding als een kelder te warm, koud, droog of vochtig is",
+          "notify": "Berichten sturen naar"
+        },
+        "data_description": {
+          "reminder": "Noemt de flessen in het laatste goede jaar van hun drinkvenster en de flessen die daar voorbij zijn. Wordt om 10:00 uur verstuurd, en alleen als er zulke flessen zijn.",
+          "climate_alerts": "Na een half uur buiten de grenzen. De sensoren en grenzen van een kelder kiest u bij het bewerken ervan in de kaart.",
+          "notify": "Bijvoorbeeld uw telefoon. Laat leeg om de berichten in Home Assistant zelf te zien."
         }
       }
     },
@@ -46,18 +68,313 @@
       },
       "total_cellar_capacity": {
         "name": "Totale kellercapaciteit"
+      },
+      "ready_to_drink": {
+        "name": "Drinkklaar"
+      },
+      "drink_soon": {
+        "name": "Snel drinken"
+      },
+      "past_window": {
+        "name": "Drinkvenster voorbij"
+      },
+      "too_young": {
+        "name": "Te jong"
+      },
+      "cellar_value": {
+        "name": "Totale waarde"
+      },
+      "bottles_elsewhere": {
+        "name": "Flessen buiten een kelder"
+      },
+      "drunk_this_year": {
+        "name": "Dit jaar gedronken"
+      },
+      "bottles": {
+        "name": "Flessen"
+      },
+      "free_slots": {
+        "name": "Vrije plekken"
+      }
+    },
+    "binary_sensor": {
+      "climate_problem": {
+        "name": "Klimaat"
+      }
+    },
+    "calendar": {
+      "drinking_windows": {
+        "name": "Drinkvensters"
+      }
+    },
+    "todo": {
+      "wish_list": {
+        "name": "Verlanglijst"
       }
     }
   },
   "services": {
     "rebuild_ready": {
-      "name": "Drinkklaar opnieuw berekenen",
-      "description": "Berekent de afgeleide drinkklaar-waarden voor alle flessen opnieuw."
+      "name": "Kaarten vernieuwen",
+      "description": "Vernieuwt alle geopende kaarten en de sensoren. Wijzigt geen enkele fles."
+    },
+    "add_bottle": {
+      "name": "Fles toevoegen",
+      "description": "Voegt een of meer flessen van een wijn toe. Kan hun ID’s teruggeven.",
+      "fields": {
+        "wine_name": {
+          "name": "Wijnnaam",
+          "description": "Naam van de wijn, zonder producent en jaargang."
+        },
+        "producer": {
+          "name": "Producent",
+          "description": "De wijnmakerij of het wijndomein."
+        },
+        "vintage": {
+          "name": "Jaargang",
+          "description": "Jaar van de oogst."
+        },
+        "wine_type": {
+          "name": "Type",
+          "description": "Kleur of soort wijn."
+        },
+        "varietal": {
+          "name": "Druivensoort",
+          "description": "Een of meer druivensoorten, gescheiden door komma’s."
+        },
+        "region": {
+          "name": "Regio",
+          "description": "Bijvoorbeeld Bordeaux."
+        },
+        "country": {
+          "name": "Land",
+          "description": "Land van herkomst."
+        },
+        "size_ml": {
+          "name": "Flesformaat",
+          "description": "In milliliters. Laat leeg voor 750."
+        },
+        "price": {
+          "name": "Prijs",
+          "description": "Wat één fles kostte, in de valuta van Home Assistant."
+        },
+        "purchased_at": {
+          "name": "Aankoopdatum",
+          "description": "Wanneer de wijn is gekocht."
+        },
+        "shop": {
+          "name": "Winkel",
+          "description": "Waar de wijn is gekocht."
+        },
+        "aging_start_year": {
+          "name": "Drinken vanaf",
+          "description": "Eerste jaar van het drinkvenster."
+        },
+        "aging_end_year": {
+          "name": "Drinken tot",
+          "description": "Laatste jaar van het drinkvenster."
+        },
+        "rating": {
+          "name": "Beoordeling",
+          "description": "Sterren van 5; waarden zoals 4.5 kunnen ook."
+        },
+        "notes": {
+          "name": "Notities",
+          "description": "Alles wat het onthouden waard is."
+        },
+        "quantity": {
+          "name": "Aantal flessen",
+          "description": "Hoeveel er worden toegevoegd."
+        },
+        "cellar": {
+          "name": "Kelder",
+          "description": "Naam van de kelder. De flessen gaan naar de volgende vrije plekken ervan. Laat leeg om ze later te plaatsen."
+        },
+        "place_note": {
+          "name": "Waar hij ligt",
+          "description": "Voor flessen buiten een kelder, bijvoorbeeld “Garage, doos 3”."
+        }
+      }
+    },
+    "consume_bottle": {
+      "name": "Fles drinken",
+      "description": "Neemt een fles uit en noteert die in het logboek.",
+      "fields": {
+        "bottle_id": {
+          "name": "Fles-ID",
+          "description": "ID van de fles, uit de actie “Flessen ophalen”."
+        },
+        "reason": {
+          "name": "Reden",
+          "description": "Waarom de fles weggaat."
+        },
+        "rating": {
+          "name": "Beoordeling",
+          "description": "Sterren van 5; waarden zoals 4.5 kunnen ook."
+        },
+        "tasting_note": {
+          "name": "Proefnotitie",
+          "description": "Hoe de wijn was."
+        },
+        "occasion": {
+          "name": "Gelegenheid",
+          "description": "Wanneer of met wie u hem dronk."
+        },
+        "consumed_at": {
+          "name": "Datum",
+          "description": "Laat leeg voor vandaag."
+        }
+      }
+    },
+    "move_bottle": {
+      "name": "Fles verplaatsen",
+      "description": "Verplaatst flessen naar de volgende vrije plekken van een kelder, of uit de kelders.",
+      "fields": {
+        "bottle_id": {
+          "name": "Fles-ID’s",
+          "description": "ID’s van de flessen, uit de actie “Flessen ophalen”."
+        },
+        "cellar": {
+          "name": "Kelder",
+          "description": "Naam van de kelder. Laat leeg om de flessen buiten een kelder te houden."
+        },
+        "place_note": {
+          "name": "Waar hij ligt",
+          "description": "Voor flessen buiten een kelder, bijvoorbeeld “Garage, doos 3”."
+        }
+      }
+    },
+    "get_bottles": {
+      "name": "Flessen ophalen",
+      "description": "Geeft uw flessen met hun gegevens, ID, drinkrijpheid en plaats, de meest dringende eerst.",
+      "fields": {
+        "text": {
+          "name": "Zoeken",
+          "description": "Woorden om in alle gegevens te zoeken."
+        },
+        "wine_type": {
+          "name": "Type",
+          "description": "Alleen dit type."
+        },
+        "stage": {
+          "name": "Drinkrijpheid",
+          "description": "Alleen deze stadia."
+        },
+        "cellar": {
+          "name": "Kelder",
+          "description": "Alleen deze kelder."
+        }
+      }
+    },
+    "recommend": {
+      "name": "Wijn aanbevelen",
+      "description": "Geeft maximaal drie van uw wijnen om nu te openen. Gebruikt uw AI als die is ingesteld, anders eenvoudige wijn-spijsregels.",
+      "fields": {
+        "criteria": {
+          "name": "Wat u zoekt",
+          "description": "In uw eigen woorden. Vereist een AI; zonder AI tellen alleen de velden hieronder."
+        },
+        "meal": {
+          "name": "Maaltijd",
+          "description": "Wat u eet."
+        },
+        "wine_type": {
+          "name": "Type",
+          "description": "Alleen dit type."
+        },
+        "max_price": {
+          "name": "Maximumprijs",
+          "description": "Laat duurdere wijnen en wijnen zonder prijs weg."
+        },
+        "cellar": {
+          "name": "Kelder",
+          "description": "Alleen deze kelder."
+        },
+        "count": {
+          "name": "Aantal wijnen",
+          "description": "Hoeveel er worden teruggegeven."
+        }
+      }
     }
   },
   "exceptions": {
     "not_loaded": {
       "message": "Wijnkelderbeheer is niet geladen."
+    },
+    "no_such_cellar": {
+      "message": "Er is geen kelder met de naam {cellar}."
     }
+  },
+  "selector": {
+    "reminder": {
+      "options": {
+        "off": "Nooit",
+        "weekly": "Elke week",
+        "monthly": "Elke maand"
+      }
+    },
+    "wine_type": {
+      "options": {
+        "red": "Rood",
+        "white": "Wit",
+        "rosé": "Rosé",
+        "sparkling": "Mousserend",
+        "orange": "Oranje",
+        "sweet": "Zoet",
+        "other": "Overig",
+        "unset": "Weet ik niet"
+      }
+    },
+    "stage": {
+      "options": {
+        "young": "Te jong",
+        "ready": "Drinkklaar",
+        "peak": "Op hoogtepunt",
+        "soon": "Snel drinken",
+        "past": "Over het hoogtepunt",
+        "none": "Geen drinkvenster"
+      }
+    },
+    "reason": {
+      "options": {
+        "drank": "Gedronken",
+        "gift": "Weggegeven",
+        "cooking": "Gebruikt bij het koken",
+        "corked": "Kurk of bedorven",
+        "broken": "Gebroken",
+        "sold": "Verkocht",
+        "lost": "Vermist",
+        "other": "Anders"
+      }
+    },
+    "meal": {
+      "options": {
+        "red_meat": "Rood vlees",
+        "poultry": "Gevogelte",
+        "fish": "Vis",
+        "seafood": "Zeevruchten",
+        "pasta": "Pasta of pizza",
+        "spicy": "Pittig eten",
+        "vegetables": "Groente",
+        "cheese": "Kaas",
+        "dessert": "Dessert",
+        "aperitif": "Aperitief"
+      }
+    }
+  },
+  "common": {
+    "calendar_ready": "Drinkklaar: {wine}",
+    "calendar_peak": "Op hoogtepunt: {wine}",
+    "calendar_last_year": "Laatste goede jaar: {wine}",
+    "calendar_delivery": "Levering: {wine}",
+    "reminder_title": "Wijn om snel te drinken",
+    "reminder_soon": "Snel drinken:",
+    "reminder_past": "Drinkvenster voorbij:",
+    "reminder_more": "nog {n}",
+    "climate_title": "Controleer {cellar}",
+    "climate_too_warm": "{cellar} is te warm voor wijn: {value}.",
+    "climate_too_cold": "{cellar} is te koud voor wijn: {value}.",
+    "climate_too_dry": "{cellar} is te droog voor wijn: {value}.",
+    "climate_too_damp": "{cellar} is te vochtig voor wijn: {value}."
   }
 }

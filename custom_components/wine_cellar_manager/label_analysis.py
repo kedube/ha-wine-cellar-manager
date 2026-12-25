@@ -40,7 +40,9 @@ class WineAnalysisSchema(WineSchema):
 
     vintage: int | None = Field(None, description="Year of harvest as an integer.")
     aging_start_year: int | None = Field(None, description="Estimated starting year when this specific vintage enters its optimal drinking window.")
-    aging_end_year: int | None = Field(None, description="Estimated final year of its peak drinking window.")
+    aging_end_year: int | None = Field(None, description="Estimated final year of its optimal drinking window.")
+    peak_start_year: int | None = Field(None, description="First year of its very best years within that window, if you can tell.")
+    peak_end_year: int | None = Field(None, description="Last year of its very best years within that window, if you can tell.")
     # Where the label is in the photo: the card turns it upright and crops it
     # (see _label_frame). One number per edge, as an AI Task has no lists.
     letters_point: str | None = Field(None, description='The side of the photo the tops of the label\'s letters point to: "up" if the text already reads normally, else "left", "right" or "down".')
@@ -55,6 +57,8 @@ class WineDetailsSchema(WineSchema):
 
     aging_start_year: int | None = Field(None, description="Estimated first year of the drinking window of the given vintage.")
     aging_end_year: int | None = Field(None, description="Estimated last year of the drinking window of the given vintage.")
+    peak_start_year: int | None = Field(None, description="First year of its very best years within that window, if you can tell.")
+    peak_end_year: int | None = Field(None, description="Last year of its very best years within that window, if you can tell.")
 
 
 # Only where the label is, for a photo whose wine is known already.
@@ -74,6 +78,22 @@ PicturePagesSchema = create_model(
         f"page_{n}": (str | None, Field(None, description="Address of a web page with a photo of this wine, or null."))
         for n in range(1, 6)
     },
+)
+
+
+# One field per wine, as an AI Task has no lists. The numbers are those of the
+# list in the question (see recommend.py).
+RecommendationSchema = create_model(
+    "RecommendationSchema",
+    **{
+        name: definition
+        for n in range(1, 4)
+        for name, definition in (
+            (f"pick_{n}", (int | None, Field(None, description=f"The \"ref\" number of recommendation {n}, if any."))),
+            (f"reason_{n}", (str | None, Field(None, description=f"Why recommendation {n} fits the request."))),
+        )
+    },
+    summary=(str | None, Field(None, description="One short sentence for the owner, or why nothing fits.")),
 )
 
 
@@ -216,7 +236,7 @@ def wine_details_answer(
     """
     dropped = set() if has_source else {"price", "saq_url"}
     if not wine.get("vintage"):
-        dropped |= {"aging_start_year", "aging_end_year"}
+        dropped |= {"aging_start_year", "aging_end_year", "peak_start_year", "peak_end_year"}
     found = {
         key: value
         for key, value in answer.items()

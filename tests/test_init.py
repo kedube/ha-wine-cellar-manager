@@ -32,6 +32,16 @@ async def test_websocket_commands(hass: HomeAssistant, entry) -> None:
         "unified_analyze",
         "replace_label_images",
         "find_label_pictures",
+        "consume_bottles",
+        "update_bottles",
+        "move_bottles",
+        "delete_bottles",
+        "update_consumed",
+        "save_wish",
+        "delete_wish",
+        "save_taste",
+        "recommend",
+        "import",
     }
 
 
@@ -85,7 +95,8 @@ async def test_change_event_is_small_and_sensors_update(hass: HomeAssistant, ws)
     assert events
     assert all(len(json.dumps(dict(event.data))) < 500 for event in events)
     states = {state.attributes.get("friendly_name"): state.state for state in hass.states.async_all("sensor")}
-    assert states == {"Wine stock status": "1", "Total cellar capacity": "6"}
+    assert states["Cellar Wine stock status"] == "1"
+    assert states["Cellar Total cellar capacity"] == "6"
 
 
 async def test_read_only_user_can_read_but_not_change(

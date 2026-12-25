@@ -13,35 +13,66 @@ from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.importlib import async_import_module
+from homeassistant.util import dt as dt_util
 
+from . import transfer
 from .const import (
+    CONSUME_REASONS,
     DOMAIN,
     OPTION_AI_TASK_ENTITY,
     OPTION_GEMINI_API_KEY,
     OPTION_PICTURE_SEARCH,
+    PLACES,
     SHARED_DETAILS,
     SIGNAL_DATA_CHANGED,
     WINE_TYPES,
     WS_TYPE_CONSUME_BOTTLE,
+    WS_TYPE_CONSUME_BOTTLES,
     WS_TYPE_DELETE_BOTTLE,
+    WS_TYPE_DELETE_BOTTLES,
     WS_TYPE_DELETE_CELLAR,
+    WS_TYPE_DELETE_WISH,
     WS_TYPE_FIND_LABEL_PICTURES,
     WS_TYPE_GET_DATA,
+    WS_TYPE_IMPORT,
     WS_TYPE_MOVE_BOTTLE,
+    WS_TYPE_MOVE_BOTTLES,
+    WS_TYPE_RECOMMEND,
     WS_TYPE_REORDER_CELLARS,
     WS_TYPE_REPLACE_LABEL_IMAGES,
     WS_TYPE_RESTORE_BOTTLE,
     WS_TYPE_SAVE_BOTTLE,
     WS_TYPE_SAVE_CELLAR,
+    WS_TYPE_SAVE_TASTE,
+    WS_TYPE_SAVE_WISH,
     WS_TYPE_SUBSCRIBE,
     WS_TYPE_SWAP_BOTTLES,
     WS_TYPE_UNIFIED_ANALYZE,
+    WS_TYPE_UPDATE_BOTTLES,
+    WS_TYPE_UPDATE_CONSUMED,
     WS_TYPE_UPLOAD_LABEL_IMAGE,
 )
 from .picture_search import async_find_pictures
-from .storage import WineCellarStore
+from .recommend import MEALS, async_recommend
+from .storage import NEWER_DETAILS, WineCellarStore
 
 _LOGGER = logging.getLogger(__name__)
+
+
+_NUMBER = vol.Any(float, int, None)
+
+# What the journal keeps about a bottle that leaves.
+_JOURNAL_SCHEMA = {
+    vol.Optional("reason", default="drank"): vol.In(CONSUME_REASONS),
+    vol.Optional("rating"): _NUMBER,
+    vol.Optional("tasting_note", default=""): str,
+    vol.Optional("occasion", default=""): str,
+    vol.Optional("consumed_at", default=""): str,
+}
+
+
+def _journal(msg: dict[str, Any]) -> dict[str, Any]:
+    return {str(key): msg[key] for key in _JOURNAL_SCHEMA if key in msg}
 
 
 def _safe_str(val: Any) -> str:
@@ -226,6 +257,10 @@ def _normalize_label_suggestion(payload: dict[str, Any], image_path: str) -> dic
     if aging_end_year == 0:
         aging_end_year = None
 
+    # The best years only mean something inside the window.
+    peak_start_year = _safe_int(payload.get("peak_start_year")) or None
+    peak_end_year = _safe_int(payload.get("peak_end_year")) or None
+
     rating = _safe_int(payload.get("rating"))
     if rating is not None:
         rating = max(0, min(5, rating))
@@ -237,6 +272,16 @@ def _normalize_label_suggestion(payload: dict[str, Any], image_path: str) -> dic
     ):
         aging_start_year = None
         aging_end_year = None
+    if (
+        aging_start_year is None
+        or aging_end_year is None
+        or peak_start_year is None
+        or peak_end_year is None
+        or not aging_start_year <= peak_start_year <= peak_end_year <= aging_end_year
+        # The whole window at its peak says nothing.
+        or (peak_start_year, peak_end_year) == (aging_start_year, aging_end_year)
+    ):
+        peak_start_year = peak_end_year = None
 
     # URL SAQ optionnelle transmise par l'IA : seuls les liens http(s) sont retenus,
     # afin qu'un schéma « javascript: » ne puisse jamais atteindre la carte.
@@ -259,6 +304,8 @@ def _normalize_label_suggestion(payload: dict[str, Any], image_path: str) -> dic
         "saq_url": saq_url if saq_url else None,
         "aging_start_year": aging_start_year,
         "aging_end_year": aging_end_year,
+        "peak_start_year": peak_start_year,
+        "peak_end_year": peak_end_year,
         "rating": rating,
         "notes": notes,
     }
@@ -311,6 +358,16 @@ def async_register_websockets(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_unified_analyze)
     websocket_api.async_register_command(hass, ws_replace_label_images)
     websocket_api.async_register_command(hass, ws_find_label_pictures)
+    websocket_api.async_register_command(hass, ws_consume_bottles)
+    websocket_api.async_register_command(hass, ws_update_bottles)
+    websocket_api.async_register_command(hass, ws_move_bottles)
+    websocket_api.async_register_command(hass, ws_delete_bottles)
+    websocket_api.async_register_command(hass, ws_update_consumed)
+    websocket_api.async_register_command(hass, ws_save_wish)
+    websocket_api.async_register_command(hass, ws_delete_wish)
+    websocket_api.async_register_command(hass, ws_save_taste)
+    websocket_api.async_register_command(hass, ws_recommend)
+    websocket_api.async_register_command(hass, ws_import)
 
 
 @websocket_api.websocket_command({vol.Required("type"): WS_TYPE_GET_DATA})
@@ -336,7 +393,10 @@ async def ws_get_data(hass: HomeAssistant, connection: websocket_api.ActiveConne
         {
             "cellars": data["cellars"],
             "bottles": data["bottles"],
+            "loose_bottles": data["loose_bottles"],
             "consumed_bottles": data["consumed_bottles"],
+            "wishlist": data["wishlist"],
+            "taste": data["taste"],
             # The subscription below sends this when it changes.
             "revision": revision,
             # The card offers label reading only when it can work, and
@@ -391,6 +451,15 @@ def ws_subscribe(
     vol.Optional("display_order", default=0): int,
     vol.Optional("bg_color", default=""): str,
     vol.Optional("expected_updated_at"): str,
+    # Its sensors, and the limits set for them in °C and %.
+    vol.Optional("climate"): {
+        vol.Optional("temperature_entity", default=""): str,
+        vol.Optional("humidity_entity", default=""): str,
+        vol.Optional("temperature_min"): _NUMBER,
+        vol.Optional("temperature_max"): _NUMBER,
+        vol.Optional("humidity_min"): _NUMBER,
+        vol.Optional("humidity_max"): _NUMBER,
+    },
 })
 @websocket_api.async_response
 async def ws_save_cellar(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
@@ -406,6 +475,7 @@ async def ws_save_cellar(hass: HomeAssistant, connection: websocket_api.ActiveCo
             display_order=msg.get("display_order", 0),
             bg_color=msg.get("bg_color", ""),
             expected_updated_at=msg.get("expected_updated_at"),
+            climate=msg.get("climate"),
         )
         connection.send_result(msg["id"], {"status": "success"})
     except Exception as err:
@@ -452,10 +522,11 @@ async def ws_delete_cellar(hass: HomeAssistant, connection: websocket_api.Active
 @websocket_api.websocket_command({
     vol.Required("type"): WS_TYPE_SAVE_BOTTLE,
     vol.Optional("bottle_id"): str,
-    vol.Required("cellar_id"): str,
-    vol.Required("shelf_id"): str,
-    vol.Required("lane"): str,
-    vol.Required("position"): int,
+    # Without a cellar, a bottle without a slot: see "place" below.
+    vol.Optional("cellar_id", default=""): str,
+    vol.Optional("shelf_id", default=""): str,
+    vol.Optional("lane", default="front"): str,
+    vol.Optional("position", default=1): int,
     vol.Required("wine_name"): str,
     vol.Optional("producer", default=""): str,
     vol.Optional("region", default=""): str,
@@ -471,7 +542,17 @@ async def ws_delete_cellar(hass: HomeAssistant, connection: websocket_api.Active
     vol.Optional("saq_url"): vol.Any(str, None),
     vol.Optional("aging_start_year"): vol.Any(int, None),
     vol.Optional("aging_end_year"): vol.Any(int, None),
-    vol.Optional("rating"): vol.Any(int, None),
+    vol.Optional("peak_start_year"): vol.Any(int, None),
+    vol.Optional("peak_end_year"): vol.Any(int, None),
+    vol.Optional("size_ml"): vol.Any(int, None),
+    vol.Optional("purchased_at"): str,
+    vol.Optional("shop"): str,
+    vol.Optional("place", default=""): vol.In(("", *PLACES)),
+    vol.Optional("place_note", default=""): str,
+    vol.Optional("expected_at", default=""): str,
+    # How many to add, for new bottles without a slot.
+    vol.Optional("quantity", default=1): int,
+    vol.Optional("rating"): _NUMBER,
     vol.Optional("notes", default=""): str,
     # The bottle's updated_at as the client loaded it (edits only).
     vol.Optional("expected_updated_at"): str,
@@ -516,6 +597,17 @@ async def ws_save_bottle(hass: HomeAssistant, connection: websocket_api.ActiveCo
             saq_url=msg.get("saq_url"),
             aging_start_year=msg.get("aging_start_year"),
             aging_end_year=msg.get("aging_end_year"),
+            peak_start_year=msg.get("peak_start_year"),
+            peak_end_year=msg.get("peak_end_year"),
+            size_ml=msg.get("size_ml"),
+            purchased_at=msg.get("purchased_at", ""),
+            shop=msg.get("shop", ""),
+            # A dashboard left open since version 2.5 does not know these.
+            keep=NEWER_DETAILS - msg.keys(),
+            place=msg["place"],
+            place_note=msg["place_note"],
+            expected_at=msg["expected_at"],
+            quantity=msg["quantity"],
             rating=msg.get("rating"),
             notes=msg.get("notes", ""),
             expected_updated_at=msg.get("expected_updated_at"),
@@ -528,21 +620,30 @@ async def ws_save_bottle(hass: HomeAssistant, connection: websocket_api.ActiveCo
         _send_failure(connection, msg, "save_failed", err)
 
 
-@websocket_api.websocket_command({vol.Required("type"): WS_TYPE_CONSUME_BOTTLE, vol.Required("bottle_id"): str})
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_CONSUME_BOTTLE,
+    vol.Required("bottle_id"): str,
+    **_JOURNAL_SCHEMA,
+})
 @websocket_api.async_response
 async def ws_consume_bottle(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """Handle consume bottle command."""
     if (store := _get_store(hass, connection, msg)) is None:
         return
     try:
-        consumed_id = await store.async_consume_bottle(msg["bottle_id"])
+        consumed_id = await store.async_consume_bottle(msg["bottle_id"], **_journal(msg))
         # The history record's id lets the card undo this (restore_consumed_bottle).
         connection.send_result(msg["id"], {"status": "success", "consumed_id": consumed_id})
     except Exception as err:
         _send_failure(connection, msg, "consume_failed", err)
 
 
-@websocket_api.websocket_command({vol.Required("type"): WS_TYPE_RESTORE_BOTTLE, vol.Required("consumed_id"): str})
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_RESTORE_BOTTLE,
+    vol.Required("consumed_id"): str,
+    # Its slot is taken or gone: put it with the bottles outside a cellar.
+    vol.Optional("without_slot", default=False): bool,
+})
 @websocket_api.async_response
 async def ws_restore_consumed_bottle(
     hass: HomeAssistant,
@@ -553,7 +654,9 @@ async def ws_restore_consumed_bottle(
     if (store := _get_store(hass, connection, msg)) is None:
         return
     try:
-        bottle_id = await store.async_restore_consumed_bottle(msg["consumed_id"])
+        bottle_id = await store.async_restore_consumed_bottle(
+            msg["consumed_id"], msg["without_slot"]
+        )
         connection.send_result(msg["id"], {"status": "success", "bottle_id": bottle_id})
     except Exception as err:
         _send_failure(connection, msg, "restore_failed", err)
@@ -811,3 +914,289 @@ async def ws_unified_analyze(
     finally:
         if is_scan and (entry_data := _loaded_entry_data(hass)):
             await entry_data["store"].async_delete_image(image_path)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_CONSUME_BOTTLES,
+    vol.Required("bottle_ids"): [str],
+    **_JOURNAL_SCHEMA,
+})
+@websocket_api.async_response
+async def ws_consume_bottles(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Move several bottles to the journal."""
+    if (store := _get_store(hass, connection, msg)) is None:
+        return
+    try:
+        ids = await store.async_consume_bottles(msg["bottle_ids"], **_journal(msg))
+        connection.send_result(msg["id"], {"consumed_ids": ids})
+    except Exception as err:
+        _send_failure(connection, msg, "consume_failed", err)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_UPDATE_BOTTLES,
+    vol.Required("bottle_ids"): [str],
+    vol.Required("changes"): {str: vol.Any(str, float, int, None)},
+})
+@websocket_api.async_response
+async def ws_update_bottles(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Give several bottles the same details."""
+    if (store := _get_store(hass, connection, msg)) is None:
+        return
+    try:
+        count = await store.async_update_bottles(msg["bottle_ids"], msg["changes"])
+        connection.send_result(msg["id"], {"changed": count})
+    except Exception as err:
+        _send_failure(connection, msg, "save_failed", err)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_MOVE_BOTTLES,
+    vol.Required("bottle_ids"): [str],
+    # Without a cellar: to the bottles outside one.
+    vol.Optional("cellar_id", default=""): str,
+    vol.Optional("shelf_id", default=""): str,
+    vol.Optional("place", default=""): vol.In(("", *PLACES)),
+    vol.Optional("place_note"): str,
+    vol.Optional("expected_at"): str,
+})
+@websocket_api.async_response
+async def ws_move_bottles(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Move bottles to the next free slots of a cellar, or out of the cellars."""
+    if (store := _get_store(hass, connection, msg)) is None:
+        return
+    try:
+        count = await store.async_move_bottles(
+            msg["bottle_ids"],
+            msg["cellar_id"],
+            shelf_id=msg["shelf_id"],
+            place=msg["place"],
+            place_note=msg.get("place_note"),
+            expected_at=msg.get("expected_at"),
+        )
+        connection.send_result(msg["id"], {"moved": count})
+    except Exception as err:
+        _send_failure(connection, msg, "move_failed", err)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_DELETE_BOTTLES,
+    vol.Required("bottle_ids"): [str],
+})
+@websocket_api.async_response
+async def ws_delete_bottles(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Delete several bottles for good."""
+    if (store := _get_store(hass, connection, msg)) is None:
+        return
+    try:
+        count = await store.async_delete_bottles(msg["bottle_ids"])
+        connection.send_result(msg["id"], {"deleted": count})
+    except Exception as err:
+        _send_failure(connection, msg, "delete_failed", err)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_UPDATE_CONSUMED,
+    vol.Required("consumed_id"): str,
+    vol.Optional("consumed_reason"): vol.In(CONSUME_REASONS),
+    vol.Optional("consumed_at"): str,
+    vol.Optional("rating"): _NUMBER,
+    vol.Optional("tasting_note"): str,
+    vol.Optional("occasion"): str,
+})
+@websocket_api.async_response
+async def ws_update_consumed(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Change what the journal says about a bottle."""
+    if (store := _get_store(hass, connection, msg)) is None:
+        return
+    changes = {key: value for key, value in msg.items() if key not in ("id", "type", "consumed_id")}
+    try:
+        await store.async_update_consumed(msg["consumed_id"], changes)
+        connection.send_result(msg["id"], {"status": "success"})
+    except Exception as err:
+        _send_failure(connection, msg, "save_failed", err)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_SAVE_WISH,
+    vol.Optional("wish_id"): str,
+    vol.Optional("wine_name"): str,
+    vol.Optional("producer"): str,
+    vol.Optional("vintage"): vol.Any(int, None),
+    vol.Optional("wine_type"): vol.In(WINE_TYPES),
+    vol.Optional("varietal"): str,
+    vol.Optional("region"): str,
+    vol.Optional("country"): str,
+    vol.Optional("size_ml"): vol.Any(int, None),
+    vol.Optional("price"): _NUMBER,
+    vol.Optional("image_path"): str,
+    vol.Optional("barcode"): str,
+    vol.Optional("saq_url"): vol.Any(str, None),
+    vol.Optional("notes"): str,
+    vol.Optional("quantity"): int,
+    vol.Optional("done"): bool,
+})
+@websocket_api.async_response
+async def ws_save_wish(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Add a wine to the wish list, or change one there."""
+    if (store := _get_store(hass, connection, msg)) is None:
+        return
+    changes = {key: value for key, value in msg.items() if key not in ("id", "type", "wish_id")}
+    try:
+        wish_id = await store.async_save_wish(msg.get("wish_id"), changes)
+        connection.send_result(msg["id"], {"wish_id": wish_id})
+    except Exception as err:
+        _send_failure(connection, msg, "save_failed", err)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_DELETE_WISH,
+    vol.Required("wish_ids"): [str],
+})
+@websocket_api.async_response
+async def ws_delete_wish(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Take wines off the wish list."""
+    if (store := _get_store(hass, connection, msg)) is None:
+        return
+    try:
+        await store.async_delete_wishes(msg["wish_ids"])
+        connection.send_result(msg["id"], {"status": "success"})
+    except Exception as err:
+        _send_failure(connection, msg, "delete_failed", err)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_SAVE_TASTE,
+    vol.Required("taste"): str,
+})
+@websocket_api.async_response
+async def ws_save_taste(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Remember what the owner likes, for recommendations."""
+    if (store := _get_store(hass, connection, msg)) is None:
+        return
+    try:
+        await store.async_save_taste(msg["taste"])
+        connection.send_result(msg["id"], {"status": "success"})
+    except Exception as err:
+        _send_failure(connection, msg, "save_failed", err)
+
+
+async def async_recommending_ai(hass: HomeAssistant) -> ModuleType | None:
+    """The AI that recommends wines, or None when none is set up."""
+    entry_data = _loaded_entry_data(hass)
+    options = entry_data["entry"].options if entry_data else {}
+    if options.get(OPTION_AI_TASK_ENTITY) or options.get(OPTION_GEMINI_API_KEY):
+        return await _async_vision(hass)
+    return None
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_RECOMMEND,
+    vol.Optional("criteria", default=""): str,
+    vol.Optional("meal", default=""): vol.In(("", *MEALS)),
+    vol.Optional("wine_type", default=""): vol.In(("", *WINE_TYPES)),
+    vol.Optional("max_price"): _NUMBER,
+    vol.Optional("cellar_id", default=""): str,
+    vol.Optional("language", default=""): str,
+})
+@websocket_api.async_response
+async def ws_recommend(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Recommend what to open. The AI is the owner's: read-only users get the rules."""
+    if (entry_data := _loaded_entry_data(hass)) is None:
+        connection.send_error(msg["id"], "no_entry", "Wine Cellar Manager is not loaded.")
+        return
+    try:
+        vision = await async_recommending_ai(hass) if _can_write(connection) else None
+        result = await async_recommend(
+            hass,
+            await entry_data["store"].async_get_cached(),
+            vision,
+            criteria=msg["criteria"],
+            meal=msg["meal"],
+            wine_type=msg["wine_type"],
+            max_price=msg.get("max_price"),
+            cellar_id=msg["cellar_id"],
+            language=msg["language"][:20],
+        )
+        connection.send_result(msg["id"], result)
+    except Exception as err:
+        _send_ai_failure(connection, msg, err)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_IMPORT,
+    vol.Required("text"): str,
+    # Only say what the file holds, without adding anything.
+    vol.Optional("preview", default=False): bool,
+    # What the rows are, when not what the file itself says.
+    vol.Optional("target", default=""): vol.In(("", "bottles", "consumed_bottles", "wishlist")),
+    # The cellar whose free slots they go to; "" to place them later.
+    vol.Optional("cellar_id", default=""): str,
+})
+@websocket_api.async_response
+async def ws_import(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Read a wine list from a CSV file, and add it unless it is only a preview."""
+    if (store := _get_store(hass, connection, msg)) is None:
+        return
+    try:
+        found = await hass.async_add_executor_job(
+            transfer.read_wines, msg["text"], dt_util.now().date(), hass.config.country == "US"
+        )
+        data = await store.async_get_cached()
+        # A row of this cellar's own export is still here: adding it again
+        # would only double it.
+        here = {
+            item["id"]
+            for name in ("bottles", "loose_bottles", "consumed_bottles", "wishlist")
+            for item in data[name]
+        } | {item["original_bottle_id"] for item in data["consumed_bottles"]}
+        wines = [wine for wine in found.wines if wine.get("id") not in here]
+        if msg["target"]:
+            wines = transfer.as_list(wines, msg["target"])
+        if not msg["preview"]:
+            added = await store.async_add_bottles(wines, msg["cellar_id"])
+            added.pop("ids")
+            connection.send_result(msg["id"], added)
+            return
+        counts = dict.fromkeys(("bottles", "loose_bottles", "consumed_bottles", "wishlist"), 0)
+        for wine in wines:
+            counts[wine["list"]] += 1
+        titles = {transfer.wine_title(b).lower() for b in (*data["bottles"], *data["loose_bottles"])}
+        connection.send_result(msg["id"], {
+            "format": found.format,
+            "counts": counts,
+            "examples": transfer.preview(wines),
+            "already_here": len(found.wines) - len(wines),
+            # Wines you have bottles of: perhaps the same ones.
+            "similar": len({
+                title for wine in wines
+                if wine["list"] in ("bottles", "loose_bottles")
+                and (title := transfer.wine_title(wine).lower()) in titles
+            }),
+            "skipped": found.skipped[:20],
+            "skipped_count": len(found.skipped),
+            "unused_columns": found.unused_columns[:30],
+            "currency": found.currency,
+        })
+    except Exception as err:
+        _send_failure(connection, msg, "import_failed", err)

@@ -18,7 +18,10 @@ The integration is in `custom_components/wine_cellar_manager/`:
 | File | Purpose |
 | --- | --- |
 | `__init__.py` | Setup: loads the data, serves the card and the label photos, cleans up unused photos daily |
-| `storage.py` | The data: loading, validating, changing and saving cellars, bottles, history and label photos |
+| `storage.py` | The data: loading, validating, changing and saving cellars, bottles, journal, wish list and label photos |
+| `drinking.py` | The drinking stage of a bottle, and which bottles are the same wine |
+| `recommend.py` | What to open: the pairing rules, and the question for the AI |
+| `transfer.py`, `export_view.py` | Reading and writing CSV files, and the download |
 | `websocket_api.py` | The commands the card calls, and the clean-up of the AI's answers |
 | `label_analysis.py` | The prompts and answer formats for the AI, shared by the two modules below |
 | `ai_task_vision.py` | Asks an AI Task entity of Home Assistant |
@@ -27,8 +30,11 @@ The integration is in `custom_components/wine_cellar_manager/`:
 | `picture_search.py` | Downloads label pictures from the web pages an AI named; only opens public addresses |
 | `media_source.py` | Lists the label photos in the media browser, and hands them to AI Task |
 | `config_flow.py`, `options_flow.py` | The setup and options screens |
-| `sensor.py`, `services.py` | The sensors and the `rebuild_ready` action |
-| `strings.json`, `translations/` | The texts of the setup screens, sensors and action |
+| `entity.py`, `sensor.py`, `binary_sensor.py`, `calendar.py`, `todo.py` | The entities, and the devices they belong to |
+| `climate_watch.py`, `reminders.py` | Whether a cellar's climate is right, and the messages |
+| `services.py`, `services.yaml` | The actions |
+| `llm.py` | Lets an AI voice assistant look up the bottles; loaded by Home Assistant 2026.8 or newer |
+| `strings.json`, `translations/` | The texts of the setup screens, entities, actions and messages |
 | `frontend/wine-cellar-card.js` | The dashboard card: one plain JavaScript file, without a build step |
 
 `dist/` holds a copy of `frontend/`.
@@ -68,7 +74,7 @@ cp custom_components/wine_cellar_manager/frontend/* dist/
 Texts are in two places:
 
 - **The card**: `WCM_TRANSLATIONS`, at the top of `wine-cellar-card.js`. Its language codes are lowercase (`zh-hans`). A missing text falls back to English. Keep placeholders such as `{name}` as they are. Texts with a count have one key per plural form: `_one` and `_other`, plus `_few` and `_many` in languages that need them, such as Polish.
-- **Setup screens, sensors and action**: `strings.json` holds the English source, and `translations/<language>.json` the translations. Every file needs exactly the same keys as `strings.json`, and `en.json` the same texts; `check_translations.py` checks the keys.
+- **Setup screens, entities, actions and messages**: `strings.json` holds the English source, and `translations/<language>.json` the translations. Every file needs exactly the same keys as `strings.json`, and `en.json` the same texts; `check_translations.py` checks the keys.
 
 To add a language, add it in both places and to the list in the [README](README.md#features).
 

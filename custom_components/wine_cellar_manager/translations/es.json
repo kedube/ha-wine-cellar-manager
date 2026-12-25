@@ -17,19 +17,41 @@
     "step": {
       "init": {
         "title": "Opciones del gestor de bodega",
+        "menu_options": {
+          "ai": "Funciones de IA",
+          "messages": "Recordatorios y avisos"
+        }
+      },
+      "ai": {
+        "title": "Funciones de IA",
         "data": {
-          "ai_task_entity": "IA para leer etiquetas",
+          "ai_task_entity": "IA para etiquetas y recomendaciones",
           "gemini_api_key": "Clave de API de Gemini",
           "gemini_model": "Modelo de Gemini",
           "lookup_site": "Sitio web para buscar códigos de barras",
-          "picture_search": "Buscar imágenes de etiquetas en línea"
+          "picture_search": "Buscar imágenes de etiquetas en línea",
+          "voice_lookup": "Permitir a los asistentes de voz consultar sus vinos"
         },
         "data_description": {
-          "ai_task_entity": "Cualquier entidad de tarea de IA (AI Task) de Home Assistant que pueda leer imágenes. Déjalo vacío para usar la clave de API de Gemini.",
+          "ai_task_entity": "Cualquier entidad de tarea de IA (AI Task) de Home Assistant que pueda leer imágenes. Déjelo vacío para usar la clave de API de Gemini.",
           "gemini_api_key": "Se usa para leer etiquetas y códigos de barras cuando no se ha elegido ninguna IA de Home Assistant.",
-          "gemini_model": "Déjalo así para usar el modelo recomendado, que se actualiza con la integración.",
+          "gemini_model": "Déjelo así para usar el modelo recomendado, que se actualiza con la integración.",
           "lookup_site": "La IA busca aquí primero el vino de un código de barras y después en el resto de la web.",
-          "picture_search": "Añade el botón Buscar en línea a la ficha de una botella. La IA busca páginas web sobre el vino y Home Assistant descarga las imágenes de esos sitios para que elija una. Requiere una IA que pueda buscar en la web."
+          "picture_search": "Añade el botón Buscar en línea a la ficha de una botella. La IA busca páginas web sobre el vino y Home Assistant descarga las imágenes de esos sitios para que elija una. Requiere una IA que pueda buscar en la web.",
+          "voice_lookup": "Permite que un asistente de IA de Home Assistant responda a preguntas como «¿Qué tinto abro con un filete?». Solo puede leer. Los vinos que consulta se envían a la IA de ese asistente. Requiere Home Assistant 2026.8 o posterior."
+        }
+      },
+      "messages": {
+        "title": "Recordatorios y avisos",
+        "data": {
+          "reminder": "Recordarme las botellas que conviene beber pronto",
+          "climate_alerts": "Avisos de clima: bodega demasiado cálida, fría, seca o húmeda",
+          "notify": "Enviar los mensajes a"
+        },
+        "data_description": {
+          "reminder": "Nombra las botellas en el último año bueno de su ventana de consumo y las que ya lo han pasado. Se envía a las 10:00, y solo si hay alguna.",
+          "climate_alerts": "Tras media hora fuera de los límites. Elija los sensores y límites de una bodega al editarla en la tarjeta.",
+          "notify": "Por ejemplo, su teléfono. Déjelo vacío para ver los mensajes en el propio Home Assistant."
         }
       }
     },
@@ -46,18 +68,313 @@
       },
       "total_cellar_capacity": {
         "name": "Capacidad total de la bodega"
+      },
+      "ready_to_drink": {
+        "name": "Listas para beber"
+      },
+      "drink_soon": {
+        "name": "Beber pronto"
+      },
+      "past_window": {
+        "name": "Fuera de su ventana"
+      },
+      "too_young": {
+        "name": "Demasiado jóvenes"
+      },
+      "cellar_value": {
+        "name": "Valor total"
+      },
+      "bottles_elsewhere": {
+        "name": "Botellas fuera de bodega"
+      },
+      "drunk_this_year": {
+        "name": "Bebidas este año"
+      },
+      "bottles": {
+        "name": "Botellas"
+      },
+      "free_slots": {
+        "name": "Posiciones libres"
+      }
+    },
+    "binary_sensor": {
+      "climate_problem": {
+        "name": "Clima"
+      }
+    },
+    "calendar": {
+      "drinking_windows": {
+        "name": "Ventanas de consumo"
+      }
+    },
+    "todo": {
+      "wish_list": {
+        "name": "Lista de deseos"
       }
     }
   },
   "services": {
     "rebuild_ready": {
-      "name": "Recalcular «listo para beber»",
-      "description": "Vuelve a calcular los valores derivados de «listo para beber» de todas las botellas."
+      "name": "Actualizar tarjetas",
+      "description": "Actualiza todas las tarjetas abiertas y los sensores. No cambia ninguna botella."
+    },
+    "add_bottle": {
+      "name": "Añadir botella",
+      "description": "Añade una o varias botellas de un vino. Puede devolver sus ID.",
+      "fields": {
+        "wine_name": {
+          "name": "Nombre del vino",
+          "description": "Nombre del vino, sin productor ni añada."
+        },
+        "producer": {
+          "name": "Productor",
+          "description": "La bodega productora o la finca."
+        },
+        "vintage": {
+          "name": "Añada",
+          "description": "Año de la vendimia."
+        },
+        "wine_type": {
+          "name": "Tipo",
+          "description": "Color o clase de vino."
+        },
+        "varietal": {
+          "name": "Variedad",
+          "description": "Uva o uvas, separadas por comas."
+        },
+        "region": {
+          "name": "Región",
+          "description": "Por ejemplo, Burdeos."
+        },
+        "country": {
+          "name": "País",
+          "description": "País de origen."
+        },
+        "size_ml": {
+          "name": "Tamaño de botella",
+          "description": "En mililitros. Déjelo vacío para 750."
+        },
+        "price": {
+          "name": "Precio",
+          "description": "Lo que costó una botella, en la moneda de Home Assistant."
+        },
+        "purchased_at": {
+          "name": "Fecha de compra",
+          "description": "Cuándo se compró."
+        },
+        "shop": {
+          "name": "Tienda",
+          "description": "Dónde se compró."
+        },
+        "aging_start_year": {
+          "name": "Beber desde",
+          "description": "Primer año de la ventana de consumo."
+        },
+        "aging_end_year": {
+          "name": "Beber hasta",
+          "description": "Último año de la ventana de consumo."
+        },
+        "rating": {
+          "name": "Valoración",
+          "description": "Estrellas sobre 5; se admiten valores como 4,5."
+        },
+        "notes": {
+          "name": "Notas",
+          "description": "Cualquier cosa que merezca recordarse."
+        },
+        "quantity": {
+          "name": "Número de botellas",
+          "description": "Cuántas añadir."
+        },
+        "cellar": {
+          "name": "Bodega",
+          "description": "Nombre de la bodega. Las botellas van a sus siguientes posiciones libres. Déjelo vacío para colocarlas más tarde."
+        },
+        "place_note": {
+          "name": "Dónde está",
+          "description": "Para botellas fuera de bodega, por ejemplo «Garaje, caja 3»."
+        }
+      }
+    },
+    "consume_bottle": {
+      "name": "Consumir botella",
+      "description": "Saca una botella y la anota en el historial.",
+      "fields": {
+        "bottle_id": {
+          "name": "ID de la botella",
+          "description": "ID de la botella, obtenido con la acción «Obtener botellas»."
+        },
+        "reason": {
+          "name": "Motivo",
+          "description": "Por qué sale."
+        },
+        "rating": {
+          "name": "Valoración",
+          "description": "Estrellas sobre 5; se admiten valores como 4,5."
+        },
+        "tasting_note": {
+          "name": "Nota de cata",
+          "description": "Qué tal estaba."
+        },
+        "occasion": {
+          "name": "Ocasión",
+          "description": "Cuándo o con quién la bebió."
+        },
+        "consumed_at": {
+          "name": "Fecha",
+          "description": "Déjelo vacío para hoy."
+        }
+      }
+    },
+    "move_bottle": {
+      "name": "Mover botella",
+      "description": "Mueve botellas a las siguientes posiciones libres de una bodega, o fuera de las bodegas.",
+      "fields": {
+        "bottle_id": {
+          "name": "ID de las botellas",
+          "description": "ID de las botellas, obtenidos con la acción «Obtener botellas»."
+        },
+        "cellar": {
+          "name": "Bodega",
+          "description": "Nombre de la bodega. Déjelo vacío para dejar las botellas fuera de bodega."
+        },
+        "place_note": {
+          "name": "Dónde está",
+          "description": "Para botellas fuera de bodega, por ejemplo «Garaje, caja 3»."
+        }
+      }
+    },
+    "get_bottles": {
+      "name": "Obtener botellas",
+      "description": "Devuelve sus botellas con sus datos, ID, etapa de consumo y lugar, las más urgentes primero.",
+      "fields": {
+        "text": {
+          "name": "Buscar",
+          "description": "Palabras que buscar en cualquier dato."
+        },
+        "wine_type": {
+          "name": "Tipo",
+          "description": "Solo este tipo."
+        },
+        "stage": {
+          "name": "Etapa de consumo",
+          "description": "Solo estas etapas."
+        },
+        "cellar": {
+          "name": "Bodega",
+          "description": "Solo esta bodega."
+        }
+      }
+    },
+    "recommend": {
+      "name": "Recomendar vino",
+      "description": "Devuelve hasta tres de sus vinos para abrir ahora. Usa su IA si hay una configurada; si no, reglas sencillas de maridaje.",
+      "fields": {
+        "criteria": {
+          "name": "Qué busca",
+          "description": "Con sus propias palabras. Requiere una IA; sin ella, solo cuentan los campos siguientes."
+        },
+        "meal": {
+          "name": "Comida",
+          "description": "Lo que va a comer."
+        },
+        "wine_type": {
+          "name": "Tipo",
+          "description": "Solo este tipo."
+        },
+        "max_price": {
+          "name": "Precio máximo",
+          "description": "Deja fuera los vinos más caros y los que no tienen precio."
+        },
+        "cellar": {
+          "name": "Bodega",
+          "description": "Solo esta bodega."
+        },
+        "count": {
+          "name": "Número de vinos",
+          "description": "Cuántos devolver."
+        }
+      }
     }
   },
   "exceptions": {
     "not_loaded": {
       "message": "El gestor de bodega no está cargado."
+    },
+    "no_such_cellar": {
+      "message": "No hay ninguna bodega llamada {cellar}."
     }
+  },
+  "selector": {
+    "reminder": {
+      "options": {
+        "off": "Nunca",
+        "weekly": "Cada semana",
+        "monthly": "Cada mes"
+      }
+    },
+    "wine_type": {
+      "options": {
+        "red": "Tinto",
+        "white": "Blanco",
+        "rosé": "Rosado",
+        "sparkling": "Espumoso",
+        "orange": "Naranja",
+        "sweet": "Dulce",
+        "other": "Otro",
+        "unset": "No lo sé"
+      }
+    },
+    "stage": {
+      "options": {
+        "young": "Demasiado joven",
+        "ready": "Listo",
+        "peak": "En su apogeo",
+        "soon": "Beber pronto",
+        "past": "En declive",
+        "none": "Sin ventana de consumo"
+      }
+    },
+    "reason": {
+      "options": {
+        "drank": "La bebí",
+        "gift": "La regalé",
+        "cooking": "Usada para cocinar",
+        "corked": "Acorchada o estropeada",
+        "broken": "Rota",
+        "sold": "Vendida",
+        "lost": "Desaparecida",
+        "other": "Otro"
+      }
+    },
+    "meal": {
+      "options": {
+        "red_meat": "Carne roja",
+        "poultry": "Aves",
+        "fish": "Pescado",
+        "seafood": "Marisco",
+        "pasta": "Pasta o pizza",
+        "spicy": "Picante",
+        "vegetables": "Verduras",
+        "cheese": "Queso",
+        "dessert": "Postre",
+        "aperitif": "Aperitivo"
+      }
+    }
+  },
+  "common": {
+    "calendar_ready": "Listo para beber: {wine}",
+    "calendar_peak": "En su apogeo: {wine}",
+    "calendar_last_year": "Último buen año: {wine}",
+    "calendar_delivery": "Entrega: {wine}",
+    "reminder_title": "Vino para beber pronto",
+    "reminder_soon": "Beber pronto:",
+    "reminder_past": "Fuera de su ventana:",
+    "reminder_more": "{n} más",
+    "climate_title": "Revise {cellar}",
+    "climate_too_warm": "{cellar} está demasiado caliente para el vino: {value}.",
+    "climate_too_cold": "{cellar} está demasiado fría para el vino: {value}.",
+    "climate_too_dry": "{cellar} está demasiado seca para el vino: {value}.",
+    "climate_too_damp": "{cellar} está demasiado húmeda para el vino: {value}."
   }
 }

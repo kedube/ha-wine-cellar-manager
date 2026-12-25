@@ -17,19 +17,41 @@
     "step": {
       "init": {
         "title": "Wine Cellar Manager options",
+        "menu_options": {
+          "ai": "AI features",
+          "messages": "Reminders and alerts"
+        }
+      },
+      "ai": {
+        "title": "AI features",
         "data": {
-          "ai_task_entity": "AI for reading labels",
+          "ai_task_entity": "AI for labels and recommendations",
           "gemini_api_key": "Gemini API key",
           "gemini_model": "Gemini model",
           "lookup_site": "Website for barcode lookups",
-          "picture_search": "Find label pictures online"
+          "picture_search": "Find label pictures online",
+          "voice_lookup": "Let voice assistants look up your wine"
         },
         "data_description": {
           "ai_task_entity": "Any AI Task entity in Home Assistant that can read images. Leave empty to use the Gemini API key instead.",
           "gemini_api_key": "Used for reading labels and barcodes when no Home Assistant AI is selected.",
           "gemini_model": "Leave as is to use the recommended model, which follows updates of the integration.",
           "lookup_site": "The AI looks here first for the wine behind a barcode, then elsewhere on the web.",
-          "picture_search": "Adds a Find online button to a bottle's sheet. The AI looks for web pages about the wine, and Home Assistant downloads the pictures from those sites for you to choose from. Needs an AI that can search the web."
+          "picture_search": "Adds a Find online button to a bottle's sheet. The AI looks for web pages about the wine, and Home Assistant downloads the pictures from those sites for you to choose from. Needs an AI that can search the web.",
+          "voice_lookup": "Lets an AI assistant in Home Assistant answer questions such as \"Which red should I open with a steak?\". It can only read. The wines it looks up are sent to that assistant's AI. Needs Home Assistant 2026.8 or newer."
+        }
+      },
+      "messages": {
+        "title": "Reminders and alerts",
+        "data": {
+          "reminder": "Remind me of bottles to drink soon",
+          "climate_alerts": "Warn me when a cellar is too warm, cold, dry or damp",
+          "notify": "Send messages to"
+        },
+        "data_description": {
+          "reminder": "Names the bottles in the last good year of their drinking window, and those past it. Sent at 10:00, and only when there are any.",
+          "climate_alerts": "After half an hour outside the limits. Choose a cellar's sensors and limits when you edit it in the card.",
+          "notify": "For example your phone. Leave empty to see the messages in Home Assistant itself."
         }
       }
     },
@@ -46,18 +68,313 @@
       },
       "total_cellar_capacity": {
         "name": "Total cellar capacity"
+      },
+      "ready_to_drink": {
+        "name": "Ready to drink"
+      },
+      "drink_soon": {
+        "name": "Drink soon"
+      },
+      "past_window": {
+        "name": "Past their window"
+      },
+      "too_young": {
+        "name": "Too young"
+      },
+      "cellar_value": {
+        "name": "Total value"
+      },
+      "bottles_elsewhere": {
+        "name": "Bottles outside a cellar"
+      },
+      "drunk_this_year": {
+        "name": "Drunk this year"
+      },
+      "bottles": {
+        "name": "Bottles"
+      },
+      "free_slots": {
+        "name": "Free slots"
+      }
+    },
+    "binary_sensor": {
+      "climate_problem": {
+        "name": "Climate"
+      }
+    },
+    "calendar": {
+      "drinking_windows": {
+        "name": "Drinking windows"
+      }
+    },
+    "todo": {
+      "wish_list": {
+        "name": "Wish list"
       }
     }
   },
   "services": {
     "rebuild_ready": {
-      "name": "Rebuild ready-to-drink flags",
-      "description": "Recomputes derived ready-to-drink values for all bottles."
+      "name": "Refresh cards",
+      "description": "Refreshes every open card and the sensors. Changes no bottle."
+    },
+    "add_bottle": {
+      "name": "Add bottle",
+      "description": "Adds one or more bottles of a wine. Can return their IDs.",
+      "fields": {
+        "wine_name": {
+          "name": "Wine name",
+          "description": "Name of the wine, without producer and vintage."
+        },
+        "producer": {
+          "name": "Producer",
+          "description": "The winery or estate."
+        },
+        "vintage": {
+          "name": "Vintage",
+          "description": "Year of the harvest."
+        },
+        "wine_type": {
+          "name": "Type",
+          "description": "Color or kind of wine."
+        },
+        "varietal": {
+          "name": "Varietal",
+          "description": "Grape or grapes, separated by commas."
+        },
+        "region": {
+          "name": "Region",
+          "description": "For example Bordeaux."
+        },
+        "country": {
+          "name": "Country",
+          "description": "Country of origin."
+        },
+        "size_ml": {
+          "name": "Bottle size",
+          "description": "In milliliters. Leave empty for 750."
+        },
+        "price": {
+          "name": "Price",
+          "description": "What one bottle cost, in the currency of Home Assistant."
+        },
+        "purchased_at": {
+          "name": "Purchase date",
+          "description": "When it was bought."
+        },
+        "shop": {
+          "name": "Shop",
+          "description": "Where it was bought."
+        },
+        "aging_start_year": {
+          "name": "Drink from",
+          "description": "First year of the drinking window."
+        },
+        "aging_end_year": {
+          "name": "Drink until",
+          "description": "Last year of the drinking window."
+        },
+        "rating": {
+          "name": "Rating",
+          "description": "Stars out of 5; parts such as 4.5 are fine."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "Anything worth remembering."
+        },
+        "quantity": {
+          "name": "Number of bottles",
+          "description": "How many to add."
+        },
+        "cellar": {
+          "name": "Cellar",
+          "description": "Name of the cellar. The bottles go to its next free slots. Leave empty to place them later."
+        },
+        "place_note": {
+          "name": "Where it is",
+          "description": "For bottles outside a cellar, for example \"Garage, box 3\"."
+        }
+      }
+    },
+    "consume_bottle": {
+      "name": "Consume bottle",
+      "description": "Takes a bottle out and writes it in the journal.",
+      "fields": {
+        "bottle_id": {
+          "name": "Bottle ID",
+          "description": "ID of the bottle, from the action \"Get bottles\"."
+        },
+        "reason": {
+          "name": "Reason",
+          "description": "Why it leaves."
+        },
+        "rating": {
+          "name": "Rating",
+          "description": "Stars out of 5; parts such as 4.5 are fine."
+        },
+        "tasting_note": {
+          "name": "Tasting note",
+          "description": "How it was."
+        },
+        "occasion": {
+          "name": "Occasion",
+          "description": "When or with whom you drank it."
+        },
+        "consumed_at": {
+          "name": "Date",
+          "description": "Leave empty for today."
+        }
+      }
+    },
+    "move_bottle": {
+      "name": "Move bottle",
+      "description": "Moves bottles to the next free slots of a cellar, or out of the cellars.",
+      "fields": {
+        "bottle_id": {
+          "name": "Bottle IDs",
+          "description": "IDs of the bottles, from the action \"Get bottles\"."
+        },
+        "cellar": {
+          "name": "Cellar",
+          "description": "Name of the cellar. Leave empty to keep the bottles outside a cellar."
+        },
+        "place_note": {
+          "name": "Where it is",
+          "description": "For bottles outside a cellar, for example \"Garage, box 3\"."
+        }
+      }
+    },
+    "get_bottles": {
+      "name": "Get bottles",
+      "description": "Returns your bottles with their details, ID, drinking stage and place, the most urgent first.",
+      "fields": {
+        "text": {
+          "name": "Search",
+          "description": "Words to find in any detail."
+        },
+        "wine_type": {
+          "name": "Type",
+          "description": "Only this type."
+        },
+        "stage": {
+          "name": "Drinking stage",
+          "description": "Only these stages."
+        },
+        "cellar": {
+          "name": "Cellar",
+          "description": "Only this cellar."
+        }
+      }
+    },
+    "recommend": {
+      "name": "Recommend wine",
+      "description": "Returns up to three of your wines to open now. Uses your AI if one is set up, else simple pairing rules.",
+      "fields": {
+        "criteria": {
+          "name": "What you are looking for",
+          "description": "In your own words. Needs an AI; without one, only the fields below count."
+        },
+        "meal": {
+          "name": "Meal",
+          "description": "What you are eating."
+        },
+        "wine_type": {
+          "name": "Type",
+          "description": "Only this type."
+        },
+        "max_price": {
+          "name": "Highest price",
+          "description": "Leaves out more expensive wines and those without a price."
+        },
+        "cellar": {
+          "name": "Cellar",
+          "description": "Only this cellar."
+        },
+        "count": {
+          "name": "Number of wines",
+          "description": "How many to return."
+        }
+      }
     }
   },
   "exceptions": {
     "not_loaded": {
       "message": "Wine Cellar Manager is not loaded."
+    },
+    "no_such_cellar": {
+      "message": "There is no cellar named {cellar}."
     }
+  },
+  "selector": {
+    "reminder": {
+      "options": {
+        "off": "Never",
+        "weekly": "Every week",
+        "monthly": "Every month"
+      }
+    },
+    "wine_type": {
+      "options": {
+        "red": "Red",
+        "white": "White",
+        "rosé": "Rosé",
+        "sparkling": "Sparkling",
+        "orange": "Orange",
+        "sweet": "Sweet",
+        "other": "Other",
+        "unset": "Not sure"
+      }
+    },
+    "stage": {
+      "options": {
+        "young": "Too young",
+        "ready": "Ready",
+        "peak": "At peak",
+        "soon": "Drink soon",
+        "past": "Past its best",
+        "none": "No drinking window"
+      }
+    },
+    "reason": {
+      "options": {
+        "drank": "Drank it",
+        "gift": "Gave it away",
+        "cooking": "Used for cooking",
+        "corked": "Corked or spoiled",
+        "broken": "Broken",
+        "sold": "Sold",
+        "lost": "Missing",
+        "other": "Other"
+      }
+    },
+    "meal": {
+      "options": {
+        "red_meat": "Red meat",
+        "poultry": "Poultry",
+        "fish": "Fish",
+        "seafood": "Seafood",
+        "pasta": "Pasta or pizza",
+        "spicy": "Spicy food",
+        "vegetables": "Vegetables",
+        "cheese": "Cheese",
+        "dessert": "Dessert",
+        "aperitif": "Aperitif"
+      }
+    }
+  },
+  "common": {
+    "calendar_ready": "Ready to drink: {wine}",
+    "calendar_peak": "At its peak: {wine}",
+    "calendar_last_year": "Last good year: {wine}",
+    "calendar_delivery": "Delivery: {wine}",
+    "reminder_title": "Wine to drink soon",
+    "reminder_soon": "Drink soon:",
+    "reminder_past": "Past their window:",
+    "reminder_more": "{n} more",
+    "climate_title": "Check {cellar}",
+    "climate_too_warm": "{cellar} is too warm for wine: {value}.",
+    "climate_too_cold": "{cellar} is too cold for wine: {value}.",
+    "climate_too_dry": "{cellar} is too dry for wine: {value}.",
+    "climate_too_damp": "{cellar} is too damp for wine: {value}."
   }
 }

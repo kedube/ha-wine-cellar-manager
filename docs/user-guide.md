@@ -5,11 +5,18 @@ How to use the Wine Cellar Manager card. To install and configure it, see the [R
 - [Quick start](#quick-start)
 - [Cellars](#cellars)
 - [Adding bottles](#adding-bottles)
+- [Bottles outside a cellar](#bottles-outside-a-cellar)
 - [The Bottle view](#the-bottle-view)
+- [Drinking a bottle](#drinking-a-bottle)
+- [What should I open?](#what-should-i-open)
 - [Moving bottles](#moving-bottles)
 - [Drinking window and status](#drinking-window-and-status)
 - [Views](#views)
+- [Wish list](#wish-list)
 - [Search and filters](#search-and-filters)
+- [Changing several bottles at once](#changing-several-bottles-at-once)
+- [Import and export](#import-and-export)
+- [A wine list for your guests](#a-wine-list-for-your-guests)
 - [Clean-Up](#clean-up)
 - [Phones and tablets](#phones-and-tablets)
 - [Keyboard shortcuts](#keyboard-shortcuts)
@@ -17,7 +24,7 @@ How to use the Wine Cellar Manager card. To install and configure it, see the [R
 
 ## Quick start
 
-1. Select **+ Cellar**, give the cellar a name, and pick a template or set up its shelves. Select **Create cellar**.
+1. Select **New cellar**, give the cellar a name, and pick a template or set up its shelves. Select **Create cellar**.
 2. Select **+ Bottle**, or tap an empty slot. Photograph the label, or type the wine's name.
 3. Check the slot under **Where it goes**, then save.
 
@@ -25,7 +32,7 @@ How to use the Wine Cellar Manager card. To install and configure it, see the [R
 
 ![Cellar builder](../images/add_cellar.png)
 
-**+ Cellar** opens the cellar builder. The pencil button of a cellar, at its top right or on its tile, opens the same window to edit it. A live preview shows the cabinet as you change it.
+**New cellar**, in the "…" menu at the top, opens the cellar builder. The pencil button of a cellar, at its top right or on its tile, opens the same window to edit it. A live preview shows the cabinet as you change it.
 
 - **Frame finish**: Graphite, Bordeaux lacquer, Oak, Olive, Azure, Slate or Brushed steel, to tell cellars apart.
 - **Position among your cellars**: the order in which cellars are shown.
@@ -39,7 +46,13 @@ Shelves can differ, for example sliding racks at the top and fixed shelves at th
 Bottles are never dropped by an edit: a shelf that holds bottles can't be removed, and a row can't be made shorter than its last occupied slot. Move those bottles first.
 
 > [!WARNING]
-> **Delete cellar** also deletes every bottle in it, the history of the bottles you drank from it, and their label photos. This can't be undone. To keep the bottles, move them to another cellar first; the history can't be moved.
+> **Delete cellar** also deletes every bottle in it and their label photos. This can't be undone. To keep the bottles, move them to another cellar first. The bottles you drank from it stay in your [journal](#journal).
+
+### Temperature and humidity
+
+If you have sensors in a cellar, choose them under **Temperature and humidity** at the end of the cellar builder. Their readings then appear next to the cellar's name, with a warning when they are outside the limits.
+
+The usual limits are 7 to 18 °C and 50 to 80 %. You can set your own for each cellar. To get a message when a cellar stays outside them for half an hour, turn on the [climate alerts](../README.md#options).
 
 ## Adding bottles
 
@@ -105,8 +118,11 @@ Only the name is required. As you type it, the sheet suggests wines you have or 
 | Region, country | |
 | Varietal | Separate the grapes of a blend with commas |
 | Price | In the currency set in Home Assistant |
+| Bottle size | From piccolo to large formats; a standard bottle if you leave it |
+| Purchase date, shop | When and where you bought it |
 | Drinking window | First and last year; see [Drinking window and status](#drinking-window-and-status) |
-| Rating | 1 to 5 stars |
+| Best years | Optional: the years within the window when the wine is at its peak |
+| Rating | 1 to 5 stars, with halves, or [points out of 100](../README.md#card-options) |
 | Notes | Up to 500 characters |
 | Serving temperature, alcohol level | In °C and % |
 | Barcode | |
@@ -142,11 +158,20 @@ This also works after **Read label** or a barcode lookup on a bottle in your cel
 
 ### 3. Where it goes
 
-A small drawing of the cellar shows free and taken slots. Tap a free slot to choose it, or a chip to switch cellars.
+A small drawing of the cellar shows free and taken slots. Tap a free slot to choose it, or a chip to switch cellars. **Stored elsewhere** and **On its way** are for [bottles outside a cellar](#bottles-outside-a-cellar).
 
 **How many bottles** adds several identical bottles at once, in the next free slots in order. If the cellar runs out of room, the sheet stays open for the bottles that are left. **Save & add another** saves and keeps the sheet open for the next wine.
 
 Identical bottles (same name, producer and vintage) share one label photo, so adding more of a wine takes no extra space. Each vintage keeps its own label.
+
+## Bottles outside a cellar
+
+Not every bottle has a slot. Under **Where it goes**, choose instead:
+
+- **Stored elsewhere**: a case under the stairs, a rented locker, a friend's cellar. Note where it is.
+- **On its way**: ordered, but not delivered. Note from whom, and when you expect it. These bottles don't count as ready to drink until they arrive.
+
+They are listed under **Elsewhere**, below your cellars and on a tile of its own. When there is room, or when the order arrives, select **Put in a cellar**: the bottles go to the next free slots of the cellar you choose, or select **Choose the slot yourself**.
 
 ## The Bottle view
 
@@ -156,16 +181,43 @@ Select a bottle in any view to see its details, its label photo, and where it is
 
 | Button | What it does |
 | --- | --- |
-| **Consume** | Takes the bottle out of the cellar and keeps it in the history. Use this when you drink a bottle. |
+| **Consume** | Takes the bottle out and writes it in the journal; see [Drinking a bottle](#drinking-a-bottle). |
 | **Edit** | Opens the same sheet as for a new bottle. |
 | **Show in cellar** | Closes the view and scrolls to the bottle. |
 | **Move** | Lets you pick another slot; see [Moving bottles](#moving-bottles). |
+| **Buy again** | Puts the wine on your [wish list](#wish-list). |
 | **Copy** | Then select an empty slot to add a second bottle with the same details. The copy is kept for 10 minutes. |
-| **Delete** | Removes the bottle for good, without keeping it in the history. |
+| **Delete** | Removes the bottle for good, without keeping it in the journal. |
 
 When there is little room, some of these are in the "…" menu.
 
-**Consumed a bottle by mistake?** Select **Undo** in the message that follows, or later **Put back** under **Recently enjoyed** in the [Stats view](#stats), which lists the last five bottles. Both need the bottle's slot to still be free.
+## Drinking a bottle
+
+Select **Consume** in the Bottle view. Everything in the window is optional:
+
+- **What happened to it**: drunk, given away, used for cooking, corked or spoiled, broken, sold, lost or something else. Only bottles you drank count as drunk in your statistics.
+- **How was it**: your rating, with a tasting note, the occasion or company, and the date.
+- **How many**, when you have several of this wine. The one you opened is taken out first.
+- **Buy again** puts the wine on your wish list.
+
+**Consumed a bottle by mistake?** Select **Undo** in the message that follows, or later open it in the [Journal](#journal) and select **Put back**. **Undo** also takes the wine off your wish list again if you had ticked **Buy again**. If its slot was taken meanwhile, you can put it back without a slot.
+
+## What should I open?
+
+![Suggestions from an AI](../images/suggestions.png)
+
+**What to open?** at the top suggests up to three of your own bottles, with where they are.
+
+1. Choose what you are eating, and if you like a type of wine, a highest price or a cellar.
+2. With an [AI](../README.md#reading-labels-with-an-ai), describe what you are looking for in your own words, for example "Something special for my parents, not too heavy, under 40".
+3. Select **Suggest**.
+
+From there, select **Open it** to consume the bottle, or **Show in cellar**.
+
+- **Your taste** is what the AI should always know, such as "We love earthy reds and dry whites. No oaky Chardonnay." You write it once; it is used for every suggestion, and by your [voice assistant](../README.md#asking-your-voice-assistant).
+- The AI only chooses from the bottles you have. It gives a reason for each one, which can be wrong.
+- Without an AI, or if you write nothing, bottles are chosen by type, grape and drinking window: those that should be drunk soon come first, and those that are too young are left out.
+- [Privacy](../README.md#privacy) says what is sent to the AI.
 
 ## Moving bottles
 
@@ -173,23 +225,27 @@ When there is little room, some of these are in the "…" menu.
 
 - **Drag and drop** a bottle onto an empty slot to move it, or onto another bottle to swap them.
 - **To another cellar**: drop the bottle on that cellar's tile. It goes to the next free slot there.
+- **Out of the cellars, or several bottles together**: use **Select** in [All Bottles](#changing-several-bottles-at-once), then **Move**. For one bottle, you can also change its place under **Edit**.
 - **Without dragging**: select **Move** in the Bottle view, long-press the bottle on a touch screen (Cellars view), or press <kbd>M</kbd> on a focused bottle. Then select an empty slot, or a bottle to swap with. Select a tile first to go to another cellar.
 
 A message offers **Undo** after every move.
 
 ## Drinking window and status
 
-The drinking window is the first and last year in which a wine is at its best. With both years set, each bottle shows a status, as a symbol and a color:
+The drinking window is the first and last year in which a wine is at its best. With both years set, each bottle shows a status, as a symbol and a color. If you also enter the best years, it shows when the wine is at its peak.
 
 | Status | Meaning |
 | --- | --- |
 | **◷ Too young** (violet) | The window has not started |
 | **✓ Ready** (green) | Inside the window |
-| **★ At peak** (amber) | This is the last year of the window |
-| **! Past peak** (red) | The window has ended |
+| **★ At peak** (teal) | Inside the best years you entered |
+| **⧗ Drink soon** (amber) | The best years are over, or this is the last year of the window |
+| **! Past its best** (red) | The window has ended |
 | **– No window** | One or both years are missing |
 
 A dashed bottle with **Needs details** has no type, or nothing but a name. Select **Add details** to complete it yourself, or **Fill in with AI**.
+
+To be told in time, turn on the [reminders](../README.md#options), or look at the **Drinking windows** calendar in Home Assistant.
 
 ## Views
 
@@ -229,7 +285,21 @@ A denser view with the same features, useful on phones or for several cellars at
 
 A list of all bottles. Select a column header to sort by it; on narrow screens, use the **Sort by** menu. Bottles are grouped by wine type, or by cellar when sorted by location. The target button next to a location shows the bottle in its cellar.
 
-Sorting by drinking window puts the most urgent bottles first: past peak, at peak, ready, then too young.
+Sorting by drinking window puts the most urgent bottles first.
+
+With **Select**, you can [change several bottles at once](#changing-several-bottles-at-once).
+
+### Journal
+
+![Journal](../images/journal.png)
+
+Every bottle that left your cellars, the latest first: when, why, your rating and your tasting note.
+
+- **Search** the journal, or show one year or one reason.
+- Select an entry to change it, to add your note later, or to delete it.
+- **Put back** returns the bottle to your cellar. **Add another bottle** adds the same wine again.
+
+The [wish list](#wish-list) is next to it.
 
 ### Stats
 
@@ -237,9 +307,17 @@ Sorting by drinking window puts the most urgent bottles first: past peak, at pea
 
 - **Summary**: bottles and free slots, different wines and producers, average age, and total value.
 - **Drinking window**: how many bottles are inside their window each year, for the next ten years.
-- **Drink now**: bottles at or past their peak, most urgent first, and where they are.
+- **Drink now**: bottles to drink soon or past their best, most urgent first, and where they are.
 - **Distribution by type** and **Top countries of origin**: select a type or a country to list its bottles.
-- **Recently enjoyed**: the last five bottles you consumed, with **Put back**.
+- **Recently enjoyed**: the last bottles you consumed, with **Put back**. The [Journal](#journal) has them all.
+
+## Wish list
+
+Under **Journal** > **Wish list**, keep the wines to try or to buy again, with how many you want and what they cost.
+
+- Add one with **Add a wine**, or with **Buy again** on a bottle.
+- When you bought it, select **Bought**. The Add sheet opens, filled in; the wine is ticked off once you save.
+- It is also a to-do list in Home Assistant, so you can see it in the app at the shop, or add to it by voice.
 
 ## Search and filters
 
@@ -249,17 +327,47 @@ Search and filters work in the Cellars, Compact and All Bottles views. In a cell
 
 - **Search** looks at the name, producer, varietal, region, country, vintage, type, cellar, shelf, row, notes and barcode. Every word has to match, and accents don't matter: `chateau` finds `Château`.
 - **Status chips** show how many bottles have each [status](#drinking-window-and-status) and filter by it. You can select several.
-  - **Drink now**: at peak or past peak.
-  - **Ready to drink**: ready or at peak.
+  - **Drink now**: drink soon or past its best.
+  - **Ready to drink**: ready, at peak or drink soon.
 - **Filters** narrows by wine type, country and cellar.
 
 A strip under the header lists each match with its exact place, for example `Kitchen › Reds (shelf 3) › Back #1`. Select one to jump to it.
+
+## Changing several bottles at once
+
+1. In **All Bottles**, choose **Select**.
+2. Select the bottles, or **Select all** for everything the search and filters show.
+3. Select **Edit**, **Move**, **Consume** or **Delete** in the bar at the bottom.
+
+**Move** puts the bottles in the next free slots of a cellar, or outside your cellars.
+
+**Edit** only changes the fields you fill in; the others stay as they are.
+
+## Import and export
+
+Both are under **Import and export** in the "…" menu.
+
+**Export** saves your bottles, journal and wish list as a CSV file, which opens in Excel or another spreadsheet. Photos are not included.
+
+**Import** reads a file exported by this card, by CellarTracker or by Vivino, or any list with a header row and a column for the wine's name:
+
+1. Select the file. Nothing is added yet: you first see what it contains, which rows can't be read and which columns aren't used.
+2. Choose where the bottles go: a cellar, where they take the next free slots, or **Stored elsewhere** to place them later. A file can also go to your journal or wish list.
+3. Select the button to add them.
+
+- Bottles from an earlier export of this card that are still here are left out. Those from other apps are not, so import such a file once.
+- Prices are not converted.
+- In CellarTracker, export your list as a file separated by commas or tabs.
+
+## A wine list for your guests
+
+**Wine list for guests** in the "…" menu makes a page to print, or to save as a PDF from the print window. Choose its heading, how the wines are grouped, and whether to show prices and notes, or only wines that are ready to drink. It leaves out bottles that are on their way.
 
 ## Clean-Up
 
 ![Clean-Up tool](../images/cleanup.png)
 
-**Clean-Up** corrects the text and the label photos of your bottles. It never removes a bottle.
+**Clean-Up**, in the "…" menu, corrects the text and the label photos of your bottles. It never removes a bottle.
 
 ### Duplicates
 
@@ -302,7 +410,7 @@ With an AI, this turns upright and crops the photos you added before the card di
 | <kbd>Esc</kbd> in the search box | Clear the words, then the filters |
 | <kbd>Tab</kbd>, then <kbd>Enter</kbd> or <kbd>Space</kbd> | Reach and open a bottle or an empty slot |
 | <kbd>M</kbd> on a bottle | Move it: arrow keys to choose a slot, <kbd>Enter</kbd> to drop it, <kbd>Esc</kbd> to cancel |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd> or <kbd>Cmd</kbd>+<kbd>Z</kbd> | Undo the last move, consume or label photo clean-up, while its message is shown |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> or <kbd>Cmd</kbd>+<kbd>Z</kbd> | Undo the last move, consume, wish list removal or label photo clean-up, while its message is shown |
 | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> or <kbd>Cmd</kbd>+<kbd>Enter</kbd> | Save the bottle, in the Add or Edit sheet |
 | <kbd>Esc</kbd> | Close a window; it asks first if you have unsaved changes |
 
@@ -310,4 +418,4 @@ With an AI, this turns upright and crops the photos you added before the card di
 
 - **Every open dashboard updates** when the cellar changes on another device.
 - **If a bottle or cellar changed while you were editing it**, saving is refused so that the other change isn't lost. Close the form and open it again to see the change.
-- **Users in Home Assistant's read-only group** can look and search, but can't change the cellar, upload photos or use the AI.
+- **Users in Home Assistant's read-only group** can look and search, but can't change the cellar, upload photos or use the AI. They do get suggestions, chosen without an AI, and can print the wine list and export the bottles.

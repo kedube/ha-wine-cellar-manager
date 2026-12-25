@@ -9,10 +9,13 @@ from pathlib import Path
 from homeassistant.components.frontend import add_extra_js_url
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers.dispatcher import async_dispatcher_send
+from homeassistant.helpers.dispatcher import (
+    async_dispatcher_connect,
+    async_dispatcher_send,
+)
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.loader import async_get_integration
 
@@ -24,6 +27,9 @@ from .const import (
     PLATFORMS,
     SIGNAL_DATA_CHANGED,
 )
+from .entity import async_sync_devices
+from .export_view import ExportView
+from .reminders import async_setup_reminders
 from .services import async_register_services
 from .storage import LABELS_URL, WineCellarStore, async_get_store
 from .websocket_api import async_register_websockets
@@ -44,6 +50,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     """
     hass.data.setdefault(DOMAIN, {})
     async_register_websockets(hass)
+    hass.http.register_view(ExportView())
     await async_register_services(hass)
     return True
 
@@ -101,6 +108,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(
         async_track_time_interval(hass, _async_sweep, ORPHAN_SWEEP_INTERVAL)
     )
+
+    @callback
+    def _sync_devices(data: dict) -> None:
+        async_sync_devices(hass, entry, data)
+
+    _sync_devices(await store.async_get_cached())
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DATA_CHANGED, _sync_devices))
+    await async_setup_reminders(hass, entry, store)
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     # Open cards reload: what they show may depend on the options (whether

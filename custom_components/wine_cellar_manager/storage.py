@@ -11,7 +11,7 @@ import time
 import uuid
 from collections.abc import Iterable
 from copy import deepcopy
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -21,18 +21,22 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    CONSUME_REASONS,
     DOMAIN,
     EVENT_DATA_CHANGED,
     LANE_BACK,
     LANE_FRONT,
     LAYOUT_SINGLE,
     LAYOUT_STAGGERED,
+    PLACE_STORAGE,
+    PLACES,
     SHARED_DETAILS,
     SIGNAL_DATA_CHANGED,
     STORAGE_KEY,
     STORAGE_VERSION,
     WINE_TYPES,
 )
+from .drinking import drink_stage
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -98,6 +102,42 @@ ORPHAN_IMAGE_MAX_AGE = 24 * 3600
 # <name>_<unix time>_<8 hex digits><ext>. Other files are never swept.
 _UPLOAD_NAME = re.compile(r"_\d{9,}_[0-9a-f]{8}\.(?:jpe?g|png|webp|gif)$")
 
+# The size of an ordinary bottle, which is stored as "no size given".
+STANDARD_SIZE_ML = 750
+
+# Twenty cases at once: enough for any order, few enough to undo by hand.
+MAX_QUANTITY = 240
+
+MAX_TASTE_LENGTH = 1000
+
+# The lists of bottles still there: in a slot, and without one.
+_ACTIVE_LISTS = ("bottles", "loose_bottles")
+
+# The details that several bottles can be given at once.
+BULK_DETAILS = frozenset({
+    "producer", "region", "country", "varietal", "vintage", "wine_type", "price",
+    "size_ml", "purchased_at", "shop", "aging_start_year", "aging_end_year",
+    "peak_start_year", "peak_end_year", "rating", "notes", "serving_temp",
+    "alcohol_pct", "place_note", "expected_at",
+})
+
+# What the card of version 2.5 does not send when it saves a bottle.
+NEWER_DETAILS = frozenset({"peak_start_year", "peak_end_year", "size_ml", "purchased_at", "shop"})
+
+# An address without its https://.
+_WEB_ADDRESS = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}([/?#]|$)", re.IGNORECASE)
+
+# For a rating that is left out, which is not the same as none.
+_KEEP: Any = object()
+
+# The fields of a journal entry that can be changed afterwards.
+_JOURNAL_DETAILS = ("consumed_reason", "consumed_at", "rating", "tasting_note", "occasion")
+
+# A cellar's climate settings: a sensor's entity ID, or a limit in °C or %.
+_CLIMATE_ENTITIES = ("temperature_entity", "humidity_entity")
+_CLIMATE_LIMITS = ("temperature_min", "temperature_max", "humidity_min", "humidity_max")
+_SENSOR_ID = re.compile(r"^sensor\.[a-z0-9_]+$")
+
 # A cellar color: what the card's color picker gives (#rgb to #rrggbbaa).
 _CELLAR_COLOR = re.compile(r"^#[0-9a-fA-F]{3,8}$")
 
@@ -116,6 +156,9 @@ def _safe_external_url(value: Any) -> str | None:
     text = str(value or "").strip()
     if not text:
         return None
+    if _WEB_ADDRESS.match(text):
+        # Typed the way people write addresses: www.vivino.com/...
+        text = f"https://{text}"
     if not text.lower().startswith(("http://", "https://")):
         _LOGGER.warning("Rejected non-http(s) URL: %s", text[:80])
         return None
@@ -141,8 +184,47 @@ def _default_data() -> dict[str, Any]:
         "version": STORAGE_VERSION,
         "cellars": [],
         "bottles": [],
+        # Without a slot: kept elsewhere, or ordered.
+        "loose_bottles": [],
         "consumed_bottles": [],
+        "wishlist": [],
+        # What the owner likes, in their own words, for recommendations.
+        "taste": "",
     }
+
+
+def _safe_date(value: Any) -> str:
+    """The day as YYYY-MM-DD, or "" when it is none."""
+    text = str(value or "").strip()[:10]
+    try:
+        return date.fromisoformat(text).isoformat() if text else ""
+    except ValueError:
+        return ""
+
+
+def _day_stamp(value: Any) -> str:
+    """When something was, from a day, a full time or nothing (now)."""
+    text = str(value or "").strip()
+    if len(text) > 10:
+        try:
+            return datetime.fromisoformat(text).astimezone(UTC).isoformat(timespec="seconds")
+        except ValueError:
+            text = text[:10]
+    day = _safe_date(text)
+    if not day or day == dt_util.now().date().isoformat():
+        return _utcnow()
+    # Noon where Home Assistant is, so that the day is the same in any
+    # nearby time zone.
+    noon = datetime.fromisoformat(f"{day}T12:00:00").replace(tzinfo=dt_util.get_default_time_zone())
+    return noon.astimezone(UTC).isoformat(timespec="seconds")
+
+
+def local_day(stamp: str) -> str:
+    """The day of a stored time where Home Assistant is, or ""."""
+    try:
+        return dt_util.as_local(datetime.fromisoformat(stamp)).date().isoformat()
+    except ValueError:
+        return ""
 
 
 def async_get_store(hass: HomeAssistant) -> WineCellarStore:
@@ -232,25 +314,15 @@ class WineCellarStore:
         only deep-copies it once and layers the derived fields on top.
         """
         payload = deepcopy(data) if data is not None else _default_data()
-        payload.setdefault("bottles", [])
-        payload.setdefault("consumed_bottles", [])
-        payload.setdefault("cellars", [])
-
         # The year where Home Assistant is (its time zone), not the host's.
         current_year = dt_util.now().year
 
-        for bottle in payload["bottles"]:
+        for bottle in self._iter_all_bottles(payload):
             start = bottle.get("aging_start_year")
             end = bottle.get("aging_end_year")
             bottle["ready_to_drink"] = bool(start is not None and end is not None and start <= current_year <= end)
             bottle["past_peak"] = bool(end is not None and current_year > end)
-            bottle["display_origin"] = self._compute_display_origin(bottle)
-
-        for bottle in payload["consumed_bottles"]:
-            start = bottle.get("aging_start_year")
-            end = bottle.get("aging_end_year")
-            bottle["ready_to_drink"] = bool(start is not None and end is not None and start <= current_year <= end)
-            bottle["past_peak"] = bool(end is not None and current_year > end)
+            bottle["drink_stage"] = drink_stage(bottle, current_year)
             bottle["display_origin"] = self._compute_display_origin(bottle)
 
         return payload
@@ -261,7 +333,18 @@ class WineCellarStore:
         raw_cellars = data.get("cellars", [])
         raw_bottles = data.get("bottles", [])
         raw_consumed = data.get("consumed_bottles", [])
+        raw_loose = data.get("loose_bottles", [])
+        raw_wishes = data.get("wishlist", [])
+        result["taste"] = str(data.get("taste") or "").strip()[:MAX_TASTE_LENGTH]
 
+        if isinstance(raw_loose, list):
+            result["loose_bottles"] = [
+                self._normalize_loose(item) for item in raw_loose if isinstance(item, dict)
+            ]
+        if isinstance(raw_wishes, list):
+            result["wishlist"] = [
+                self._normalize_wish(item) for item in raw_wishes if isinstance(item, dict)
+            ]
         if isinstance(raw_cellars, list):
             result["cellars"] = [self._normalize_cellar(item, index) for index, item in enumerate(raw_cellars) if isinstance(item, dict)]
         if isinstance(raw_bottles, list):
@@ -350,6 +433,42 @@ class WineCellarStore:
             "shelves": shelves,
             "bg_color": bg_color if _CELLAR_COLOR.match(bg_color) else "",
             "updated_at": str(item.get("updated_at") or ""),
+            **self._normalize_climate(item),
+        }
+
+    def _normalize_climate(self, item: dict[str, Any]) -> dict[str, Any]:
+        """A cellar's sensors and the limits set for them (None: the default)."""
+        climate: dict[str, Any] = {}
+        for key in _CLIMATE_ENTITIES:
+            entity_id = str(item.get(key) or "").strip().lower()
+            climate[key] = entity_id if _SENSOR_ID.match(entity_id) else ""
+        for key in _CLIMATE_LIMITS:
+            climate[key] = self._safe_float(item.get(key))
+        return climate
+
+    def _normalize_loose(self, item: dict[str, Any]) -> dict[str, Any]:
+        """A bottle without a slot."""
+        place = str(item.get("place") or "")
+        return self._normalize_bottle({
+            **item,
+            "cellar_id": "", "shelf_id": "", "lane": LANE_FRONT, "position": 1,
+            "place": place if place in PLACES else PLACE_STORAGE,
+        })
+
+    def _normalize_wish(self, item: dict[str, Any]) -> dict[str, Any]:
+        """A wine on the wish list."""
+        bottle = self._normalize_bottle(item)
+        return {
+            **{
+                key: bottle[key]
+                for key in (
+                    "id", "wine_name", "producer", "region", "country", "varietal",
+                    "vintage", "wine_type", "price", "size_ml", "image_path", "barcode",
+                    "saq_url", "notes", "created_at", "updated_at",
+                )
+            },
+            "quantity": max(1, min(MAX_QUANTITY, self._safe_int(item.get("quantity")) or 1)),
+            "done": bool(item.get("done")),
         }
 
     def _normalize_shelf(self, item: dict[str, Any], index: int) -> dict[str, Any]:
@@ -387,9 +506,17 @@ class WineCellarStore:
         if lane not in {LANE_FRONT, LANE_BACK}:
             lane = LANE_FRONT
 
-        rating = self._safe_int(item.get("rating"))
+        # Stars, whole or in parts: 92 of 100 points is 4.6.
+        rating = self._safe_float(item.get("rating"))
         if rating is not None:
-            rating = max(0, min(5, rating))
+            rating = round(max(0, min(5, rating)), 2)
+
+        size_ml = self._safe_int(item.get("size_ml"))
+        if size_ml is not None and (size_ml == STANDARD_SIZE_ML or not 20 <= size_ml <= 30000):
+            size_ml = None
+
+        reason = str(item.get("consumed_reason") or "")
+        place = str(item.get("place") or "")
 
         return {
             "id": str(item.get("id") or uuid.uuid4().hex),
@@ -411,6 +538,16 @@ class WineCellarStore:
             "saq_url": _safe_external_url(item.get("saq_url")),
             "aging_start_year": self._safe_int(item.get("aging_start_year")),
             "aging_end_year": self._safe_int(item.get("aging_end_year")),
+            # The best years inside that window, when they are known.
+            "peak_start_year": self._safe_int(item.get("peak_start_year")),
+            "peak_end_year": self._safe_int(item.get("peak_end_year")),
+            "size_ml": size_ml,
+            "purchased_at": _safe_date(item.get("purchased_at")),
+            "shop": str(item.get("shop") or ""),
+            # For a bottle without a slot (cellar_id is ""): where it is.
+            "place": place if place in PLACES and not item.get("cellar_id") else "",
+            "place_note": str(item.get("place_note") or ""),
+            "expected_at": _safe_date(item.get("expected_at")),
             "rating": rating,
             "notes": str(item.get("notes") or ""),
             "created_at": str(item.get("created_at") or _utcnow()),
@@ -419,6 +556,15 @@ class WineCellarStore:
             "serving_temp": self._safe_float(item.get("serving_temp")),
             "alcohol_pct": self._safe_float(item.get("alcohol_pct")),
             "original_bottle_id": str(item.get("original_bottle_id") or ""),
+            # The journal: why it left, and how it was.
+            "consumed_reason": reason if reason in CONSUME_REASONS else "",
+            "tasting_note": str(item.get("tasting_note") or ""),
+            "occasion": str(item.get("occasion") or ""),
+            # What it was rated before that, for putting it back: 0 for not at
+            # all, None in entries that do not say.
+            "rating_before": self._safe_float(item.get("rating_before")),
+            # The name of its cellar, once that is deleted.
+            "cellar_name": str(item.get("cellar_name") or ""),
             # Whether its label photo was already turned upright and cropped,
             # or found to need neither (see the card's Clean-Up tool).
             "label_checked": bool(item.get("label_checked")),
@@ -555,7 +701,37 @@ class WineCellarStore:
         return str(resolved)
 
     def _iter_all_bottles(self, data: dict[str, Any]) -> list[dict[str, Any]]:
-        return list(data.get("bottles", [])) + list(data.get("consumed_bottles", []))
+        """Every bottle there is or was, in any list."""
+        return [b for name in (*_ACTIVE_LISTS, "consumed_bottles") for b in data.get(name, [])]
+
+    def _iter_photo_owners(self, data: dict[str, Any]) -> list[dict[str, Any]]:
+        """Everything with a label photo: the bottles, and the wines wished for."""
+        return self._iter_all_bottles(data) + list(data.get("wishlist", []))
+
+    def _find_active(self, data: dict[str, Any], bottle_id: str | None) -> tuple[str, int]:
+        """The list and index of a bottle that is still there; ("", -1) when it is not."""
+        if bottle_id:
+            for name in _ACTIVE_LISTS:
+                for index, bottle in enumerate(data[name]):
+                    if bottle.get("id") == bottle_id:
+                        return name, index
+        return "", -1
+
+    def _free_slots(self, data: dict[str, Any], cellar: dict[str, Any]) -> list[dict[str, Any]]:
+        """The free slots of a cellar in the order the card fills them: shelf by shelf, front row first."""
+        taken = {
+            (b["shelf_id"], b["lane"], b["position"])
+            for b in data["bottles"]
+            if b["cellar_id"] == cellar["id"]
+        }
+        shelves = sorted(cellar["shelves"], key=lambda shelf: shelf["display_order"])
+        return [
+            {"cellar_id": cellar["id"], "shelf_id": shelf["id"], "lane": lane, "position": position}
+            for shelf in shelves
+            for lane in (LANE_FRONT, LANE_BACK)
+            for position in range(1, shelf[f"capacity_{lane}"] + 1)
+            if (shelf["id"], lane, position) not in taken
+        ]
 
     def _find_shared_image(
         self,
@@ -599,7 +775,7 @@ class WineCellarStore:
 
         exclude_ids = exclude_ids or set()
 
-        for bottle in self._iter_all_bottles(data):
+        for bottle in self._iter_photo_owners(data):
             bottle_id = str(bottle.get("id") or "")
             if bottle_id in exclude_ids:
                 continue
@@ -669,7 +845,7 @@ class WineCellarStore:
             # Compared by file name, which keeps a file whenever in doubt.
             in_use = {
                 PurePosixPath(str(b.get("image_path") or "").strip()).name
-                for b in self._iter_all_bottles(data)
+                for b in self._iter_photo_owners(data)
             }
             return await self.hass.async_add_executor_job(
                 self._remove_orphan_images, in_use, time.time() - ORPHAN_IMAGE_MAX_AGE
@@ -721,9 +897,11 @@ class WineCellarStore:
         display_order: int = 0,
         bg_color: str = "",
         expected_updated_at: str | None = None,
+        climate: dict[str, Any] | None = None,
     ) -> str:
         """Create or update a cellar.
 
+        climate: its sensors and limits; None keeps what it had.
         expected_updated_at: the cellar's updated_at as the client loaded it;
         when given and the cellar changed since, nothing is saved.
         """
@@ -735,6 +913,7 @@ class WineCellarStore:
                 display_order=display_order,
                 bg_color=bg_color,
                 expected_updated_at=expected_updated_at,
+                climate=climate,
             )
 
     async def async_reorder_cellars(self, display_orders: dict[str, int]) -> None:
@@ -753,7 +932,7 @@ class WineCellarStore:
             await self.async_save(data)
 
     async def async_delete_cellar(self, cellar_id: str) -> None:
-        """Delete a cellar and everything stored in it."""
+        """Delete a cellar and the bottles in it."""
         async with self._lock:
             await self._async_delete_cellar_unlocked(cellar_id)
 
@@ -765,17 +944,239 @@ class WineCellarStore:
     async def async_delete_bottle(self, bottle_id: str) -> None:
         """Delete a bottle permanently."""
         async with self._lock:
-            await self._async_delete_bottle_unlocked(bottle_id)
+            await self._async_delete_bottles_unlocked({bottle_id})
 
-    async def async_consume_bottle(self, bottle_id: str) -> str:
-        """Move an active bottle to the consumed history."""
-        async with self._lock:
-            return await self._async_consume_bottle_unlocked(bottle_id)
+    async def async_consume_bottle(self, bottle_id: str, **journal: Any) -> str:
+        """Move a bottle to the journal; return the id of its entry there."""
+        return (await self.async_consume_bottles([bottle_id], **journal))[0]
 
-    async def async_restore_consumed_bottle(self, consumed_id: str) -> str:
-        """Put a consumed bottle back in the slot it was taken from."""
+    async def async_consume_bottles(self, bottle_ids: list[str], **journal: Any) -> list[str]:
+        """Move bottles to the journal, all or none; return the ids of their entries."""
         async with self._lock:
-            return await self._async_restore_consumed_bottle_unlocked(consumed_id)
+            return await self._async_consume_bottles_unlocked(bottle_ids, **journal)
+
+    async def async_restore_consumed_bottle(
+        self, consumed_id: str, without_slot: bool = False
+    ) -> str:
+        """Put a consumed bottle back in the slot it was taken from.
+
+        without_slot: put it with the bottles outside a cellar instead.
+        """
+        async with self._lock:
+            return await self._async_restore_consumed_bottle_unlocked(consumed_id, without_slot)
+
+    async def async_update_consumed(self, consumed_id: str, changes: dict[str, Any]) -> None:
+        """Change what the journal says about a bottle."""
+        if unknown := set(changes) - set(_JOURNAL_DETAILS):
+            raise ValueError(f"Cannot change {', '.join(sorted(unknown))}")
+        async with self._lock:
+            data = await self.async_load()
+            for index, bottle in enumerate(data["consumed_bottles"]):
+                if bottle.get("id") != consumed_id:
+                    continue
+                updated = {**bottle, **changes, "updated_at": _revision_stamp()}
+                if "consumed_at" in changes:
+                    day = _safe_date(changes["consumed_at"])
+                    # The same day keeps its time of day.
+                    if not day or day == local_day(bottle["consumed_at"]):
+                        updated["consumed_at"] = bottle["consumed_at"]
+                    else:
+                        updated["consumed_at"] = _day_stamp(day)
+                data["consumed_bottles"][index] = self._normalize_bottle(updated)
+                await self.async_save(data)
+                return
+            raise ValueError("Consumed bottle not found")
+
+    async def async_update_bottles(self, bottle_ids: list[str], changes: dict[str, Any]) -> int:
+        """Give several bottles the same details; return how many changed."""
+        if unknown := set(changes) - BULK_DETAILS:
+            raise ValueError(f"Cannot change {', '.join(sorted(unknown))}")
+        async with self._lock:
+            data = await self.async_load()
+            count = 0
+            for name in _ACTIVE_LISTS:
+                for index, bottle in enumerate(data[name]):
+                    if bottle["id"] not in bottle_ids:
+                        continue
+                    updated = self._normalize_bottle({**bottle, **changes})
+                    if updated == bottle:
+                        continue
+                    self._check_window(updated)
+                    updated["updated_at"] = _revision_stamp()
+                    data[name][index] = updated
+                    count += 1
+            if count:
+                await self.async_save(data)
+            return count
+
+    async def async_move_bottles(
+        self,
+        bottle_ids: list[str],
+        cellar_id: str,
+        shelf_id: str = "",
+        place: str = "",
+        place_note: str | None = None,
+        expected_at: str | None = None,
+    ) -> int:
+        """Move bottles to the next free slots of a cellar, or of one of its shelves.
+
+        All or none. Without a cellar, they become bottles without a slot:
+        place, place_note and expected_at then say where they are. Returns how
+        many moved: those already in that cellar stay where they are.
+        """
+        async with self._lock:
+            data = await self.async_load()
+            wanted = dict.fromkeys(bottle_ids)
+            found = {b["id"]: b for name in _ACTIVE_LISTS for b in data[name] if b["id"] in wanted}
+            if len(found) != len(wanted):
+                raise ValueError("Bottle not found")
+            moving = [
+                found[bottle_id]
+                for bottle_id in wanted
+                if not cellar_id
+                or found[bottle_id]["cellar_id"] != cellar_id
+                or (shelf_id and found[bottle_id]["shelf_id"] != shelf_id)
+            ]
+            slots: list[dict[str, Any]] = [{"cellar_id": ""}] * len(moving)
+            if cellar_id:
+                cellar = self._find_cellar(data, cellar_id)
+                if cellar is None:
+                    raise ValueError("Cellar not found")
+                if shelf_id and self._find_shelf(data, cellar_id, shelf_id) is None:
+                    raise ValueError("Shelf not found")
+                slots = [
+                    slot for slot in self._free_slots(data, cellar)
+                    if not shelf_id or slot["shelf_id"] == shelf_id
+                ]
+                if len(slots) < len(moving):
+                    raise ValueError("Not enough free slots")
+            if not moving:
+                return 0
+            ids = {bottle["id"] for bottle in moving}
+            for name in _ACTIVE_LISTS:
+                data[name] = [b for b in data[name] if b["id"] not in ids]
+            for bottle, slot in zip(moving, slots, strict=False):
+                self._place(data, {
+                    **bottle,
+                    **slot,
+                    **({"place": place} if place else {}),
+                    **({"place_note": place_note} if place_note is not None else {}),
+                    **({"expected_at": expected_at} if expected_at is not None else {}),
+                    "updated_at": _revision_stamp(),
+                })
+            await self.async_save(data)
+            return len(moving)
+
+    async def async_delete_bottles(self, bottle_ids: list[str]) -> int:
+        """Delete bottles, or journal entries, for good; return how many."""
+        async with self._lock:
+            return await self._async_delete_bottles_unlocked(set(bottle_ids))
+
+    async def async_save_wish(self, wish_id: str | None, changes: dict[str, Any]) -> str:
+        """Add a wine to the wish list, or change one there; return its id."""
+        async with self._lock:
+            data = await self.async_load()
+            stamp = _revision_stamp()
+            image = str(changes.get("image_path") or "").strip()
+            if wish_id:
+                index = next(
+                    (i for i, wish in enumerate(data["wishlist"]) if wish["id"] == wish_id), None
+                )
+                if index is None:
+                    raise ValueError("This wine is no longer on the wish list")
+                old = data["wishlist"][index]
+            else:
+                wish_id = uuid.uuid4().hex
+                index = len(data["wishlist"])
+                old = {"id": wish_id, "created_at": _utcnow(), "wine_type": "unset"}
+                data["wishlist"].append(old)
+            if image and image != old.get("image_path") and not _is_label_url(image):
+                raise ValueError("Invalid label image")
+            wish = self._normalize_wish({**old, **changes, "id": wish_id, "updated_at": stamp})
+            wish["wine_name"] = wish["wine_name"].strip()
+            if not wish["wine_name"]:
+                raise ValueError("Wine name is required")
+            wish["saq_url"] = _safe_external_url(wish["saq_url"])
+            data["wishlist"][index] = wish
+            await self.async_save(data)
+            return wish_id
+
+    async def async_delete_wishes(self, wish_ids: list[str]) -> None:
+        """Take wines off the wish list. Their photos go with the daily sweep."""
+        async with self._lock:
+            data = await self.async_load()
+            data["wishlist"] = [w for w in data["wishlist"] if w["id"] not in wish_ids]
+            await self.async_save(data)
+
+    async def async_save_taste(self, taste: str) -> None:
+        """Remember what the owner likes, for recommendations."""
+        async with self._lock:
+            data = await self.async_load()
+            data["taste"] = taste
+            await self.async_save(data)
+
+    async def async_add_bottles(
+        self, wines: list[dict[str, Any]], cellar_id: str = "", strict: bool = False
+    ) -> dict[str, Any]:
+        """Add bottles, journal entries and wishes in one save.
+
+        Each wine is a set of fields with a "list": bottles (or loose_bottles),
+        consumed_bottles or wishlist. With a cellar, bottles go to its free
+        slots in order; those that no longer fit, and all without a cellar, are
+        kept without a slot. strict: add none when they do not all fit. Returns
+        how many went where, and their "ids".
+        """
+        async with self._lock:
+            data = await self.async_load()
+            slots: list[dict[str, Any]] = []
+            if cellar_id:
+                cellar = self._find_cellar(data, cellar_id)
+                if cellar is None:
+                    raise ValueError("Cellar not found")
+                slots = self._free_slots(data, cellar)
+                if strict and len(slots) < len(wines):
+                    raise ValueError("Not enough free slots")
+            counts: dict[str, Any] = dict.fromkeys(
+                ("bottles", "loose_bottles", "consumed_bottles", "wishlist"), 0
+            )
+            counts["ids"] = []
+            taken = {item["id"] for name in (*_ACTIVE_LISTS, "consumed_bottles", "wishlist") for item in data[name]}
+            taken |= {entry["original_bottle_id"] for entry in data["consumed_bottles"]}
+            for wine in wines:
+                target = wine.get("list") or "loose_bottles"
+                if not str(wine.get("wine_name") or "").strip():
+                    raise ValueError("Wine name is required")
+                self._check_window(wine)
+                # A file of this card has ids. Kept, they tell what is already
+                # here when the same file is read again.
+                item_id = str(wine.get("id") or "")
+                if item_id in taken or not re.fullmatch(r"[\w-]{1,64}", item_id, re.ASCII):
+                    item_id = uuid.uuid4().hex
+                taken.add(item_id)
+                item = {
+                    "wine_type": "unset",
+                    **{key: value for key, value in wine.items() if key != "list"},
+                    "id": item_id,
+                    "created_at": _day_stamp(wine.get("created_at")),
+                    "updated_at": _revision_stamp(),
+                    # A file can hold any address; only photos kept here are shown.
+                    "image_path": "",
+                    "saq_url": _safe_external_url(wine.get("saq_url")),
+                }
+                if target == "wishlist":
+                    data["wishlist"].append(self._normalize_wish(item))
+                elif target == "consumed_bottles":
+                    item["cellar_id"] = ""
+                    item["consumed_at"] = _day_stamp(item.get("consumed_at"))
+                    data["consumed_bottles"].append(self._normalize_bottle(item))
+                else:
+                    ordered = item.get("place") == "ordered"
+                    slot = slots.pop(0) if slots and not ordered else {"cellar_id": ""}
+                    target = self._place(data, {**item, **slot})
+                counts[target] += 1
+                counts["ids"].append(item["id"])
+            await self.async_save(data)
+            return counts
 
     async def async_replace_label_images(self, photos: dict[str, str]) -> int:
         """Replace label photos in every bottle using them; see the unlocked variant."""
@@ -800,6 +1201,7 @@ class WineCellarStore:
         display_order: int = 0,
         bg_color: str = "",
         expected_updated_at: str | None = None,
+        climate: dict[str, Any] | None = None,
     ) -> str:
         """Create or update a cellar."""
         name = str(name or "").strip()
@@ -808,6 +1210,12 @@ class WineCellarStore:
         bg_color = str(bg_color or "").strip()
         if bg_color and not _CELLAR_COLOR.match(bg_color):
             raise ValueError("Invalid cellar color")
+
+        climate = self._normalize_climate(climate) if climate is not None else {}
+        for kind in ("temperature", "humidity"):
+            low, high = climate.get(f"{kind}_min"), climate.get(f"{kind}_max")
+            if low is not None and high is not None and low >= high:
+                raise ValueError("The lower limit must be below the upper one")
 
         data = await self.async_load()
         cellars = data["cellars"]
@@ -865,6 +1273,7 @@ class WineCellarStore:
                     cellar["shelves"] = normalized_shelves
                     cellar["display_order"] = int(display_order)
                     cellar["bg_color"] = bg_color
+                    cellar.update(climate)
                     cellar["updated_at"] = stamp
                     await self.async_save(data)
                     return cellar_id
@@ -881,33 +1290,36 @@ class WineCellarStore:
                 "display_order": int(display_order),
                 "bg_color": bg_color,
                 "updated_at": stamp,
+                **climate,
             }
         )
         await self.async_save(data)
         return new_id
 
     async def _async_delete_cellar_unlocked(self, cellar_id: str) -> None:
-        """Delete a cellar and its active/consumed bottles, cleaning unreferenced images."""
+        """Delete a cellar and the bottles in it, cleaning unreferenced images.
+
+        The journal keeps the bottles drunk from it, and its name for them.
+        """
         data = await self.async_load()
 
-        cellar_bottles = [
-            b for b in self._iter_all_bottles(data)
-            if b.get("cellar_id") == cellar_id
-        ]
         image_paths = {
             str(b.get("image_path") or "").strip()
-            for b in cellar_bottles
-            if str(b.get("image_path") or "").strip()
+            for b in data["bottles"]
+            if b.get("cellar_id") == cellar_id and str(b.get("image_path") or "").strip()
         }
+        cellar = self._find_cellar(data, cellar_id)
+        for bottle in data["consumed_bottles"]:
+            if cellar and bottle.get("cellar_id") == cellar_id:
+                bottle["cellar_name"] = cellar["name"]
 
         data["cellars"] = [c for c in data["cellars"] if c.get("id") != cellar_id]
         data["bottles"] = [b for b in data["bottles"] if b.get("cellar_id") != cellar_id]
-        data["consumed_bottles"] = [b for b in data["consumed_bottles"] if b.get("cellar_id") != cellar_id]
 
         # One scan of the bottles left, not one per image: a big cellar has
         # thousands of each, and this runs in the event loop.
         still_used = {
-            str(b.get("image_path") or "").strip() for b in self._iter_all_bottles(data)
+            str(b.get("image_path") or "").strip() for b in self._iter_photo_owners(data)
         }
         if unused := image_paths - still_used:
             await self.hass.async_add_executor_job(self._delete_label_files, unused)
@@ -918,11 +1330,11 @@ class WineCellarStore:
         self,
         *,
         bottle_id: str | None,
-        cellar_id: str,
-        shelf_id: str,
-        lane: str,
-        position: int,
         wine_name: str,
+        cellar_id: str = "",
+        shelf_id: str = "",
+        lane: str = LANE_FRONT,
+        position: int = 1,
         producer: str = "",
         vintage: int | None = None,
         region: str = "",
@@ -938,7 +1350,17 @@ class WineCellarStore:
         saq_url: str | None = None,
         aging_start_year: int | None = None,
         aging_end_year: int | None = None,
-        rating: int | None = None,
+        peak_start_year: int | None = None,
+        peak_end_year: int | None = None,
+        size_ml: int | None = None,
+        purchased_at: str = "",
+        shop: str = "",
+        place: str = "",
+        place_note: str = "",
+        expected_at: str = "",
+        quantity: int = 1,
+        keep: Iterable[str] = (),
+        rating: float | int | None = None,
         notes: str = "",
         expected_updated_at: str | None = None,
         label_checked: bool | None = None,
@@ -954,16 +1376,16 @@ class WineCellarStore:
         same_photo: the new image is the bottle's old photo, turned or cropped,
         so the bottles sharing that photo get it too.
         same_wine: other bottles to give this one's details; see _share_details.
+        cellar_id: "" for a bottle without a slot; place, place_note and
+        expected_at then say where it is, and quantity how many to add.
+        keep: details of an existing bottle that the client knows nothing about.
         """
         wine_name = str(wine_name or "").strip()
         if not wine_name:
             raise ValueError("Wine name is required")
         data = await self.async_load()
-        existing = (
-            next((b for b in data["bottles"] if b.get("id") == bottle_id), None)
-            if bottle_id
-            else None
-        )
+        list_name, index = self._find_active(data, bottle_id)
+        existing = data[list_name][index] if list_name else None
         if bottle_id and existing is None:
             # Drunk or deleted since the client loaded it (another tab or
             # device): saving must not bring it back.
@@ -976,14 +1398,17 @@ class WineCellarStore:
             # Changed on another device (moved, say) since this client loaded
             # it: the client's copy would undo that change.
             raise ValueError("This bottle was changed elsewhere")
-        self._validate_slot_available(
-            data,
-            bottle_id=bottle_id,
-            cellar_id=cellar_id,
-            shelf_id=shelf_id,
-            lane=lane,
-            position=int(position),
-        )
+        if cellar_id:
+            self._validate_slot_available(
+                data,
+                bottle_id=bottle_id,
+                cellar_id=cellar_id,
+                shelf_id=shelf_id,
+                lane=lane,
+                position=int(position),
+            )
+        if not 1 <= quantity <= MAX_QUANTITY:
+            raise ValueError(f"Add at most {MAX_QUANTITY} bottles at once")
 
         current_image_path = str(image_path or "").strip()
         previous_image_path = ""
@@ -1088,6 +1513,14 @@ class WineCellarStore:
             "saq_url": _safe_external_url(saq_url),
             "aging_start_year": aging_start_year,
             "aging_end_year": aging_end_year,
+            "peak_start_year": peak_start_year,
+            "peak_end_year": peak_end_year,
+            "size_ml": size_ml,
+            "purchased_at": purchased_at,
+            "shop": shop,
+            "place": place,
+            "place_note": place_note,
+            "expected_at": expected_at,
             "rating": rating,
             "notes": notes,
             "label_checked": bool(image_path) and label_checked,
@@ -1095,36 +1528,65 @@ class WineCellarStore:
             "updated_at": _revision_stamp(),
         }
 
-        if bottle_id:
-            for index, bottle in enumerate(data["bottles"]):
-                if bottle.get("id") == bottle_id:
-                    payload["created_at"] = bottle.get("created_at") or _utcnow()
-                    payload["updated_at"] = _revision_stamp()
-                    if wine_year is None:
-                        # Not sent by the card: keep what the bottle had.
-                        payload["wine_year"] = bottle.get("wine_year")
-                    data["bottles"][index] = self._normalize_bottle(payload)
+        if existing is not None:
+            payload |= {key: existing[key] for key in keep}
+            try:
+                self._check_window(payload)
+            except ValueError:
+                if not {"peak_start_year", "peak_end_year"} <= set(keep):
+                    raise
+                # The window was moved without knowing of the best years in it.
+                payload |= {"peak_start_year": None, "peak_end_year": None}
+        self._check_window(payload)
 
-                    new_image_path = str(payload.get("image_path") or "").strip()
-                    if previous_image_path and previous_image_path != new_image_path:
-                        if same_photo and new_image_path:
-                            self._swap_label_images(data, {previous_image_path: new_image_path})
-                        await self._async_delete_image_if_unreferenced(
-                            data,
-                            image_path=previous_image_path,
-                            exclude_ids={existing_bottle_id},
-                        )
+        if existing is not None:
+            payload["created_at"] = existing.get("created_at") or _utcnow()
+            if wine_year is None:
+                # Not sent by the card: keep what the bottle had.
+                payload["wine_year"] = existing.get("wine_year")
+            del data[list_name][index]
+            saved = data[self._place(data, payload, index if list_name == "bottles" else None)]
+            saved_bottle = next(b for b in saved if b["id"] == payload["id"])
 
-                    if same_wine:
-                        self._share_details(data, data["bottles"][index], **same_wine)
-                    await self.async_save(data)
-                    return payload["id"]
+            new_image_path = str(payload.get("image_path") or "").strip()
+            if previous_image_path and previous_image_path != new_image_path:
+                if same_photo and new_image_path:
+                    self._swap_label_images(data, {previous_image_path: new_image_path})
+                await self._async_delete_image_if_unreferenced(
+                    data,
+                    image_path=previous_image_path,
+                    exclude_ids={existing_bottle_id},
+                )
+        else:
+            for _ in range(1 if cellar_id else quantity):
+                saved_bottle = data[self._place(data, payload)][-1]
+                payload["id"] = uuid.uuid4().hex
+            payload["id"] = saved_bottle["id"]
 
-        data["bottles"].append(self._normalize_bottle(payload))
         if same_wine:
-            self._share_details(data, data["bottles"][-1], **same_wine)
+            self._share_details(data, saved_bottle, **same_wine)
         await self.async_save(data)
         return payload["id"]
+
+    def _place(self, data: dict[str, Any], bottle: dict[str, Any], index: int | None = None) -> str:
+        """Add a bottle to the list it belongs in, by whether it has a slot; return which."""
+        if bottle.get("cellar_id"):
+            # What only a bottle elsewhere has.
+            item = self._normalize_bottle({**bottle, "place": "", "place_note": "", "expected_at": ""})
+            data["bottles"].insert(len(data["bottles"]) if index is None else index, item)
+            return "bottles"
+        data["loose_bottles"].append(self._normalize_loose(bottle))
+        return "loose_bottles"
+
+    def _check_window(self, bottle: dict[str, Any]) -> None:
+        """Refuse years that contradict each other."""
+        years = [
+            bottle.get(key)
+            for key in ("aging_start_year", "peak_start_year", "peak_end_year", "aging_end_year")
+        ]
+        known = [year for year in years if year is not None]
+        if known != sorted(known):
+            raise ValueError("The drinking window's years are not in order")
 
     def _share_details(
         self,
@@ -1141,12 +1603,17 @@ class WineCellarStore:
         """
 
         def _fields(detail: str) -> tuple[str, ...]:
-            return ("aging_start_year", "aging_end_year") if detail == "window" else (detail,)
+            if detail == "window":
+                return ("aging_start_year", "aging_end_year", "peak_start_year", "peak_end_year")
+            return (detail,)
 
         def _is_empty(bottle: dict[str, Any], detail: str) -> bool:
-            return all(bottle.get(name) in (None, "", "unset") for name in _fields(detail))
+            return all(bottle.get(field) in (None, "", "unset") for field in _fields(detail))
 
-        for index, bottle in enumerate(data["bottles"]):
+        for bottles, index in [
+            (data[name], index) for name in _ACTIVE_LISTS for index in range(len(data[name]))
+        ]:
+            bottle = bottles[index]
             if bottle["id"] not in bottle_ids or bottle["id"] == source["id"]:
                 continue
             changed = dict(bottle)
@@ -1160,12 +1627,12 @@ class WineCellarStore:
                     )
                 ):
                     continue
-                changed.update({name: source[name] for name in _fields(detail)})
+                changed.update({field: source[field] for field in _fields(detail)})
                 if detail == "image_path":
                     changed["label_checked"] = source["label_checked"]
             if changed != bottle:
                 changed["updated_at"] = _revision_stamp()
-                data["bottles"][index] = self._normalize_bottle(changed)
+                bottles[index] = self._normalize_bottle(changed)
 
     def _swap_label_images(self, data: dict[str, Any], photos: dict[str, str]) -> int:
         """Give the bottles using these photos the new ones; return how many photos changed.
@@ -1173,7 +1640,7 @@ class WineCellarStore:
         A photo whose new one is "" or itself is only marked as checked.
         """
         swapped: set[str] = set()
-        for bottle in self._iter_all_bottles(data):
+        for bottle in self._iter_photo_owners(data):
             old = str(bottle.get("image_path") or "").strip()
             if not old or old not in photos:
                 continue
@@ -1221,97 +1688,101 @@ class WineCellarStore:
         await self.async_save(data)
         return count
 
-    async def _async_delete_bottle_unlocked(self, bottle_id: str) -> None:
-        """Delete a bottle permanently from active and consumed records, cleaning unreferenced images."""
+    async def _async_delete_bottles_unlocked(self, bottle_ids: set[str]) -> int:
+        """Delete bottles from every list they are in, cleaning unreferenced images."""
         data = await self.async_load()
+        targets = [b for b in self._iter_all_bottles(data) if b.get("id") in bottle_ids]
+        if not targets:
+            return 0
 
-        target = None
-        for bottle in self._iter_all_bottles(data):
-            if bottle.get("id") == bottle_id:
-                target = bottle
-                break
+        for name in (*_ACTIVE_LISTS, "consumed_bottles"):
+            data[name] = [b for b in data[name] if b.get("id") not in bottle_ids]
 
-        image_path = str(target.get("image_path") or "").strip() if target else ""
-
-        data["bottles"] = [b for b in data["bottles"] if b.get("id") != bottle_id]
-        data["consumed_bottles"] = [b for b in data["consumed_bottles"] if b.get("id") != bottle_id]
-
-        if image_path:
-            await self._async_delete_image_if_unreferenced(
-                data,
-                image_path=image_path,
-                exclude_ids={bottle_id},
-            )
+        for image_path in {str(b.get("image_path") or "").strip() for b in targets} - {""}:
+            await self._async_delete_image_if_unreferenced(data, image_path=image_path)
 
         await self.async_save(data)
+        return len(targets)
 
-    async def _async_consume_bottle_unlocked(self, bottle_id: str) -> str:
-        """Move active bottle to consumed history."""
+    async def _async_consume_bottles_unlocked(
+        self,
+        bottle_ids: list[str],
+        *,
+        reason: str = "drank",
+        rating: float | int | None = _KEEP,
+        tasting_note: str = "",
+        occasion: str = "",
+        consumed_at: str = "",
+    ) -> list[str]:
+        """Move bottles to the journal. A rating left out keeps the bottle's own."""
+        if reason not in CONSUME_REASONS:
+            raise ValueError("Unknown reason")
         data = await self.async_load()
-        bottles = data["bottles"]
-        consumed = data["consumed_bottles"]
-
-        source = None
-        source_index = None
-        for index, bottle in enumerate(bottles):
-            if bottle.get("id") == bottle_id:
-                source = dict(bottle)
-                source_index = index
-                break
-
-        if source is None or source_index is None:
-            raise ValueError("Bottle not found")
-
-        source["original_bottle_id"] = source.get("id")
-        source["id"] = uuid.uuid4().hex
-        source["consumed_at"] = _utcnow()
-
-        consumed.append(self._normalize_bottle(source))
-        del bottles[source_index]
+        entry_ids = []
+        for bottle_id in dict.fromkeys(bottle_ids):
+            list_name, index = self._find_active(data, bottle_id)
+            if not list_name:
+                raise ValueError("Bottle not found")
+            bottle = data[list_name].pop(index)
+            entry = self._normalize_bottle({
+                **bottle,
+                "original_bottle_id": bottle_id,
+                "id": uuid.uuid4().hex,
+                "consumed_at": _day_stamp(consumed_at),
+                "consumed_reason": reason,
+                "tasting_note": tasting_note.strip(),
+                "occasion": occasion.strip(),
+                "rating": bottle["rating"] if rating is _KEEP else rating,
+                "rating_before": bottle["rating"] or 0,
+                "updated_at": _revision_stamp(),
+            })
+            data["consumed_bottles"].append(entry)
+            entry_ids.append(entry["id"])
 
         await self.async_save(data)
-        return source["id"]
+        return entry_ids
 
-    async def _async_restore_consumed_bottle_unlocked(self, consumed_id: str) -> str:
-        """Move a consumed record back to the active bottles (undo of consume).
+    async def _async_restore_consumed_bottle_unlocked(
+        self, consumed_id: str, without_slot: bool
+    ) -> str:
+        """Move a journal entry back to the bottles (undo of consume).
 
-        The bottle returns to the slot it left, with its original id when no
-        active bottle has taken that id since, and keeps everything else it
-        had (created_at, label photo, notes). The slot must still be free.
+        The bottle returns to the slot it left, which must still be free, with
+        its original id when no bottle has taken that id since, and keeps
+        everything else it had (created_at, label photo, notes).
         """
         data = await self.async_load()
-        consumed = data["consumed_bottles"]
-
-        record = None
-        record_index = None
-        for index, bottle in enumerate(consumed):
-            if bottle.get("id") == consumed_id:
-                record = dict(bottle)
-                record_index = index
-                break
-
-        if record is None or record_index is None:
-            raise ValueError("Consumed bottle not found")
-
-        self._validate_slot_available(
-            data,
-            bottle_id=None,
-            cellar_id=str(record.get("cellar_id") or ""),
-            shelf_id=str(record.get("shelf_id") or ""),
-            lane=str(record.get("lane") or LANE_FRONT),
-            position=int(record.get("position", 0) or 0),
+        index = next(
+            (i for i, b in enumerate(data["consumed_bottles"]) if b.get("id") == consumed_id), None
         )
+        if index is None:
+            raise ValueError("Consumed bottle not found")
+        record = dict(data["consumed_bottles"][index])
+        if without_slot:
+            record["cellar_id"] = ""
+
+        if record["cellar_id"]:
+            self._validate_slot_available(
+                data,
+                bottle_id=None,
+                cellar_id=record["cellar_id"],
+                shelf_id=record["shelf_id"],
+                lane=record["lane"],
+                position=record["position"],
+            )
 
         original_id = str(record.get("original_bottle_id") or "")
-        active_ids = {bottle.get("id") for bottle in data["bottles"]}
-        if original_id and original_id not in active_ids:
+        if original_id and not self._find_active(data, original_id)[0]:
             record["id"] = original_id
-        record["consumed_at"] = ""
-        record["original_bottle_id"] = ""
-        record["updated_at"] = _revision_stamp()
+        if record["rating_before"] is not None:
+            record["rating"] = record["rating_before"] or None
+        record.update(
+            rating_before=None, consumed_at="", original_bottle_id="", consumed_reason="", tasting_note="",
+            occasion="", cellar_name="", updated_at=_revision_stamp(),
+        )
 
-        del consumed[record_index]
-        data["bottles"].append(self._normalize_bottle(record))
+        del data["consumed_bottles"][index]
+        self._place(data, record)
 
         await self.async_save(data)
         return record["id"]
@@ -1327,32 +1798,27 @@ class WineCellarStore:
     ) -> None:
         """Move a bottle to another slot."""
         data = await self.async_load()
-
-        for index, bottle in enumerate(data["bottles"]):
-            if bottle.get("id") != bottle_id:
-                continue
-
-            self._validate_slot_available(
-                data,
-                bottle_id=bottle_id,
-                cellar_id=cellar_id,
-                shelf_id=shelf_id,
-                lane=lane,
-                position=int(position),
-            )
-
-            updated = dict(bottle)
-            updated["cellar_id"] = cellar_id
-            updated["shelf_id"] = shelf_id
-            updated["lane"] = lane
-            updated["position"] = int(position)
-            updated["updated_at"] = _revision_stamp()
-
-            data["bottles"][index] = self._normalize_bottle(updated)
-            await self.async_save(data)
-            return
-
-        raise ValueError("Bottle not found")
+        list_name, index = self._find_active(data, bottle_id)
+        if not list_name:
+            raise ValueError("Bottle not found")
+        self._validate_slot_available(
+            data,
+            bottle_id=bottle_id,
+            cellar_id=cellar_id,
+            shelf_id=shelf_id,
+            lane=lane,
+            position=int(position),
+        )
+        bottle = data[list_name].pop(index)
+        self._place(data, {
+            **bottle,
+            "cellar_id": cellar_id,
+            "shelf_id": shelf_id,
+            "lane": lane,
+            "position": int(position),
+            "updated_at": _revision_stamp(),
+        }, index if list_name == "bottles" else None)
+        await self.async_save(data)
 
     async def _async_swap_bottles_unlocked(
         self,

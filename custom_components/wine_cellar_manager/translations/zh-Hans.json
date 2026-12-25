@@ -17,19 +17,41 @@
     "step": {
       "init": {
         "title": "酒窖管理器选项",
+        "menu_options": {
+          "ai": "AI 功能",
+          "messages": "提醒与警报"
+        }
+      },
+      "ai": {
+        "title": "AI 功能",
         "data": {
-          "ai_task_entity": "用于读取酒标的 AI",
+          "ai_task_entity": "用于酒标和推荐的 AI",
           "gemini_api_key": "Gemini API 密钥",
           "gemini_model": "Gemini 模型",
           "lookup_site": "条形码查询网站",
-          "picture_search": "在线查找酒标图片"
+          "picture_search": "在线查找酒标图片",
+          "voice_lookup": "允许语音助手查询您的藏酒"
         },
         "data_description": {
-          "ai_task_entity": "Home Assistant 中任何能读取图片的 AI 任务（AI Task）实体。留空则改用 Gemini API 密钥。",
+          "ai_task_entity": "Home Assistant 中任何能读取图片的 AI Task 实体。留空则改用 Gemini API 密钥。",
           "gemini_api_key": "未选择 Home Assistant 的 AI 时，用于读取酒标和条形码。",
           "gemini_model": "保持不变即可使用推荐的模型，它会随集成的更新而更新。",
           "lookup_site": "AI 会先在此网站查找条形码对应的葡萄酒，再搜索其他网页。",
-          "picture_search": "在酒款表单中添加“在线查找”按钮。AI 会查找与该酒相关的网页，Home Assistant 会从这些网站下载图片供您选择。需要能够搜索网络的 AI。"
+          "picture_search": "在酒款表单中添加“在线查找”按钮。AI 会查找与该酒相关的网页，Home Assistant 会从这些网站下载图片供您选择。需要能够搜索网络的 AI。",
+          "voice_lookup": "让 Home Assistant 中的 AI 助手回答诸如“配牛排该开哪瓶红酒？”之类的问题。它只能读取。查询到的酒款会发送给该助手的 AI。需要 Home Assistant 2026.8 或更高版本。"
+        }
+      },
+      "messages": {
+        "title": "提醒与警报",
+        "data": {
+          "reminder": "提醒我尽快饮用的酒",
+          "climate_alerts": "当酒窖过热、过冷、过干或过湿时提醒我",
+          "notify": "消息发送至"
+        },
+        "data_description": {
+          "reminder": "列出处于适饮期最后一年以及已过适饮期的酒。仅在有此类酒时于 10:00 发送。",
+          "climate_alerts": "超出限值半小时后提醒。在卡片中编辑酒窖即可选择其传感器和限值。",
+          "notify": "例如您的手机。留空则在 Home Assistant 中查看消息。"
         }
       }
     },
@@ -46,18 +68,313 @@
       },
       "total_cellar_capacity": {
         "name": "酒窖总容量"
+      },
+      "ready_to_drink": {
+        "name": "适饮"
+      },
+      "drink_soon": {
+        "name": "尽快饮用"
+      },
+      "past_window": {
+        "name": "已过适饮期"
+      },
+      "too_young": {
+        "name": "尚未成熟"
+      },
+      "cellar_value": {
+        "name": "总价值"
+      },
+      "bottles_elsewhere": {
+        "name": "酒窖外的酒"
+      },
+      "drunk_this_year": {
+        "name": "今年喝掉"
+      },
+      "bottles": {
+        "name": "瓶数"
+      },
+      "free_slots": {
+        "name": "空酒位"
+      }
+    },
+    "binary_sensor": {
+      "climate_problem": {
+        "name": "温湿度"
+      }
+    },
+    "calendar": {
+      "drinking_windows": {
+        "name": "适饮期"
+      }
+    },
+    "todo": {
+      "wish_list": {
+        "name": "心愿单"
       }
     }
   },
   "services": {
     "rebuild_ready": {
-      "name": "重新计算适饮状态",
-      "description": "重新计算所有酒款的适饮状态。"
+      "name": "刷新卡片",
+      "description": "刷新所有打开的卡片和传感器。不会更改任何酒。"
+    },
+    "add_bottle": {
+      "name": "添加酒款",
+      "description": "添加一款酒的一瓶或多瓶。可返回它们的 ID。",
+      "fields": {
+        "wine_name": {
+          "name": "酒名",
+          "description": "葡萄酒名称，不含酒庄和年份。"
+        },
+        "producer": {
+          "name": "酒庄",
+          "description": "酿酒厂或庄园。"
+        },
+        "vintage": {
+          "name": "年份",
+          "description": "葡萄采收年份。"
+        },
+        "wine_type": {
+          "name": "类型",
+          "description": "葡萄酒的颜色或种类。"
+        },
+        "varietal": {
+          "name": "葡萄品种",
+          "description": "一个或多个葡萄品种，用逗号分隔。"
+        },
+        "region": {
+          "name": "产区",
+          "description": "例如 Bordeaux。"
+        },
+        "country": {
+          "name": "国家",
+          "description": "原产国。"
+        },
+        "size_ml": {
+          "name": "酒瓶容量",
+          "description": "单位为毫升。留空表示 750。"
+        },
+        "price": {
+          "name": "价格",
+          "description": "单瓶价格，使用 Home Assistant 的货币。"
+        },
+        "purchased_at": {
+          "name": "购买日期",
+          "description": "何时购买。"
+        },
+        "shop": {
+          "name": "商店",
+          "description": "在哪里购买。"
+        },
+        "aging_start_year": {
+          "name": "适饮起",
+          "description": "适饮期的第一年。"
+        },
+        "aging_end_year": {
+          "name": "适饮止",
+          "description": "适饮期的最后一年。"
+        },
+        "rating": {
+          "name": "评分",
+          "description": "星级，满分 5；可填 4.5 这样的小数。"
+        },
+        "notes": {
+          "name": "备注",
+          "description": "任何值得记下的内容。"
+        },
+        "quantity": {
+          "name": "瓶数",
+          "description": "要添加的数量。"
+        },
+        "cellar": {
+          "name": "酒窖",
+          "description": "酒窖名称。酒会放入其后续空酒位。留空则以后再放置。"
+        },
+        "place_note": {
+          "name": "所在位置",
+          "description": "用于酒窖外的酒，例如“车库，3 号箱”。"
+        }
+      }
+    },
+    "consume_bottle": {
+      "name": "取出酒瓶",
+      "description": "取出一瓶酒并记入出窖记录。",
+      "fields": {
+        "bottle_id": {
+          "name": "酒瓶 ID",
+          "description": "酒瓶的 ID，来自“获取酒款”动作。"
+        },
+        "reason": {
+          "name": "原因",
+          "description": "为何取出。"
+        },
+        "rating": {
+          "name": "评分",
+          "description": "星级，满分 5；可填 4.5 这样的小数。"
+        },
+        "tasting_note": {
+          "name": "品鉴笔记",
+          "description": "味道如何。"
+        },
+        "occasion": {
+          "name": "场合",
+          "description": "何时或与谁一起喝的。"
+        },
+        "consumed_at": {
+          "name": "日期",
+          "description": "留空表示今天。"
+        }
+      }
+    },
+    "move_bottle": {
+      "name": "移动酒瓶",
+      "description": "将酒移至某个酒窖的后续空酒位，或移出酒窖。",
+      "fields": {
+        "bottle_id": {
+          "name": "酒瓶 ID",
+          "description": "酒瓶的 ID，来自“获取酒款”动作。"
+        },
+        "cellar": {
+          "name": "酒窖",
+          "description": "酒窖名称。留空则将酒存放在酒窖外。"
+        },
+        "place_note": {
+          "name": "所在位置",
+          "description": "用于酒窖外的酒，例如“车库，3 号箱”。"
+        }
+      }
+    },
+    "get_bottles": {
+      "name": "获取酒款",
+      "description": "返回您的藏酒及其详情、ID、适饮阶段和位置，最急需饮用的排在最前。",
+      "fields": {
+        "text": {
+          "name": "搜索",
+          "description": "在任意信息中查找的词语。"
+        },
+        "wine_type": {
+          "name": "类型",
+          "description": "仅限此类型。"
+        },
+        "stage": {
+          "name": "适饮阶段",
+          "description": "仅限这些阶段。"
+        },
+        "cellar": {
+          "name": "酒窖",
+          "description": "仅限此酒窖。"
+        }
+      }
+    },
+    "recommend": {
+      "name": "推荐葡萄酒",
+      "description": "返回最多三款适合现在开瓶的藏酒。如已设置 AI 则使用 AI，否则按简单的搭配规则。",
+      "fields": {
+        "criteria": {
+          "name": "您想找什么样的酒",
+          "description": "用自己的话描述。需要 AI；否则只考虑下面的字段。"
+        },
+        "meal": {
+          "name": "菜肴",
+          "description": "您要吃什么。"
+        },
+        "wine_type": {
+          "name": "类型",
+          "description": "仅限此类型。"
+        },
+        "max_price": {
+          "name": "最高价格",
+          "description": "排除更贵的酒和没有价格的酒。"
+        },
+        "cellar": {
+          "name": "酒窖",
+          "description": "仅限此酒窖。"
+        },
+        "count": {
+          "name": "酒款数量",
+          "description": "返回多少款。"
+        }
+      }
     }
   },
   "exceptions": {
     "not_loaded": {
       "message": "酒窖管理器未加载。"
+    },
+    "no_such_cellar": {
+      "message": "没有名为 {cellar} 的酒窖。"
     }
+  },
+  "selector": {
+    "reminder": {
+      "options": {
+        "off": "从不",
+        "weekly": "每周",
+        "monthly": "每月"
+      }
+    },
+    "wine_type": {
+      "options": {
+        "red": "红葡萄酒",
+        "white": "白葡萄酒",
+        "rosé": "桃红葡萄酒",
+        "sparkling": "起泡酒",
+        "orange": "橙酒",
+        "sweet": "甜酒",
+        "other": "其他",
+        "unset": "不确定"
+      }
+    },
+    "stage": {
+      "options": {
+        "young": "尚未成熟",
+        "ready": "适饮",
+        "peak": "巅峰期",
+        "soon": "尽快饮用",
+        "past": "已过适饮期",
+        "none": "无适饮期"
+      }
+    },
+    "reason": {
+      "options": {
+        "drank": "喝掉了",
+        "gift": "送人了",
+        "cooking": "做菜用了",
+        "corked": "木塞味或变质",
+        "broken": "打碎了",
+        "sold": "卖掉了",
+        "lost": "丢失了",
+        "other": "其他"
+      }
+    },
+    "meal": {
+      "options": {
+        "red_meat": "红肉",
+        "poultry": "禽肉",
+        "fish": "鱼类",
+        "seafood": "海鲜",
+        "pasta": "意面或披萨",
+        "spicy": "辛辣菜",
+        "vegetables": "蔬菜",
+        "cheese": "奶酪",
+        "dessert": "甜点",
+        "aperitif": "餐前酒"
+      }
+    }
+  },
+  "common": {
+    "calendar_ready": "适饮：{wine}",
+    "calendar_peak": "巅峰期：{wine}",
+    "calendar_last_year": "最后的适饮年份：{wine}",
+    "calendar_delivery": "到货：{wine}",
+    "reminder_title": "有酒需尽快饮用",
+    "reminder_soon": "尽快饮用：",
+    "reminder_past": "已过适饮期：",
+    "reminder_more": "另有 {n} 款",
+    "climate_title": "请检查 {cellar}",
+    "climate_too_warm": "{cellar} 温度过高，不利于藏酒：{value}。",
+    "climate_too_cold": "{cellar} 温度过低，不利于藏酒：{value}。",
+    "climate_too_dry": "{cellar} 湿度过低，不利于藏酒：{value}。",
+    "climate_too_damp": "{cellar} 湿度过高，不利于藏酒：{value}。"
   }
 }

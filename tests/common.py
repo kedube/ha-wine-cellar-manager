@@ -16,6 +16,12 @@ DOMAIN = "wine_cellar_manager"
 LABELS = "/local/wine_labels/"
 
 
+async def open_options(hass, entry, step: str = "ai") -> dict:
+    """Open the options and choose a form from the menu; return that form."""
+    menu = await hass.config_entries.options.async_init(entry.entry_id)
+    return await hass.config_entries.options.async_configure(menu["flow_id"], {"next_step_id": step})
+
+
 async def add_cellar(ws) -> str:
     """Create a cellar with one six-bottle shelf "s1"; return its id."""
     await ws(type="save_cellar", name="C", shelves=[{"id": "s1", "capacity_front": 6}])

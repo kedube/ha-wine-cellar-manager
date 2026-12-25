@@ -28,6 +28,7 @@ from .label_analysis import (
     BarcodeSchema,
     LabelFrameSchema,
     PicturePagesSchema,
+    RecommendationSchema,
     WineAnalysisSchema,
     WineDetailsSchema,
     WineSchema,
@@ -211,6 +212,11 @@ async def async_find_picture_pages(hass: HomeAssistant, wine: dict[str, Any]) ->
         hass, "picture search", picture_pages_prompt(hass, wine), PicturePagesSchema
     )
     return web_pages(answer.values())
+
+
+async def async_recommend(hass: HomeAssistant, prompt: str) -> dict[str, Any]:
+    """Choose wines from the list in the prompt; see recommend.py."""
+    return await _async_ask(hass, "recommendation", prompt, RecommendationSchema)
 
 
 async def async_extract_barcode_from_image(

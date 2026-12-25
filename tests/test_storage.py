@@ -202,7 +202,8 @@ async def test_get_data_with_huge_aging_window_is_fast(hass: HomeAssistant, ws) 
     start = time.monotonic()
     data = await ws(type="data")
     assert time.monotonic() - start < 1.0
-    assert set(data) == {"cellars", "bottles", "consumed_bottles", "revision", "ai_configured", "can_write", "picture_search"}
+    assert set(data) == {"cellars", "bottles", "consumed_bottles", "revision", "ai_configured", "can_write", "picture_search",
+        "loose_bottles", "wishlist", "taste"}
 
 
 async def test_saving_a_consumed_bottle_does_not_bring_it_back(

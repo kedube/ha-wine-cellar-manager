@@ -15,6 +15,7 @@ from .label_analysis import (
     BarcodeSchema,
     LabelFrameSchema,
     PicturePagesSchema,
+    RecommendationSchema,
     WineAnalysisSchema,
     WineDetailsSchema,
     WineSchema,
@@ -264,6 +265,16 @@ async def async_find_picture_pages(hass: HomeAssistant, wine: dict[str, Any]) ->
     )
     # The pages Google found exist; one the model wrote down may not.
     return web_pages([*answer.values(), *sources])
+
+
+async def async_recommend(hass: HomeAssistant, prompt: str) -> dict[str, Any]:
+    """Choose wines from the list in the prompt; see recommend.py."""
+    client, model_name = await _async_get_client_and_model(hass)
+    return await _async_ask(
+        hass,
+        "recommendation",
+        lambda: _generate(client, model_name, prompt, RecommendationSchema),
+    )
 
 
 async def async_extract_barcode_from_image(

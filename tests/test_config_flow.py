@@ -7,7 +7,7 @@ import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
-from .common import DOMAIN, MockConfigEntry
+from .common import DOMAIN, MockConfigEntry, open_options
 
 
 async def test_user_flow_creates_entry(hass: HomeAssistant, dependencies) -> None:
@@ -22,17 +22,17 @@ async def test_user_flow_creates_entry(hass: HomeAssistant, dependencies) -> Non
 
 
 async def test_options_form_has_only_gemini_settings(hass: HomeAssistant, entry) -> None:
-    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await open_options(hass, entry)
     assert result["type"] is FlowResultType.FORM
     assert {str(key) for key in result["data_schema"].schema} == {
-        "gemini_api_key", "gemini_model", "lookup_site", "picture_search",
+        "gemini_api_key", "gemini_model", "lookup_site", "picture_search", "voice_lookup",
     }
 
 
 async def test_api_key_can_be_cleared(hass: HomeAssistant, entry) -> None:
     hass.config_entries.async_update_entry(entry, options={**entry.options, "gemini_api_key": "old"})
     await hass.async_block_till_done()
-    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await open_options(hass, entry)
     # The frontend leaves an emptied optional field out of the submission.
     with patch("custom_components.wine_cellar_manager.add_extra_js_url"):
         result = await hass.config_entries.options.async_configure(
@@ -45,7 +45,7 @@ async def test_api_key_can_be_cleared(hass: HomeAssistant, entry) -> None:
 
 
 async def _submit_options(hass: HomeAssistant, entry, user_input: dict) -> dict:
-    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await open_options(hass, entry)
     with patch("custom_components.wine_cellar_manager.add_extra_js_url"):
         result = await hass.config_entries.options.async_configure(result["flow_id"], user_input)
         await hass.async_block_till_done()

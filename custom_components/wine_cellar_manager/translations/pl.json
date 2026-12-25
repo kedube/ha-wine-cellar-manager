@@ -17,19 +17,41 @@
     "step": {
       "init": {
         "title": "Opcje menedżera piwnicy win",
+        "menu_options": {
+          "ai": "Funkcje AI",
+          "messages": "Przypomnienia i alerty"
+        }
+      },
+      "ai": {
+        "title": "Funkcje AI",
         "data": {
-          "ai_task_entity": "AI do odczytywania etykiet",
+          "ai_task_entity": "AI do etykiet i rekomendacji",
           "gemini_api_key": "Klucz API Gemini",
           "gemini_model": "Model Gemini",
           "lookup_site": "Strona do wyszukiwania kodów kreskowych",
-          "picture_search": "Szukaj zdjęć etykiet w internecie"
+          "picture_search": "Szukaj zdjęć etykiet w internecie",
+          "voice_lookup": "Pozwól asystentom głosowym sprawdzać Twoje wina"
         },
         "data_description": {
-          "ai_task_entity": "Dowolna encja zadań AI (AI Task) w Home Assistant, która potrafi odczytywać obrazy. Pozostaw puste, aby zamiast niej używać klucza API Gemini.",
+          "ai_task_entity": "Dowolna encja AI Task w Home Assistant, która potrafi odczytywać obrazy. Pozostaw puste, aby zamiast niej używać klucza API Gemini.",
           "gemini_api_key": "Używany do odczytywania etykiet i kodów kreskowych, gdy nie wybrano AI z Home Assistant.",
           "gemini_model": "Pozostaw bez zmian, aby używać zalecanego modelu, który zmienia się wraz z aktualizacjami integracji.",
           "lookup_site": "AI najpierw szuka tutaj wina o danym kodzie kreskowym, a potem w innych miejscach w sieci.",
-          "picture_search": "Dodaje przycisk Szukaj w sieci w formularzu butelki. AI wyszukuje strony o winie, a Home Assistant pobiera z nich zdjęcia do wyboru. Wymaga AI, które potrafi przeszukiwać sieć."
+          "picture_search": "Dodaje przycisk Szukaj w sieci w formularzu butelki. AI wyszukuje strony o winie, a Home Assistant pobiera z nich zdjęcia do wyboru. Wymaga AI, które potrafi przeszukiwać sieć.",
+          "voice_lookup": "Pozwala asystentowi AI w Home Assistant odpowiadać na pytania typu „Które czerwone otworzyć do steku?”. Może tylko czytać. Sprawdzane wina są wysyłane do AI tego asystenta. Wymaga Home Assistant 2026.8 lub nowszego."
+        }
+      },
+      "messages": {
+        "title": "Przypomnienia i alerty",
+        "data": {
+          "reminder": "Przypominaj o butelkach do szybkiego wypicia",
+          "climate_alerts": "Ostrzegaj, gdy w piwnicy jest za ciepło, za zimno, za sucho lub za wilgotno",
+          "notify": "Wysyłaj wiadomości do"
+        },
+        "data_description": {
+          "reminder": "Wymienia butelki w ostatnim dobrym roku okna picia i te po nim. Wysyłane o 10:00 i tylko wtedy, gdy takie są.",
+          "climate_alerts": "Po pół godzinie poza granicami. Czujniki i granice wybierzesz, edytując piwnicę na karcie.",
+          "notify": "Na przykład Twój telefon. Pozostaw puste, aby widzieć wiadomości w samym Home Assistant."
         }
       }
     },
@@ -46,18 +68,313 @@
       },
       "total_cellar_capacity": {
         "name": "Całkowita pojemność piwnicy"
+      },
+      "ready_to_drink": {
+        "name": "Gotowe do picia"
+      },
+      "drink_soon": {
+        "name": "Wypij wkrótce"
+      },
+      "past_window": {
+        "name": "Po oknie picia"
+      },
+      "too_young": {
+        "name": "Za młode"
+      },
+      "cellar_value": {
+        "name": "Łączna wartość"
+      },
+      "bottles_elsewhere": {
+        "name": "Butelki poza piwnicą"
+      },
+      "drunk_this_year": {
+        "name": "Wypite w tym roku"
+      },
+      "bottles": {
+        "name": "Butelki"
+      },
+      "free_slots": {
+        "name": "Wolne miejsca"
+      }
+    },
+    "binary_sensor": {
+      "climate_problem": {
+        "name": "Klimat"
+      }
+    },
+    "calendar": {
+      "drinking_windows": {
+        "name": "Okna picia"
+      }
+    },
+    "todo": {
+      "wish_list": {
+        "name": "Lista życzeń"
       }
     }
   },
   "services": {
     "rebuild_ready": {
-      "name": "Przelicz gotowość do picia",
-      "description": "Ponownie oblicza pochodne wartości gotowości do picia dla wszystkich butelek."
+      "name": "Odśwież karty",
+      "description": "Odświeża wszystkie otwarte karty i sensory. Nie zmienia żadnej butelki."
+    },
+    "add_bottle": {
+      "name": "Dodaj butelkę",
+      "description": "Dodaje jedną lub więcej butelek wina. Może zwrócić ich ID.",
+      "fields": {
+        "wine_name": {
+          "name": "Nazwa wina",
+          "description": "Nazwa wina, bez producenta i rocznika."
+        },
+        "producer": {
+          "name": "Producent",
+          "description": "Winnica lub posiadłość."
+        },
+        "vintage": {
+          "name": "Rocznik",
+          "description": "Rok zbioru."
+        },
+        "wine_type": {
+          "name": "Rodzaj",
+          "description": "Kolor lub rodzaj wina."
+        },
+        "varietal": {
+          "name": "Szczep",
+          "description": "Szczep lub szczepy, oddzielone przecinkami."
+        },
+        "region": {
+          "name": "Region",
+          "description": "Na przykład Bordeaux."
+        },
+        "country": {
+          "name": "Kraj",
+          "description": "Kraj pochodzenia."
+        },
+        "size_ml": {
+          "name": "Pojemność butelki",
+          "description": "W mililitrach. Pozostaw puste dla 750."
+        },
+        "price": {
+          "name": "Cena",
+          "description": "Cena jednej butelki w walucie Home Assistant."
+        },
+        "purchased_at": {
+          "name": "Data zakupu",
+          "description": "Kiedy kupiono."
+        },
+        "shop": {
+          "name": "Sklep",
+          "description": "Gdzie kupiono."
+        },
+        "aging_start_year": {
+          "name": "Pić od",
+          "description": "Pierwszy rok okna picia."
+        },
+        "aging_end_year": {
+          "name": "Pić do",
+          "description": "Ostatni rok okna picia."
+        },
+        "rating": {
+          "name": "Ocena",
+          "description": "Gwiazdki w skali do 5; można podać np. 4.5."
+        },
+        "notes": {
+          "name": "Notatki",
+          "description": "Wszystko, co warto zapamiętać."
+        },
+        "quantity": {
+          "name": "Liczba butelek",
+          "description": "Ile dodać."
+        },
+        "cellar": {
+          "name": "Piwnica",
+          "description": "Nazwa piwnicy. Butelki trafią na jej następne wolne miejsca. Pozostaw puste, aby umieścić je później."
+        },
+        "place_note": {
+          "name": "Gdzie jest",
+          "description": "Dla butelek poza piwnicą, na przykład „Garaż, skrzynka 3”."
+        }
+      }
+    },
+    "consume_bottle": {
+      "name": "Wyjmij butelkę",
+      "description": "Wyjmuje butelkę i zapisuje ją w dzienniku.",
+      "fields": {
+        "bottle_id": {
+          "name": "ID butelki",
+          "description": "ID butelki z akcji „Pobierz butelki”."
+        },
+        "reason": {
+          "name": "Powód",
+          "description": "Dlaczego ubywa."
+        },
+        "rating": {
+          "name": "Ocena",
+          "description": "Gwiazdki w skali do 5; można podać np. 4.5."
+        },
+        "tasting_note": {
+          "name": "Notatka degustacyjna",
+          "description": "Jak smakowało."
+        },
+        "occasion": {
+          "name": "Okazja",
+          "description": "Kiedy lub z kim wino zostało wypite."
+        },
+        "consumed_at": {
+          "name": "Data",
+          "description": "Pozostaw puste dla dzisiejszej."
+        }
+      }
+    },
+    "move_bottle": {
+      "name": "Przenieś butelkę",
+      "description": "Przenosi butelki na następne wolne miejsca w piwnicy lub poza piwnice.",
+      "fields": {
+        "bottle_id": {
+          "name": "ID butelek",
+          "description": "ID butelek z akcji „Pobierz butelki”."
+        },
+        "cellar": {
+          "name": "Piwnica",
+          "description": "Nazwa piwnicy. Pozostaw puste, aby trzymać butelki poza piwnicą."
+        },
+        "place_note": {
+          "name": "Gdzie jest",
+          "description": "Dla butelek poza piwnicą, na przykład „Garaż, skrzynka 3”."
+        }
+      }
+    },
+    "get_bottles": {
+      "name": "Pobierz butelki",
+      "description": "Zwraca butelki ze szczegółami, ID, etapem picia i miejscem, najpilniejsze na początku.",
+      "fields": {
+        "text": {
+          "name": "Szukaj",
+          "description": "Słowa do znalezienia w dowolnych danych."
+        },
+        "wine_type": {
+          "name": "Rodzaj",
+          "description": "Tylko ten rodzaj."
+        },
+        "stage": {
+          "name": "Etap picia",
+          "description": "Tylko te etapy."
+        },
+        "cellar": {
+          "name": "Piwnica",
+          "description": "Tylko ta piwnica."
+        }
+      }
+    },
+    "recommend": {
+      "name": "Zaproponuj wino",
+      "description": "Zwraca do trzech Twoich win do otwarcia teraz. Używa AI, jeśli jest skonfigurowane, a w przeciwnym razie prostych zasad łączenia z jedzeniem.",
+      "fields": {
+        "criteria": {
+          "name": "Czego szukasz",
+          "description": "Własnymi słowami. Wymaga AI; bez niego liczą się tylko pola poniżej."
+        },
+        "meal": {
+          "name": "Danie",
+          "description": "Co jesz."
+        },
+        "wine_type": {
+          "name": "Rodzaj",
+          "description": "Tylko ten rodzaj."
+        },
+        "max_price": {
+          "name": "Najwyższa cena",
+          "description": "Pomija droższe wina i te bez ceny."
+        },
+        "cellar": {
+          "name": "Piwnica",
+          "description": "Tylko ta piwnica."
+        },
+        "count": {
+          "name": "Liczba win",
+          "description": "Ile zwrócić."
+        }
+      }
     }
   },
   "exceptions": {
     "not_loaded": {
       "message": "Menedżer piwnicy win nie jest załadowany."
+    },
+    "no_such_cellar": {
+      "message": "Nie ma piwnicy o nazwie {cellar}."
     }
+  },
+  "selector": {
+    "reminder": {
+      "options": {
+        "off": "Nigdy",
+        "weekly": "Co tydzień",
+        "monthly": "Co miesiąc"
+      }
+    },
+    "wine_type": {
+      "options": {
+        "red": "Czerwone",
+        "white": "Białe",
+        "rosé": "Różowe",
+        "sparkling": "Musujące",
+        "orange": "Pomarańczowe",
+        "sweet": "Słodkie",
+        "other": "Inne",
+        "unset": "Nie wiem"
+      }
+    },
+    "stage": {
+      "options": {
+        "young": "Za młode",
+        "ready": "Gotowe",
+        "peak": "W szczycie",
+        "soon": "Wypij wkrótce",
+        "past": "Po oknie picia",
+        "none": "Brak okna picia"
+      }
+    },
+    "reason": {
+      "options": {
+        "drank": "Wypita",
+        "gift": "Podarowana",
+        "cooking": "Użyta do gotowania",
+        "corked": "Korkowa lub zepsuta",
+        "broken": "Stłuczona",
+        "sold": "Sprzedana",
+        "lost": "Zgubiona",
+        "other": "Inne"
+      }
+    },
+    "meal": {
+      "options": {
+        "red_meat": "Czerwone mięso",
+        "poultry": "Drób",
+        "fish": "Ryby",
+        "seafood": "Owoce morza",
+        "pasta": "Makaron lub pizza",
+        "spicy": "Ostre dania",
+        "vegetables": "Warzywa",
+        "cheese": "Sery",
+        "dessert": "Deser",
+        "aperitif": "Aperitif"
+      }
+    }
+  },
+  "common": {
+    "calendar_ready": "Gotowe do picia: {wine}",
+    "calendar_peak": "W szczycie: {wine}",
+    "calendar_last_year": "Ostatni dobry rok: {wine}",
+    "calendar_delivery": "Dostawa: {wine}",
+    "reminder_title": "Wino do szybkiego wypicia",
+    "reminder_soon": "Wypij wkrótce:",
+    "reminder_past": "Po oknie picia:",
+    "reminder_more": "jeszcze {n}",
+    "climate_title": "Sprawdź: {cellar}",
+    "climate_too_warm": "{cellar}: za ciepło dla wina ({value}).",
+    "climate_too_cold": "{cellar}: za zimno dla wina ({value}).",
+    "climate_too_dry": "{cellar}: za sucho dla wina ({value}).",
+    "climate_too_damp": "{cellar}: za wilgotno dla wina ({value})."
   }
 }

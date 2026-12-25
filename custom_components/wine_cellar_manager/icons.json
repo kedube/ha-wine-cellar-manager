@@ -1,7 +1,77 @@
 {
+  "entity": {
+    "sensor": {
+      "wine_stock_status": {
+        "default": "mdi:bottle-wine"
+      },
+      "total_cellar_capacity": {
+        "default": "mdi:fridge-industrial"
+      },
+      "ready_to_drink": {
+        "default": "mdi:glass-wine"
+      },
+      "drink_soon": {
+        "default": "mdi:timer-sand"
+      },
+      "past_window": {
+        "default": "mdi:clock-alert-outline"
+      },
+      "too_young": {
+        "default": "mdi:sprout-outline"
+      },
+      "cellar_value": {
+        "default": "mdi:cash-multiple"
+      },
+      "bottles_elsewhere": {
+        "default": "mdi:package-variant"
+      },
+      "drunk_this_year": {
+        "default": "mdi:glass-wine"
+      },
+      "bottles": {
+        "default": "mdi:bottle-wine"
+      },
+      "free_slots": {
+        "default": "mdi:tray-plus"
+      }
+    },
+    "binary_sensor": {
+      "climate_problem": {
+        "default": "mdi:thermometer-check",
+        "state": {
+          "on": "mdi:thermometer-alert"
+        }
+      }
+    },
+    "calendar": {
+      "drinking_windows": {
+        "default": "mdi:calendar-star"
+      }
+    },
+    "todo": {
+      "wish_list": {
+        "default": "mdi:cart-heart"
+      }
+    }
+  },
   "services": {
     "rebuild_ready": {
+      "service": "mdi:refresh"
+    },
+    "add_bottle": {
+      "service": "mdi:bottle-wine"
+    },
+    "consume_bottle": {
       "service": "mdi:glass-wine"
+    },
+    "move_bottle": {
+      "service": "mdi:arrow-right-bold"
+    },
+    "get_bottles": {
+      "service": "mdi:format-list-bulleted"
+    },
+    "recommend": {
+      "service": "mdi:silverware-fork-knife"
     }
   }
 }

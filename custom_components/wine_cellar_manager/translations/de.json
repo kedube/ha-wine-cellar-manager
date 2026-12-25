@@ -17,19 +17,41 @@
     "step": {
       "init": {
         "title": "Weinkeller-Manager-Optionen",
+        "menu_options": {
+          "ai": "KI-Funktionen",
+          "messages": "Erinnerungen und Warnungen"
+        }
+      },
+      "ai": {
+        "title": "KI-Funktionen",
         "data": {
-          "ai_task_entity": "KI zum Lesen von Etiketten",
+          "ai_task_entity": "KI für Etiketten und Empfehlungen",
           "gemini_api_key": "Gemini-API-Schlüssel",
           "gemini_model": "Gemini-Modell",
           "lookup_site": "Website für die Barcode-Suche",
-          "picture_search": "Etikettenbilder online suchen"
+          "picture_search": "Etikettenbilder online suchen",
+          "voice_lookup": "Sprachassistenten Ihren Wein nachschlagen lassen"
         },
         "data_description": {
           "ai_task_entity": "Eine beliebige KI-Aufgaben-Entität (AI Task) in Home Assistant, die Bilder lesen kann. Leer lassen, um stattdessen den Gemini-API-Schlüssel zu verwenden.",
           "gemini_api_key": "Wird zum Lesen von Etiketten und Barcodes verwendet, wenn keine KI aus Home Assistant ausgewählt ist.",
           "gemini_model": "So lassen, um das empfohlene Modell zu verwenden, das mit Updates der Integration wechselt.",
           "lookup_site": "Hier sucht die KI zuerst nach dem Wein zu einem Barcode, danach im übrigen Web.",
-          "picture_search": "Fügt dem Formular einer Flasche die Schaltfläche „Online suchen“ hinzu. Die KI sucht Webseiten zum Wein, und Home Assistant lädt die Bilder von diesen Websites zur Auswahl herunter. Erfordert eine KI, die im Web suchen kann."
+          "picture_search": "Fügt dem Formular einer Flasche die Schaltfläche „Online suchen“ hinzu. Die KI sucht Webseiten zum Wein, und Home Assistant lädt die Bilder von diesen Websites zur Auswahl herunter. Erfordert eine KI, die im Web suchen kann.",
+          "voice_lookup": "Damit kann ein KI-Assistent in Home Assistant Fragen beantworten wie „Welchen Rotwein soll ich zum Steak öffnen?“. Er kann nur lesen. Die nachgeschlagenen Weine werden an die KI dieses Assistenten gesendet. Erfordert Home Assistant 2026.8 oder neuer."
+        }
+      },
+      "messages": {
+        "title": "Erinnerungen und Warnungen",
+        "data": {
+          "reminder": "An bald zu trinkende Flaschen erinnern",
+          "climate_alerts": "Klimawarnung, wenn ein Keller zu warm, kalt, trocken oder feucht ist",
+          "notify": "Nachrichten senden an"
+        },
+        "data_description": {
+          "reminder": "Nennt die Flaschen im letzten guten Jahr ihres Trinkfensters und die, bei denen es vorbei ist. Wird um 10:00 Uhr gesendet, und nur, wenn es welche gibt.",
+          "climate_alerts": "Nach einer halben Stunde außerhalb der Grenzwerte. Sensoren und Grenzwerte eines Kellers wählen Sie beim Bearbeiten in der Karte.",
+          "notify": "Zum Beispiel Ihr Telefon. Leer lassen, um die Nachrichten in Home Assistant selbst zu sehen."
         }
       }
     },
@@ -46,18 +68,313 @@
       },
       "total_cellar_capacity": {
         "name": "Gesamtkapazität des Kellers"
+      },
+      "ready_to_drink": {
+        "name": "Trinkreif"
+      },
+      "drink_soon": {
+        "name": "Bald trinken"
+      },
+      "past_window": {
+        "name": "Trinkfenster vorbei"
+      },
+      "too_young": {
+        "name": "Zu jung"
+      },
+      "cellar_value": {
+        "name": "Gesamtwert"
+      },
+      "bottles_elsewhere": {
+        "name": "Flaschen außerhalb eines Kellers"
+      },
+      "drunk_this_year": {
+        "name": "Dieses Jahr getrunken"
+      },
+      "bottles": {
+        "name": "Flaschen"
+      },
+      "free_slots": {
+        "name": "Freie Plätze"
+      }
+    },
+    "binary_sensor": {
+      "climate_problem": {
+        "name": "Klima"
+      }
+    },
+    "calendar": {
+      "drinking_windows": {
+        "name": "Trinkfenster"
+      }
+    },
+    "todo": {
+      "wish_list": {
+        "name": "Wunschliste"
       }
     }
   },
   "services": {
     "rebuild_ready": {
-      "name": "Trinkreife neu berechnen",
-      "description": "Berechnet die abgeleiteten Trinkreife-Werte aller Flaschen neu."
+      "name": "Karten aktualisieren",
+      "description": "Aktualisiert alle geöffneten Karten und die Sensoren. Ändert keine Flasche."
+    },
+    "add_bottle": {
+      "name": "Flasche hinzufügen",
+      "description": "Fügt eine oder mehrere Flaschen eines Weins hinzu. Kann ihre IDs zurückgeben.",
+      "fields": {
+        "wine_name": {
+          "name": "Weinname",
+          "description": "Name des Weins, ohne Erzeuger und Jahrgang."
+        },
+        "producer": {
+          "name": "Erzeuger",
+          "description": "Das Weingut."
+        },
+        "vintage": {
+          "name": "Jahrgang",
+          "description": "Jahr der Ernte."
+        },
+        "wine_type": {
+          "name": "Typ",
+          "description": "Farbe oder Art des Weins."
+        },
+        "varietal": {
+          "name": "Rebsorte",
+          "description": "Eine oder mehrere Rebsorten, durch Kommas getrennt."
+        },
+        "region": {
+          "name": "Region",
+          "description": "Zum Beispiel Bordeaux."
+        },
+        "country": {
+          "name": "Land",
+          "description": "Herkunftsland."
+        },
+        "size_ml": {
+          "name": "Flaschengröße",
+          "description": "In Millilitern. Leer lassen für 750."
+        },
+        "price": {
+          "name": "Preis",
+          "description": "Preis einer Flasche, in der Währung von Home Assistant."
+        },
+        "purchased_at": {
+          "name": "Kaufdatum",
+          "description": "Wann er gekauft wurde."
+        },
+        "shop": {
+          "name": "Händler",
+          "description": "Wo er gekauft wurde."
+        },
+        "aging_start_year": {
+          "name": "Trinken ab",
+          "description": "Erstes Jahr des Trinkfensters."
+        },
+        "aging_end_year": {
+          "name": "Trinken bis",
+          "description": "Letztes Jahr des Trinkfensters."
+        },
+        "rating": {
+          "name": "Bewertung",
+          "description": "Sterne von 5; Werte wie 4.5 sind möglich."
+        },
+        "notes": {
+          "name": "Notizen",
+          "description": "Alles, was man sich merken möchte."
+        },
+        "quantity": {
+          "name": "Anzahl Flaschen",
+          "description": "Wie viele hinzugefügt werden."
+        },
+        "cellar": {
+          "name": "Keller",
+          "description": "Name des Kellers. Die Flaschen kommen auf seine nächsten freien Plätze. Leer lassen, um sie später einzuräumen."
+        },
+        "place_note": {
+          "name": "Wo sie ist",
+          "description": "Für Flaschen außerhalb eines Kellers, zum Beispiel „Garage, Kiste 3“."
+        }
+      }
+    },
+    "consume_bottle": {
+      "name": "Flasche trinken",
+      "description": "Entnimmt eine Flasche und trägt sie ins Journal ein.",
+      "fields": {
+        "bottle_id": {
+          "name": "Flaschen-ID",
+          "description": "ID der Flasche aus der Aktion „Flaschen abrufen“."
+        },
+        "reason": {
+          "name": "Grund",
+          "description": "Warum sie den Bestand verlässt."
+        },
+        "rating": {
+          "name": "Bewertung",
+          "description": "Sterne von 5; Werte wie 4.5 sind möglich."
+        },
+        "tasting_note": {
+          "name": "Verkostungsnotiz",
+          "description": "Wie er war."
+        },
+        "occasion": {
+          "name": "Anlass",
+          "description": "Wann oder mit wem Sie ihn getrunken haben."
+        },
+        "consumed_at": {
+          "name": "Datum",
+          "description": "Leer lassen für heute."
+        }
+      }
+    },
+    "move_bottle": {
+      "name": "Flasche umstellen",
+      "description": "Stellt Flaschen auf die nächsten freien Plätze eines Kellers um oder nimmt sie aus den Kellern.",
+      "fields": {
+        "bottle_id": {
+          "name": "Flaschen-IDs",
+          "description": "IDs der Flaschen aus der Aktion „Flaschen abrufen“."
+        },
+        "cellar": {
+          "name": "Keller",
+          "description": "Name des Kellers. Leer lassen, um die Flaschen außerhalb eines Kellers zu führen."
+        },
+        "place_note": {
+          "name": "Wo sie ist",
+          "description": "Für Flaschen außerhalb eines Kellers, zum Beispiel „Garage, Kiste 3“."
+        }
+      }
+    },
+    "get_bottles": {
+      "name": "Flaschen abrufen",
+      "description": "Gibt Ihre Flaschen mit Angaben, ID, Trinkreife und Lagerort zurück, die dringendsten zuerst.",
+      "fields": {
+        "text": {
+          "name": "Suche",
+          "description": "Wörter, die in einer beliebigen Angabe vorkommen."
+        },
+        "wine_type": {
+          "name": "Typ",
+          "description": "Nur dieser Typ."
+        },
+        "stage": {
+          "name": "Trinkreife",
+          "description": "Nur diese Stufen."
+        },
+        "cellar": {
+          "name": "Keller",
+          "description": "Nur dieser Keller."
+        }
+      }
+    },
+    "recommend": {
+      "name": "Wein empfehlen",
+      "description": "Gibt bis zu drei Ihrer Weine zurück, die Sie jetzt öffnen können. Nutzt Ihre KI, falls eingerichtet, sonst einfache Regeln zur Speisenbegleitung.",
+      "fields": {
+        "criteria": {
+          "name": "Was Sie suchen",
+          "description": "In eigenen Worten. Erfordert eine KI; ohne sie zählen nur die Felder unten."
+        },
+        "meal": {
+          "name": "Essen",
+          "description": "Was Sie essen."
+        },
+        "wine_type": {
+          "name": "Typ",
+          "description": "Nur dieser Typ."
+        },
+        "max_price": {
+          "name": "Höchstpreis",
+          "description": "Lässt teurere Weine und solche ohne Preis aus."
+        },
+        "cellar": {
+          "name": "Keller",
+          "description": "Nur dieser Keller."
+        },
+        "count": {
+          "name": "Anzahl Weine",
+          "description": "Wie viele zurückgegeben werden."
+        }
+      }
     }
   },
   "exceptions": {
     "not_loaded": {
       "message": "Der Weinkeller-Manager ist nicht geladen."
+    },
+    "no_such_cellar": {
+      "message": "Es gibt keinen Keller namens {cellar}."
     }
+  },
+  "selector": {
+    "reminder": {
+      "options": {
+        "off": "Nie",
+        "weekly": "Jede Woche",
+        "monthly": "Jeden Monat"
+      }
+    },
+    "wine_type": {
+      "options": {
+        "red": "Rot",
+        "white": "Weiß",
+        "rosé": "Rosé",
+        "sparkling": "Schaumwein",
+        "orange": "Orange",
+        "sweet": "Süß",
+        "other": "Sonstige",
+        "unset": "Weiß nicht"
+      }
+    },
+    "stage": {
+      "options": {
+        "young": "Zu jung",
+        "ready": "Trinkreif",
+        "peak": "Auf dem Höhepunkt",
+        "soon": "Bald trinken",
+        "past": "Höhepunkt vorbei",
+        "none": "Kein Trinkfenster"
+      }
+    },
+    "reason": {
+      "options": {
+        "drank": "Getrunken",
+        "gift": "Verschenkt",
+        "cooking": "Zum Kochen verwendet",
+        "corked": "Korkig oder verdorben",
+        "broken": "Zerbrochen",
+        "sold": "Verkauft",
+        "lost": "Nicht auffindbar",
+        "other": "Sonstiges"
+      }
+    },
+    "meal": {
+      "options": {
+        "red_meat": "Rotes Fleisch",
+        "poultry": "Geflügel",
+        "fish": "Fisch",
+        "seafood": "Meeresfrüchte",
+        "pasta": "Pasta oder Pizza",
+        "spicy": "Scharfes Essen",
+        "vegetables": "Gemüse",
+        "cheese": "Käse",
+        "dessert": "Dessert",
+        "aperitif": "Aperitif"
+      }
+    }
+  },
+  "common": {
+    "calendar_ready": "Trinkreif: {wine}",
+    "calendar_peak": "Auf dem Höhepunkt: {wine}",
+    "calendar_last_year": "Letztes gutes Jahr: {wine}",
+    "calendar_delivery": "Lieferung: {wine}",
+    "reminder_title": "Bald zu trinkender Wein",
+    "reminder_soon": "Bald trinken:",
+    "reminder_past": "Trinkfenster vorbei:",
+    "reminder_more": "{n} weitere",
+    "climate_title": "{cellar} prüfen",
+    "climate_too_warm": "{cellar} ist zu warm für Wein: {value}.",
+    "climate_too_cold": "{cellar} ist zu kalt für Wein: {value}.",
+    "climate_too_dry": "{cellar} ist zu trocken für Wein: {value}.",
+    "climate_too_damp": "{cellar} ist zu feucht für Wein: {value}."
   }
 }
