@@ -21,13 +21,15 @@
           "ai_task_entity": "AI do odczytywania etykiet",
           "gemini_api_key": "Klucz API Gemini",
           "gemini_model": "Model Gemini",
-          "lookup_site": "Strona do wyszukiwania kodów kreskowych"
+          "lookup_site": "Strona do wyszukiwania kodów kreskowych",
+          "picture_search": "Szukaj zdjęć etykiet w internecie"
         },
         "data_description": {
           "ai_task_entity": "Dowolna encja zadań AI (AI Task) w Home Assistant, która potrafi odczytywać obrazy. Pozostaw puste, aby zamiast niej używać klucza API Gemini.",
           "gemini_api_key": "Używany do odczytywania etykiet i kodów kreskowych, gdy nie wybrano AI z Home Assistant.",
           "gemini_model": "Pozostaw bez zmian, aby używać zalecanego modelu, który zmienia się wraz z aktualizacjami integracji.",
-          "lookup_site": "AI najpierw szuka tutaj wina o danym kodzie kreskowym, a potem w innych miejscach w sieci."
+          "lookup_site": "AI najpierw szuka tutaj wina o danym kodzie kreskowym, a potem w innych miejscach w sieci.",
+          "picture_search": "Dodaje przycisk Szukaj w sieci w formularzu butelki. AI wyszukuje strony o winie, a Home Assistant pobiera z nich zdjęcia do wyboru. Wymaga AI, które potrafi przeszukiwać sieć."
         }
       }
     },

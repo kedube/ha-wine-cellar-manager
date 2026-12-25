@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from importlib.util import find_spec
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 from homeassistant.core import HomeAssistant
@@ -91,6 +92,36 @@ async def test_reading_says_how_to_frame_the_photo(hass: HomeAssistant, ai: Somm
     ai.answer = {**MARGAUX, "letters_point": "", "label_left": 0, "label_top": 0, "label_right": 0, "label_bottom": 0}
     result = await ws(type="unified_analyze", image_path=add_photo(labels_dir, "label.jpg"))
     assert result["label_frame"] is None
+
+
+async def test_an_existing_photo_can_be_framed_without_reading_it(
+    hass: HomeAssistant, ai: Sommelier, labels_dir: Path, ws
+) -> None:
+    photo = add_photo(labels_dir, "label.jpg")
+    ai.answer = {"letters_point": "left", "label_left": 100, "label_top": 200, "label_right": 600, "label_bottom": 700, "wine_name": "x"}
+    result = await ws(type="unified_analyze", image_path=photo, frame_only=True)
+    assert result == {"label_frame": {"rotate": 90, "box": [0.1, 0.2, 0.6, 0.7]}}
+    assert {str(key) for key in ai.tasks[0].structure.schema} == {
+        "letters_point", "label_left", "label_top", "label_right", "label_bottom",
+    }
+    ai.answer = {"letters_point": "", "label_left": 0}
+    assert await ws(type="unified_analyze", image_path=photo, frame_only=True) == {"label_frame": None}
+
+
+async def test_pages_with_pictures_are_asked_for(hass: HomeAssistant, ai: Sommelier, entry, ws, hass_ws_client) -> None:
+    hass.config_entries.async_update_entry(entry, options={**entry.options, "picture_search": True})
+    await hass.async_block_till_done()
+    ai.answer = {"page_1": "https://shop.example/margaux", "page_2": "", "page_3": "none", "page_4": "https://shop.example/margaux"}
+    found = [{"image_path": "/local/wine_labels/a.jpg", "page": "https://shop.example/margaux"}]
+    with patch("custom_components.wine_cellar_manager.websocket_api.async_find_pictures", return_value=found) as find:
+        result = await ws(type="find_label_pictures", wine={"wine_name": "Margaux", "vintage": 2015})
+    assert result == {"pictures": found}
+    assert find.call_args.args[1] == ["https://shop.example/margaux"]
+    assert '"Margaux"' in ai.tasks[0].instructions and "2015" in ai.tasks[0].instructions
+    client = await hass_ws_client(hass)
+    await client.send_json_auto_id({"type": f"{DOMAIN}/find_label_pictures", "wine": {"wine_name": " "}})
+    assert (await client.receive_json())["error"]["code"] == "missing_data"
+    assert len(ai.tasks) == 1
 
 
 async def test_structure_converts_for_every_provider(hass: HomeAssistant, ai: Sommelier, labels_dir: Path, ws) -> None:
@@ -286,7 +317,7 @@ async def test_options_offer_only_ais_that_can_read_a_label(hass: HomeAssistant,
     hass.states.async_set("ai_task.no_images", "unknown", {"supported_features": 1})
     hass.states.async_set("ai_task.decision", "unknown", {"supported_features": 8 | 2})
     _, fields = await _options_fields(hass, entry)
-    assert list(fields) == ["ai_task_entity", "gemini_api_key", "gemini_model", "lookup_site"]
+    assert list(fields) == ["ai_task_entity", "gemini_api_key", "gemini_model", "lookup_site", "picture_search"]
     assert fields["ai_task_entity"].config["include_entities"] == [ENTITY_ID]
 
 

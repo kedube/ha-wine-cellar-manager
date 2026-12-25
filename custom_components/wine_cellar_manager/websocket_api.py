@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import re
 from pathlib import PurePosixPath
+from types import ModuleType
 from typing import Any
 
 import voluptuous as vol
@@ -17,14 +18,17 @@ from .const import (
     DOMAIN,
     OPTION_AI_TASK_ENTITY,
     OPTION_GEMINI_API_KEY,
+    OPTION_PICTURE_SEARCH,
     SIGNAL_DATA_CHANGED,
     WINE_TYPES,
     WS_TYPE_CONSUME_BOTTLE,
     WS_TYPE_DELETE_BOTTLE,
     WS_TYPE_DELETE_CELLAR,
+    WS_TYPE_FIND_LABEL_PICTURES,
     WS_TYPE_GET_DATA,
     WS_TYPE_MOVE_BOTTLE,
     WS_TYPE_REORDER_CELLARS,
+    WS_TYPE_REPLACE_LABEL_IMAGES,
     WS_TYPE_RESTORE_BOTTLE,
     WS_TYPE_SAVE_BOTTLE,
     WS_TYPE_SAVE_CELLAR,
@@ -33,6 +37,7 @@ from .const import (
     WS_TYPE_UNIFIED_ANALYZE,
     WS_TYPE_UPLOAD_LABEL_IMAGE,
 )
+from .picture_search import async_find_pictures
 from .storage import WineCellarStore
 
 _LOGGER = logging.getLogger(__name__)
@@ -303,6 +308,8 @@ def async_register_websockets(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_swap_bottles)
     websocket_api.async_register_command(hass, ws_upload_label_image)
     websocket_api.async_register_command(hass, ws_unified_analyze)
+    websocket_api.async_register_command(hass, ws_replace_label_images)
+    websocket_api.async_register_command(hass, ws_find_label_pictures)
 
 
 @websocket_api.websocket_command({vol.Required("type"): WS_TYPE_GET_DATA})
@@ -318,6 +325,9 @@ async def ws_get_data(hass: HomeAssistant, connection: websocket_api.ActiveConne
     entry_data = _loaded_entry_data(hass) or {}
     entry = entry_data.get("entry")
     options = entry.options if entry else {}
+    ai_configured = bool(
+        options.get(OPTION_AI_TASK_ENTITY) or options.get(OPTION_GEMINI_API_KEY)
+    )
     revision = store.revision
     data = await store.async_export_cached()
     connection.send_result(
@@ -330,9 +340,8 @@ async def ws_get_data(hass: HomeAssistant, connection: websocket_api.ActiveConne
             "revision": revision,
             # The card offers label reading only when it can work, and
             # hides what a read-only user cannot do.
-            "ai_configured": bool(
-                options.get(OPTION_AI_TASK_ENTITY) or options.get(OPTION_GEMINI_API_KEY)
-            ),
+            "ai_configured": ai_configured,
+            "picture_search": ai_configured and bool(options.get(OPTION_PICTURE_SEARCH)),
             "can_write": _can_write(connection),
         },
     )
@@ -465,6 +474,9 @@ async def ws_delete_cellar(hass: HomeAssistant, connection: websocket_api.Active
     vol.Optional("notes", default=""): str,
     # The bottle's updated_at as the client loaded it (edits only).
     vol.Optional("expected_updated_at"): str,
+    # About the label photo; see WineCellarStore.
+    vol.Optional("label_checked"): bool,
+    vol.Optional("same_photo", default=False): bool,
 })
 @websocket_api.async_response
 async def ws_save_bottle(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
@@ -499,6 +511,8 @@ async def ws_save_bottle(hass: HomeAssistant, connection: websocket_api.ActiveCo
             rating=msg.get("rating"),
             notes=msg.get("notes", ""),
             expected_updated_at=msg.get("expected_updated_at"),
+            label_checked=msg.get("label_checked"),
+            same_photo=msg["same_photo"],
         )
         connection.send_result(msg["id"], {"status": "success", "bottle_id": saved_id})
     except Exception as err:
@@ -608,20 +622,97 @@ async def ws_upload_label_image(hass: HomeAssistant, connection: websocket_api.A
         _send_failure(connection, msg, "upload_failed", err)
 
 
+# What a bottle's sheet knows about the wine.
+_WINE_SCHEMA = {
+    vol.Required("wine_name"): str,
+    vol.Optional("producer"): str,
+    vol.Optional("vintage"): vol.Any(int, None),
+    vol.Optional("wine_type"): str,
+    vol.Optional("varietal"): str,
+    vol.Optional("region"): str,
+    vol.Optional("country"): str,
+}
+
+
+async def _async_vision(hass: HomeAssistant) -> ModuleType:
+    """The AI the owner chose in Home Assistant, else their own Gemini key.
+
+    Both modules answer the same way. Imported on first use, in the executor:
+    importing pydantic would block the event loop.
+    """
+    entry_data = _loaded_entry_data(hass)
+    use_ai_task = entry_data and entry_data["entry"].options.get(OPTION_AI_TASK_ENTITY)
+    return await async_import_module(
+        hass, f"{__package__}.{'ai_task_vision' if use_ai_task else 'gemini_vision'}"
+    )
+
+
+def _send_ai_failure(
+    connection: websocket_api.ActiveConnection, msg: dict[str, Any], err: Exception
+) -> None:
+    if isinstance(err, ValueError):
+        # The AI's errors may quote JSON; keep its punctuation out of the card.
+        err = ValueError(str(err).replace("{", "[").replace("}", "]").replace('"', "'"))
+    _send_failure(connection, msg, "analyze_failed", err)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_REPLACE_LABEL_IMAGES,
+    # The address of a photo in use, and of the one to use instead ("" to only
+    # note that it was checked).
+    vol.Required("photos"): {str: str},
+})
+@websocket_api.async_response
+async def ws_replace_label_images(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Replace label photos with turned and cropped versions of them."""
+    if (store := _get_store(hass, connection, msg)) is None:
+        return
+    try:
+        count = await store.async_replace_label_images(msg["photos"])
+        connection.send_result(msg["id"], {"replaced": count})
+    except Exception as err:
+        _send_failure(connection, msg, "save_failed", err)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): WS_TYPE_FIND_LABEL_PICTURES,
+    vol.Required("wine"): _WINE_SCHEMA,
+})
+@websocket_api.async_response
+async def ws_find_label_pictures(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Look for pictures of a wine on the web, for the user to pick one."""
+    if _get_store(hass, connection, msg) is None:
+        return
+    wine = msg["wine"]
+    if not wine["wine_name"].strip():
+        connection.send_error(msg["id"], "missing_data", "Wine name is required.")
+        return
+    if not _loaded_entry_data(hass)["entry"].options.get(OPTION_PICTURE_SEARCH):
+        connection.send_error(
+            msg["id"], "not_enabled", "Picture search is turned off in the integration options."
+        )
+        return
+    try:
+        vision = await _async_vision(hass)
+        pages = await vision.async_find_picture_pages(hass, wine)
+        pictures = await async_find_pictures(hass, pages, wine)
+        connection.send_result(msg["id"], {"pictures": pictures})
+    except Exception as err:
+        _send_ai_failure(connection, msg, err)
+
+
 @websocket_api.websocket_command({
     vol.Required("type"): WS_TYPE_UNIFIED_ANALYZE,
     vol.Optional("barcode", default=""): str,
     vol.Optional("image_path", default=""): str,
+    # Only say how to turn and crop the photo, without reading the label.
+    vol.Optional("frame_only", default=False): bool,
     # A bottle typed in by hand, to look up what is missing.
-    vol.Optional("wine"): {
-        vol.Required("wine_name"): str,
-        vol.Optional("producer"): str,
-        vol.Optional("vintage"): vol.Any(int, None),
-        vol.Optional("wine_type"): str,
-        vol.Optional("varietal"): str,
-        vol.Optional("region"): str,
-        vol.Optional("country"): str,
-    },
+    vol.Optional("wine"): _WINE_SCHEMA,
 })
 @websocket_api.async_response
 async def ws_unified_analyze(
@@ -664,17 +755,15 @@ async def ws_unified_analyze(
     )
 
     try:
-        # The AI the owner chose in Home Assistant, else their own Gemini key.
-        # Both modules answer the same way. Imported on first use, in the
-        # executor: importing pydantic would block the event loop.
-        entry_data = _loaded_entry_data(hass)
-        use_ai_task = entry_data and entry_data["entry"].options.get(OPTION_AI_TASK_ENTITY)
-        vision = await async_import_module(
-            hass, f"{__package__}.{'ai_task_vision' if use_ai_task else 'gemini_vision'}"
-        )
+        vision = await _async_vision(hass)
 
         if wine:
             connection.send_result(msg["id"], await vision.async_complete_wine(hass, wine))
+            return
+
+        if msg["frame_only"] and image_path:
+            frame = await vision.async_frame_label(hass, image_path)
+            connection.send_result(msg["id"], {"label_frame": frame})
             return
 
         if is_scan and not barcode:
@@ -708,10 +797,7 @@ async def ws_unified_analyze(
         connection.send_result(msg["id"], result)
 
     except Exception as err:
-        if isinstance(err, ValueError):
-            # The AI's errors may quote JSON; keep its punctuation out of the card.
-            err = ValueError(str(err).replace("{", "[").replace("}", "]").replace('"', "'"))
-        _send_failure(connection, msg, "analyze_failed", err)
+        _send_ai_failure(connection, msg, err)
 
     finally:
         if is_scan and (entry_data := _loaded_entry_data(hass)):

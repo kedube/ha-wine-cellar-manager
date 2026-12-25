@@ -21,13 +21,15 @@
           "ai_task_entity": "IA para leer etiquetas",
           "gemini_api_key": "Clave de API de Gemini",
           "gemini_model": "Modelo de Gemini",
-          "lookup_site": "Sitio web para buscar códigos de barras"
+          "lookup_site": "Sitio web para buscar códigos de barras",
+          "picture_search": "Buscar imágenes de etiquetas en línea"
         },
         "data_description": {
           "ai_task_entity": "Cualquier entidad de tarea de IA (AI Task) de Home Assistant que pueda leer imágenes. Déjalo vacío para usar la clave de API de Gemini.",
           "gemini_api_key": "Se usa para leer etiquetas y códigos de barras cuando no se ha elegido ninguna IA de Home Assistant.",
           "gemini_model": "Déjalo así para usar el modelo recomendado, que se actualiza con la integración.",
-          "lookup_site": "La IA busca aquí primero el vino de un código de barras y después en el resto de la web."
+          "lookup_site": "La IA busca aquí primero el vino de un código de barras y después en el resto de la web.",
+          "picture_search": "Añade el botón Buscar en línea a la ficha de una botella. La IA busca páginas web sobre el vino y Home Assistant descarga las imágenes de esos sitios para que elija una. Requiere una IA que pueda buscar en la web."
         }
       }
     },

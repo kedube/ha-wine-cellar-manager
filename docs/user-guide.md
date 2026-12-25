@@ -57,9 +57,32 @@ If you [set up an AI](../README.md#reading-labels-with-an-ai), it reads the labe
 - Filled fields are marked "AI", and a note offers **Undo**. Check them: an AI can be wrong.
 - The photo is turned upright and cropped to the label, so you can photograph a bottle lying in its rack. If that went wrong, **Original photo** puts it back.
 
-Afterwards, **Replace**, **Rotate** and **Remove** change the photo, and **Read label** reads it (again). To crop the photo of a bottle you added earlier, edit the bottle, select **Read label** and save.
+Afterwards, **Replace**, **Rotate** and **Remove** change the photo, and **Read label** reads it (again).
 
 Without an AI, photos are only turned the way your phone held the camera, and not cropped.
+
+#### Cropping a photo you added earlier
+
+Photos from before version 2.4 were not turned or cropped. With an AI, you can still do it:
+
+- **One bottle**: open it and select **Crop to label** under its photo. Check the result, then save. **Original photo** puts the old one back.
+- **All of them**: use [Label photos](#label-photos) in Clean-Up.
+
+Only the photo changes, not what you filled in. Bottles that share the photo all get the new one.
+
+#### Finding a picture online
+
+If you have no photo of the label, the AI can look for one. This is off until you turn on **Find label pictures online** in the [options](../README.md#options), and it needs an AI that can search the web.
+
+1. Type the name of the wine, and preferably its producer and vintage. For a bottle already in your cellar, open it instead.
+2. Select **Find online**. The search can take up to a minute.
+3. Select the picture that matches your bottle. It is cropped to the label, unless it is too small for that.
+4. Save.
+
+- **Compare the picture with your bottle.** The AI can find another wine of the same producer, or another vintage. A year on a picture means that its page mentions the vintage you typed.
+- The name of the website under each picture opens the page it comes from.
+- Only the picture is used; the fields are not filled from it.
+- If the bottle had a photo, it stays first in the list, so you can go back to it until you save.
 
 ### Scanning a barcode
 
@@ -98,7 +121,7 @@ If you typed the wine instead of photographing it, select **Fill in with AI** be
 - The price is only filled in when the AI found a web page for the wine.
 - As with a label, filled fields are marked "AI" and **Undo** takes them back. Check them before you save.
 
-It doesn't add a picture of the label; take or upload a photo for that.
+It doesn't add a picture of the label. Take or upload a photo for that, or [find one online](#finding-a-picture-online).
 
 For a bottle that is already in your cellar, open it and select **Fill in with AI** there. The button appears when something is missing. Nothing changes until you save.
 
@@ -221,13 +244,31 @@ A strip under the header lists each match with its exact place, for example `Kit
 
 ![Clean-Up tool](../images/cleanup.png)
 
-**Clean-Up** finds different spellings of the same name, producer, varietal, region or country, so that search, filters and statistics count them together. It corrects the text of bottles; it never removes one.
+**Clean-Up** corrects the text and the label photos of your bottles. It never removes a bottle.
+
+### Duplicates
+
+This finds different spellings of the same name, producer, varietal, region or country, so that search, filters and statistics count them together.
 
 1. Select **Search for Duplicates**.
 2. For each pair, select the spelling to keep.
 3. Select ✓ to apply it, or ✗ to leave both as they are.
 
 **Merge All** applies only the pairs that differ by capitals, accents, spaces or punctuation. Names that are merely similar may be different wines, so you confirm those one by one.
+
+### Label photos
+
+![Label photos in Clean-Up, before and after](../images/label_photos.png)
+
+With an AI, this turns upright and crops the photos you added before the card did so by itself.
+
+1. Select **Check photos**. The AI looks at one photo after another; you can stop and continue at any time.
+2. Compare each photo before and after, and untick those that should stay as they are.
+3. Select **Save**.
+
+- **Nothing changes until you save**, and the message that follows offers **Undo**.
+- **Each photo is one request to your AI**, which counts toward its limits or cost. If a limit is reached, checking stops: save what is done and continue another day.
+- Photos you have checked are not checked again. This includes those that need no change and those you unticked.
 
 ## Phones and tablets
 
@@ -246,7 +287,7 @@ A strip under the header lists each match with its exact place, for example `Kit
 | <kbd>Esc</kbd> in the search box | Clear the words, then the filters |
 | <kbd>Tab</kbd>, then <kbd>Enter</kbd> or <kbd>Space</kbd> | Reach and open a bottle or an empty slot |
 | <kbd>M</kbd> on a bottle | Move it: arrow keys to choose a slot, <kbd>Enter</kbd> to drop it, <kbd>Esc</kbd> to cancel |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd> or <kbd>Cmd</kbd>+<kbd>Z</kbd> | Undo the last move or consume, while its message is shown |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> or <kbd>Cmd</kbd>+<kbd>Z</kbd> | Undo the last move, consume or label photo clean-up, while its message is shown |
 | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> or <kbd>Cmd</kbd>+<kbd>Enter</kbd> | Save the bottle, in the Add or Edit sheet |
 | <kbd>Esc</kbd> | Close a window; it asks first if you have unsaved changes |
 

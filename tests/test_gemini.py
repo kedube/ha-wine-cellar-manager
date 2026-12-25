@@ -287,6 +287,17 @@ async def test_a_wine_needs_a_name_to_be_looked_up(
     assert not fake_genai["clients"]
 
 
+async def test_an_existing_photo_can_be_framed_without_reading_it(
+    hass: HomeAssistant, gemini_entry, labels_dir: Path, fake_genai: dict, ws
+) -> None:
+    fake_genai["answer"] = json.dumps({"letters_point": "down", "label_left": 100, "label_top": 200, "label_right": 600, "label_bottom": 700})
+    result = await ws(type="unified_analyze", image_path=add_photo(labels_dir, "label.jpg"), frame_only=True)
+    assert result == {"label_frame": {"rotate": 180, "box": [0.1, 0.2, 0.6, 0.7]}}
+    assert set(fake_genai["config"]["response_schema"].model_fields) == {
+        "letters_point", "label_left", "label_top", "label_right", "label_bottom",
+    }
+
+
 async def test_scanned_barcode_keeps_only_digits(
     hass: HomeAssistant, gemini_entry, labels_dir: Path, fake_genai: dict, ws
 ) -> None:

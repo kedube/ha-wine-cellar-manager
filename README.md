@@ -31,7 +31,7 @@ Your data stays in Home Assistant. Optionally, an AI can fill in the details for
 - **Any number of cellars**, each with its own shelves, one or two rows deep, and its own frame finish. Show them all, or switch between them.
 - **Four views**: the cellars as they look, a compact version, a sortable list, and statistics.
 - **Drinking windows**: see at a glance which bottles are too young, ready, at their peak or past it.
-- **Fast entry**: read a label or a barcode with an AI, let it complete a wine you typed in, copy a bottle, or add several at once. Label photos are turned upright and cropped by themselves.
+- **Fast entry**: read a label or a barcode with an AI, let it complete a wine you typed in, copy a bottle, or add several at once. Label photos are turned upright and cropped by themselves, and the ones you added earlier can be cropped all at once.
 - **Search and filters** that show exactly where each match is.
 - **History** of the bottles you drank, to undo a mistake or reuse their details.
 - **Works everywhere**: phones, tablets and computers, with touch, mouse or keyboard, in light and dark themes.
@@ -93,6 +93,7 @@ You can use either of these. Both read labels, look up barcodes, and complete a 
 | Needs | Home Assistant 2025.8 or newer | A Google account |
 | Barcode lookups | Only if the AI can search the web | Yes, with Google Search |
 | Completing a typed-in wine | Yes; the price only if the AI can search the web | Yes, with Google Search |
+| Finding label pictures online ([off by default](#options)) | Only if the AI can search the web | Yes, with Google Search |
 | Cost and limits | Those of that integration | Free with daily limits for the recommended model |
 
 An AI can be wrong or make things up, so check what it fills in.
@@ -104,7 +105,7 @@ An AI can be wrong or make things up, so check what it fills in.
 
 With Ollama, choose a model that supports images.
 
-Barcode lookups need an AI that searches the web. For OpenAI and Anthropic, turn on web search in the settings of their AI Task. Ollama, and Google Gemini through Home Assistant, can't search: they read labels but find no wine for a barcode, and no price for a wine you typed in.
+Barcode lookups need an AI that searches the web. For OpenAI and Anthropic, turn on web search in the settings of their AI Task. Ollama, and Google Gemini through Home Assistant, can't search: they read labels but find no wine for a barcode, no price for a wine you typed in, and no label pictures.
 
 #### Using a Gemini API key
 
@@ -125,6 +126,7 @@ Go to **Settings** > **Devices & services** > **Wine Cellar Manager** and select
 | Gemini API key | *(empty)* | Used when no Home Assistant AI is selected. |
 | Gemini model | `gemini-3.6-flash` | Leave as is to always use the recommended model, including when an update changes it. A model you enter yourself is kept. |
 | Website for barcode lookups | `saq.com` if the currency of Home Assistant is CAD, otherwise `go-upc.com` | Where the AI starts looking for the wine behind a barcode, before the rest of the web. It starts there for a wine you typed in too, except at `go-upc.com`, which only knows barcodes. |
+| Find label pictures online | Off | Adds **Find online** to a bottle's sheet, to choose a picture of the wine from web pages. See [Finding a picture online](docs/user-guide.md#finding-a-picture-online) and [Privacy](#privacy). |
 
 Prices are shown, and asked from the AI, in the currency set in **Settings** > **System** > **General**. Changing the currency does not convert the prices you already saved.
 
@@ -237,6 +239,7 @@ Photos that were uploaded but never saved with a bottle are deleted after a day.
 
 - **Without an AI**, the integration sends nothing to the internet.
 - **With an AI**, that AI's provider receives the label photos you add, photos of barcodes taken in a browser, the barcode numbers to look up, and, when you select **Fill in with AI**, that wine's name, producer, vintage, type, varietal, region and country, along with your currency. Nothing else about your cellar is sent.
+- **With "Find label pictures online" turned on**, selecting **Find online** sends the same details of that wine to the AI. Home Assistant then opens the web pages the AI names and downloads their pictures, so those websites see your internet address, as when you visit them yourself. It only opens public `https://` addresses, never devices in your home network.
 - **Label photos can be opened without logging in** by anyone who can reach your Home Assistant and knows the address of the photo. The addresses contain a random part, so they can't be guessed.
 
 ### Users
@@ -272,6 +275,14 @@ The message in the sheet gives the reason, such as a wrong key or a used-up quot
 ### The AI finds nothing about a wine you typed in
 
 Check the spelling, and add the producer: a name such as "Réserve" fits many wines. The drinking window needs the vintage, and the price needs an AI that can search the web.
+
+### "Find online" is missing
+
+Turn on **Find label pictures online** in the [options](#options). It also needs an AI, selected in the same place.
+
+### "Find online" finds no pictures
+
+Check the spelling, and add the producer and the vintage. The AI must be able to search the web. Some shops refuse visits from programs, so trying again can give other results.
 
 ### No wine is found for a barcode
 

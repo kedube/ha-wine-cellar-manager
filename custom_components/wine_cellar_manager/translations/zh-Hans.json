@@ -21,13 +21,15 @@
           "ai_task_entity": "用于读取酒标的 AI",
           "gemini_api_key": "Gemini API 密钥",
           "gemini_model": "Gemini 模型",
-          "lookup_site": "条形码查询网站"
+          "lookup_site": "条形码查询网站",
+          "picture_search": "在线查找酒标图片"
         },
         "data_description": {
           "ai_task_entity": "Home Assistant 中任何能读取图片的 AI 任务（AI Task）实体。留空则改用 Gemini API 密钥。",
           "gemini_api_key": "未选择 Home Assistant 的 AI 时，用于读取酒标和条形码。",
           "gemini_model": "保持不变即可使用推荐的模型，它会随集成的更新而更新。",
-          "lookup_site": "AI 会先在此网站查找条形码对应的葡萄酒，再搜索其他网页。"
+          "lookup_site": "AI 会先在此网站查找条形码对应的葡萄酒，再搜索其他网页。",
+          "picture_search": "在酒款表单中添加“在线查找”按钮。AI 会查找与该酒相关的网页，Home Assistant 会从这些网站下载图片供您选择。需要能够搜索网络的 AI。"
         }
       }
     },

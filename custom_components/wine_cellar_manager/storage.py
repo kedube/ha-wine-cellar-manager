@@ -418,6 +418,9 @@ class WineCellarStore:
             "serving_temp": self._safe_float(item.get("serving_temp")),
             "alcohol_pct": self._safe_float(item.get("alcohol_pct")),
             "original_bottle_id": str(item.get("original_bottle_id") or ""),
+            # Whether its label photo was already turned upright and cropped,
+            # or found to need neither (see the card's Clean-Up tool).
+            "label_checked": bool(item.get("label_checked")),
         }
 
     def _order_or_default(self, value: Any, default: int) -> int:
@@ -773,6 +776,11 @@ class WineCellarStore:
         async with self._lock:
             return await self._async_restore_consumed_bottle_unlocked(consumed_id)
 
+    async def async_replace_label_images(self, photos: dict[str, str]) -> int:
+        """Replace label photos in every bottle using them; see the unlocked variant."""
+        async with self._lock:
+            return await self._async_replace_label_images_unlocked(photos)
+
     async def async_move_bottle(self, **kwargs: Any) -> None:
         """Move a bottle to another slot."""
         async with self._lock:
@@ -932,11 +940,17 @@ class WineCellarStore:
         rating: int | None = None,
         notes: str = "",
         expected_updated_at: str | None = None,
+        label_checked: bool | None = None,
+        same_photo: bool = False,
     ) -> str:
         """Create or update a bottle.
 
         expected_updated_at: the bottle's updated_at as the client loaded it;
         when given and the bottle changed since, nothing is saved.
+        label_checked: whether the photo was turned upright and cropped (or
+        needs neither); None keeps what is known about an unchanged photo.
+        same_photo: the new image is the bottle's old photo, turned or cropped,
+        so the bottles sharing that photo get it too.
         """
         wine_name = str(wine_name or "").strip()
         if not wine_name:
@@ -1013,6 +1027,11 @@ class WineCellarStore:
                     )
                 _LOGGER.debug("Reusing the shared label image of '%s'", wine_name)
                 image_path = shared_path
+                label_checked = any(
+                    b.get("label_checked")
+                    for b in self._iter_all_bottles(data)
+                    if b.get("image_path") == shared_path
+                )
             elif current_local_path:
                 # Name the file after the wine.
                 clean_wine_name = "".join(
@@ -1036,6 +1055,13 @@ class WineCellarStore:
                         image_path = f"{LABELS_URL}{new_filename}"
                 except OSError as err:
                     _LOGGER.error("Could not rename the label image: %r", err)
+
+        if label_checked is None:
+            label_checked = (
+                existing is not None
+                and str(image_path or "").strip() == previous_image_path
+                and bool(existing.get("label_checked"))
+            )
 
         payload = {
             "id": bottle_id or uuid.uuid4().hex,
@@ -1061,6 +1087,7 @@ class WineCellarStore:
             "aging_end_year": aging_end_year,
             "rating": rating,
             "notes": notes,
+            "label_checked": bool(image_path) and label_checked,
             "created_at": _utcnow(),
             "updated_at": _revision_stamp(),
         }
@@ -1077,6 +1104,8 @@ class WineCellarStore:
 
                     new_image_path = str(payload.get("image_path") or "").strip()
                     if previous_image_path and previous_image_path != new_image_path:
+                        if same_photo and new_image_path:
+                            self._swap_label_images(data, {previous_image_path: new_image_path})
                         await self._async_delete_image_if_unreferenced(
                             data,
                             image_path=previous_image_path,
@@ -1089,6 +1118,60 @@ class WineCellarStore:
         data["bottles"].append(self._normalize_bottle(payload))
         await self.async_save(data)
         return payload["id"]
+
+    def _swap_label_images(self, data: dict[str, Any], photos: dict[str, str]) -> int:
+        """Give the bottles using these photos the new ones; return how many photos changed.
+
+        A photo whose new one is "" or itself is only marked as checked.
+        """
+        swapped: set[str] = set()
+        for bottle in self._iter_all_bottles(data):
+            old = str(bottle.get("image_path") or "").strip()
+            if not old or old not in photos:
+                continue
+            bottle["label_checked"] = True
+            if (new := photos[old]) and new != old:
+                bottle["image_path"] = new
+                # An edit sheet open elsewhere still has the old photo.
+                bottle["updated_at"] = _revision_stamp()
+                swapped.add(old)
+        return len(swapped)
+
+    async def _async_replace_label_images_unlocked(self, photos: dict[str, str]) -> int:
+        """Replace label photos with turned and cropped versions of them.
+
+        photos maps the address in use to the new one, or to "" for a photo
+        that stays as it is. The replaced files are kept for a day, so that
+        this can be undone the same way. Returns how many were replaced.
+        """
+        new_paths = {new for old, new in photos.items() if new and new != old}
+        if not all(_is_label_url(new) for new in new_paths):
+            raise ValueError("Invalid label image")
+
+        def _missing() -> bool:
+            return not all(
+                (path := self._normalize_local_path(new)) and os.path.isfile(path)
+                for new in new_paths
+            )
+
+        if new_paths and await self.hass.async_add_executor_job(_missing):
+            raise ValueError("Label image not found")
+
+        data = await self.async_load()
+        count = self._swap_label_images(data, photos)
+
+        def _restart_clock() -> None:
+            # The sweep of unused photos goes by the age of the file.
+            for old, new in photos.items():
+                if new and new != old and (path := self._normalize_local_path(old)):
+                    try:
+                        os.utime(path)
+                    except OSError:
+                        continue
+
+        await self.hass.async_add_executor_job(_restart_clock)
+        await self.async_save(data)
+        return count
 
     async def _async_delete_bottle_unlocked(self, bottle_id: str) -> None:
         """Delete a bottle permanently from active and consumed records, cleaning unreferenced images."""
@@ -1278,6 +1361,20 @@ class WineCellarStore:
 
     async def async_upload_label_image(self, filename: str, data_base64: str) -> str:
         """Decode base64 image data and save it securely to the local filesystem."""
+
+        def _decode() -> bytes:
+            # Decoding a few megabytes is CPU work: done here, not in the loop.
+            try:
+                return base64.b64decode(data_base64, validate=True)
+            except (binascii.Error, ValueError) as err:
+                raise ValueError("Uploaded data is not valid base64") from err
+
+        return await self.async_store_label_image(
+            filename, await self.hass.async_add_executor_job(_decode)
+        )
+
+    async def async_store_label_image(self, filename: str, image_bytes: bytes) -> str:
+        """Save an image among the label photos; return its address."""
         upload_dir = self.hass.config.path("www", "wine_labels")
 
         clean_filename = "".join(
@@ -1299,12 +1396,6 @@ class WineCellarStore:
         target_path = os.path.join(upload_dir, unique_filename)
 
         def _sync_write_image() -> str:
-            # Decoding a few megabytes is CPU work: done here, not in the loop.
-            try:
-                image_bytes = base64.b64decode(data_base64, validate=True)
-            except (binascii.Error, ValueError) as err:
-                raise ValueError("Uploaded data is not valid base64") from err
-
             if not image_bytes:
                 raise ValueError("Uploaded image is empty")
 

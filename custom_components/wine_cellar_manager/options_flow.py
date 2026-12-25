@@ -8,6 +8,7 @@ from homeassistant.config_entries import OptionsFlow
 from homeassistant.const import ATTR_SUPPORTED_FEATURES
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     EntitySelector,
     EntitySelectorConfig,
     TextSelector,
@@ -21,6 +22,7 @@ from .const import (
     OPTION_GEMINI_API_KEY,
     OPTION_GEMINI_MODEL,
     OPTION_LOOKUP_SITE,
+    OPTION_PICTURE_SEARCH,
 )
 from .lookup_site import clean_lookup_site, default_lookup_site, lookup_site
 
@@ -85,6 +87,8 @@ class WineCellarManagerOptionsFlowHandler(OptionsFlow):
                 # Like the model: only a site of the user's own choosing.
                 if site and site != default_lookup_site(self.hass):
                     options[OPTION_LOOKUP_SITE] = site
+                if user_input.get(OPTION_PICTURE_SEARCH):
+                    options[OPTION_PICTURE_SEARCH] = True
                 return self.async_create_entry(data=options)
 
         ai_task_entity = self.config_entry.options.get(OPTION_AI_TASK_ENTITY)
@@ -103,6 +107,7 @@ class WineCellarManagerOptionsFlowHandler(OptionsFlow):
                 ),
                 vol.Optional(OPTION_GEMINI_MODEL): str,
                 vol.Optional(OPTION_LOOKUP_SITE): str,
+                vol.Optional(OPTION_PICTURE_SEARCH): BooleanSelector(),
             }
         )
         current = {
@@ -111,6 +116,7 @@ class WineCellarManagerOptionsFlowHandler(OptionsFlow):
             OPTION_GEMINI_MODEL: self.config_entry.options.get(OPTION_GEMINI_MODEL)
             or DEFAULT_GEMINI_MODEL,
             OPTION_LOOKUP_SITE: lookup_site(self.hass, self.config_entry.options),
+            OPTION_PICTURE_SEARCH: self.config_entry.options.get(OPTION_PICTURE_SEARCH, False),
         }
         return self.async_show_form(
             step_id="init",

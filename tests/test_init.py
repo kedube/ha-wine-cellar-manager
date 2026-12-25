@@ -30,6 +30,8 @@ async def test_websocket_commands(hass: HomeAssistant, entry) -> None:
         "swap_bottles",
         "upload_label_image",
         "unified_analyze",
+        "replace_label_images",
+        "find_label_pictures",
     }
 
 
@@ -102,6 +104,8 @@ async def test_read_only_user_can_read_but_not_change(
         {"type": "delete_cellar", "cellar_id": cellar},
         {"type": "upload_label_image", "filename": "a.jpg", "data_base64": "/9j/4AAQ"},
         {"type": "unified_analyze", "barcode": "123"},
+        {"type": "replace_label_images", "photos": {}},
+        {"type": "find_label_pictures", "wine": {"wine_name": "Margaux"}},
     ):
         reply = await send(**msg)
         assert not reply["success"], msg["type"]

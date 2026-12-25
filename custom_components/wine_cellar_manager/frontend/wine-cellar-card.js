@@ -202,6 +202,43 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_read": "Read label",
     "sheet_photo_original": "Original photo",
     "sheet_photo_cropped": "Label photo, cropped",
+    "sheet_photo_crop": "Crop to label",
+    "sheet_photo_find": "Find online",
+    "sheet_st_locating": "Finding the label…",
+    "sheet_note_crop_none": "Nothing to crop: the label already fills the photo, or none was found on it.",
+    "sheet_note_crop_fail": "Couldn't crop this photo.",
+    "pics_title": "Pictures found online",
+    "pics_searching": "Looking for pictures of this wine. This can take up to a minute.",
+    "pics_none": "No pictures found. Check the spelling, or add the producer.",
+    "pics_fail": "Couldn't look for pictures.",
+    "pics_hint": "Pick the one that matches your bottle, or none. Check the vintage: labels can change from year to year.",
+    "pics_current": "Current photo",
+    "pf_title": "Label photos",
+    "pf_intro_one": "{n} label photo was never cropped to its label. The AI can turn it upright and crop it.",
+    "pf_intro_other": "{n} label photos were never cropped to the label. The AI can turn them upright and crop them.",
+    "pf_cost": "Each photo is one request to your AI. Nothing changes until you save.",
+    "pf_none": "Every label photo has been checked.",
+    "pf_start": "Check photos",
+    "pf_progress": "Checking photo {i} of {n}…",
+    "pf_stop": "Stop",
+    "pf_continue": "Continue",
+    "pf_found_one": "{n} photo can be improved. Untick it to keep the original.",
+    "pf_found_other": "{n} photos can be improved. Untick those that should stay as they are.",
+    "pf_nothing": "Nothing to change in the photos checked.",
+    "pf_left_one": "{n} photo is still to be checked.",
+    "pf_left_other": "{n} photos are still to be checked.",
+    "pf_error": "Checking stopped: {error}",
+    "pf_save_one": "Save {n} photo",
+    "pf_save_other": "Save {n} photos",
+    "pf_saving": "Saving photo {i} of {n}…",
+    "pf_keep_all": "Keep the originals",
+    "pf_saved_one": "{n} label photo updated",
+    "pf_saved_other": "{n} label photos updated",
+    "pf_undone": "The original photos are back",
+    "pf_discard_title": "Discard the cropped photos?",
+    "pf_discard_body": "You haven't saved them yet. Your label photos stay as they are.",
+    "pf_before": "Before",
+    "pf_after": "After",
     "sheet_st_cropping": "Cropping to the label…",
     "sw_all": "All cellars",
     "sw_full": "{name} has no free slot.",
@@ -638,6 +675,43 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_read": "Lire l’étiquette",
     "sheet_photo_original": "Photo d’origine",
     "sheet_photo_cropped": "Photo de l’étiquette, recadrée",
+    "sheet_photo_crop": "Recadrer sur l’étiquette",
+    "sheet_photo_find": "Rechercher en ligne",
+    "sheet_st_locating": "Recherche de l’étiquette…",
+    "sheet_note_crop_none": "Rien à recadrer : l’étiquette remplit déjà la photo, ou aucune n’a été trouvée.",
+    "sheet_note_crop_fail": "Impossible de recadrer cette photo.",
+    "pics_title": "Images trouvées en ligne",
+    "pics_searching": "Recherche d’images de ce vin. Cela peut prendre jusqu’à une minute.",
+    "pics_none": "Aucune image trouvée. Vérifiez l’orthographe ou ajoutez le producteur.",
+    "pics_fail": "Impossible de rechercher des images.",
+    "pics_hint": "Choisissez celle qui correspond à votre bouteille, ou aucune. Vérifiez le millésime : les étiquettes peuvent changer d’une année à l’autre.",
+    "pics_current": "Photo actuelle",
+    "pf_title": "Photos d’étiquettes",
+    "pf_intro_one": "{n} photo n’a jamais été recadrée sur l’étiquette. L’IA peut la redresser et la recadrer.",
+    "pf_intro_other": "{n} photos n’ont jamais été recadrées sur l’étiquette. L’IA peut les redresser et les recadrer.",
+    "pf_cost": "Chaque photo compte pour une requête à votre IA. Rien ne change avant l’enregistrement.",
+    "pf_none": "Toutes les photos d’étiquettes ont été vérifiées.",
+    "pf_start": "Vérifier les photos",
+    "pf_progress": "Vérification de la photo {i} sur {n}…",
+    "pf_stop": "Arrêter",
+    "pf_continue": "Continuer",
+    "pf_found_one": "{n} photo peut être améliorée. Décochez-la pour garder l’originale.",
+    "pf_found_other": "{n} photos peuvent être améliorées. Décochez celles qui doivent rester telles quelles.",
+    "pf_nothing": "Rien à changer dans les photos vérifiées.",
+    "pf_left_one": "{n} photo reste à vérifier.",
+    "pf_left_other": "{n} photos restent à vérifier.",
+    "pf_error": "Vérification interrompue : {error}",
+    "pf_save_one": "Enregistrer {n} photo",
+    "pf_save_other": "Enregistrer {n} photos",
+    "pf_saving": "Enregistrement de la photo {i} sur {n}…",
+    "pf_keep_all": "Garder les originales",
+    "pf_saved_one": "{n} photo d’étiquette mise à jour",
+    "pf_saved_other": "{n} photos d’étiquettes mises à jour",
+    "pf_undone": "Les photos d’origine sont de retour",
+    "pf_discard_title": "Abandonner les photos recadrées ?",
+    "pf_discard_body": "Vous ne les avez pas encore enregistrées. Vos photos d’étiquettes restent telles quelles.",
+    "pf_before": "Avant",
+    "pf_after": "Après",
     "sheet_st_cropping": "Recadrage sur l’étiquette…",
     "sw_all": "Tous les celliers",
     "sw_full": "Aucun emplacement libre dans {name}.",
@@ -1074,6 +1148,43 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_read": "Etikett auslesen",
     "sheet_photo_original": "Originalfoto",
     "sheet_photo_cropped": "Etikettenfoto, zugeschnitten",
+    "sheet_photo_crop": "Auf Etikett zuschneiden",
+    "sheet_photo_find": "Online suchen",
+    "sheet_st_locating": "Etikett wird gesucht…",
+    "sheet_note_crop_none": "Nichts zuzuschneiden: Das Etikett füllt das Foto bereits aus, oder es wurde keines gefunden.",
+    "sheet_note_crop_fail": "Dieses Foto konnte nicht zugeschnitten werden.",
+    "pics_title": "Online gefundene Bilder",
+    "pics_searching": "Es wird nach Bildern dieses Weins gesucht. Das kann bis zu einer Minute dauern.",
+    "pics_none": "Keine Bilder gefunden. Prüfen Sie die Schreibweise oder ergänzen Sie den Erzeuger.",
+    "pics_fail": "Die Bildersuche ist fehlgeschlagen.",
+    "pics_hint": "Wählen Sie das Bild, das zu Ihrer Flasche passt, oder keines. Prüfen Sie den Jahrgang: Etiketten können sich von Jahr zu Jahr ändern.",
+    "pics_current": "Aktuelles Foto",
+    "pf_title": "Etikettenfotos",
+    "pf_intro_one": "{n} Etikettenfoto wurde nie auf das Etikett zugeschnitten. Die KI kann es gerade drehen und zuschneiden.",
+    "pf_intro_other": "{n} Etikettenfotos wurden nie auf das Etikett zugeschnitten. Die KI kann sie gerade drehen und zuschneiden.",
+    "pf_cost": "Jedes Foto ist eine Anfrage an Ihre KI. Bis zum Speichern ändert sich nichts.",
+    "pf_none": "Alle Etikettenfotos wurden geprüft.",
+    "pf_start": "Fotos prüfen",
+    "pf_progress": "Foto {i} von {n} wird geprüft…",
+    "pf_stop": "Anhalten",
+    "pf_continue": "Fortsetzen",
+    "pf_found_one": "{n} Foto lässt sich verbessern. Entfernen Sie das Häkchen, um das Original zu behalten.",
+    "pf_found_other": "{n} Fotos lassen sich verbessern. Entfernen Sie das Häkchen bei denen, die bleiben sollen, wie sie sind.",
+    "pf_nothing": "An den geprüften Fotos ist nichts zu ändern.",
+    "pf_left_one": "{n} Foto ist noch zu prüfen.",
+    "pf_left_other": "{n} Fotos sind noch zu prüfen.",
+    "pf_error": "Prüfung angehalten: {error}",
+    "pf_save_one": "{n} Foto speichern",
+    "pf_save_other": "{n} Fotos speichern",
+    "pf_saving": "Foto {i} von {n} wird gespeichert…",
+    "pf_keep_all": "Originale behalten",
+    "pf_saved_one": "{n} Etikettenfoto aktualisiert",
+    "pf_saved_other": "{n} Etikettenfotos aktualisiert",
+    "pf_undone": "Die Originalfotos sind wieder da",
+    "pf_discard_title": "Zugeschnittene Fotos verwerfen?",
+    "pf_discard_body": "Sie haben sie noch nicht gespeichert. Ihre Etikettenfotos bleiben, wie sie sind.",
+    "pf_before": "Vorher",
+    "pf_after": "Nachher",
     "sheet_st_cropping": "Wird auf das Etikett zugeschnitten…",
     "sw_all": "Alle Keller",
     "sw_full": "In {name} ist kein Platz frei.",
@@ -1510,6 +1621,43 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_read": "Leer etiqueta",
     "sheet_photo_original": "Foto original",
     "sheet_photo_cropped": "Foto de la etiqueta, recortada",
+    "sheet_photo_crop": "Recortar a la etiqueta",
+    "sheet_photo_find": "Buscar en línea",
+    "sheet_st_locating": "Buscando la etiqueta…",
+    "sheet_note_crop_none": "Nada que recortar: la etiqueta ya ocupa toda la foto o no se encontró ninguna.",
+    "sheet_note_crop_fail": "No se pudo recortar esta foto.",
+    "pics_title": "Imágenes encontradas en línea",
+    "pics_searching": "Buscando imágenes de este vino. Puede tardar hasta un minuto.",
+    "pics_none": "No se encontraron imágenes. Revise la ortografía o añada el productor.",
+    "pics_fail": "No se pudieron buscar imágenes.",
+    "pics_hint": "Elija la que coincida con su botella, o ninguna. Compruebe la añada: las etiquetas pueden cambiar de un año a otro.",
+    "pics_current": "Foto actual",
+    "pf_title": "Fotos de etiquetas",
+    "pf_intro_one": "{n} foto nunca se recortó a la etiqueta. La IA puede enderezarla y recortarla.",
+    "pf_intro_other": "{n} fotos nunca se recortaron a la etiqueta. La IA puede enderezarlas y recortarlas.",
+    "pf_cost": "Cada foto es una solicitud a su IA. Nada cambia hasta que guarde.",
+    "pf_none": "Todas las fotos de etiquetas están revisadas.",
+    "pf_start": "Revisar fotos",
+    "pf_progress": "Revisando la foto {i} de {n}…",
+    "pf_stop": "Detener",
+    "pf_continue": "Continuar",
+    "pf_found_one": "{n} foto se puede mejorar. Desmárquela para conservar la original.",
+    "pf_found_other": "{n} fotos se pueden mejorar. Desmarque las que deban quedarse como están.",
+    "pf_nothing": "Nada que cambiar en las fotos revisadas.",
+    "pf_left_one": "Queda {n} foto por revisar.",
+    "pf_left_other": "Quedan {n} fotos por revisar.",
+    "pf_error": "Revisión detenida: {error}",
+    "pf_save_one": "Guardar {n} foto",
+    "pf_save_other": "Guardar {n} fotos",
+    "pf_saving": "Guardando la foto {i} de {n}…",
+    "pf_keep_all": "Conservar las originales",
+    "pf_saved_one": "{n} foto de etiqueta actualizada",
+    "pf_saved_other": "{n} fotos de etiquetas actualizadas",
+    "pf_undone": "Han vuelto las fotos originales",
+    "pf_discard_title": "¿Descartar las fotos recortadas?",
+    "pf_discard_body": "Aún no las ha guardado. Sus fotos de etiquetas se quedan como están.",
+    "pf_before": "Antes",
+    "pf_after": "Después",
     "sheet_st_cropping": "Recortando la etiqueta…",
     "sw_all": "Todas las bodegas",
     "sw_full": "No hay espacios libres en {name}.",
@@ -1946,6 +2094,43 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_read": "Leggi etichetta",
     "sheet_photo_original": "Foto originale",
     "sheet_photo_cropped": "Foto dell’etichetta, ritagliata",
+    "sheet_photo_crop": "Ritaglia sull’etichetta",
+    "sheet_photo_find": "Cerca online",
+    "sheet_st_locating": "Ricerca dell’etichetta…",
+    "sheet_note_crop_none": "Niente da ritagliare: l’etichetta riempie già la foto o non ne è stata trovata nessuna.",
+    "sheet_note_crop_fail": "Impossibile ritagliare questa foto.",
+    "pics_title": "Immagini trovate online",
+    "pics_searching": "Ricerca di immagini di questo vino. Può richiedere fino a un minuto.",
+    "pics_none": "Nessuna immagine trovata. Controlla come è scritto o aggiungi il produttore.",
+    "pics_fail": "Impossibile cercare immagini.",
+    "pics_hint": "Scegli quella che corrisponde alla tua bottiglia, o nessuna. Controlla l’annata: le etichette possono cambiare da un anno all’altro.",
+    "pics_current": "Foto attuale",
+    "pf_title": "Foto delle etichette",
+    "pf_intro_one": "{n} foto non è mai stata ritagliata sull’etichetta. L’IA può raddrizzarla e ritagliarla.",
+    "pf_intro_other": "{n} foto non sono mai state ritagliate sull’etichetta. L’IA può raddrizzarle e ritagliarle.",
+    "pf_cost": "Ogni foto è una richiesta alla tua IA. Non cambia nulla finché non salvi.",
+    "pf_none": "Tutte le foto delle etichette sono state controllate.",
+    "pf_start": "Controlla le foto",
+    "pf_progress": "Controllo della foto {i} di {n}…",
+    "pf_stop": "Ferma",
+    "pf_continue": "Continua",
+    "pf_found_one": "{n} foto può essere migliorata. Togli la spunta per tenere l’originale.",
+    "pf_found_other": "{n} foto possono essere migliorate. Togli la spunta a quelle che devono restare così.",
+    "pf_nothing": "Niente da cambiare nelle foto controllate.",
+    "pf_left_one": "{n} foto è ancora da controllare.",
+    "pf_left_other": "{n} foto sono ancora da controllare.",
+    "pf_error": "Controllo interrotto: {error}",
+    "pf_save_one": "Salva {n} foto",
+    "pf_save_other": "Salva {n} foto",
+    "pf_saving": "Salvataggio della foto {i} di {n}…",
+    "pf_keep_all": "Tieni le originali",
+    "pf_saved_one": "{n} foto di etichetta aggiornata",
+    "pf_saved_other": "{n} foto di etichette aggiornate",
+    "pf_undone": "Le foto originali sono tornate",
+    "pf_discard_title": "Scartare le foto ritagliate?",
+    "pf_discard_body": "Non le hai ancora salvate. Le tue foto delle etichette restano come sono.",
+    "pf_before": "Prima",
+    "pf_after": "Dopo",
     "sheet_st_cropping": "Ritaglio dell’etichetta…",
     "sw_all": "Tutte le cantine",
     "sw_full": "Nessun posto libero in {name}.",
@@ -2382,6 +2567,43 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_read": "Etiket uitlezen",
     "sheet_photo_original": "Originele foto",
     "sheet_photo_cropped": "Etiketfoto, bijgesneden",
+    "sheet_photo_crop": "Bijsnijden tot etiket",
+    "sheet_photo_find": "Online zoeken",
+    "sheet_st_locating": "Etiket wordt gezocht…",
+    "sheet_note_crop_none": "Niets bij te snijden: het etiket vult de foto al, of er is geen etiket gevonden.",
+    "sheet_note_crop_fail": "Deze foto kon niet worden bijgesneden.",
+    "pics_title": "Online gevonden afbeeldingen",
+    "pics_searching": "Er wordt naar afbeeldingen van deze wijn gezocht. Dat kan tot een minuut duren.",
+    "pics_none": "Geen afbeeldingen gevonden. Controleer de spelling of vul de producent in.",
+    "pics_fail": "Het zoeken naar afbeeldingen is mislukt.",
+    "pics_hint": "Kies de afbeelding die bij uw fles past, of geen. Controleer het oogstjaar: etiketten kunnen per jaar verschillen.",
+    "pics_current": "Huidige foto",
+    "pf_title": "Etiketfoto’s",
+    "pf_intro_one": "{n} etiketfoto is nooit tot het etiket bijgesneden. De AI kan de foto rechtzetten en bijsnijden.",
+    "pf_intro_other": "{n} etiketfoto’s zijn nooit tot het etiket bijgesneden. De AI kan ze rechtzetten en bijsnijden.",
+    "pf_cost": "Elke foto is één verzoek aan uw AI. Er verandert niets tot u opslaat.",
+    "pf_none": "Alle etiketfoto’s zijn gecontroleerd.",
+    "pf_start": "Foto’s controleren",
+    "pf_progress": "Foto {i} van {n} wordt gecontroleerd…",
+    "pf_stop": "Stoppen",
+    "pf_continue": "Doorgaan",
+    "pf_found_one": "{n} foto kan beter. Haal het vinkje weg om het origineel te houden.",
+    "pf_found_other": "{n} foto’s kunnen beter. Haal het vinkje weg bij de foto’s die zo moeten blijven.",
+    "pf_nothing": "Aan de gecontroleerde foto’s hoeft niets te veranderen.",
+    "pf_left_one": "{n} foto moet nog worden gecontroleerd.",
+    "pf_left_other": "{n} foto’s moeten nog worden gecontroleerd.",
+    "pf_error": "Controle gestopt: {error}",
+    "pf_save_one": "{n} foto opslaan",
+    "pf_save_other": "{n} foto’s opslaan",
+    "pf_saving": "Foto {i} van {n} wordt opgeslagen…",
+    "pf_keep_all": "Originelen houden",
+    "pf_saved_one": "{n} etiketfoto bijgewerkt",
+    "pf_saved_other": "{n} etiketfoto’s bijgewerkt",
+    "pf_undone": "De originele foto’s zijn terug",
+    "pf_discard_title": "Bijgesneden foto’s verwerpen?",
+    "pf_discard_body": "U hebt ze nog niet opgeslagen. Uw etiketfoto’s blijven zoals ze zijn.",
+    "pf_before": "Voor",
+    "pf_after": "Na",
     "sheet_st_cropping": "Wordt bijgesneden tot het etiket…",
     "sw_all": "Alle kelders",
     "sw_full": "Er is geen plek vrij in {name}.",
@@ -2818,6 +3040,43 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_read": "Ler rótulo",
     "sheet_photo_original": "Foto original",
     "sheet_photo_cropped": "Foto do rótulo, recortada",
+    "sheet_photo_crop": "Recortar no rótulo",
+    "sheet_photo_find": "Buscar online",
+    "sheet_st_locating": "Procurando o rótulo…",
+    "sheet_note_crop_none": "Nada a recortar: o rótulo já ocupa a foto toda, ou nenhum foi encontrado.",
+    "sheet_note_crop_fail": "Não foi possível recortar esta foto.",
+    "pics_title": "Imagens encontradas online",
+    "pics_searching": "Procurando imagens deste vinho. Pode levar até um minuto.",
+    "pics_none": "Nenhuma imagem encontrada. Confira a grafia ou adicione o produtor.",
+    "pics_fail": "Não foi possível procurar imagens.",
+    "pics_hint": "Escolha a que corresponde à sua garrafa, ou nenhuma. Confira a safra: os rótulos podem mudar de um ano para outro.",
+    "pics_current": "Foto atual",
+    "pf_title": "Fotos dos rótulos",
+    "pf_intro_one": "{n} foto nunca foi recortada no rótulo. A IA pode endireitá-la e recortá-la.",
+    "pf_intro_other": "{n} fotos nunca foram recortadas no rótulo. A IA pode endireitá-las e recortá-las.",
+    "pf_cost": "Cada foto é uma solicitação à sua IA. Nada muda até você salvar.",
+    "pf_none": "Todas as fotos de rótulos foram verificadas.",
+    "pf_start": "Verificar fotos",
+    "pf_progress": "Verificando a foto {i} de {n}…",
+    "pf_stop": "Parar",
+    "pf_continue": "Continuar",
+    "pf_found_one": "{n} foto pode ser melhorada. Desmarque-a para manter a original.",
+    "pf_found_other": "{n} fotos podem ser melhoradas. Desmarque as que devem ficar como estão.",
+    "pf_nothing": "Nada a mudar nas fotos verificadas.",
+    "pf_left_one": "Falta verificar {n} foto.",
+    "pf_left_other": "Falta verificar {n} fotos.",
+    "pf_error": "Verificação interrompida: {error}",
+    "pf_save_one": "Salvar {n} foto",
+    "pf_save_other": "Salvar {n} fotos",
+    "pf_saving": "Salvando a foto {i} de {n}…",
+    "pf_keep_all": "Manter as originais",
+    "pf_saved_one": "{n} foto de rótulo atualizada",
+    "pf_saved_other": "{n} fotos de rótulos atualizadas",
+    "pf_undone": "As fotos originais estão de volta",
+    "pf_discard_title": "Descartar as fotos recortadas?",
+    "pf_discard_body": "Você ainda não as salvou. Suas fotos de rótulos ficam como estão.",
+    "pf_before": "Antes",
+    "pf_after": "Depois",
     "sheet_st_cropping": "Recortando o rótulo…",
     "sw_all": "Todas as adegas",
     "sw_full": "Não há posições livres em {name}.",
@@ -3254,6 +3513,43 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_read": "Odczytaj etykietę",
     "sheet_photo_original": "Oryginalne zdjęcie",
     "sheet_photo_cropped": "Zdjęcie etykiety, przycięte",
+    "sheet_photo_crop": "Przytnij do etykiety",
+    "sheet_photo_find": "Szukaj w sieci",
+    "sheet_st_locating": "Szukanie etykiety…",
+    "sheet_note_crop_none": "Nie ma czego przycinać: etykieta wypełnia już zdjęcie albo jej nie znaleziono.",
+    "sheet_note_crop_fail": "Nie udało się przyciąć tego zdjęcia.",
+    "pics_title": "Zdjęcia znalezione w sieci",
+    "pics_searching": "Szukamy zdjęć tego wina. Może to potrwać do minuty.",
+    "pics_none": "Nie znaleziono zdjęć. Sprawdź pisownię lub dodaj producenta.",
+    "pics_fail": "Nie udało się wyszukać zdjęć.",
+    "pics_hint": "Wybierz zdjęcie pasujące do Twojej butelki albo żadne. Sprawdź rocznik: etykiety mogą się zmieniać z roku na rok.",
+    "pics_current": "Obecne zdjęcie",
+    "pf_title": "Zdjęcia etykiet",
+    "pf_intro_one": "Zdjęcia nigdy nieprzycięte do etykiety: {n}. AI może je obrócić i przyciąć.",
+    "pf_intro_other": "Zdjęcia nigdy nieprzycięte do etykiety: {n}. AI może je obrócić i przyciąć.",
+    "pf_cost": "Każde zdjęcie to jedno zapytanie do AI. Nic się nie zmieni, dopóki nie zapiszesz.",
+    "pf_none": "Wszystkie zdjęcia etykiet są sprawdzone.",
+    "pf_start": "Sprawdź zdjęcia",
+    "pf_progress": "Sprawdzanie zdjęcia {i} z {n}…",
+    "pf_stop": "Zatrzymaj",
+    "pf_continue": "Kontynuuj",
+    "pf_found_one": "Zdjęcia do poprawienia: {n}. Odznacz, aby zachować oryginał.",
+    "pf_found_other": "Zdjęcia do poprawienia: {n}. Odznacz te, które mają zostać bez zmian.",
+    "pf_nothing": "W sprawdzonych zdjęciach nie ma nic do zmiany.",
+    "pf_left_one": "Zdjęcia jeszcze do sprawdzenia: {n}.",
+    "pf_left_other": "Zdjęcia jeszcze do sprawdzenia: {n}.",
+    "pf_error": "Sprawdzanie zatrzymane: {error}",
+    "pf_save_one": "Zapisz zdjęcia ({n})",
+    "pf_save_other": "Zapisz zdjęcia ({n})",
+    "pf_saving": "Zapisywanie zdjęcia {i} z {n}…",
+    "pf_keep_all": "Zachowaj oryginały",
+    "pf_saved_one": "Zaktualizowane zdjęcia etykiet: {n}",
+    "pf_saved_other": "Zaktualizowane zdjęcia etykiet: {n}",
+    "pf_undone": "Przywrócono oryginalne zdjęcia",
+    "pf_discard_title": "Odrzucić przycięte zdjęcia?",
+    "pf_discard_body": "Nie zostały jeszcze zapisane. Zdjęcia etykiet pozostaną bez zmian.",
+    "pf_before": "Przed",
+    "pf_after": "Po",
     "sheet_st_cropping": "Przycinanie do etykiety…",
     "sw_all": "Wszystkie piwnice",
     "sw_full": "Brak wolnych miejsc: {name}.",
@@ -3720,6 +4016,43 @@ const WCM_TRANSLATIONS = {
     "sheet_photo_read": "识别酒标",
     "sheet_photo_original": "原始照片",
     "sheet_photo_cropped": "酒标照片（已裁剪）",
+    "sheet_photo_crop": "裁剪到酒标",
+    "sheet_photo_find": "在线查找",
+    "sheet_st_locating": "正在查找酒标…",
+    "sheet_note_crop_none": "无需裁剪：酒标已占满照片，或照片中未找到酒标。",
+    "sheet_note_crop_fail": "无法裁剪这张照片。",
+    "pics_title": "在线找到的图片",
+    "pics_searching": "正在查找这款酒的图片，最多可能需要一分钟。",
+    "pics_none": "未找到图片。请检查拼写，或补充酒庄。",
+    "pics_fail": "无法查找图片。",
+    "pics_hint": "请选择与您的酒瓶相符的图片，也可以都不选。请核对年份：不同年份的酒标可能不同。",
+    "pics_current": "当前照片",
+    "pf_title": "酒标照片",
+    "pf_intro_one": "有 {n} 张照片从未裁剪到酒标。AI 可以将其转正并裁剪。",
+    "pf_intro_other": "有 {n} 张照片从未裁剪到酒标。AI 可以将其转正并裁剪。",
+    "pf_cost": "每张照片会向您的 AI 发送一次请求。保存之前不会有任何更改。",
+    "pf_none": "所有酒标照片均已检查。",
+    "pf_start": "检查照片",
+    "pf_progress": "正在检查第 {i} 张，共 {n} 张…",
+    "pf_stop": "停止",
+    "pf_continue": "继续",
+    "pf_found_one": "有 {n} 张照片可以改进。取消勾选即可保留原图。",
+    "pf_found_other": "有 {n} 张照片可以改进。取消勾选需要保持原样的照片。",
+    "pf_nothing": "已检查的照片无需更改。",
+    "pf_left_one": "还有 {n} 张照片待检查。",
+    "pf_left_other": "还有 {n} 张照片待检查。",
+    "pf_error": "检查已停止：{error}",
+    "pf_save_one": "保存 {n} 张照片",
+    "pf_save_other": "保存 {n} 张照片",
+    "pf_saving": "正在保存第 {i} 张，共 {n} 张…",
+    "pf_keep_all": "保留原图",
+    "pf_saved_one": "已更新 {n} 张酒标照片",
+    "pf_saved_other": "已更新 {n} 张酒标照片",
+    "pf_undone": "已恢复原始照片",
+    "pf_discard_title": "放弃裁剪后的照片？",
+    "pf_discard_body": "这些照片尚未保存。您的酒标照片将保持原样。",
+    "pf_before": "之前",
+    "pf_after": "之后",
     "sheet_st_cropping": "正在裁剪酒标…",
     "sw_all": "所有酒窖",
     "sw_full": "{name} 没有空酒位。",
@@ -4236,7 +4569,7 @@ const _WCM_STYLES =
         ":host([wcm-panel]){position:absolute !important;top:var(--header-height, 56px) !important;left:0 !important;right:0 !important;bottom:0 !important;height:calc(100vh - var(--header-height, 56px)) !important}" +
         ":host(:not([wcm-panel])) .wrap{height:auto !important;overflow:visible !important}:host(:not([wcm-panel])) .main-scroll-content{overflow-y:visible !important;height:auto !important}" +
         /* Read-only users (Home Assistant's read-only group): no way to change the cellar is offered. */
-        ".wrap.read-only :is([data-add-bottle],[data-add-cellar],[data-list-add],[data-edit-cellar],[data-enter-edit],[data-consume-bottle],[data-delete-bottle],[data-delete-cellar],[data-move-bottle],[data-restore-consumed],[data-open-cleanup-tool],[data-copy-memory-btn],[data-bv-add-photo],[data-bv-complete],[data-bv-ai]){display:none !important}" +
+        ".wrap.read-only :is([data-add-bottle],[data-add-cellar],[data-list-add],[data-edit-cellar],[data-enter-edit],[data-consume-bottle],[data-delete-bottle],[data-delete-cellar],[data-move-bottle],[data-restore-consumed],[data-open-cleanup-tool],[data-copy-memory-btn],[data-bv-add-photo],[data-bv-complete],[data-bv-ai],[data-bv-crop],[data-bv-find]){display:none !important}" +
         ".wrap.read-only [data-new-bottle]{cursor:default}" +
         "ha-card{display:flex !important;flex-direction:column !important;flex:1 1 100% !important;height:100% !important;min-height:0 !important;border:none !important;box-shadow:none !important;border-radius:0 !important;background:transparent !important}" +
         ".wrap{color:var(--wcm-text);padding:16px;flex:1 1 100%;display:flex;flex-direction:column;gap:14px;overflow:hidden;height:100%}" +
@@ -4970,6 +5303,31 @@ const _WCM_STYLES =
         ".form-error{margin-bottom:12px;padding:10px 12px;border-radius:12px;background:var(--wcm-danger);color:#fff;font-size:.92rem;line-height:1.35}" +
         ".action-message{margin-bottom:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--wcm-accent) 14%,transparent);color:var(--wcm-text);font-size:.92rem;line-height:1.35}" +
         ".duplicate-empty{font-size:.92rem;color:var(--wcm-muted)}" +
+        /* Clean-Up: label photos never cropped to the label. */
+        ".cleanup-dup{display:grid;gap:16px}" +
+        ".is-photofix .cleanup-dup,.is-photofix [data-cleanup-merge-all-btn]{display:none}" +
+        ".is-photofix .modal-actions{justify-content:flex-end}" +
+        ".pf{display:grid;gap:12px;padding-top:16px;border-top:1px solid var(--wcm-divider)}" +
+        ".is-photofix .pf{padding-top:0;border-top:none}" +
+        ".pf h4,.pf p{margin:0}" +
+        ".pf-s{display:grid;gap:4px;font-size:.9375rem;line-height:1.45}" +
+        ".pf-s small{font-size:.8125rem;color:var(--wcm-muted)}" +
+        ".pf-s .is-warn{color:var(--wcm-text);font-weight:600}" +
+        ".pf-bar{height:6px;border-radius:999px;overflow:hidden;background:var(--wcm-tonal)}" +
+        ".pf-bar i{display:block;height:100%;border-radius:inherit;background:var(--wcm-accent);transition:width .25s ease-out}" +
+        ".pf-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px;max-height:52vh;overflow-y:auto;padding:2px}" +
+        ".pf-l:empty{display:none}" +
+        ".pf-i{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 10px;padding:10px;border-radius:12px;background:var(--wcm-tonal);cursor:pointer}" +
+        ".pf-i input{width:20px;height:20px;margin:0 2px;accent-color:var(--wcm-accent)}" +
+        ".pf-i b{grid-column:1/-1;font-size:.875rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+        ".pf-i figure{margin:0;display:grid;gap:4px;justify-items:center;font-size:.75rem;color:var(--wcm-muted)}" +
+        ".pf-i img{width:100%;height:116px;object-fit:contain;border-radius:6px;background:rgba(0,0,0,.28)}" +
+        ".pf-i svg{width:16px;height:16px;color:var(--wcm-muted);transform:scaleX(-1)}" +
+        ".pf-i:not(:has(input:checked)) figure+svg,.pf-i:not(:has(input:checked)) figure:last-child{opacity:.35}" +
+        ".pf-a{display:flex;flex-wrap:wrap;gap:8px}" +
+        ".pf-a:empty{display:none}" +
+        ".pf-a .btn[aria-disabled=true]{opacity:.55;cursor:default}" +
+        "@media (prefers-reduced-motion:reduce){.pf-bar i{transition:none}}" +
         ".duplicate-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--wcm-tonal);border:1px solid var(--wcm-divider)}" +
         ".variant{display:block;height:auto;white-space:normal;padding:8px 12px;border-radius:10px;text-align:left;border:2px solid transparent;opacity:.8}" +
         ".variant.selected{border-color:var(--wcm-accent);background:color-mix(in srgb,var(--wcm-accent) 12%,transparent);font-weight:700;opacity:1}" +
@@ -5044,6 +5402,8 @@ const _WCM_STYLES =
         ".bv-missing .btn{height:34px;margin-top:4px;padding:0 14px;font-size:.8125rem}" +
         ".bv-hero.no-photo .bv-plate,.bv-hero:not(.no-photo) .bv-addphoto,.bv-hero.photo-missing .bv-plate{display:none}" +
         ".bv-hero.photo-missing .bv-missing{display:flex}" +
+        ".bv-photo-a{display:flex;justify-content:center;margin-top:-6px}" +
+        ".bv-hero.photo-missing+.bv-photo-a{display:none}" +
         ".bv-needs{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--wcm-accent) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wcm-accent) 35%,transparent)}" +
         ".bv-needs .bt-glyph{width:22px;height:22px;grid-row:span 2}" +
         ".bv-needs .bt-glyph svg{width:14px;height:14px}" +
@@ -5084,7 +5444,7 @@ const _WCM_STYLES =
         ".bv-actions .btn.bv-danger:hover{background:color-mix(in srgb,var(--wcm-danger) 12%,transparent)}" +
         ".bv-actions .btn.bv-quiet{background:transparent;box-shadow:inset 0 0 0 1px var(--wcm-divider)}" +
         ".bv-actions .btn.bv-quiet:hover{background:var(--wcm-tonal)}" +
-        "@media (max-width:820px){.wine-view-modal{--bv-pad:16px}.bv-body{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:16px}.bv-side,.bv-main{display:contents}.bv-hero{order:1;height:220px;padding:12px 14px 10px}.bv-needs{order:2}.bv-location{order:3}.bv-window{order:4}.bv-details{order:5}.bv-extra{order:6}.bv-head{padding:16px 56px 14px var(--bv-pad)}.bv-close-x{top:10px;right:8px}.bv-title{font-size:var(--wcm-fs-lg)}.bv-statusline{margin-top:10px}}" +
+        "@media (max-width:820px){.wine-view-modal{--bv-pad:16px}.bv-body{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:16px}.bv-side,.bv-main{display:contents}.bv-hero,.bv-photo-a{order:1}.bv-hero{height:220px;padding:12px 14px 10px}.bv-needs{order:2}.bv-location{order:3}.bv-window{order:4}.bv-details{order:5}.bv-extra{order:6}.bv-head{padding:16px 56px 14px var(--bv-pad)}.bv-close-x{top:10px;right:8px}.bv-title{font-size:var(--wcm-fs-lg)}.bv-statusline{margin-top:10px}}" +
         "@media (max-width:820px){.bv-more-toggle{display:inline-flex !important}.bv-menu{display:none;position:absolute;left:12px;bottom:calc(100% + 6px);z-index:5;min-width:220px;flex-direction:column;align-items:stretch;gap:2px;padding:6px;border-radius:14px;background:var(--wcm-dialog);box-shadow:0 0 0 1px var(--wcm-divider),0 16px 32px -8px rgba(0,0,0,.45)}.bv-menu.open{display:flex}.bv-actions .bv-menu .btn{justify-content:flex-start;width:100%;height:44px;border-radius:10px;background:transparent;box-shadow:none;padding:0 12px}.bv-actions .bv-menu .btn:hover,.bv-actions .bv-menu .btn:focus-visible{background:var(--wcm-tonal)}.bv-actions .bv-menu .btn.bv-danger{margin-top:3px;border-top:1px solid var(--wcm-divider);border-radius:0 0 10px 10px;color:var(--wcm-danger)}.bv-actions .bv-close-btn{display:none}.bv-actions .bv-primary{height:44px;padding:0 22px}.bv-actions .bv-more-toggle{order:-1;flex:0 0 44px;width:44px;height:44px;padding:0}}" +
         /* Wider screens fold the same way when the row does not fit (a long language, a narrow window): _fitBottleFooter sets .is-folded. */
         ".bv-actions.is-folded .bv-more-toggle{display:inline-flex !important;order:-1;flex:0 0 40px;width:40px;padding:0}" +
@@ -5255,6 +5615,27 @@ const _WCM_STYLES =
         ".sheet-spin{width:14px;height:14px;flex:0 0 auto;border-radius:50%;border:2px solid rgba(255,255,255,.28);border-top-color:#fff;animation:sheet-spin .8s linear infinite}" +
         "@keyframes sheet-spin{to{transform:rotate(360deg)}}" +
         ".sheet-photo-links{display:flex;justify-content:center;gap:2px;flex-wrap:wrap}" +
+        /* Pictures found online, to pick one from. */
+        ".sheet-pics{display:grid;gap:10px;padding:12px;border-radius:14px;background:var(--sheet-soft);box-shadow:inset 0 0 0 1px var(--sheet-line)}" +
+        ".sheet-pics[hidden]{display:none}" +
+        ".sheet-pics-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:var(--wcm-fs-base);font-weight:600}" +
+        ".sheet-pics-h .icon-btn{margin:-6px -6px -6px 0}" +
+        ".sheet-pics-s{margin:0;display:flex;align-items:flex-start;gap:8px;font-size:var(--wcm-fs-sm);line-height:1.45;color:var(--wcm-muted)}" +
+        ".sheet-pics-s .sheet-spin{margin-top:2px;border-color:color-mix(in srgb,var(--wcm-text) 22%,transparent);border-top-color:var(--wcm-text)}" +
+        ".sheet-pics-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px 8px}" +
+        ".sheet-pic{display:grid;grid-template-rows:auto 1fr;gap:4px;min-width:0;font-size:var(--wcm-fs-xs,.75rem)}" +
+        ".sheet-pic-b{display:grid;gap:5px;padding:0;border:none;background:none;color:var(--wcm-text);font:inherit;line-height:1.3;text-align:left;cursor:pointer;align-content:start}" +
+        ".sheet-pic-i{position:relative;display:grid;grid-template:100%/100%;place-items:center;height:124px;border-radius:10px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--sheet-line)}" +
+        ".sheet-pic-i img{width:100%;height:100%;object-fit:contain}" +
+        ".sheet-pic-y{position:absolute;left:6px;top:6px;padding:1px 7px;border-radius:999px;background:rgba(18,14,12,.84);color:#f5efe9;font-weight:600}" +
+        ".sheet-pic-c{position:absolute;right:6px;top:6px;display:none;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--wcm-accent);color:var(--wcm-on-accent,#fff)}" +
+        ".sheet-pic-c svg{width:14px;height:14px}" +
+        ".sheet-pic-b[aria-pressed=true] .sheet-pic-c{display:grid}" +
+        ".sheet-pic-b[aria-pressed=true] .sheet-pic-i{box-shadow:0 0 0 2.5px var(--wcm-accent)}" +
+        ".sheet-pic-b:focus-visible,.sheet-pic a:focus-visible{outline:2px solid var(--wcm-accent);outline-offset:3px;border-radius:10px}" +
+        ".sheet-pic-n{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}" +
+        ".sheet-pic a{align-self:end;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sheet-link);text-decoration:none}" +
+        ".sheet-pic a:hover{text-decoration:underline}" +
         ".sheet-tile.has-img~.sheet-photo-links [data-sheet-instead]{display:none}" +
         ".sheet-link{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;border:none;border-radius:999px;background:none;color:var(--sheet-link);font:inherit;font-size:var(--wcm-fs-md);font-weight:600;cursor:pointer}" +
         ".sheet-link:hover{background:color-mix(in srgb,var(--wcm-accent) 10%,transparent)}" +
@@ -5463,7 +5844,7 @@ const _WCM_STYLES =
         ".cellars-grid.compact .cabinet .slot.filled.lifted{z-index:6;filter:none;transform:scale(1.28);box-shadow:0 0 0 2px var(--cab-ring-gap),0 0 0 4px var(--wcm-accent)}" +
         /* Phones and small tablets: a bottom sheet. */
         "@media (max-width:780px){.modal-backdrop.sheet-backdrop{padding:0;align-items:flex-end}.modal.sheet{width:100%;height:94vh;height:94dvh;max-height:none;border-radius:20px 20px 0 0}.sheet-head{padding:16px 8px 12px 16px;gap:12px}.sheet-title{font-size:var(--wcm-fs-lg)}.sheet-in-display{font-size:1.125rem}.sheet-hbottle{height:42px;width:17px}.sheet-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:'photo' 'main' 'place';gap:24px;padding:16px 16px 28px}.sheet-2{grid-template-columns:minmax(0,1fr)}.sheet-2.sheet-keep{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sheet-2.sheet-vint{grid-template-columns:minmax(0,1fr) 108px}.sheet-win{grid-template-columns:minmax(0,1fr);gap:12px}.sheet-foot{padding:10px 12px 12px}.sheet-foot-l{display:none}.sheet-foot .btn{flex:1 1 0;padding:0 12px;min-width:0}.sheet-foot .btn.primary{min-width:0}.sheet:not(.is-edit) .sheet-foot .sheet-cancel{display:none}.sheet-danger{position:relative;flex:0 0 44px;width:44px;height:44px;padding:0;justify-content:center}.sheet-danger svg{width:19px;height:19px}.sheet-danger-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.sheet.is-edit .sheet-foot-row{flex-wrap:wrap}.sheet.is-edit .sheet-foot .btn{flex:1 1 auto}.cb-grid{grid-template-columns:minmax(0,1fr);padding:16px 16px 28px}.cb-side{display:none}.cb-row{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 6px 10px 4px;gap:8px}.cb-idx{display:none}.cb-mini{display:grid;justify-items:end;flex:1 1 96px;container-type:inline-size}.cb-caps{gap:8px 12px}.cb-tpls{grid-template-columns:minmax(0,1fr)}.wcm-toast{bottom:calc(16px + env(safe-area-inset-bottom,0px))}.move-bar{bottom:calc(16px + env(safe-area-inset-bottom,0px))}}" +
-        "@media (max-width:780px){.sheet.stage-capture .sheet-main,.sheet.stage-capture .sheet-place,.sheet.stage-capture .sheet-foot,.sheet.stage-capture .sheet-photo>.sheet-sec-t{display:none}.sheet.stage-capture .sheet-tile{padding:22px 18px 20px}.sheet.stage-capture .sheet-grid{min-height:100%;align-content:center;padding-bottom:40px}.sheet.stage-capture .sheet-photo{width:100%;max-width:520px;justify-self:center}.sheet.stage-capture .sheet-frame{height:min(34vh,280px)}.sheet.stage-capture .sheet-illus{height:min(28vh,220px)}.sheet.stage-capture .sheet-photo-links{padding-top:4px}.sheet.stage-capture .sheet-photo-links [data-sheet-instead]{height:44px;font-size:.9375rem}}" +
+        "@media (max-width:780px){.sheet.stage-capture .sheet-main,.sheet.stage-capture .sheet-place,.sheet.stage-capture .sheet-foot,.sheet.stage-capture .sheet-photo>.sheet-sec-t,.sheet.stage-capture [data-sheet-find]{display:none}.sheet.stage-capture .sheet-tile{padding:22px 18px 20px}.sheet.stage-capture .sheet-grid{min-height:100%;align-content:center;padding-bottom:40px}.sheet.stage-capture .sheet-photo{width:100%;max-width:520px;justify-self:center}.sheet.stage-capture .sheet-frame{height:min(34vh,280px)}.sheet.stage-capture .sheet-illus{height:min(28vh,220px)}.sheet.stage-capture .sheet-photo-links{padding-top:4px}.sheet.stage-capture .sheet-photo-links [data-sheet-instead]{height:44px;font-size:.9375rem}}" +
         "@media (max-width:780px){.sheet.stage-review .sheet-tile{grid-template-columns:72px minmax(0,1fr);justify-items:stretch;align-items:center;text-align:left;gap:14px;padding:10px}.sheet.stage-review .sheet-frame{width:72px;height:96px;border-radius:10px}.sheet.stage-review .sheet-tile.is-empty .sheet-frame{background:var(--sheet-field)}.sheet.stage-review .sheet-illus{height:74px}.sheet.stage-review .sheet-img{max-width:100%;max-height:100%;border-radius:2px}.sheet.stage-review .sheet-tile-body{justify-items:start;gap:6px}.sheet.stage-review .sheet-tile-s,.sheet.stage-review .sheet-tile-drop,.sheet.stage-review .sheet-busy{display:none}.sheet.stage-review .sheet-tile-a{display:flex;flex-wrap:wrap;gap:6px}.sheet.stage-review .sheet-tile-a .btn{width:auto;height:36px;padding:0 12px;font-size:var(--wcm-fs-sm)}.sheet.stage-review .sheet-tools{justify-content:flex-start;margin-left:-8px}.sheet.stage-review .sheet-tool{padding:0 8px}.sheet.stage-review [data-sheet-instead]{display:none}.sheet.stage-review .sheet-photo-links{justify-content:flex-start}}" +
         /* Tablets: the capture step hugs its content instead of floating in a tall sheet. */
         "@media (min-width:601px) and (max-width:780px){.modal.sheet.stage-capture{height:auto;max-height:94vh;max-height:94dvh}.sheet.stage-capture .sheet-grid{min-height:0;padding-top:24px;padding-bottom:28px}}" +
@@ -5520,6 +5901,7 @@ const _WCM_ICONS = {
   noPhoto: _wcmLineIcon('<rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><circle cx="9" cy="9.8" r="1.6"/><path d="m20.5 15.5-4.3-4.3L6.4 19.5"/><path d="M3 3l18 18"/>'),
   image: _wcmLineIcon('<rect x="3.5" y="5" width="17" height="14" rx="2.2"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 16-4.8-4.8L6 19"/>'),
   keyboard: _wcmLineIcon('<rect x="2.8" y="6" width="18.4" height="12" rx="2"/><path d="M6.5 9.8h.01M10 9.8h.01M13.5 9.8h.01M17 9.8h.01M8 14.2h8"/>'),
+  crop: _wcmLineIcon('<path d="M7 3v12.5A1.5 1.5 0 0 0 8.5 17H21"/><path d="M3 7h12.5A1.5 1.5 0 0 1 17 8.5V21"/>'),
   undo: _wcmLineIcon('<path d="M8.5 4.5 4 9l4.5 4.5"/><path d="M4 9h10a5.5 5.5 0 0 1 0 11H9.5"/>'),
   rotate: _wcmLineIcon('<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.2v4.3h-4.3"/>'),
   history: _wcmLineIcon('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/><path d="M12 8v4.2l2.8 1.8"/>'),
@@ -7154,15 +7536,17 @@ class WineCellarCard extends HTMLElement {
 
     return [
       '<div class="modal-backdrop" data-close-cleanup-backdrop>',
-      '  <div class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="wcm-cleanup-title" style="display:flex; flex-direction:column; gap:16px">',
+      '  <div class="modal small-modal' + (this._photoFix ? " is-photofix" : "") + '" role="dialog" aria-modal="true" aria-labelledby="wcm-cleanup-title" style="display:flex; flex-direction:column; gap:16px">',
       '    <div class="modal-head" style="margin:0">',
       '      <h3 id="wcm-cleanup-title" tabindex="-1" data-dialog-title>' + self._t("cleanup_title") + '</h3>',
       '      <button class="icon-btn" type="button" data-close-cleanup-btn aria-label="' + self._t("close") + '">' + _WCM_ICONS.close + '</button>',
       '    </div>',
       '    <div class="form-error"' + (this._formError ? '' : ' style="display:none"') + '>' + this._escape(this._formError || "") + '</div>',
       '    <div class="action-message"' + (this._actionMessage ? '' : ' style="display:none"') + '>' + this._escape(this._actionMessage || "") + '</div>',
-      '    <button class="btn primary" data-trigger-cleanup-search-btn style="width:100%">' + self._t("cleanup_search_btn") + '</button>',
+      '    <div class="cleanup-dup"><button class="btn primary" data-trigger-cleanup-search-btn style="width:100%">' + self._t("cleanup_search_btn") + '</button>',
       content,
+      "    </div>",
+      this._renderPhotoFix(),
       '    <div class="modal-actions" style="margin-top:auto; padding-top:12px; border-top:1px solid color-mix(in srgb,var(--primary-text-color) 8%, transparent)">',
       '      <button class="btn primary" type="button" data-cleanup-merge-all-btn ' + (this._foundSyntaxDuplicates.some(function (item) { return item.certain; }) ? '' : 'disabled') + '>' + self._t("cleanup_merge_all") + '</button>',
       '      <button class="btn ghost" data-close-cleanup-bottom>' + self._t("close") + '</button>',
@@ -7172,6 +7556,223 @@ class WineCellarCard extends HTMLElement {
     ].join("");
   }
 
+
+  /* Clean-Up, label photos: finds the photos that were never turned upright
+     and cropped (most are older than that feature), asks the AI about them one
+     at a time and shows each before and after. The new photos stay in the
+     browser until the user saves the ticked ones. this._photoFix, from the
+     first check until the tool closes: queue (photos left), total, items
+     (the ones to change: path, name, blob, url, keep), fine (paths that need
+     nothing), running, saving, stop and error. Painted in place: a repaint of
+     the whole card would make the pictures flicker. */
+
+  // The label photos in the cellar still to be checked, each once however
+  // many bottles share it.
+  _uncheckedPhotos() {
+    var photos = {};
+    ((this._data && this._data.bottles) || []).forEach(function (b) {
+      if (!/^\/local\/wine_labels\//.test(b.image_path || "")) return;
+      var photo = photos[b.image_path] || (photos[b.image_path] = {
+        path: b.image_path, name: (b.wine_name || _T("unnamed_wine")) + (b.vintage ? " " + b.vintage : ""), checked: false
+      });
+      photo.checked = photo.checked || !!b.label_checked;
+    });
+    var all = Object.keys(photos).map(function (path) { return photos[path]; });
+    return { any: all.length > 0, left: all.filter(function (p) { return !p.checked; }) };
+  }
+
+  _renderPhotoFix() {
+    if (!this._analysisAvailable() || !(this._photoFix || this._uncheckedPhotos().any)) return "";
+    return '<section class="pf" data-pf aria-labelledby="wcm-pf-title"><h4 class="section-label" id="wcm-pf-title">' + this._escape(_T("pf_title")) + "</h4>" +
+      '<div data-pf-status aria-live="polite">' + this._photoFixStatus() + "</div>" +
+      '<div class="pf-l" data-pf-list>' + (this._photoFix ? this._photoFix.items.map(this._photoFixItem, this).join("") : "") + "</div>" +
+      '<div class="pf-a" data-pf-actions>' + this._photoFixActions() + "</div></section>";
+  }
+
+  _photoFixStatus() {
+    var esc = this._escape.bind(this);
+    var job = this._photoFix;
+    if (!job) {
+      var left = this._uncheckedPhotos().left.length;
+      return '<p class="pf-s">' + (left ? "<span>" + esc(_TN("pf_intro", left)) + "</span><small>" + esc(_T("pf_cost")) + "</small>" : "<span>" + esc(_T("pf_none")) + "</span>") + "</p>";
+    }
+    var done = job.total - job.queue.length;
+    if (job.running) {
+      return '<div class="pf-s"><span>' + esc(_T("pf_progress", { i: Math.min(done + 1, job.total), n: job.total })) + '</span><div class="pf-bar" role="progressbar" aria-labelledby="wcm-pf-title" aria-valuemin="0" aria-valuemax="' + job.total + '" aria-valuenow="' + done + '">' +
+        '<i style="width:' + Math.round((done / job.total) * 100) + '%"></i></div></div>';
+    }
+    return '<p class="pf-s">' +
+      (job.error ? '<span class="is-warn">' + esc(job.error) + "</span>" : "") +
+      (job.items.length ? "<span>" + esc(_TN("pf_found", job.items.length)) + "</span>" : done ? "<span>" + esc(_T("pf_nothing")) + "</span>" : "") +
+      (job.queue.length ? "<small>" + esc(_TN("pf_left", job.queue.length)) + "</small>" : "") + "</p>";
+  }
+
+  _photoFixItem(item, i) {
+    var esc = this._escape.bind(this);
+    return '<label class="pf-i" data-pf-item><b>' + esc(item.name) + '</b><input type="checkbox" data-pf-keep="' + i + '"' + (item.keep ? " checked" : "") + ">" +
+      '<figure><img src="' + esc(this._normalizeImagePath(item.path)) + '" alt="">' + esc(_T("pf_before")) + "</figure>" + _WCM_ICONS.undo +
+      '<figure><img src="' + esc(item.url) + '" alt="">' + esc(_T("pf_after")) + "</figure></label>";
+  }
+
+  _photoFixActions() {
+    var esc = this._escape.bind(this);
+    var job = this._photoFix;
+    function button(action, text, cls, disabled) {
+      return '<button type="button" class="btn ' + cls + '" data-pf-do="' + action + '"' + (disabled ? ' aria-disabled="true"' : "") + ">" + esc(text) + "</button>";
+    }
+    if (!job) return this._uncheckedPhotos().left.length ? button("start", _T("pf_start"), "") : "";
+    if (job.running) return button("stop", _T("pf_stop"), "ghost", job.stop);
+    var keep = job.items.filter(function (item) { return item.keep; }).length;
+    return (job.items.length ? button("save", job.saving || (keep ? _TN("pf_save", keep) : _T("pf_keep_all")), "primary", !!job.saving) : "") +
+      (job.queue.length ? button("start", _T("pf_continue"), job.items.length ? "ghost" : "", !!job.saving) : "");
+  }
+
+  _paintPhotoFix() {
+    var root = this.shadowRoot;
+    var box = root && root.querySelector("[data-pf]");
+    if (!box) return;
+    var self = this;
+    var job = this._photoFix;
+    box.closest(".modal").classList.toggle("is-photofix", !!job);
+    var status = box.querySelector("[data-pf-status]");
+    // Not read out for every photo: only how it ends.
+    status.setAttribute("aria-live", job && job.running ? "off" : "polite");
+    status.innerHTML = this._photoFixStatus();
+    var list = box.querySelector("[data-pf-list]");
+    var items = job ? job.items : [];
+    items.slice(list.children.length).forEach(function (item) {
+      list.insertAdjacentHTML("beforeend", self._photoFixItem(item, items.indexOf(item)));
+    });
+    var actions = box.querySelector("[data-pf-actions]");
+    var hadFocus = actions.contains(root.activeElement);
+    var html = this._photoFixActions();
+    if (actions.innerHTML === html) return;
+    actions.innerHTML = html;
+    var next = hadFocus && (actions.querySelector("button") || root.querySelector("[data-close-cleanup-bottom]"));
+    if (next) next.focus({ preventScroll: true });
+  }
+
+  async _runPhotoFix() {
+    var self = this;
+    var job = this._photoFix;
+    if (job && (job.running || job.saving)) return;
+    if (!job) {
+      var left = this._uncheckedPhotos().left;
+      if (!left.length) return;
+      job = this._photoFix = { queue: left, total: left.length, items: [], fine: [] };
+    }
+    job.running = true;
+    job.stop = false;
+    job.error = "";
+    // The ones that failed come last, for "Continue"; two in a row mean that
+    // the AI does not answer now (a limit reached, no connection).
+    var failed = [];
+    var inARow = 0;
+    this._paintPhotoFix();
+    while (this._photoFix === job && this.isConnected && !job.stop && job.queue.length && inARow < 2) {
+      var photo = job.queue[0];
+      try {
+        var result = await this._callWS({ type: "wine_cellar_manager/unified_analyze", image_path: photo.path, frame_only: true });
+        var frame = (result && result.label_frame) || {};
+        var box = _wcmLabelBox(frame.box);
+        var blob = frame.rotate || box ? await _wcmUploadableImage(this._normalizeImagePath(photo.path), 1600, 0.85, frame.rotate, box) : null;
+        // Closed meanwhile.
+        if (this._photoFix !== job) return;
+        if (blob) job.items.push({ path: photo.path, name: photo.name, blob: blob, url: URL.createObjectURL(blob), keep: true });
+        else job.fine.push(photo.path);
+        inARow = 0;
+      } catch (err) {
+        console.error("Wine Cellar: could not check a label photo", err);
+        if (this._photoFix !== job) return;
+        job.error = _T("pf_error", { error: this._friendlyError(err) });
+        failed.push(photo);
+        inARow++;
+      }
+      job.queue.shift();
+      this._paintPhotoFix();
+    }
+    if (this._photoFix !== job) return;
+    job.queue = job.queue.concat(failed);
+    job.running = false;
+    this._paintPhotoFix();
+    // Photos that need nothing are not asked about again.
+    if (job.fine.length) {
+      var fine = job.fine;
+      job.fine = [];
+      this._replaceLabelPhotos(fine.map(function (path) { return [path, ""]; })).catch(function (err) {
+        console.error("Wine Cellar: could not note the checked photos", err);
+        if (self._photoFix === job) job.fine = fine.concat(job.fine);
+      });
+    }
+  }
+
+  // pairs: [photo in use, new photo or "" when it only was checked].
+  async _replaceLabelPhotos(pairs) {
+    var photos = {};
+    pairs.forEach(function (pair) { photos[pair[0]] = pair[1]; });
+    await this._callWS({ type: "wine_cellar_manager/replace_label_images", photos: photos });
+    // Until the data is loaded again, which waits while the tool is open.
+    ((this._data && this._data.bottles) || []).forEach(function (b) {
+      if (b.image_path && photos[b.image_path] === "") b.label_checked = true;
+    });
+  }
+
+  async _savePhotoFix() {
+    var self = this;
+    var job = this._photoFix;
+    if (!job || job.running || job.saving) return;
+    var keep = job.items.filter(function (item) { return item.keep; });
+    job.error = "";
+    try {
+      for (var i = 0; i < keep.length; i++) {
+        job.saving = _T("pf_saving", { i: i + 1, n: keep.length });
+        this._paintPhotoFix();
+        // Uploaded before a failure: not again.
+        if (keep[i].saved) continue;
+        var filename = "label_" + keep[i].name.replace(/[^\w.-]+/g, "_").slice(0, 60) + ".jpg";
+        var upload = await this._callWS({ type: "wine_cellar_manager/upload_label_image", data_base64: await _wcmBlobToBase64(keep[i].blob), filename: filename });
+        if (!upload || !upload.image_path) throw new Error(_T("unknown_error"));
+        keep[i].saved = upload.image_path;
+      }
+      await this._replaceLabelPhotos(job.items.map(function (item) { return [item.path, item.keep ? item.saved : ""]; })
+        .concat(job.fine.map(function (path) { return [path, ""]; })));
+    } catch (err) {
+      console.error("Wine Cellar: could not save the label photos", err);
+      job.saving = "";
+      job.error = _T("action_failed", { error: this._friendlyError(err) });
+      this._paintPhotoFix();
+      return;
+    }
+    job.saving = "";
+    this._closeCleanupTool(true);
+    await this.render(true);
+    if (!keep.length) return;
+    this._showToast(_TN("pf_saved", keep.length), {
+      action: {
+        label: _T("undo"),
+        undo: true,
+        run: async function () {
+          try {
+            await self._replaceLabelPhotos(keep.map(function (item) { return [item.saved, item.path]; }));
+          } catch (err) {
+            self._showToast(_T("action_failed", { error: self._friendlyError(err) }), { kind: "warn" });
+            return;
+          }
+          await self.render(true);
+          self._showToast(_T("pf_undone"), { icon: "undo" });
+        }
+      }
+    });
+  }
+
+  _onPhotoFixClick(action) {
+    if (action === "start") this._runPhotoFix();
+    else if (action === "save") this._savePhotoFix();
+    else if (action === "stop" && this._photoFix) {
+      this._photoFix.stop = true;
+      this._paintPhotoFix();
+    }
+  }
 
   // A user of Home Assistant's read-only group: the card shows the cellar
   // but none of the ways to change it (the server refuses them anyway).
@@ -7643,7 +8244,23 @@ class WineCellarCard extends HTMLElement {
     }
   }
 
-  _closeCleanupTool() {
+  // sure: photos cropped but not saved are given up, or were just saved.
+  _closeCleanupTool(sure) {
+    var self = this;
+    var job = this._photoFix;
+    if (job && job.saving) return;
+    if (job && job.items.length && sure !== true) {
+      this._showDialogConfirm({
+        tone: "warning",
+        title: _T("pf_discard_title"),
+        body: _T("pf_discard_body"),
+        confirmLabel: _T("discard"),
+        onConfirm: function () { self._closeCleanupTool(true); }
+      });
+      return;
+    }
+    if (job) job.items.forEach(function (item) { URL.revokeObjectURL(item.url); });
+    this._photoFix = null;
     this._viewingDuplicateManager = false;
     this._foundSyntaxDuplicates = [];
     this._duplicateManagerHasSearched = false;
@@ -9622,6 +10239,17 @@ class WineCellarCard extends HTMLElement {
     return (bottle.wine_type || "unset") === "unset" || none(bottle.price) ||
       !bottle.producer || !bottle.varietal || !bottle.region || !bottle.country ||
       (!!bottle.vintage && (!bottle.aging_start_year || !bottle.aging_end_year));
+  }
+
+  // Whether a bottle's label photo was never turned upright and cropped.
+  _canCropBottlePhoto(bottle) {
+    return this._analysisAvailable() && !!bottle && !bottle.label_checked && /^\/local\/wine_labels\//.test(bottle.image_path || "");
+  }
+
+  // Looking for label pictures online is off unless the owner turned it on
+  // in the integration's options.
+  _canFindPictures() {
+    return !!(this._data && this._data.picture_search);
   }
 
   // The bottle as inline SVG. opts.variant is "card", "mini" (the corner of a
@@ -11694,6 +12322,14 @@ class WineCellarCard extends HTMLElement {
         : '<button type="button" class="bv-addphoto" data-bv-add-photo>' + _WCM_ICONS.camera + "<span>" + esc(_T("bt_add_label_photo")) + "</span></button>") +
       "</div>";
 
+    // A photo from before the card cropped them, or none at all.
+    var photoBtn = this._canCropBottlePhoto(bottle)
+      ? '<button type="button" class="btn small-btn ghost" data-bv-crop>' + _WCM_ICONS.crop + "<span>" + esc(_T("sheet_photo_crop")) + "</span></button>"
+      : !imagePath && this._canFindPictures() && String(bottle.wine_name || "").trim()
+        ? '<button type="button" class="btn small-btn ghost" data-bv-find>' + _WCM_ICONS.search + "<span>" + esc(_T("sheet_photo_find")) + "</span></button>"
+        : "";
+    if (photoBtn) hero += '<div class="bv-photo-a">' + photoBtn + "</div>";
+
     var fillBtn = this._canCompleteBottle(bottle)
       ? '<button type="button" class="btn small-btn ghost" data-bv-ai>' + _WCM_ICONS.sparkle + "<span>" + esc(_T("sheet_fill_ai")) + "</span></button>"
       : "";
@@ -11932,6 +12568,7 @@ class WineCellarCard extends HTMLElement {
       '<section class="sheet-photo" aria-labelledby="wcm-sheet-photo">' +
       '<h3 class="sheet-sec-t" id="wcm-sheet-photo">' + _WCM_ICONS.camera + esc(_T("sheet_sec_label")) + "</h3>" +
       '<div class="' + this._sheetTileClass(imgSrc, photo) + '" data-sheet-tile>' + this._renderSheetTile(imgSrc, photo) + "</div>" +
+      '<div class="sheet-pics" data-sheet-pics' + (m.pics ? "" : " hidden") + ">" + this._renderSheetPics(m.pics) + "</div>" +
       '<input type="file" accept="image/*" capture="environment" data-sheet-file="camera" hidden>' +
       '<input type="file" accept="image/*" data-sheet-file="library" hidden>' +
       '<input type="file" accept="image/*" data-sheet-file="barcode" hidden>' +
@@ -12067,6 +12704,7 @@ class WineCellarCard extends HTMLElement {
   _renderSheetTile(src, photo) {
     var esc = this._escape.bind(this);
     var ai = this._analysisAvailable();
+    var find = this._canFindPictures();
     photo = photo || {};
     var frame = '<div class="sheet-frame">' +
       (src
@@ -12088,14 +12726,18 @@ class WineCellarCard extends HTMLElement {
         '<span class="only-touch">' + esc(_T("sheet_take_photo")) + '</span><span class="only-fine">' + esc(_T("sheet_upload_photo")) + "</span></button>" +
         '<button type="button" class="btn only-touch" data-sheet-pick="library">' + _WCM_ICONS.image + "<span>" + esc(_T("sheet_choose_library")) + "</span></button>" +
         '<div class="sheet-tile-drop only-fine">' + esc(_T("sheet_photo_drop")) + "</div>" +
+        (find ? '<button type="button" class="btn ghost" data-sheet-find>' + _WCM_ICONS.search + "<span>" + esc(_T("sheet_photo_find")) + "</span></button>" : "") +
         "</div></div>";
     }
     var tools = photo.busy ? "" :
       '<button type="button" class="sheet-tool" data-sheet-pick="library">' + _WCM_ICONS.image + esc(_T("sheet_photo_replace")) + "</button>" +
       '<button type="button" class="sheet-tool" data-sheet-rotate>' + _WCM_ICONS.rotate + esc(_T("sheet_photo_rotate")) + "</button>" +
+      (ai && !photo.cropped && !photo.checked ? '<button type="button" class="sheet-tool" data-sheet-crop>' + _WCM_ICONS.crop + esc(_T("sheet_photo_crop")) + "</button>" : "") +
       (photo.original ? '<button type="button" class="sheet-tool" data-sheet-original>' + _WCM_ICONS.undo + esc(_T("sheet_photo_original")) + "</button>" : "") +
+      (find ? '<button type="button" class="sheet-tool" data-sheet-find>' + _WCM_ICONS.search + esc(_T("sheet_photo_find")) + "</button>" : "") +
       '<button type="button" class="sheet-tool" data-sheet-remove>' + _WCM_ICONS.trash + esc(_T("sheet_photo_remove")) + "</button>" +
-      (ai && !photo.read ? '<button type="button" class="sheet-tool is-accent" data-sheet-read>' + _WCM_ICONS.sparkle + esc(_T("sheet_photo_read")) + "</button>" : "");
+      // Not for a picture found online: it may show another vintage.
+      (ai && !photo.read && !photo.found ? '<button type="button" class="sheet-tool is-accent" data-sheet-read>' + _WCM_ICONS.sparkle + esc(_T("sheet_photo_read")) + "</button>" : "");
     return frame + '<div class="sheet-tile-body"><div class="sheet-tile-t" aria-live="polite">' + esc(photo.busy ? (photo.status || "") : _T(photo.cropped ? "sheet_photo_cropped" : "sheet_photo_ready")) + "</div>" +
       '<div class="sheet-tools">' + tools + "</div></div>";
   }
@@ -12380,8 +13022,18 @@ class WineCellarCard extends HTMLElement {
     var photo = (this._modal && this._modal.photo) || {};
     var path = this._sheetField(form, "image_path").value;
     var src = photo.preview || this._normalizeImagePath(path);
+    // The tools go while the AI or an upload is at work: the focus comes
+    // back to them afterwards, if nothing else took it.
+    var m = this._modal;
+    var active = this.shadowRoot.activeElement;
+    if (m && active && tile.contains(active)) m.tileFocus = Array.prototype.map.call(active.attributes, function (a) { return a.name; }).find(function (name) { return /^data-sheet-/.test(name); });
     tile.className = this._sheetTileClass(src, photo);
     tile.innerHTML = this._renderSheetTile(src, photo);
+    if (m && m.tileFocus && !photo.busy) {
+      var back = tile.querySelector(".sheet-tool[" + m.tileFocus + "]") || tile.querySelector(".sheet-tool");
+      m.tileFocus = "";
+      if (back && !this.shadowRoot.activeElement) back.focus({ preventScroll: true });
+    }
     this._syncSheetFill(form);
   }
 
@@ -12395,6 +13047,45 @@ class WineCellarCard extends HTMLElement {
   _syncSheetFill(form) {
     var btn = form && form.querySelector("[data-sheet-complete]");
     if (btn) btn.setAttribute("aria-disabled", this._sheetAiBusy() ? "true" : "false");
+  }
+
+  // What "Find online" found, or is doing. pics: busy, note (nothing found, or
+  // why it failed), items, chosen (index in items, -1 for the photo the bottle
+  // had) and before (that photo, once another was picked).
+  _renderSheetPics(pics) {
+    if (!pics) return "";
+    var self = this;
+    var esc = this._escape.bind(this);
+    function picture(i, src, name, tag, link) {
+      return '<div class="sheet-pic"><button type="button" class="sheet-pic-b" data-sheet-pic="' + i + '" aria-pressed="' + (pics.chosen === i) + '">' +
+        '<span class="sheet-pic-i"><img src="' + esc(src) + '" alt="">' + (tag ? '<span class="sheet-pic-y">' + esc(tag) + "</span>" : "") +
+        '<span class="sheet-pic-c" aria-hidden="true">' + _WCM_ICONS.check + "</span></span>" +
+        '<span class="sheet-pic-n">' + esc(name) + "</span></button>" + link + "</div>";
+    }
+    var list = pics.items.map(function (item, i) {
+      var page = self._safeUrl(item.page);
+      return picture(i, self._normalizeImagePath(item.image_path), item.title || item.site, item.right_vintage ? pics.vintage : "",
+        page ? '<a href="' + esc(page) + '" target="_blank" rel="noopener noreferrer">' + esc(item.site) + "</a>" : "");
+    });
+    if (pics.before && pics.before.path) {
+      var photo = pics.before.photo;
+      list.unshift(picture(-1, (photo && photo.preview) || this._normalizeImagePath(pics.before.path), _T("pics_current"), "", ""));
+    }
+    return '<div class="sheet-pics-h"><span id="wcm-pics-t">' + esc(_T("pics_title")) + '</span><button type="button" class="icon-btn" data-sheet-pics-close aria-label="' + esc(_T("close")) + '">' + _WCM_ICONS.close + "</button></div>" +
+      '<p class="sheet-pics-s" role="status">' + (pics.busy ? '<span class="sheet-spin" aria-hidden="true"></span>' : "") + "<span>" + esc(pics.busy ? _T("pics_searching") : pics.note || _T("pics_hint")) + "</span></p>" +
+      (list.length ? '<div class="sheet-pics-l" role="group" aria-labelledby="wcm-pics-t">' + list.join("") + "</div>" : "");
+  }
+
+  _paintSheetPics(form) {
+    var box = form && form.querySelector("[data-sheet-pics]");
+    var pics = this._modal && this._modal.pics;
+    if (!box) return;
+    var active = this.shadowRoot.activeElement;
+    var focus = active && box.contains(active) ? active.getAttribute("data-sheet-pic") : null;
+    box.innerHTML = this._renderSheetPics(pics);
+    box.hidden = !pics;
+    var back = focus !== null && box.querySelector('[data-sheet-pic="' + focus + '"]');
+    if (back) back.focus({ preventScroll: true });
   }
 
   // Phones: the capture step on its own, then the whole form.
@@ -12811,6 +13502,7 @@ class WineCellarCard extends HTMLElement {
     }
     this._setSheetStage(form, "review");
     var old = m.photo;
+    this._closeSheetPics(form);
     // A photo picked while this one is still on its way replaces it: what
     // this one has left to do is dropped (m.photo is no longer photo).
     var photo = m.photo = this._startSheetUpload({ file: file, preview: URL.createObjectURL(file), busy: true, status: _T("sheet_st_preparing") });
@@ -12942,33 +13634,108 @@ class WineCellarCard extends HTMLElement {
     }
   }
 
-  // Looks up what is missing about the wine typed in the sheet.
-  _completeSheet(form) {
+  // The wine typed in the sheet, to look something up about it. null, with
+  // the problem shown at its field, when that cannot work.
+  _sheetWine(form) {
     var self = this;
-    if (this._sheetAiBusy()) return;
     this._clearSheetErrors(form);
     var wine = {};
     ["wine_name", "producer", "vintage", "wine_type", "varietal", "region", "country"].forEach(function (name) {
       var value = String((self._sheetField(form, name) || {}).value || "").trim();
       if (value && value !== "unset") wine[name] = value;
     });
-    if (!wine.wine_name) return this._sheetFieldError(form, "wine_name", _T("sheet_err_name"));
+    if (!wine.wine_name) return this._sheetFieldError(form, "wine_name", _T("sheet_err_name")) || null;
     if (wine.vintage) {
-      if (!/^\d{4}$/.test(wine.vintage)) return this._sheetFieldError(form, "vintage", _T("sheet_err_year"));
+      if (!/^\d{4}$/.test(wine.vintage)) return this._sheetFieldError(form, "vintage", _T("sheet_err_year")) || null;
       wine.vintage = Number(wine.vintage);
     }
+    return wine;
+  }
+
+  // Looks up what is missing about the wine typed in the sheet.
+  _completeSheet(form) {
+    if (this._sheetAiBusy()) return;
+    var wine = this._sheetWine(form);
+    if (!wine) return;
     var done = this._analyzeSheet(form, { wine: wine });
     this._revealSheetNote(form);
     return done;
   }
 
-  // The note is above the fields, the button that led to it below them.
-  _revealSheetNote(form) {
+  // "Find online": pictures of the wine typed in the sheet, from web pages
+  // the AI knows about. The user picks one; nothing else is taken from those
+  // pages, as they may be about another vintage.
+  async _findSheetPictures(form) {
+    var self = this;
+    var m = this._modal;
+    if (m.pics && m.pics.busy) return;
+    var wine = this._sheetWine(form);
+    if (!wine) return;
+    var pics = m.pics = { busy: true, vintage: wine.vintage, items: [], before: m.pics && m.pics.before };
+    function paint() {
+      if (self._modal === m && m.pics === pics) self._paintSheetPics(self._liveSheetForm(m));
+    }
+    paint();
+    this._revealInSheet(form, "[data-sheet-pics]");
+    try {
+      var result = await this._callWS({ type: "wine_cellar_manager/find_label_pictures", wine: wine });
+      var sized = await Promise.all(((result && result.pictures) || []).map(function (item) {
+        return _wcmLoadImage(self._normalizeImagePath(item.image_path)).then(function (img) {
+          return Object.assign({ size: [img.naturalWidth, img.naturalHeight] }, item);
+        }, function () { return null; });
+      }));
+      // Logos and banners are wide, icons are small.
+      pics.items = sized.filter(function (item) { return item && Math.min(item.size[0], item.size[1]) >= 150 && item.size[0] <= item.size[1] * 2; });
+      if (!pics.items.length) pics.note = _T("pics_none");
+    } catch (err) {
+      console.error("Wine Cellar: picture search failed", err);
+      pics.note = this._withReason("pics_fail", err);
+    }
+    pics.busy = false;
+    paint();
+    if (this._modal === m && m.pics === pics) this._revealInSheet(this._liveSheetForm(m), "[data-sheet-pics]");
+  }
+
+  // Takes one of the pictures found, or goes back to the photo the bottle had
+  // (index -1). A picture found shows the whole bottle: it is cropped too.
+  _pickSheetPicture(form, index) {
+    var m = this._modal;
+    var pics = m && m.pics;
+    if (!pics || pics.chosen === index || m.saving) return;
+    // The user's own photo is still being uploaded or read.
+    if (m.photo && m.photo.busy && !m.photo.found) return;
+    var path = this._sheetField(form, "image_path");
+    var item = pics.items[index];
+    if (m.photo && m.photo.found) this._releasePhoto(m.photo);
+    else if (path.value || !pics.before) pics.before = { path: path.value, photo: m.photo || null };
+    m.photo = item ? { found: true, size: item.size } : pics.before.photo;
+    path.value = item ? item.image_path : pics.before.path;
+    pics.chosen = index;
+    this._refreshSheetTile(form);
+    this._paintSheetPics(form);
+    if (item && this._analysisAvailable()) this._cropSheetPhoto(form, true);
+  }
+
+  _closeSheetPics(form) {
+    var m = this._modal;
+    if (!m || !m.pics) return;
+    // The photo that was there before stays on the server until then.
+    if (m.pics.before && m.pics.before.photo !== m.photo) this._releasePhoto(m.pics.before.photo);
+    m.pics = null;
+    this._paintSheetPics(form);
+  }
+
+  _revealInSheet(form, selector) {
     var self = this;
     requestAnimationFrame(function () {
-      var note = form.isConnected && form.querySelector("[data-sheet-note]");
-      if (note && !note.hidden) note.scrollIntoView({ block: "nearest", behavior: self._prefersReducedMotion() ? "auto" : "smooth" });
+      var el = form && form.isConnected && form.querySelector(selector);
+      if (el && !el.hidden) el.scrollIntoView({ block: "nearest", behavior: self._prefersReducedMotion() ? "auto" : "smooth" });
     });
+  }
+
+  // The note is above the fields, the button that led to it below them.
+  _revealSheetNote(form) {
+    this._revealInSheet(form, "[data-sheet-note]");
   }
 
   // Label reading (or a lookup by barcode or name). The fields it may fill
@@ -13055,7 +13822,10 @@ class WineCellarCard extends HTMLElement {
         return;
       }
       this._afterSheetFill(live, changed, before, "ai", source.barcode ? _T("sheet_note_code") : _TN("sheet_note_ai", this._filledCount(changed)));
-      if (source.image_path && result.label_frame) await this._frameSheetPhoto(m, photo, result.label_frame);
+      if (source.image_path) {
+        if (this._needsFraming(photo, result.label_frame)) await this._frameSheetPhoto(m, photo, result.label_frame);
+        else photo.checked = true;
+      }
     } catch (err) {
       console.error("Wine Cellar: label reading failed", err);
       if (outdated()) return;
@@ -13085,7 +13855,14 @@ class WineCellarCard extends HTMLElement {
     var path = this._sheetField(form, "image_path").value;
     var src = (m.photo && m.photo.preview) || this._normalizeImagePath(path);
     if (!src) return;
-    var photo = m.photo = this._startSheetUpload(Object.assign({}, m.photo || {}, { framed: true, busy: true, status: _T("sheet_st_uploading") }));
+    var photo = m.photo = this._startSheetUpload(Object.assign({}, m.photo || {}, {
+      framed: true,
+      // Cropping goes on from the turned photo, not from the file picked.
+      file: null,
+      checkedBefore: this._isSheetPhotoChecked(path),
+      busy: true,
+      status: _T("sheet_st_uploading")
+    }));
     var self = this;
     function current() { return self._modal === m && m.photo === photo; }
     this._refreshSheetTile(form);
@@ -13098,7 +13875,7 @@ class WineCellarCard extends HTMLElement {
       var result = await this._callWS({ type: "wine_cellar_manager/upload_label_image", data_base64: await _wcmBlobToBase64(blob), filename: "label_" + Date.now() + ".jpg" });
       if (!current()) return;
       var live = this._liveSheetForm(m);
-      if (live && result && result.image_path) this._sheetField(live, "image_path").value = result.image_path;
+      if (live && result && result.image_path) this._setTurnedPhoto(live, photo, path, result.image_path);
     } catch (err) {
       if (!current()) return;
       this._setSheetNote(this._liveSheetForm(m), { kind: "warn", text: _T("sheet_err_photo_upload", { error: this._friendlyError(err) }) });
@@ -13112,9 +13889,32 @@ class WineCellarCard extends HTMLElement {
     }
   }
 
+  // Notes that a photo in the sheet was turned or cropped from another one:
+  // from the bottle's stored photo, the other bottles sharing it get it too.
+  _setTurnedPhoto(form, photo, from, to) {
+    var bottle = (this._modal && this._modal.bottle) || {};
+    photo.fromStored = !!from && (from === bottle.image_path || (!!photo.fromStored && photo.path === from));
+    photo.path = to;
+    this._sheetField(form, "image_path").value = to;
+  }
+
+  // Whether the photo in the sheet was already turned and cropped, or found
+  // to need neither.
+  _isSheetPhotoChecked(path) {
+    var m = this._modal;
+    var photo = (m && m.photo) || {};
+    return !!(photo.checked || photo.checkedBefore || (m && m.bottle && m.bottle.label_checked && m.bottle.image_path === path));
+  }
+
   _removeSheetPhoto(form) {
-    this._releaseSheetPhoto();
-    this._modal.photo = null;
+    var m = this._modal;
+    // Kept while it can still be picked again among the pictures found.
+    if (!m.pics || !m.pics.before || m.pics.before.photo !== m.photo) this._releasePhoto(m.photo);
+    m.photo = null;
+    if (m.pics) {
+      m.pics.chosen = null;
+      this._paintSheetPics(form);
+    }
     this._sheetField(form, "image_path").value = "";
     this._refreshSheetTile(form);
     var pick = form.querySelector('[data-sheet-pick="camera"], [data-sheet-pick="library"]');
@@ -13123,7 +13923,11 @@ class WineCellarCard extends HTMLElement {
 
   // Photos picked in the sheet are shown from blob: URLs.
   _releaseSheetPhoto() {
-    this._releasePhoto(this._modal && this._modal.photo);
+    var m = this._modal;
+    if (!m) return;
+    this._releasePhoto(m.photo);
+    if (m.pics && m.pics.before) this._releasePhoto(m.pics.before.photo);
+    m.pics = null;
   }
 
   _releasePhoto(photo) {
@@ -13132,16 +13936,75 @@ class WineCellarCard extends HTMLElement {
     });
   }
 
-  // Turns a photo upright and crops it to the label, where the label reading
-  // saw them: once per photo, never again after the user changed that. Cut
-  // from the picture as it was taken, so the label keeps its detail. The
-  // original stays on the server for a day (see "Original photo"). When this
-  // fails, the original simply stays.
-  async _frameSheetPhoto(m, photo, frame) {
+  // The part of the photo in the sheet to keep, null for all of it. A small
+  // picture of a whole bottle stays whole: its label alone would be a blur.
+  _sheetLabelBox(photo, frame) {
+    var box = frame && _wcmLabelBox(frame.box);
+    var size = photo.size;
+    return box && size && Math.min((box[2] - box[0]) * size[0], (box[3] - box[1]) * size[1]) < 160 ? null : box || null;
+  }
+
+  _needsFraming(photo, frame) {
+    return !!frame && !!(frame.rotate || this._sheetLabelBox(photo, frame));
+  }
+
+  // "Crop to label": asks the AI only where the label is, for a photo that is
+  // already there. quiet: a picture just found online, where a photo left as
+  // it is needs no message.
+  async _cropSheetPhoto(form, quiet) {
+    var self = this;
+    var m = this._modal;
+    var path = this._sheetField(form, "image_path").value;
+    if (!path || (!quiet && this._sheetAiBusy())) return;
+    if (m.ui && m.ui.note && m.ui.note.kind === "warn") this._setSheetNote(form, null);
+    var photo = m.photo = m.photo || {};
+    // Save waits for it, like for an upload.
+    this._startSheetUpload(photo);
+    photo.busy = true;
+    photo.status = _T("sheet_st_locating");
+    function current() { return self._modal === m && m.photo === photo; }
+    this._refreshSheetTile(form);
+    var note = "";
+    try {
+      var result = await this._callWS({ type: "wine_cellar_manager/unified_analyze", image_path: path, frame_only: true });
+      if (!current()) return;
+      var frame = result && result.label_frame;
+      if (this._needsFraming(photo, frame)) {
+        photo.settle();
+        await this._frameSheetPhoto(m, photo, frame, true);
+      } else {
+        photo.checked = true;
+        note = _T("sheet_note_crop_none");
+      }
+    } catch (err) {
+      console.error("Wine Cellar: could not crop the label photo", err);
+      note = this._withReason("sheet_note_crop_fail", err);
+    } finally {
+      photo.settle();
+      if (current()) {
+        var live = this._liveSheetForm(m);
+        photo.busy = false;
+        photo.status = "";
+        this._refreshSheetTile(live);
+        if (note && !quiet) {
+          this._setSheetNote(live, { kind: photo.checked ? "info" : "warn", text: note });
+          this._revealSheetNote(live);
+        }
+      }
+    }
+  }
+
+  // Turns a photo upright and crops it to the label, where the AI saw them.
+  // After a label reading: once per photo, never again after the user changed
+  // that, and when it fails the original simply stays. asked: the user wants
+  // it, whatever was done before, and a failure is thrown. Cut from the
+  // picture as it was taken, so the label keeps its detail. The original
+  // stays on the server for a day (see "Original photo").
+  async _frameSheetPhoto(m, photo, frame, asked) {
     var self = this;
     var form = this._liveSheetForm(m);
-    var box = _wcmLabelBox(frame.box);
-    if (!form || photo.framed || m.saving || !(box || frame.rotate)) return;
+    var box = this._sheetLabelBox(photo, frame);
+    if (!form || (!asked && (photo.framed || m.saving))) return;
     function current() { return self._modal === m && m.photo === photo; }
     var path = this._sheetField(form, "image_path").value;
     photo.framed = true;
@@ -13158,8 +14021,10 @@ class WineCellarCard extends HTMLElement {
       photo.original = { path: path, preview: photo.preview || "" };
       photo.preview = URL.createObjectURL(blob);
       photo.cropped = !!box;
-      this._sheetField(live, "image_path").value = result.image_path;
+      photo.checked = true;
+      this._setTurnedPhoto(live, photo, path, result.image_path);
     } catch (err) {
+      if (asked) throw err;
       console.error("Wine Cellar: could not crop the label photo", err);
     } finally {
       photo.settle();
@@ -13171,7 +14036,7 @@ class WineCellarCard extends HTMLElement {
     var photo = this._modal && this._modal.photo;
     if (!photo || !photo.original) return;
     this._releasePhoto({ preview: photo.preview });
-    this._sheetField(form, "image_path").value = photo.original.path;
+    this._sheetField(form, "image_path").value = photo.path = photo.original.path;
     photo.preview = photo.original.preview;
     photo.original = null;
     photo.cropped = false;
@@ -13284,6 +14149,8 @@ class WineCellarCard extends HTMLElement {
     if (!isEdit) delete base.bottle_id;
     var expected = text("expected_updated_at");
     if (isEdit && expected) base.expected_updated_at = expected;
+    if (base.image_path && this._isSheetPhotoChecked(base.image_path)) base.label_checked = true;
+    if (isEdit && m.photo && m.photo.fromStored && m.photo.path === base.image_path && base.image_path !== m.bottle.image_path) base.same_photo = true;
     var qty = isEdit ? 1 : Math.max(1, parseInt(fd.get("qty"), 10) || 1);
     var start = { cellar_id: base.cellar_id, shelf_id: base.shelf_id, lane: base.lane, position: base.position };
     var slots = isEdit ? [start] : this._planSlots(base.cellar_id, start, qty);
@@ -13618,6 +14485,20 @@ class WineCellarCard extends HTMLElement {
       } else if (t.closest("[data-sheet-rotate]")) {
         e.preventDefault();
         self._rotateSheetPhoto(form);
+      } else if (t.closest("[data-sheet-crop]")) {
+        e.preventDefault();
+        self._cropSheetPhoto(form);
+      } else if (t.closest("[data-sheet-find]")) {
+        e.preventDefault();
+        self._findSheetPictures(form);
+      } else if ((el = t.closest("[data-sheet-pic]"))) {
+        e.preventDefault();
+        self._pickSheetPicture(form, Number(el.getAttribute("data-sheet-pic")));
+      } else if (t.closest("[data-sheet-pics-close]")) {
+        e.preventDefault();
+        self._closeSheetPics(form);
+        var finder = form.querySelector("[data-sheet-tile] [data-sheet-find]");
+        if (finder) finder.focus({ preventScroll: true });
       } else if (t.closest("[data-sheet-original]")) {
         e.preventDefault();
         self._useOriginalPhoto(form);
@@ -13800,10 +14681,11 @@ class WineCellarCard extends HTMLElement {
     if (ui.note && (!ui.note.spin || m.analyzing)) this._setSheetNote(form, ui.note);
     this._syncSheet(form);
     this._syncSheetFill(form);
-    // "Fill in with AI" in the bottle dialog.
-    if (m.completeOnOpen) {
-      m.completeOnOpen = false;
-      this._completeSheet(form);
+    // Asked for in the bottle dialog, such as "Fill in with AI".
+    if (m.runOnOpen) {
+      var run = m.runOnOpen;
+      m.runOnOpen = "";
+      this[run](form);
     }
   }
 
@@ -14985,16 +15867,19 @@ class WineCellarCard extends HTMLElement {
           self._setBottleModalMode("edit");
         };
       }
-      var completeAiBtn = root.querySelector("[data-bv-ai]");
-      if (completeAiBtn) {
-        completeAiBtn.onclick = function (e) {
+      // What an AI can do for a bottle happens in its form, where the user
+      // sees the result before saving it.
+      [["[data-bv-ai]", "_completeSheet"], ["[data-bv-crop]", "_cropSheetPhoto"], ["[data-bv-find]", "_findSheetPictures"]].forEach(function (pair) {
+        var btn = root.querySelector(pair[0]);
+        if (!btn) return;
+        btn.onclick = function (e) {
           e.preventDefault();
           e.stopPropagation();
           if (!self._modal) return;
-          self._modal.completeOnOpen = true;
+          self._modal.runOnOpen = pair[1];
           self._setBottleModalMode("edit");
         };
-      }
+      });
       root.querySelectorAll("[data-bv-add-photo]").forEach(function (btn) {
         btn.onclick = function (e) {
           e.preventDefault();
@@ -15132,6 +16017,21 @@ class WineCellarCard extends HTMLElement {
           if (cleanModalInner) {
             cleanModalInner.onclick = function(e) { e.stopPropagation(); };
           }
+        }
+
+        var photoFix = root.querySelector("[data-pf]");
+        if (photoFix) {
+          // Capture phase: a dialog's buttons stop their own clicks.
+          photoFix.addEventListener("click", function (e) {
+            var act = e.target.closest("[data-pf-do]");
+            if (act && !act.hasAttribute("aria-disabled")) self._onPhotoFixClick(act.getAttribute("data-pf-do"));
+          }, true);
+          photoFix.addEventListener("change", function (e) {
+            var item = self._photoFix && self._photoFix.items[Number(e.target.getAttribute("data-pf-keep"))];
+            if (!item) return;
+            item.keep = e.target.checked;
+            self._paintPhotoFix();
+          });
         }
 
         var searchCleanBtn = root.querySelector("[data-trigger-cleanup-search-btn]");

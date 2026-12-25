@@ -70,6 +70,66 @@ async def test_new_twin_shares_existing_image(hass: HomeAssistant, ws, labels_di
     assert not photo_exists(labels_dir, duplicate)
 
 
+async def test_cropping_a_shared_photo_reaches_every_bottle_using_it(hass: HomeAssistant, ws, labels_dir: Path) -> None:
+    cellar = await add_cellar(ws)
+    wine = {"wine_name": "Margaux", "vintage": 2015}
+    first = await save_bottle(ws, cellar, 1, **wine, image_path=add_photo(labels_dir, "a.jpg"))
+    second = await save_bottle(ws, cellar, 2, **wine, image_path=first["image_path"])
+    other = await save_bottle(ws, cellar, 3, wine_name="Barolo", image_path=add_photo(labels_dir, "b.jpg"))
+    assert not first["label_checked"]
+
+    first = await save_bottle(
+        ws, cellar, 1, **wine, bottle_id=first["id"], image_path=add_photo(labels_dir, "crop.jpg"),
+        label_checked=True, same_photo=True,
+    )
+    bottles = {b["position"]: b for b in (await ws(type="data"))["bottles"]}
+    assert bottles[2]["image_path"] == first["image_path"] != second["image_path"]
+    assert [bottles[n]["label_checked"] for n in (1, 2, 3)] == [True, True, False]
+    # An edit sheet still open on the second bottle would bring the old photo back.
+    assert bottles[2]["updated_at"] != second["updated_at"]
+    assert bottles[3] == other
+    assert not photo_exists(labels_dir, second["image_path"])
+
+    # Kept by an edit that leaves the photo alone, not by one that replaces it.
+    first = await save_bottle(ws, cellar, 1, **wine, bottle_id=first["id"], image_path=first["image_path"], notes="x")
+    assert first["label_checked"]
+    first = await save_bottle(ws, cellar, 1, **wine, bottle_id=first["id"], image_path=add_photo(labels_dir, "c.jpg"))
+    assert not first["label_checked"]
+    assert photo_exists(labels_dir, bottles[2]["image_path"])
+
+
+async def test_older_photos_are_replaced_and_put_back(hass: HomeAssistant, ws, labels_dir: Path, hass_ws_client) -> None:
+    cellar = await add_cellar(ws)
+    old, new = add_photo(labels_dir, "a_1700000000_0000000a.jpg"), add_photo(labels_dir, "a_1700000001_0000000b.jpg")
+    fine = add_photo(labels_dir, "b_1700000000_0000000c.jpg")
+    for position, name in enumerate(("Margaux", "Margaux 2", "Barolo"), 1):
+        await save_bottle(ws, cellar, position, wine_name=name)
+    store = hass.data[DOMAIN]["store"]
+    data = await store.async_load()
+    for bottle, image in zip(data["bottles"], (old, old, fine), strict=True):
+        bottle["image_path"] = image
+    await store.async_save(data)
+    drunk = next(b for b in data["bottles"] if b["position"] == 2)
+    await ws(type="consume_bottle", bottle_id=drunk["id"])
+    os.utime(labels_dir / old[len(LABELS):], (1, 1))
+
+    async def images() -> list[tuple[str, bool]]:
+        data = await ws(type="data")
+        return [(b["image_path"], b["label_checked"]) for b in data["bottles"] + data["consumed_bottles"]]
+
+    assert await ws(type="replace_label_images", photos={old: new, fine: "", "/local/wine_labels/gone.jpg": ""}) == {"replaced": 1}
+    assert await images() == [(new, True), (fine, True), (new, True)]
+    # The original survives the sweep of unused photos for a day, for Undo.
+    assert await store.async_remove_orphan_images() == 0
+    assert await ws(type="replace_label_images", photos={new: old}) == {"replaced": 1}
+    assert await images() == [(old, True), (fine, True), (old, True)]
+
+    client = await hass_ws_client(hass)
+    for bad in ("/local/wine_labels/none.jpg", "/local/wine_labels/../secrets.yaml", "https://example.com/a.jpg"):
+        assert not (await _raw(client, type="replace_label_images", photos={old: bad}))["success"], bad
+    assert (await images())[0] == (old, True)
+
+
 async def test_deleting_a_bottle_keeps_a_shared_image(hass: HomeAssistant, ws, labels_dir: Path) -> None:
     cellar = await add_cellar(ws)
     y = await save_bottle(ws, cellar, 1, wine_name="Margaux", producer="Ch", image_path=add_photo(labels_dir, "a.jpg"))
@@ -86,7 +146,7 @@ async def test_get_data_with_huge_aging_window_is_fast(hass: HomeAssistant, ws) 
     start = time.monotonic()
     data = await ws(type="data")
     assert time.monotonic() - start < 1.0
-    assert set(data) == {"cellars", "bottles", "consumed_bottles", "revision", "ai_configured", "can_write"}
+    assert set(data) == {"cellars", "bottles", "consumed_bottles", "revision", "ai_configured", "can_write", "picture_search"}
 
 
 async def test_saving_a_consumed_bottle_does_not_bring_it_back(

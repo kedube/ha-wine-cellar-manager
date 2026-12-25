@@ -21,13 +21,15 @@
           "ai_task_entity": "KI zum Lesen von Etiketten",
           "gemini_api_key": "Gemini-API-Schlüssel",
           "gemini_model": "Gemini-Modell",
-          "lookup_site": "Website für die Barcode-Suche"
+          "lookup_site": "Website für die Barcode-Suche",
+          "picture_search": "Etikettenbilder online suchen"
         },
         "data_description": {
           "ai_task_entity": "Eine beliebige KI-Aufgaben-Entität (AI Task) in Home Assistant, die Bilder lesen kann. Leer lassen, um stattdessen den Gemini-API-Schlüssel zu verwenden.",
           "gemini_api_key": "Wird zum Lesen von Etiketten und Barcodes verwendet, wenn keine KI aus Home Assistant ausgewählt ist.",
           "gemini_model": "So lassen, um das empfohlene Modell zu verwenden, das mit Updates der Integration wechselt.",
-          "lookup_site": "Hier sucht die KI zuerst nach dem Wein zu einem Barcode, danach im übrigen Web."
+          "lookup_site": "Hier sucht die KI zuerst nach dem Wein zu einem Barcode, danach im übrigen Web.",
+          "picture_search": "Fügt dem Formular einer Flasche die Schaltfläche „Online suchen“ hinzu. Die KI sucht Webseiten zum Wein, und Home Assistant lädt die Bilder von diesen Websites zur Auswahl herunter. Erfordert eine KI, die im Web suchen kann."
         }
       }
     },

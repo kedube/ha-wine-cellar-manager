@@ -21,13 +21,15 @@
           "ai_task_entity": "AI for reading labels",
           "gemini_api_key": "Gemini API key",
           "gemini_model": "Gemini model",
-          "lookup_site": "Website for barcode lookups"
+          "lookup_site": "Website for barcode lookups",
+          "picture_search": "Find label pictures online"
         },
         "data_description": {
           "ai_task_entity": "Any AI Task entity in Home Assistant that can read images. Leave empty to use the Gemini API key instead.",
           "gemini_api_key": "Used for reading labels and barcodes when no Home Assistant AI is selected.",
           "gemini_model": "Leave as is to use the recommended model, which follows updates of the integration.",
-          "lookup_site": "The AI looks here first for the wine behind a barcode, then elsewhere on the web."
+          "lookup_site": "The AI looks here first for the wine behind a barcode, then elsewhere on the web.",
+          "picture_search": "Adds a Find online button to a bottle's sheet. The AI looks for web pages about the wine, and Home Assistant downloads the pictures from those sites for you to choose from. Needs an AI that can search the web."
         }
       }
     },

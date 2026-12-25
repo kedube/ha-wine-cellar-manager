@@ -24,13 +24,18 @@ from pydantic import BaseModel, Field
 from .const import DOMAIN, OPTION_AI_TASK_ENTITY
 from .label_analysis import (
     PROMPT_BARCODE_EXTRACTION,
+    PROMPT_LABEL_FRAME,
     BarcodeSchema,
+    LabelFrameSchema,
+    PicturePagesSchema,
     WineAnalysisSchema,
     WineDetailsSchema,
     WineSchema,
     async_label_file,
     barcode_lookup_prompt,
     label_prompt,
+    picture_pages_prompt,
+    web_pages,
     wine_details_answer,
     wine_details_prompt,
 )
@@ -72,10 +77,6 @@ class BarcodeLookupSchema(WineSchema):
 
 class WineLookupSchema(WineDetailsSchema):
     source_url: str | None = Field(None, description="Address of the web page where this wine was found.")
-
-
-def _is_web_page(address: Any) -> bool:
-    return str(address or "").strip().lower().startswith(("http://", "https://"))
 
 
 def _structure(schema: type[BaseModel]) -> vol.Schema:
@@ -168,7 +169,7 @@ async def async_analyze_wine(
         # Without a page, the answer came from the model's memory, which cannot
         # know what a barcode is: nothing was found.
         source = answer.pop("source_url", None)
-        if not answer or not _is_web_page(source):
+        if not answer or not web_pages([source]):
             return {"suggestion": None, "not_found": True}
         return {"suggestion": _normalize_label_suggestion(answer, "")}
 
@@ -193,7 +194,23 @@ async def async_complete_wine(hass: HomeAssistant, wine: dict[str, Any]) -> dict
         WineLookupSchema,
     )
     source = answer.pop("source_url", None)
-    return wine_details_answer(wine, answer, _is_web_page(source))
+    return wine_details_answer(wine, answer, bool(web_pages([source])))
+
+
+async def async_frame_label(hass: HomeAssistant, image_path: str) -> dict[str, Any] | None:
+    """How to turn and crop a label photo; None when there is nothing to do."""
+    answer = await _async_ask(
+        hass, "label search", PROMPT_LABEL_FRAME, LabelFrameSchema, image_path
+    )
+    return _label_frame(answer)
+
+
+async def async_find_picture_pages(hass: HomeAssistant, wine: dict[str, Any]) -> list[str]:
+    """Web pages that may show a picture of a wine."""
+    answer = await _async_ask(
+        hass, "picture search", picture_pages_prompt(hass, wine), PicturePagesSchema
+    )
+    return web_pages(answer.values())
 
 
 async def async_extract_barcode_from_image(

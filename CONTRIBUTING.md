@@ -20,10 +20,11 @@ The integration is in `custom_components/wine_cellar_manager/`:
 | `__init__.py` | Setup: loads the data, serves the card and the label photos, cleans up unused photos daily |
 | `storage.py` | The data: loading, validating, changing and saving cellars, bottles, history and label photos |
 | `websocket_api.py` | The commands the card calls, and the clean-up of the AI's answers |
-| `label_analysis.py` | The prompts and answer formats for reading labels and barcodes, shared by the two modules below |
+| `label_analysis.py` | The prompts and answer formats for the AI, shared by the two modules below |
 | `ai_task_vision.py` | Asks an AI Task entity of Home Assistant |
 | `gemini_vision.py` | Asks Google Gemini with the user's own API key |
 | `lookup_site.py` | The website where a barcode lookup starts |
+| `picture_search.py` | Downloads label pictures from the web pages an AI named; only opens public addresses |
 | `media_source.py` | Lists the label photos in the media browser, and hands them to AI Task |
 | `config_flow.py`, `options_flow.py` | The setup and options screens |
 | `sensor.py`, `services.py` | The sensors and the `rebuild_ready` action |

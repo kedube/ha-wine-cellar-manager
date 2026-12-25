@@ -24,7 +24,9 @@ async def test_user_flow_creates_entry(hass: HomeAssistant, dependencies) -> Non
 async def test_options_form_has_only_gemini_settings(hass: HomeAssistant, entry) -> None:
     result = await hass.config_entries.options.async_init(entry.entry_id)
     assert result["type"] is FlowResultType.FORM
-    assert {str(key) for key in result["data_schema"].schema} == {"gemini_api_key", "gemini_model", "lookup_site"}
+    assert {str(key) for key in result["data_schema"].schema} == {
+        "gemini_api_key", "gemini_model", "lookup_site", "picture_search",
+    }
 
 
 async def test_api_key_can_be_cleared(hass: HomeAssistant, entry) -> None:
@@ -73,6 +75,18 @@ async def test_bad_options_are_explained_not_rewritten(
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {field: error}
     assert dict(entry.options) == before
+
+
+async def test_picture_search_is_off_until_chosen(hass: HomeAssistant, entry, ws) -> None:
+    assert (await ws(type="data"))["picture_search"] is False
+    await _submit_options(hass, entry, {"gemini_api_key": "k", "picture_search": True})
+    assert entry.options == {"gemini_api_key": "k", "picture_search": True}
+    assert (await ws(type="data"))["picture_search"] is True
+    await _submit_options(hass, entry, {"gemini_api_key": "k", "picture_search": False})
+    assert entry.options == {"gemini_api_key": "k"}
+    # It cannot work without an AI.
+    await _submit_options(hass, entry, {"picture_search": True})
+    assert (await ws(type="data"))["picture_search"] is False
 
 
 @pytest.mark.parametrize(
