@@ -303,6 +303,21 @@
     },
     "no_such_cellar": {
       "message": "Non c’è nessuna cantina chiamata {cellar}."
+    },
+    "no_such_bottle": {
+      "message": "Questa bottiglia non è in cantina."
+    },
+    "not_enough_slots": {
+      "message": "Non ci sono abbastanza posti liberi."
+    },
+    "years_order": {
+      "message": "Gli anni della finestra di consumo non sono in ordine."
+    },
+    "no_such_wish": {
+      "message": "Questo vino non è più nella lista dei desideri."
+    },
+    "no_wine_name": {
+      "message": "Il vino deve avere un nome."
     }
   },
   "selector": {

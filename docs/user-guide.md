@@ -149,7 +149,7 @@ Only the name is required. As you type it, the sheet suggests wines you have or 
 | Best years | Optional: the years within the window when the wine is at its peak |
 | Rating | 1 to 5 stars, with halves, or [points out of 100](../README.md#card-options) |
 | Notes | Up to 500 characters |
-| Serving temperature, alcohol level | In °C and % |
+| Serving temperature, alcohol level | In °C or °F, whichever your Home Assistant uses, and in % |
 | Barcode | |
 | Product link | Any web address. The Bottle view shows it as a link with the name of the site |
 
@@ -158,6 +158,7 @@ Only the name is required. As you type it, the sheet suggests wines you have or 
 If you typed the wine instead of photographing it, select **Fill in with AI** below its type. The AI looks up what is missing: producer, type, region, country, varietal, price, drinking window, notes, serving temperature and alcohol level. This can take up to a minute.
 
 - What you typed is never changed. To have a detail looked up again, such as an old price, clear it first.
+- The AI answers in the language of the card.
 - The more you type, the better the result. The name is enough to start, but the producer helps, and there is no drinking window without the vintage.
 - The price is only filled in when the AI found a web page for the wine.
 - As with a label, filled fields are marked "AI" and **Undo** takes them back. Check them before you save.
@@ -415,7 +416,7 @@ With an AI, this turns upright and crops the photos you added before the card di
 
 ### Import and export
 
-**Download CSV** saves your bottles, journal and wish list as a CSV file, which opens in Excel or another spreadsheet. Photos are not included.
+**Download CSV** saves your bottles, journal and wish list as a CSV file, which opens in Excel or another spreadsheet. Photos are not included, and serving temperatures are always in °C.
 
 **Import a list** reads a file exported by this card, by CellarTracker or by Vivino, or any list with a header row and a column for the wine's name:
 

@@ -7,6 +7,7 @@ pydantic, so it is only imported in the executor (see ws_unified_analyze).
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Iterable
 from typing import Any
 
@@ -119,6 +120,11 @@ CRITICAL DIRECTIONS:
 5. {label_box}
 """
 
+# The country and the grape are filters and suggestions in the card, so they have
+# to be in the words its user types.
+_PROMPT_LANGUAGE = """Write 'country', 'region', 'varietal' and 'notes' in the language with the code "{language}", with the names its speakers use for places and grapes. Never translate 'wine_name', 'producer' or 'wine_type'.
+"""
+
 PROMPT_BARCODE_EXTRACTION = """
 Analyze this image. Find the barcode on the bottle (especially look for a 14-digit SAQ barcode if applicable).
 """
@@ -169,12 +175,21 @@ def _currency(hass: HomeAssistant) -> str:
     return hass.config.currency or "CAD"
 
 
-def label_prompt(hass: HomeAssistant) -> str:
+def _in_language(hass: HomeAssistant, language: str) -> str:
+    """The instruction to answer in the card's language, or else Home Assistant's."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]{2,20}", language):
+        language = hass.config.language
+    return _PROMPT_LANGUAGE.format(language=language)
+
+
+def label_prompt(hass: HomeAssistant, language: str = "") -> str:
     """The instructions for reading a label photo."""
-    return _PROMPT_LABEL_ANALYSIS.format(currency=_currency(hass), label_box=_LABEL_BOX)
+    return _PROMPT_LABEL_ANALYSIS.format(
+        currency=_currency(hass), label_box=_LABEL_BOX
+    ) + _in_language(hass, language)
 
 
-def barcode_lookup_prompt(hass: HomeAssistant, barcode: str) -> str:
+def barcode_lookup_prompt(hass: HomeAssistant, barcode: str, language: str = "") -> str:
     """The instructions for finding the wine sold under a barcode."""
     entry_data = _loaded_entry_data(hass)
     site = lookup_site(hass, entry_data["entry"].options if entry_data else {})
@@ -183,7 +198,7 @@ def barcode_lookup_prompt(hass: HomeAssistant, barcode: str) -> str:
         site = f"{GO_UPC} (https://{GO_UPC}/search?q={barcode})"
     return _PROMPT_BARCODE_LOOKUP.format(
         barcode=barcode, currency=_currency(hass), site=site
-    ) + (_PROMPT_SAQ_URL if site == SAQ else _PROMPT_NO_SAQ)
+    ) + _in_language(hass, language) + (_PROMPT_SAQ_URL if site == SAQ else _PROMPT_NO_SAQ)
 
 
 def _wine_json(wine: dict[str, Any]) -> str:
@@ -214,7 +229,7 @@ def picture_pages_prompt(hass: HomeAssistant, wine: dict[str, Any]) -> str:
     )
 
 
-def wine_details_prompt(hass: HomeAssistant, wine: dict[str, Any]) -> str:
+def wine_details_prompt(hass: HomeAssistant, wine: dict[str, Any], language: str = "") -> str:
     """The instructions for completing a bottle typed in by hand."""
     site, start = _wine_site(hass)
     vintage = wine.get("vintage")
@@ -223,7 +238,7 @@ def wine_details_prompt(hass: HomeAssistant, wine: dict[str, Any]) -> str:
         start=start,
         currency=_currency(hass),
         window=_PROMPT_WINDOW.format(vintage=vintage) if vintage else _PROMPT_NO_WINDOW,
-    ) + (_PROMPT_SAQ_URL if site == SAQ else _PROMPT_NO_SAQ)
+    ) + _in_language(hass, language) + (_PROMPT_SAQ_URL if site == SAQ else _PROMPT_NO_SAQ)
 
 
 def wine_details_answer(

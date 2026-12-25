@@ -174,8 +174,10 @@ async def test_actions(hass: HomeAssistant, entry, ws) -> None:
     added = await call("add_bottle", True, wine_name="Barolo", vintage=2019, cellar="kitchen", quantity=2, purchased_at="2026-05-06")
     assert len(added["bottle_ids"]) == 2
     await call("add_bottle", wine_name="Loose", place_note="Garage")
-    with pytest.raises(ServiceValidationError, match="Not enough free slots"):
+    with pytest.raises(ServiceValidationError, match="There are not enough free slots") as err:
         await call("add_bottle", wine_name="X", cellar="Kitchen", quantity=5)
+    # Home Assistant shows it in the user's language.
+    assert (err.value.translation_domain, err.value.translation_key) == (DOMAIN, "not_enough_slots")
     with pytest.raises(ServiceValidationError):
         await call("add_bottle", wine_name="X", cellar="Nowhere")
     found = await call("get_bottles", True, text="barolo 2019")
@@ -188,8 +190,15 @@ async def test_actions(hass: HomeAssistant, entry, ws) -> None:
     await call("consume_bottle", bottle_id=added["bottle_ids"][0], rating=4.5, tasting_note="Good", occasion="Lunch")
     (drunk,) = (await ws(type="data"))["consumed_bottles"]
     assert (drunk["rating"], drunk["tasting_note"], drunk["occasion"], drunk["consumed_reason"]) == (4.5, "Good", "Lunch", "drank")
-    with pytest.raises(ServiceValidationError, match="Bottle not found"):
-        await call("consume_bottle", bottle_id="x")
+    for action, data, key in (
+        ("consume_bottle", {"bottle_id": "x"}, "no_such_bottle"),
+        ("move_bottle", {"bottle_id": "x"}, "no_such_bottle"),
+        ("add_bottle", {"wine_name": " "}, "no_wine_name"),
+        ("add_bottle", {"wine_name": "X", "aging_start_year": 2030, "aging_end_year": 2020}, "years_order"),
+    ):
+        with pytest.raises(ServiceValidationError) as err:
+            await call(action, **data)
+        assert err.value.translation_key == key
 
 
 @pytest.mark.parametrize("typed", ["rose", "rosé"])

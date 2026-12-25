@@ -825,6 +825,8 @@ async def ws_find_label_pictures(
     vol.Optional("frame_only", default=False): bool,
     # A bottle typed in by hand, to look up what is missing.
     vol.Optional("wine"): _WINE_SCHEMA,
+    # The card's language, for the details an AI writes.
+    vol.Optional("language", default=""): str,
 })
 @websocket_api.async_response
 async def ws_unified_analyze(
@@ -870,7 +872,8 @@ async def ws_unified_analyze(
         vision = await _async_vision(hass)
 
         if wine:
-            connection.send_result(msg["id"], await vision.async_complete_wine(hass, wine))
+            details = await vision.async_complete_wine(hass, wine, msg["language"])
+            connection.send_result(msg["id"], details)
             return
 
         if msg["frame_only"] and image_path:
@@ -903,6 +906,7 @@ async def ws_unified_analyze(
             hass,
             barcode=barcode or None,
             image_path=image_path or None,
+            language=msg["language"],
         )
 
         result["official_image_path"] = None

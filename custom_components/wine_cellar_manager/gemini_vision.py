@@ -182,13 +182,14 @@ async def async_analyze_wine(
     hass: HomeAssistant,
     barcode: str | None = None,
     image_path: str | None = None,
+    language: str = "",
 ) -> dict[str, Any]:
     """Analyze a wine using its barcode or label image via Gemini Vision."""
     client, model_name = await _async_get_client_and_model(hass)
-    prompt = label_prompt(hass)
+    prompt = label_prompt(hass, language)
 
     if barcode and not image_path:
-        contents = barcode_lookup_prompt(hass, barcode) + PROMPT_JSON_ANSWER.format(
+        contents = barcode_lookup_prompt(hass, barcode, language) + PROMPT_JSON_ANSWER.format(
             keys=", ".join(WineSchema.model_fields)
         )
         suggestion_raw, sources = await _async_ask(
@@ -220,11 +221,13 @@ async def async_analyze_wine(
     }
 
 
-async def async_complete_wine(hass: HomeAssistant, wine: dict[str, Any]) -> dict[str, Any]:
+async def async_complete_wine(
+    hass: HomeAssistant, wine: dict[str, Any], language: str = ""
+) -> dict[str, Any]:
     """Find out what is missing about a bottle typed in by hand."""
     client, model_name = await _async_get_client_and_model(hass)
     # Without a schema, the keys' descriptions go into the prompt.
-    contents = wine_details_prompt(hass, wine) + PROMPT_JSON_ANSWER.format(
+    contents = wine_details_prompt(hass, wine, language) + PROMPT_JSON_ANSWER.format(
         keys="".join(
             f"\n- {name}: {field.description}"
             for name, field in WineDetailsSchema.model_fields.items()

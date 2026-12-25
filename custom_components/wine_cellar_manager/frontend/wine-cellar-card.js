@@ -510,6 +510,18 @@ const WCM_TRANSLATIONS = {
     "err_import_empty": "The file has no rows.",
     "err_import_column": "The file has no column with the wine's name.",
     "err_import_many": "The file has too many bottles. Split it into smaller files.",
+    "err_ai_none": "No AI is set up. Choose one in the integration's options.",
+    "err_ai_unavailable": "The AI ({name}) is not available.",
+    "err_ai_answer": "The AI gave no usable answer. Try again.",
+    "err_ai_quota": "The AI's usage limit is reached. Try again later.",
+    "err_ai_key": "The AI refused its API key. Check the key.",
+    "err_ai_busy": "The AI is not responding at the moment. Try again later.",
+    "err_image_missing": "This photo no longer exists. Add it again.",
+    "err_image_save": "Home Assistant could not save the photo.",
+    "err_pictures_off": "Looking for pictures online is turned off in the integration's options.",
+    "err_connection": "The connection to Home Assistant was lost. Try again.",
+    "err_unexpected": "Something went wrong. The details are in Home Assistant's log.",
+    "card_error": "The Wine Cellar card has a problem:",
     "place_storage": "Stored elsewhere",
     "place_storage_hint": "In a case, at a friend's or with a merchant: no slot needed.",
     "place_ordered": "On its way",
@@ -1239,6 +1251,18 @@ const WCM_TRANSLATIONS = {
     "err_import_empty": "Le fichier ne contient aucune ligne.",
     "err_import_column": "Le fichier n’a aucune colonne avec le nom du vin.",
     "err_import_many": "Le fichier contient trop de bouteilles. Divisez-le en fichiers plus petits.",
+    "err_ai_none": "Aucune IA n’est configurée. Choisissez-en une dans les options de l’intégration.",
+    "err_ai_unavailable": "L’IA ({name}) n’est pas disponible.",
+    "err_ai_answer": "L’IA n’a pas donné de réponse utilisable. Réessayez.",
+    "err_ai_quota": "La limite d’utilisation de l’IA est atteinte. Réessayez plus tard.",
+    "err_ai_key": "L’IA a refusé sa clé d’API. Vérifiez la clé.",
+    "err_ai_busy": "L’IA ne répond pas en ce moment. Réessayez plus tard.",
+    "err_image_missing": "Cette photo n’existe plus. Ajoutez-la à nouveau.",
+    "err_image_save": "Home Assistant n’a pas pu enregistrer la photo.",
+    "err_pictures_off": "La recherche de photos en ligne est désactivée dans les options de l’intégration.",
+    "err_connection": "La connexion à Home Assistant a été perdue. Réessayez.",
+    "err_unexpected": "Une erreur s’est produite. Les détails se trouvent dans le journal de Home Assistant.",
+    "card_error": "La carte Wine Cellar a un problème :",
     "place_storage": "Gardée ailleurs",
     "place_storage_hint": "En caisse, chez un ami ou chez un marchand : pas besoin d’emplacement.",
     "place_ordered": "En route",
@@ -1968,6 +1992,18 @@ const WCM_TRANSLATIONS = {
     "err_import_empty": "Die Datei enthält keine Zeilen.",
     "err_import_column": "Die Datei hat keine Spalte mit dem Weinnamen.",
     "err_import_many": "Die Datei enthält zu viele Flaschen. Teilen Sie sie in kleinere Dateien auf.",
+    "err_ai_none": "Es ist keine KI eingerichtet. Wählen Sie eine in den Optionen der Integration.",
+    "err_ai_unavailable": "Die KI ({name}) ist nicht verfügbar.",
+    "err_ai_answer": "Die KI hat keine brauchbare Antwort gegeben. Versuchen Sie es noch einmal.",
+    "err_ai_quota": "Das Nutzungslimit der KI ist erreicht. Versuchen Sie es später noch einmal.",
+    "err_ai_key": "Die KI hat ihren API-Schlüssel abgelehnt. Prüfen Sie den Schlüssel.",
+    "err_ai_busy": "Die KI antwortet im Moment nicht. Versuchen Sie es später noch einmal.",
+    "err_image_missing": "Dieses Foto gibt es nicht mehr. Fügen Sie es noch einmal hinzu.",
+    "err_image_save": "Home Assistant konnte das Foto nicht speichern.",
+    "err_pictures_off": "Die Online-Suche nach Bildern ist in den Optionen der Integration ausgeschaltet.",
+    "err_connection": "Die Verbindung zu Home Assistant wurde unterbrochen. Versuchen Sie es noch einmal.",
+    "err_unexpected": "Etwas ist schiefgegangen. Einzelheiten stehen im Protokoll von Home Assistant.",
+    "card_error": "Die Wine-Cellar-Karte hat ein Problem:",
     "place_storage": "Anderswo gelagert",
     "place_storage_hint": "In einer Kiste, bei Freunden oder beim Händler: kein Platz nötig.",
     "place_ordered": "Unterwegs",
@@ -2697,6 +2733,18 @@ const WCM_TRANSLATIONS = {
     "err_import_empty": "El archivo no tiene filas.",
     "err_import_column": "El archivo no tiene ninguna columna con el nombre del vino.",
     "err_import_many": "El archivo tiene demasiadas botellas. Divídalo en archivos más pequeños.",
+    "err_ai_none": "No hay ninguna IA configurada. Elija una en las opciones de la integración.",
+    "err_ai_unavailable": "La IA ({name}) no está disponible.",
+    "err_ai_answer": "La IA no dio una respuesta utilizable. Inténtelo de nuevo.",
+    "err_ai_quota": "Se alcanzó el límite de uso de la IA. Inténtelo más tarde.",
+    "err_ai_key": "La IA rechazó su clave de API. Revise la clave.",
+    "err_ai_busy": "La IA no responde en este momento. Inténtelo más tarde.",
+    "err_image_missing": "Esta foto ya no existe. Añádala de nuevo.",
+    "err_image_save": "Home Assistant no pudo guardar la foto.",
+    "err_pictures_off": "La búsqueda de fotos en línea está desactivada en las opciones de la integración.",
+    "err_connection": "Se perdió la conexión con Home Assistant. Inténtelo de nuevo.",
+    "err_unexpected": "Algo salió mal. Los detalles están en el registro de Home Assistant.",
+    "card_error": "La tarjeta Wine Cellar tiene un problema:",
     "place_storage": "Guardada fuera",
     "place_storage_hint": "En una caja, en casa de un amigo o en una vinoteca comercial: no necesita posición.",
     "place_ordered": "En camino",
@@ -3426,6 +3474,18 @@ const WCM_TRANSLATIONS = {
     "err_import_empty": "Il file non ha righe.",
     "err_import_column": "Il file non ha una colonna con il nome del vino.",
     "err_import_many": "Il file ha troppe bottiglie. Dividilo in file più piccoli.",
+    "err_ai_none": "Nessuna IA è configurata. Scegline una nelle opzioni dell’integrazione.",
+    "err_ai_unavailable": "L’IA ({name}) non è disponibile.",
+    "err_ai_answer": "L’IA non ha dato una risposta utilizzabile. Riprova.",
+    "err_ai_quota": "Il limite di utilizzo dell’IA è stato raggiunto. Riprova più tardi.",
+    "err_ai_key": "L’IA ha rifiutato la sua chiave API. Controlla la chiave.",
+    "err_ai_busy": "L’IA non risponde in questo momento. Riprova più tardi.",
+    "err_image_missing": "Questa foto non esiste più. Aggiungila di nuovo.",
+    "err_image_save": "Home Assistant non è riuscito a salvare la foto.",
+    "err_pictures_off": "La ricerca di foto online è disattivata nelle opzioni dell’integrazione.",
+    "err_connection": "La connessione a Home Assistant è stata persa. Riprova.",
+    "err_unexpected": "Qualcosa è andato storto. I dettagli sono nel registro di Home Assistant.",
+    "card_error": "La scheda Wine Cellar ha un problema:",
     "place_storage": "Tenuta altrove",
     "place_storage_hint": "In cassa, da un amico o da un commerciante: non serve un posto.",
     "place_ordered": "In arrivo",
@@ -4155,6 +4215,18 @@ const WCM_TRANSLATIONS = {
     "err_import_empty": "Het bestand heeft geen rijen.",
     "err_import_column": "Het bestand heeft geen kolom met de wijnnaam.",
     "err_import_many": "Het bestand bevat te veel flessen. Splits het in kleinere bestanden.",
+    "err_ai_none": "Er is geen AI ingesteld. Kies er een in de opties van de integratie.",
+    "err_ai_unavailable": "De AI ({name}) is niet beschikbaar.",
+    "err_ai_answer": "De AI gaf geen bruikbaar antwoord. Probeer het opnieuw.",
+    "err_ai_quota": "De gebruikslimiet van de AI is bereikt. Probeer het later opnieuw.",
+    "err_ai_key": "De AI heeft de API-sleutel geweigerd. Controleer de sleutel.",
+    "err_ai_busy": "De AI reageert op dit moment niet. Probeer het later opnieuw.",
+    "err_image_missing": "Deze foto bestaat niet meer. Voeg hem opnieuw toe.",
+    "err_image_save": "Home Assistant kon de foto niet opslaan.",
+    "err_pictures_off": "Online naar foto's zoeken staat uit in de opties van de integratie.",
+    "err_connection": "De verbinding met Home Assistant is verbroken. Probeer het opnieuw.",
+    "err_unexpected": "Er ging iets mis. De details staan in het logboek van Home Assistant.",
+    "card_error": "De Wine Cellar-kaart heeft een probleem:",
     "place_storage": "Elders opgeslagen",
     "place_storage_hint": "In een kist, bij vrienden of bij een wijnhandel: geen plek nodig.",
     "place_ordered": "Onderweg",
@@ -4884,6 +4956,18 @@ const WCM_TRANSLATIONS = {
     "err_import_empty": "O arquivo não tem linhas.",
     "err_import_column": "O arquivo não tem uma coluna com o nome do vinho.",
     "err_import_many": "O arquivo tem garrafas demais. Divida-o em arquivos menores.",
+    "err_ai_none": "Nenhuma IA está configurada. Escolha uma nas opções da integração.",
+    "err_ai_unavailable": "A IA ({name}) não está disponível.",
+    "err_ai_answer": "A IA não deu uma resposta utilizável. Tente novamente.",
+    "err_ai_quota": "O limite de uso da IA foi atingido. Tente mais tarde.",
+    "err_ai_key": "A IA recusou a chave de API. Verifique a chave.",
+    "err_ai_busy": "A IA não está respondendo no momento. Tente mais tarde.",
+    "err_image_missing": "Esta foto não existe mais. Adicione-a novamente.",
+    "err_image_save": "O Home Assistant não conseguiu salvar a foto.",
+    "err_pictures_off": "A busca de fotos online está desativada nas opções da integração.",
+    "err_connection": "A conexão com o Home Assistant foi perdida. Tente novamente.",
+    "err_unexpected": "Algo deu errado. Os detalhes estão no registro do Home Assistant.",
+    "card_error": "O cartão Wine Cellar tem um problema:",
     "place_storage": "Guardada fora",
     "place_storage_hint": "Numa caixa, na casa de um amigo ou num comerciante: não precisa de posição.",
     "place_ordered": "A caminho",
@@ -5643,6 +5727,18 @@ const WCM_TRANSLATIONS = {
     "err_import_empty": "Plik nie ma żadnych wierszy.",
     "err_import_column": "W pliku brakuje kolumny z nazwą wina.",
     "err_import_many": "W pliku jest za dużo butelek. Podziel go na mniejsze pliki.",
+    "err_ai_none": "Nie skonfigurowano AI. Wybierz ją w opcjach integracji.",
+    "err_ai_unavailable": "AI ({name}) jest niedostępna.",
+    "err_ai_answer": "AI nie dała użytecznej odpowiedzi. Spróbuj ponownie.",
+    "err_ai_quota": "Osiągnięto limit użycia AI. Spróbuj ponownie później.",
+    "err_ai_key": "AI odrzuciła klucz API. Sprawdź klucz.",
+    "err_ai_busy": "AI w tej chwili nie odpowiada. Spróbuj ponownie później.",
+    "err_image_missing": "Tego zdjęcia już nie ma. Dodaj je ponownie.",
+    "err_image_save": "Home Assistant nie mógł zapisać zdjęcia.",
+    "err_pictures_off": "Szukanie zdjęć w internecie jest wyłączone w opcjach integracji.",
+    "err_connection": "Utracono połączenie z Home Assistant. Spróbuj ponownie.",
+    "err_unexpected": "Coś poszło nie tak. Szczegóły są w dzienniku Home Assistant.",
+    "card_error": "Karta Wine Cellar ma problem:",
     "place_storage": "Przechowywane",
     "place_storage_hint": "W skrzynce, u znajomych albo u sprzedawcy: miejsce w piwnicy nie jest potrzebne.",
     "place_ordered": "W drodze",
@@ -6372,6 +6468,18 @@ const WCM_TRANSLATIONS = {
     "err_import_empty": "文件中没有任何行。",
     "err_import_column": "文件中没有酒名列。",
     "err_import_many": "文件中的酒太多。请拆分成较小的文件。",
+    "err_ai_none": "尚未设置 AI。请在集成选项中选择一个。",
+    "err_ai_unavailable": "AI（{name}）不可用。",
+    "err_ai_answer": "AI 没有给出可用的回答。请重试。",
+    "err_ai_quota": "已达到 AI 的使用上限。请稍后再试。",
+    "err_ai_key": "AI 拒绝了其 API 密钥。请检查密钥。",
+    "err_ai_busy": "AI 目前没有响应。请稍后再试。",
+    "err_image_missing": "这张照片已不存在。请重新添加。",
+    "err_image_save": "Home Assistant 无法保存照片。",
+    "err_pictures_off": "集成选项中已关闭在线查找图片。",
+    "err_connection": "与 Home Assistant 的连接已断开。请重试。",
+    "err_unexpected": "出现问题。详细信息请查看 Home Assistant 日志。",
+    "card_error": "Wine Cellar 卡片出现问题：",
     "place_storage": "存放在别处",
     "place_storage_hint": "装在箱中、放在朋友家或酒商处：无需酒位。",
     "place_ordered": "运送途中",
@@ -6593,9 +6701,52 @@ const WCM_TRANSLATIONS = {
 };
 
 let _wcmLang = "en";
+// The number format of the user's Home Assistant profile.
+let _wcmNumbers = "language";
 
-function _wcmSetLang(lang) {
-  _wcmLang = String(lang || "en");
+function _wcmSetLang(hass) {
+  _wcmLang = String((hass && hass.language) || "en");
+  _wcmNumbers = String((hass && hass.locale && hass.locale.number_format) || "language");
+}
+
+// What the texts on screen are written for: they change with it.
+function _wcmLocaleKey() {
+  return _wcmLang + "|" + _wcmNumbers;
+}
+
+// Numbers and prices are written as in the rest of Home Assistant: by the
+// user's language, unless their profile asks for another format. One formatter
+// per kind, as making one costs more than using it (All Bottles and Stats
+// write every price).
+const _WCM_NUMBER_LOCALES = { comma_decimal: "en-US", decimal_comma: "de", space_comma: "fr", quote_decimal: "de-CH", none: "en-US" };
+const _wcmFormatters = {};
+function _wcmNumberFormat(options) {
+  var key = _wcmLocaleKey() + JSON.stringify(options);
+  if (_wcmFormatters[key]) return _wcmFormatters[key];
+  var locale = _wcmNumbers === "system" ? undefined : _WCM_NUMBER_LOCALES[_wcmNumbers] || _wcmLang;
+  if (_wcmNumbers === "none") options = Object.assign({ useGrouping: false }, options);
+  var format;
+  try {
+    format = new Intl.NumberFormat(locale, options);
+  } catch (err) {
+    format = new Intl.NumberFormat(undefined, options);
+  }
+  return (_wcmFormatters[key] = format);
+}
+
+// The countries wine comes from.
+const _WCM_COUNTRIES = ("AL AM AR AT AU AZ BA BE BG BO BR CA CH CL CN CO CU CY CZ DE DK DO DZ EC EE EG ES ET FI FR GB GE GR HR HU ID IE IL IN IR IT " +
+  "JO JP KE KR KZ LB LI LT LU LV MA MD ME MG MK MT MX MY NL NO NZ PE PL PS PT PY RO RS RU SE SI SK SM SY TH TJ TM TN TR TW TZ UA US UY UZ VE VN XK ZA ZW").split(" ");
+const _wcmRegionNames = {};
+// The name of a country in a language, "" where the browser does not know it.
+function _wcmCountryName(code, lang, style) {
+  var key = lang + "|" + (style || "long");
+  try {
+    if (!_wcmRegionNames[key]) _wcmRegionNames[key] = new Intl.DisplayNames([lang], { type: "region", style: style || "long", fallback: "none" });
+    return _wcmRegionNames[key].of(code) || "";
+  } catch (err) {
+    return "";
+  }
 }
 
 function _T(key, vars) {
@@ -8900,7 +9051,7 @@ class WineCellarCard extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
-    _wcmSetLang(hass && hass.language);
+    _wcmSetLang(hass);
     this._ensureLiveUpdates();
     this._syncClimate();
     // Hass updates come often: after a failed load, try again every 30 s
@@ -8908,8 +9059,8 @@ class WineCellarCard extends HTMLElement {
     if (this._loadFailedAt && Date.now() - this._loadFailedAt < 30000) return;
     if (!this.shadowRoot || !this._hasRendered || this._loadFailedAt) {
       this.render(true);
-    } else if (this._paintedLang !== _wcmLang) {
-      // The user switched language: draw the card again in the new one.
+    } else if (this._paintedLang !== _wcmLocaleKey()) {
+      // The user switched language or number format: draw the card again.
       this.render(false);
     }
   }
@@ -9016,7 +9167,7 @@ class WineCellarCard extends HTMLElement {
   static async getConfigForm() {
     var app = document.querySelector("home-assistant");
     var hass = app && app.hass;
-    if (hass) _wcmSetLang(hass.language);
+    if (hass) _wcmSetLang(hass);
     var cellars = [];
     try {
       cellars = ((await hass.callWS({ type: "wine_cellar_manager/data" })).cellars || []).map(function (c) { return c.name; }).filter(Boolean);
@@ -9332,8 +9483,21 @@ class WineCellarCard extends HTMLElement {
 
   // Server errors reach the card as "code: English text" (see _callWS).
   // Known ones become a translated sentence; others lose the code prefix.
+  // An AI's own words stay as they are, unless they tell of a used-up limit,
+  // a refused key or a service that is down.
   _friendlyError(err) {
     var raw = err && err.message ? String(err.message) : String(err == null ? "" : err);
+    var ai = /^(?:[a-z_]+:\s*)?(?:Gemini API call|AI Task) failed:\s*/i;
+    if (ai.test(raw)) {
+      raw = raw.replace(ai, "");
+      var missing = /^(ai_task\.\S+) is not available/i.exec(raw);
+      if (missing) return _T("err_ai_unavailable", { name: missing[1] });
+      if (/returned (no|an unexpected) answer/i.test(raw)) return _T("err_ai_answer");
+      if (/\b429\b|RESOURCE_EXHAUSTED|quota|rate.?limit|too many requests/i.test(raw)) return _T("err_ai_quota");
+      if (/\b40[13]\b|UNAUTHENTICATED|PERMISSION_DENIED|API.?key.*(invalid|expired|not valid|incorrect)|(invalid|expired|incorrect).*API.?key/i.test(raw)) return _T("err_ai_key");
+      if (/\b50[0234]\b|\bUNAVAILABLE\b|overloaded|timed? ?out|cannot connect|connection (error|refused|reset)|name resolution|name or service|\bDNS\b/i.test(raw)) return _T("err_ai_busy");
+      return raw || _T("unknown_error");
+    }
     var known = [
       [/shelf that still contains bottles/i, "err_shelf_has_bottles"],
       [/shrink front capacity/i, "err_shrink_front"],
@@ -9360,7 +9524,16 @@ class WineCellarCard extends HTMLElement {
       [/no column with the (name of the )?wine/i, "err_import_column"],
       [/more than \d+ bottles/i, "err_import_many"],
       [/^unauthorized:/i, "err_read_only"],
-      [/^no_entry:/i, "err_no_entry"]
+      [/^no_entry:|manager is not loaded/i, "err_no_entry"],
+      [/no AI is chosen/i, "err_ai_none"],
+      [/only uploaded label images|label image not found|invalid label image/i, "err_image_missing"],
+      [/image is too large/i, "err_image_too_large"],
+      [/not a recognized image|image is empty|not valid base64/i, "sheet_err_photo_format"],
+      [/could not save the image/i, "err_image_save"],
+      [/picture search is turned off/i, "err_pictures_off"],
+      [/bottles to swap were not found/i, "err_bottle_missing"],
+      [/connection lost/i, "err_connection"],
+      [/^([a-z_]+:\s*)?unexpected error;/i, "err_unexpected"]
     ];
     for (var i = 0; i < known.length; i++) {
       if (known[i][0].test(raw)) return _T(known[i][1]);
@@ -9501,16 +9674,9 @@ class WineCellarCard extends HTMLElement {
   _formatPrice(value) {
     var num = value === null || value === undefined || value === "" ? NaN : Number(value);
     if (!Number.isFinite(num)) return "—";
-    // One formatter per currency: building one costs more than formatting
-    // (All Bottles and Stats format every price).
-    var currency = this._currency();
-    if (!this._priceFormat || this._priceFormat.currency !== currency) {
-      this._priceFormat = {
-        currency: currency,
-        format: new Intl.NumberFormat(undefined, { style: "currency", currency: currency, maximumFractionDigits: 2 })
-      };
-    }
-    return this._priceFormat.format.format(num);
+    // Every price is in the same currency, so its short sign is enough: "$",
+    // not "CA$".
+    return _wcmNumberFormat({ style: "currency", currency: this._currency(), currencyDisplay: "narrowSymbol" }).format(num);
   }
 
   /* Filters. A search is its words plus four facets (drinking status, wine
@@ -9536,8 +9702,39 @@ class WineCellarCard extends HTMLElement {
     return _WCM_SHEET_TYPES.indexOf(type) === -1 ? "other" : type;
   }
 
+  // A country counts once, in whichever language it was typed or an AI wrote
+  // it ("Italy", "Italien"): its key is the English name.
   _countryKey(country) {
-    return this._foldSearchText(country);
+    var text = this._foldSearchText(country);
+    var code = text && this._countryCodes()[text];
+    return code ? this._foldSearchText(_wcmCountryName(code, "en")) : text;
+  }
+
+  // The code of each country by its folded names, in the card's languages and
+  // the user's own.
+  _countryCodes() {
+    if (this._countryCodesCache && this._countryCodesCache.lang === _wcmLang) return this._countryCodesCache.codes;
+    var self = this;
+    var codes = { usa: "US", "u.s.a.": "US", "czech republic": "CZ" };
+    Object.keys(WCM_TRANSLATIONS).concat(_wcmLang).forEach(function (lang) {
+      ["long", "short"].forEach(function (style) {
+        _WCM_COUNTRIES.forEach(function (code) {
+          var name = self._foldSearchText(_wcmCountryName(code, lang, style));
+          if (name && !codes[name]) codes[name] = code;
+        });
+      });
+    });
+    this._countryCodesCache = { lang: _wcmLang, codes: codes };
+    return codes;
+  }
+
+  // What a country is called: as the user spells it, or by its name in the
+  // user's language when the bottles have it in several ({spelling: count}).
+  _countryLabel(key, counts) {
+    var self = this;
+    var words = Object.keys(counts || {}).map(function (s) { return self._foldSearchText(s); });
+    var mixed = words.some(function (w) { return w !== words[0]; });
+    return (mixed && _wcmCountryName(this._countryCodes()[words[0]], _wcmLang)) || this._commonSpelling(counts) || key;
   }
 
   _passesFacets(bottle) {
@@ -9666,7 +9863,7 @@ class WineCellarCard extends HTMLElement {
       model.hits = ranked.map(function (x) { return x.b; });
     }
 
-    Object.keys(spellings).forEach(function (k) { model.countryLabel[k] = self._commonSpelling(spellings[k]); });
+    Object.keys(spellings).forEach(function (k) { model.countryLabel[k] = self._countryLabel(k, spellings[k]); });
 
     this._filterCache = { data: data, bottles: bottles, key: key, model: model };
     return model;
@@ -9981,7 +10178,7 @@ class WineCellarCard extends HTMLElement {
       this._foundSyntaxDuplicates = this._computeSyntaxDuplicates();
     } catch (err) {
       console.error("Syntax anomaly scanner crashed:", err);
-      this._setFormError(_T("scanner_error") + (err.message || err));
+      this._setFormError(_T("scanner_error") + this._friendlyError(err));
     } finally {
       this._duplicateManagerSearching = false;
       this._duplicateManagerHasSearched = true;
@@ -14583,7 +14780,7 @@ class WineCellarCard extends HTMLElement {
         self._collator().compare(self._str(a.wine_name), self._str(b.wine_name));
     });
     var countryList = Object.keys(countries).map(function (key) {
-      return { key: key, label: key ? self._commonSpelling(spellings[key]) || key : "", count: countries[key] };
+      return { key: key, label: key ? self._countryLabel(key, spellings[key]) : "", count: countries[key] };
     }).sort(function (a, b) {
       return (b.count - a.count) || ((a.key ? 0 : 1) - (b.key ? 0 : 1)) || self._collator().compare(a.label, b.label);
     });
@@ -14618,10 +14815,7 @@ class WineCellarCard extends HTMLElement {
         '<h2 class="bl-title" id="st-none-t">' + esc(_T("stats_empty_title")) + '</h2><p class="bl-start-sub">' + esc(_T("stats_empty_body")) + "</p></div></section>" +
         this._renderRecentlyEnjoyed(data) + "</div>";
     }
-    if (!this._statsNumber || this._statsNumber.lang !== _wcmLang) {
-      this._statsNumber = { lang: _wcmLang, format: new Intl.NumberFormat(_wcmLang, { maximumFractionDigits: 1 }) };
-    }
-    var number = this._statsNumber.format;
+    var number = _wcmNumberFormat({ maximumFractionDigits: 1 });
     // chars: how long the value reads, in digits, for its size (see the CSS).
     function kpi(icon, label, valueHtml, sub, chars) {
       return '<div class="st-kpi" style="--chars:' + Math.max(4, chars) + '"><span class="st-kpi-ico" aria-hidden="true">' + _WCM_ICONS[icon] + '</span><span class="st-kpi-l">' + esc(label) + "</span>" +
@@ -15052,7 +15246,7 @@ class WineCellarCard extends HTMLElement {
       ["region", _T("region"), bottle.region],
       ["country", _T("country"), bottle.country],
       ["alcohol_pct", _T("alcohol_pct"), has(bottle.alcohol_pct) ? this._number(bottle.alcohol_pct, 1) + " %" : ""],
-      ["serving_temp", _T("serving_temp"), has(bottle.serving_temp) ? this._number(bottle.serving_temp, 1) + " °C" : ""],
+      ["serving_temp", _T("serving_temp"), has(bottle.serving_temp) ? this._number(this._servingShown(bottle.serving_temp), 1) + this._degrees() : ""],
       ["saq_url", _T("sheet_link"), saqUrl, saqUrl ? '<a class="bv-link" href="' + esc(saqUrl) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(this._linkLabel(saqUrl)) + '</span><span aria-hidden="true">↗</span></a>' : ""]
     ]) + facts("bt_this_bottle", [
       ["size_ml", _T("bottle_size"), this._sizeLabel(bottle.size_ml)],
@@ -15263,8 +15457,10 @@ class WineCellarCard extends HTMLElement {
         ' inputmode="numeric" maxlength="4" autocomplete="off" placeholder="' + esc(placeholder) + '">';
     }
     function decimal(name, suffix, step) {
+      var value = v(name, "");
+      if (name === "serving_temp" && !(typed && typed[name] !== undefined)) value = self._servingShown(value);
       return '<div class="sheet-affix"><input id="wcm-f-' + name + '" class="sheet-in sheet-num" type="number" step="' + step + '" min="0" name="' + name + '"' +
-        ' value="' + esc(v(name, "")) + '" inputmode="decimal"><b>' + esc(suffix) + "</b></div>";
+        ' value="' + esc(value) + '" inputmode="decimal"><b>' + esc(suffix) + "</b></div>";
     }
 
     var title = isEdit ? (bottle.wine_name || _T("unnamed_wine")) : _T("sheet_add_title");
@@ -15341,7 +15537,7 @@ class WineCellarCard extends HTMLElement {
       "<small>" + esc(_T("sheet_peak_hint")) + "</small></div>" + errorBox("window") + "</div>" +
       '<div class="sheet-fld" data-f="rating"><div class="sheet-lrow"><span class="sheet-lbl">' + esc(_T("rating")) + '</span><span class="sheet-mark"></span></div>' + stars + errorBox("rating") + "</div>" +
       field("notes", _T("notes"), '<textarea id="wcm-f-notes" class="sheet-in" name="notes" rows="3" maxlength="500">' + esc(v("notes", "")) + "</textarea>") +
-      '<div class="sheet-2 sheet-keep">' + field("serving_temp", _T("serving_temp"), decimal("serving_temp", "°C", "0.5")) + field("alcohol_pct", _T("alcohol_pct"), decimal("alcohol_pct", "%", "0.1")) + "</div>" +
+      '<div class="sheet-2 sheet-keep">' + field("serving_temp", _T("serving_temp"), decimal("serving_temp", this._degrees().trim(), this._usesFahrenheit() ? "1" : "0.5")) + field("alcohol_pct", _T("alcohol_pct"), decimal("alcohol_pct", "%", "0.1")) + "</div>" +
       '<div class="sheet-2">' +
       field("barcode", _T("sheet_barcode"), '<div class="sheet-inline"><input id="wcm-f-barcode" class="sheet-in sheet-num" name="barcode" value="' + esc(v("barcode", "")) + '" inputmode="numeric" autocomplete="off">' +
         '<button type="button" class="btn" data-sheet-lookup>' + esc(_T("sheet_lookup")) + "</button></div>") +
@@ -15768,9 +15964,11 @@ class WineCellarCard extends HTMLElement {
 
   // The details of a bottle, or of the sheet, as comparable texts.
   _sameDetails(get) {
+    var self = this;
     var out = {};
     Object.keys(_WCM_SAME_LABELS).forEach(function (key) {
       var value = String(key === "window" ? "" : (get(key) == null ? "" : get(key))).trim();
+      if (key === "serving_temp") value = String(self._servingShown(value));
       if (/^(price|serving_temp|alcohol_pct)$/.test(key) && value) value = String(Number(value));
       out[key] = key === "wine_type" && value === "unset" ? "" : value;
     });
@@ -15783,6 +15981,7 @@ class WineCellarCard extends HTMLElement {
 
   _sheetDetails(form) {
     var values = this._sheetValues(form, Object.keys(_WCM_SAME_LABELS).concat(_WCM_WINDOW));
+    values.serving_temp = this._servingStored(values.serving_temp);
     return this._sameDetails(function (key) { return values[key]; });
   }
 
@@ -16146,6 +16345,7 @@ class WineCellarCard extends HTMLElement {
         next = next.toLowerCase() === "rose" ? "rosé" : next.toLowerCase();
         if (_WCM_SHEET_TYPES.indexOf(next) < 0) next = "other";
       }
+      if (name === "serving_temp") next = String(self._servingShown(next));
       if (name === "rating") next = String(Math.max(0, Math.min(5, Number(next) || 0)) * (self._usesPoints() ? 20 : 1));
       if (name === "size_ml" && (next === "750" || !control.querySelector('option[value="' + self._cssEscape(next) + '"]'))) return;
       if (current === next) return;
@@ -16712,7 +16912,7 @@ class WineCellarCard extends HTMLElement {
       if (box && empty) box.classList.add("is-shimmer");
     });
     try {
-      var result = await this._callWS(Object.assign({ type: "wine_cellar_manager/unified_analyze" },
+      var result = await this._callWS(Object.assign({ type: "wine_cellar_manager/unified_analyze", language: _wcmLang },
         source.wine ? { wine: source.wine } : { image_path: source.image_path || "", barcode: source.barcode || "" }));
       if (outdated()) return;
       if (replaced()) {
@@ -16732,7 +16932,7 @@ class WineCellarCard extends HTMLElement {
           this._setSheetNote(live, { kind: "cellar", text: source.fromCellar, undo: true });
           return;
         }
-        var none = source.wine ? _T("sheet_note_wine_none") : result && result.not_found ? _T("sheet_note_barcode_unknown") : (result && result.message) || _T("sheet_note_none");
+        var none = source.wine ? _T("sheet_note_wine_none") : result && result.not_found ? _T("sheet_note_barcode_unknown") : _T("sheet_note_none");
         this._setSheetNote(live, { kind: "warn", text: none });
         return;
       }
@@ -17081,7 +17281,7 @@ class WineCellarCard extends HTMLElement {
       vintage: this._intOrNull(fd.get("vintage")),
       wine_type: text("wine_type") || "unset",
       price: this._floatOrNull(fd.get("price")),
-      serving_temp: this._floatOrNull(fd.get("serving_temp")),
+      serving_temp: this._servingStored(fd.get("serving_temp"), m.bottle && m.bottle.serving_temp),
       alcohol_pct: this._floatOrNull(fd.get("alcohol_pct")),
       image_path: text("image_path"),
       barcode: text("barcode"),
@@ -18587,11 +18787,7 @@ class WineCellarCard extends HTMLElement {
   }
 
   _number(value, digits) {
-    try {
-      return Number(value).toLocaleString(_wcmLang, { maximumFractionDigits: digits === undefined ? 1 : digits });
-    } catch (err) {
-      return String(value);
-    }
+    return _wcmNumberFormat({ maximumFractionDigits: digits === undefined ? 1 : digits }).format(Number(value));
   }
 
   // value: stars, null without a rating.
@@ -19725,6 +19921,24 @@ class WineCellarCard extends HTMLElement {
     return units.temperature === "°F";
   }
 
+  _degrees() {
+    return this._usesFahrenheit() ? " °F" : " °C";
+  }
+
+  // A serving temperature is stored in °C and shown in the home's unit, to the
+  // whole degree in °F. was is the one stored before: it stays exactly as it
+  // is when the user left it alone (18 °C shows as 64 °F, which is 17.8 °C).
+  _servingShown(celsius) {
+    if (celsius === null || celsius === undefined || String(celsius).trim() === "" || !Number.isFinite(Number(celsius))) return "";
+    return this._usesFahrenheit() ? Math.round(Number(celsius) * 1.8 + 32) : Number(celsius);
+  }
+
+  _servingStored(shown, was) {
+    var value = this._floatOrNull(shown);
+    if (value === null || !this._usesFahrenheit()) return value;
+    return this._servingShown(was) === value ? Number(was) : Math.round((value - 32) / 0.18) / 10;
+  }
+
   _climateLimit(cellar, key) {
     var value = cellar[key];
     return value === null || value === undefined ? _WCM_CLIMATE[key] : Number(value);
@@ -19741,7 +19955,7 @@ class WineCellarCard extends HTMLElement {
     return ["temperature", "humidity"].map(function (kind) {
       if (!cellar[kind + "_entity"]) return "";
       var value = self._reading(cellar, kind);
-      var text = value === null ? "—" : kind === "humidity" ? Math.round(value) + " %" : self._number(self._usesFahrenheit() ? value * 1.8 + 32 : value) + (self._usesFahrenheit() ? " °F" : " °C");
+      var text = value === null ? "—" : kind === "humidity" ? Math.round(value) + " %" : self._number(self._usesFahrenheit() ? value * 1.8 + 32 : value) + self._degrees();
       var wrong = value === null ? "" : value < self._climateLimit(cellar, kind + "_min") ? (kind === "humidity" ? "climate_dry" : "climate_cold") : value > self._climateLimit(cellar, kind + "_max") ? (kind === "humidity" ? "climate_damp" : "climate_warm") : "";
       return '<span class="climate-i' + (wrong ? " is-wrong" : "") + '" title="' + esc(_T(kind)) + '">' + _WCM_ICONS[wrong ? "alert" : kind] + '<span class="sr-only">' + esc(_T(kind)) + " </span>" + esc(text) + (wrong ? " · " + esc(_T(wrong)) : "") + "</span>";
     }).join("");
@@ -19827,7 +20041,7 @@ class WineCellarCard extends HTMLElement {
       var shownCellar = this._shownCellarId();
       this._rememberView();
       var snapshot = JSON.stringify({
-        lang: _wcmLang,
+        lang: _wcmLocaleKey(),
         view: this._view || "cellars",
         cellar: shownCellar,
         modal: this._modal ? {
@@ -19914,7 +20128,7 @@ class WineCellarCard extends HTMLElement {
         '<div class="main-scroll-content" id="wcm-view" role="tabpanel" aria-labelledby="wcm-tab-' + view + '">' + body + "</div>" + modal + cleanupModal + "</div></ha-card>";
       this._paintedView = view;
       this._paintedCellar = shownCellar;
-      this._paintedLang = _wcmLang;
+      this._paintedLang = _wcmLocaleKey();
 
       var self = this;
       var root = this.shadowRoot;
@@ -20708,7 +20922,7 @@ class WineCellarCard extends HTMLElement {
       var message = err && err.message ? err.message : _T("unknown_error");
       this.shadowRoot.innerHTML =
         "<ha-card><div style='padding:16px;color:var(--error-color,#db4437)'>" +
-        "<strong>Wine Cellar card error:</strong><br>" +
+        "<strong>" + this._escape(_T("card_error")) + "</strong><br>" +
         this._escape(message) +
         "</div></ha-card>";
     } finally {

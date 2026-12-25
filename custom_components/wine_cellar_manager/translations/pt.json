@@ -303,6 +303,21 @@
     },
     "no_such_cellar": {
       "message": "Não existe nenhuma adega chamada {cellar}."
+    },
+    "no_such_bottle": {
+      "message": "Esta garrafa não está na adega."
+    },
+    "not_enough_slots": {
+      "message": "Não há lugares livres suficientes."
+    },
+    "years_order": {
+      "message": "Os anos da janela de consumo não estão por ordem."
+    },
+    "no_such_wish": {
+      "message": "Este vinho já não está na lista de desejos."
+    },
+    "no_wine_name": {
+      "message": "O vinho precisa de um nome."
     }
   },
   "selector": {

@@ -11,12 +11,12 @@ from homeassistant.components.todo import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import DOMAIN
 from .drinking import wine_title
 from .entity import WineCellarEntity
+from .services import action_error
 
 
 async def async_setup_entry(
@@ -66,7 +66,7 @@ class WishList(WineCellarEntity, TodoListEntity):
         try:
             await self._store.async_save_wish(wish_id, changes)
         except ValueError as err:
-            raise ServiceValidationError(str(err)) from err
+            raise action_error(err) from err
 
     async def async_create_todo_item(self, item: TodoItem) -> None:
         """Add a wine, by what was typed or said."""

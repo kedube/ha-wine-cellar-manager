@@ -303,6 +303,21 @@
     },
     "no_such_cellar": {
       "message": "Nie ma piwnicy o nazwie {cellar}."
+    },
+    "no_such_bottle": {
+      "message": "Nie ma takiej butelki w piwnicy."
+    },
+    "not_enough_slots": {
+      "message": "Nie ma wystarczającej liczby wolnych miejsc."
+    },
+    "years_order": {
+      "message": "Lata okna picia nie są w kolejności."
+    },
+    "no_such_wish": {
+      "message": "Tego wina nie ma już na liście życzeń."
+    },
+    "no_wine_name": {
+      "message": "Wino musi mieć nazwę."
     }
   },
   "selector": {

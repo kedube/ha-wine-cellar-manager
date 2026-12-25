@@ -303,6 +303,21 @@
     },
     "no_such_cellar": {
       "message": "Es gibt keinen Keller namens {cellar}."
+    },
+    "no_such_bottle": {
+      "message": "Diese Flasche gibt es im Keller nicht."
+    },
+    "not_enough_slots": {
+      "message": "Es sind nicht genug Plätze frei."
+    },
+    "years_order": {
+      "message": "Die Jahre des Trinkfensters sind nicht in der richtigen Reihenfolge."
+    },
+    "no_such_wish": {
+      "message": "Dieser Wein steht nicht mehr auf der Wunschliste."
+    },
+    "no_wine_name": {
+      "message": "Der Wein braucht einen Namen."
     }
   },
   "selector": {

@@ -303,6 +303,21 @@
     },
     "no_such_cellar": {
       "message": "没有名为 {cellar} 的酒窖。"
+    },
+    "no_such_bottle": {
+      "message": "酒窖中没有这瓶酒。"
+    },
+    "not_enough_slots": {
+      "message": "空位不足。"
+    },
+    "years_order": {
+      "message": "适饮期的年份顺序不正确。"
+    },
+    "no_such_wish": {
+      "message": "这款酒已不在愿望清单中。"
+    },
+    "no_wine_name": {
+      "message": "酒需要有名称。"
     }
   },
   "selector": {

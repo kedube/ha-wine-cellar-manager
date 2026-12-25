@@ -303,6 +303,21 @@
     },
     "no_such_cellar": {
       "message": "Aucun cellier ne s’appelle {cellar}."
+    },
+    "no_such_bottle": {
+      "message": "Cette bouteille est introuvable dans les celliers."
+    },
+    "not_enough_slots": {
+      "message": "Il n’y a pas assez d’emplacements libres."
+    },
+    "years_order": {
+      "message": "Les années de la fenêtre de dégustation ne sont pas dans l’ordre."
+    },
+    "no_such_wish": {
+      "message": "Ce vin n’est plus dans la liste d’envies."
+    },
+    "no_wine_name": {
+      "message": "Le vin doit avoir un nom."
     }
   },
   "selector": {

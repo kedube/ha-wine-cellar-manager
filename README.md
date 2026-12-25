@@ -145,7 +145,7 @@ Go to **Settings** > **Devices & services** > **Wine Cellar Manager** and select
 | Warn me when a cellar is too warm, cold, dry or damp | Off | Sends a message when a cellar has been outside its limits for half an hour. Choose its sensors and limits [in the card](docs/user-guide.md#temperature-and-humidity). |
 | Send messages to | *(empty)* | For example your phone. Leave empty to see the messages in Home Assistant itself. |
 
-Prices are shown, and asked from the AI, in the currency set in **Settings** > **System** > **General**. Changing the currency does not convert the prices you already saved.
+Prices are shown, and asked from the AI, in the currency set in **Settings** > **System** > **General**. Changing the currency does not convert the prices you already saved. Numbers are written in the format set in your Home Assistant profile.
 
 ## Adding the card
 

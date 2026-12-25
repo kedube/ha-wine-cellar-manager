@@ -303,6 +303,21 @@
     },
     "no_such_cellar": {
       "message": "Er is geen kelder met de naam {cellar}."
+    },
+    "no_such_bottle": {
+      "message": "Deze fles ligt niet in de kelder."
+    },
+    "not_enough_slots": {
+      "message": "Er zijn niet genoeg vrije plaatsen."
+    },
+    "years_order": {
+      "message": "De jaren van het drinkvenster staan niet in de juiste volgorde."
+    },
+    "no_such_wish": {
+      "message": "Deze wijn staat niet meer op de verlanglijst."
+    },
+    "no_wine_name": {
+      "message": "De wijn heeft een naam nodig."
     }
   },
   "selector": {

@@ -102,6 +102,23 @@ _FIELDS = (
 )
 
 
+# The store's errors that an action can cause, and their translations.
+_ERRORS = {
+    "Bottle not found": "no_such_bottle",
+    "Not enough free slots": "not_enough_slots",
+    "The drinking window's years are not in order": "years_order",
+    "This wine is no longer on the wish list": "no_such_wish",
+    "Wine name is required": "no_wine_name",
+}
+
+
+def action_error(err: ValueError) -> ServiceValidationError:
+    """An error of the store as an action reports it."""
+    if key := _ERRORS.get(str(err)):
+        return ServiceValidationError(translation_domain=DOMAIN, translation_key=key)
+    return ServiceValidationError(str(err))
+
+
 def _store(hass: HomeAssistant) -> WineCellarStore:
     if (entry_data := _loaded_entry_data(hass)) is None:
         # The caller (an automation, the developer tools) sees why.
@@ -172,7 +189,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         try:
             added = await store.async_add_bottles([wine] * quantity, cellar_id, strict=True)
         except ValueError as err:
-            raise ServiceValidationError(str(err)) from err
+            raise action_error(err) from err
         return {"bottle_ids": added["ids"]}
 
     async def handle_consume(call: ServiceCall) -> None:
@@ -181,7 +198,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         try:
             await store.async_consume_bottle(journal.pop("bottle_id"), **journal)
         except ValueError as err:
-            raise ServiceValidationError(str(err)) from err
+            raise action_error(err) from err
 
     async def handle_move(call: ServiceCall) -> None:
         store = await _async_store_to_change(hass, call)
@@ -194,7 +211,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
                 place_note=call.data.get("place_note"),
             )
         except ValueError as err:
-            raise ServiceValidationError(str(err)) from err
+            raise action_error(err) from err
 
     async def handle_get(call: ServiceCall) -> ServiceResponse:
         data = await _store(hass).async_get_cached()

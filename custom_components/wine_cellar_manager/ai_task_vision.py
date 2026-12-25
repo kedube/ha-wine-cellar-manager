@@ -158,13 +158,14 @@ async def async_analyze_wine(
     hass: HomeAssistant,
     barcode: str | None = None,
     image_path: str | None = None,
+    language: str = "",
 ) -> dict[str, Any]:
     """Analyze a wine using its barcode or label image."""
     if barcode and not image_path:
         answer = await _async_ask(
             hass,
             "barcode lookup",
-            barcode_lookup_prompt(hass, barcode) + PROMPT_BARCODE_SOURCE,
+            barcode_lookup_prompt(hass, barcode, language) + PROMPT_BARCODE_SOURCE,
             BarcodeLookupSchema,
         )
         # Without a page, the answer came from the model's memory, which cannot
@@ -177,7 +178,7 @@ async def async_analyze_wine(
     if not image_path:
         raise ValueError("An image path is required for vision analysis.")
     answer = await _async_ask(
-        hass, "label reading", label_prompt(hass), WineAnalysisSchema, image_path
+        hass, "label reading", label_prompt(hass, language), WineAnalysisSchema, image_path
     )
     return {
         "suggestion": _normalize_label_suggestion(answer, image_path),
@@ -186,12 +187,14 @@ async def async_analyze_wine(
     }
 
 
-async def async_complete_wine(hass: HomeAssistant, wine: dict[str, Any]) -> dict[str, Any]:
+async def async_complete_wine(
+    hass: HomeAssistant, wine: dict[str, Any], language: str = ""
+) -> dict[str, Any]:
     """Find out what is missing about a bottle typed in by hand."""
     answer = await _async_ask(
         hass,
         "wine lookup",
-        wine_details_prompt(hass, wine) + PROMPT_WINE_SOURCE,
+        wine_details_prompt(hass, wine, language) + PROMPT_WINE_SOURCE,
         WineLookupSchema,
     )
     source = answer.pop("source_url", None)
