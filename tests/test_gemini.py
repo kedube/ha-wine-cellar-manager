@@ -134,6 +134,8 @@ async def test_analyze_cannot_delete_a_label_still_in_use(
 
     await _raw(client, type="unified_analyze",
                image_path=f"{LABELS}temp_barcode_x/../{photo[len(LABELS):]}")
+    # A photo would be deleted just after the reply is sent.
+    await hass.async_block_till_done(wait_background_tasks=True)
 
     assert photo_exists(labels_dir, photo), "a label still used by a bottle was deleted"
 
@@ -145,6 +147,8 @@ async def test_scan_photo_is_deleted_after_analysis(
     fake_genai["answer"] = json.dumps({"barcode": "0123", "wine_name": "Margaux"})
     scan = add_photo(labels_dir, "temp_barcode_scan_1700000000_0000000b.jpg")
     await ws(type="unified_analyze", image_path=scan, barcode=barcode)
+    # The photo is deleted just after the reply is sent.
+    await hass.async_block_till_done(wait_background_tasks=True)
     assert not photo_exists(labels_dir, scan)
 
 
