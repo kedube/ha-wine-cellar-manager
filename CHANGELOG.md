@@ -6,6 +6,11 @@ What changed in each release of Wine Cellar Manager. To see which version you ha
 
 ## Unreleased
 
+### Changed
+
+- **Every detail in the Bottle view.** Selecting a bottle now [shows everything you know about it](docs/user-guide.md#the-bottle-view), so you no longer have to select **Edit** to look something up. The details come first, each with its name, and the map of the cellar is below them.
+- **Add what is missing.** The Bottle view lists the details that are still empty. Select one to fill it in.
+
 ## 2.6.0 — 2026-12-25
 
 After updating, restart Home Assistant and reload your dashboards.

@@ -126,7 +126,7 @@ Only the name is required. As you type it, the sheet suggests wines you have or 
 | Notes | Up to 500 characters |
 | Serving temperature, alcohol level | In °C and % |
 | Barcode | |
-| Product link | Any web address. The Bottle view shows it as a button with the name of the site |
+| Product link | Any web address. The Bottle view shows it as a link with the name of the site |
 
 #### Filling in the rest with AI
 
@@ -177,7 +177,12 @@ They are listed under **Elsewhere**, below your cellars and on a tile of its own
 
 ![Bottle view](../images/bottle.png)
 
-Select a bottle in any view to see its details, its label photo, and where it is: cellar, shelf, row and position, with a small map of the cabinet. For a bottle in the back row, it names the bottle in front of it that you have to move first. **Find all** searches for every bottle of the same wine.
+Select a bottle in any view to see everything you know about it, without opening the edit sheet:
+
+- **At the top**: type, producer, name and vintage, whether it is ready to drink, your rating, and where it is.
+- **The wine** and **This bottle**: all other details, from the grape to the barcode, then your notes and the drinking window.
+- **Not filled in yet**: the details that are still empty. Select one to add it; the edit sheet opens at that field.
+- **Physical location**: a small map of the cabinet and the shelf. For a bottle in the back row, it names the bottle in front of it that you have to move first. If you have more bottles of this wine, **Find all** searches for them.
 
 | Button | What it does |
 | --- | --- |

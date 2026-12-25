@@ -165,7 +165,9 @@ const WCM_TRANSLATIONS = {
     "bt_find_all": "Find all",
     "bt_stars": "{n} of 5 stars",
     "bt_needs_details_hint": "This bottle is missing its type, producer or vintage. Add them so it is easy to find again.",
-    "bt_details": "Details",
+    "bt_the_wine": "The wine",
+    "bt_this_bottle": "This bottle",
+    "bt_not_filled": "Not filled in yet",
     "bt_front_row_pos": "Front row · position {pos}",
     "bt_back_row_pos": "Back row · position {pos}",
     "bt_photo_missing": "Label photo unavailable",
@@ -493,7 +495,6 @@ const WCM_TRANSLATIONS = {
     "purchased_at": "Bought on",
     "shop": "Shop",
     "shop_ph": "Where you bought it",
-    "bought": "Bought",
     "sheet_peak": "Best years",
     "sheet_peak_hint": "Optional, within the window",
     "window_peak": "Best {from}–{to}",
@@ -886,7 +887,9 @@ const WCM_TRANSLATIONS = {
     "bt_find_all": "Tout trouver",
     "bt_stars": "{n} étoiles sur 5",
     "bt_needs_details_hint": "Il manque le type, le producteur ou le millésime. Complétez-les pour retrouver facilement cette bouteille.",
-    "bt_details": "Détails",
+    "bt_the_wine": "Le vin",
+    "bt_this_bottle": "Cette bouteille",
+    "bt_not_filled": "Pas encore renseigné",
     "bt_front_row_pos": "Rang avant · position {pos}",
     "bt_back_row_pos": "Rang arrière · position {pos}",
     "bt_photo_missing": "Photo d’étiquette indisponible",
@@ -1214,7 +1217,6 @@ const WCM_TRANSLATIONS = {
     "purchased_at": "Achetée le",
     "shop": "Magasin",
     "shop_ph": "Où vous l’avez achetée",
-    "bought": "Achat",
     "sheet_peak": "Meilleures années",
     "sheet_peak_hint": "Facultatif, dans la fenêtre",
     "window_peak": "Apogée {from}–{to}",
@@ -1607,7 +1609,9 @@ const WCM_TRANSLATIONS = {
     "bt_find_all": "Alle finden",
     "bt_stars": "{n} von 5 Sternen",
     "bt_needs_details_hint": "Bei dieser Flasche fehlen Typ, Erzeuger oder Jahrgang. Ergänzen Sie sie, damit Sie sie leicht wiederfinden.",
-    "bt_details": "Details",
+    "bt_the_wine": "Der Wein",
+    "bt_this_bottle": "Diese Flasche",
+    "bt_not_filled": "Noch nicht ausgefüllt",
     "bt_front_row_pos": "Vordere Reihe · Position {pos}",
     "bt_back_row_pos": "Hintere Reihe · Position {pos}",
     "bt_photo_missing": "Etikettenfoto nicht verfügbar",
@@ -1935,7 +1939,6 @@ const WCM_TRANSLATIONS = {
     "purchased_at": "Gekauft am",
     "shop": "Händler",
     "shop_ph": "Wo Sie ihn gekauft haben",
-    "bought": "Gekauft",
     "sheet_peak": "Beste Jahre",
     "sheet_peak_hint": "Optional, innerhalb des Fensters",
     "window_peak": "Am besten {from}–{to}",
@@ -2328,7 +2331,9 @@ const WCM_TRANSLATIONS = {
     "bt_find_all": "Buscar todas",
     "bt_stars": "{n} de 5 estrellas",
     "bt_needs_details_hint": "A esta botella le falta el tipo, el productor o la añada. Añádalos para encontrarla fácilmente.",
-    "bt_details": "Detalles",
+    "bt_the_wine": "El vino",
+    "bt_this_bottle": "Esta botella",
+    "bt_not_filled": "Sin rellenar todavía",
     "bt_front_row_pos": "Fila delantera · posición {pos}",
     "bt_back_row_pos": "Fila trasera · posición {pos}",
     "bt_photo_missing": "Foto de la etiqueta no disponible",
@@ -2656,7 +2661,6 @@ const WCM_TRANSLATIONS = {
     "purchased_at": "Comprada el",
     "shop": "Tienda",
     "shop_ph": "Dónde la compró",
-    "bought": "Compra",
     "sheet_peak": "Mejores años",
     "sheet_peak_hint": "Opcional, dentro de la ventana",
     "window_peak": "Óptimo {from}–{to}",
@@ -3049,7 +3053,9 @@ const WCM_TRANSLATIONS = {
     "bt_find_all": "Trova tutte",
     "bt_stars": "{n} stelle su 5",
     "bt_needs_details_hint": "A questa bottiglia mancano tipo, produttore o annata. Aggiungili per ritrovarla facilmente.",
-    "bt_details": "Dettagli",
+    "bt_the_wine": "Il vino",
+    "bt_this_bottle": "Questa bottiglia",
+    "bt_not_filled": "Non ancora compilato",
     "bt_front_row_pos": "Fila davanti · posizione {pos}",
     "bt_back_row_pos": "Fila dietro · posizione {pos}",
     "bt_photo_missing": "Foto dell’etichetta non disponibile",
@@ -3377,7 +3383,6 @@ const WCM_TRANSLATIONS = {
     "purchased_at": "Comprata il",
     "shop": "Negozio",
     "shop_ph": "Dove l’hai comprata",
-    "bought": "Acquisto",
     "sheet_peak": "Anni migliori",
     "sheet_peak_hint": "Facoltativo, entro la finestra",
     "window_peak": "Al meglio {from}–{to}",
@@ -3770,7 +3775,9 @@ const WCM_TRANSLATIONS = {
     "bt_find_all": "Alles zoeken",
     "bt_stars": "{n} van 5 sterren",
     "bt_needs_details_hint": "Bij deze fles ontbreken type, producent of jaargang. Vul ze aan zodat u hem makkelijk terugvindt.",
-    "bt_details": "Details",
+    "bt_the_wine": "De wijn",
+    "bt_this_bottle": "Deze fles",
+    "bt_not_filled": "Nog niet ingevuld",
     "bt_front_row_pos": "Voorste rij · positie {pos}",
     "bt_back_row_pos": "Achterste rij · positie {pos}",
     "bt_photo_missing": "Etiketfoto niet beschikbaar",
@@ -4098,7 +4105,6 @@ const WCM_TRANSLATIONS = {
     "purchased_at": "Gekocht op",
     "shop": "Winkel",
     "shop_ph": "Waar u hem kocht",
-    "bought": "Gekocht",
     "sheet_peak": "Beste jaren",
     "sheet_peak_hint": "Optioneel, binnen het venster",
     "window_peak": "Op z'n best {from}–{to}",
@@ -4491,7 +4497,9 @@ const WCM_TRANSLATIONS = {
     "bt_find_all": "Encontrar todas",
     "bt_stars": "{n} de 5 estrelas",
     "bt_needs_details_hint": "Faltam o tipo, o produtor ou a safra desta garrafa. Adicione-os para encontrá-la com facilidade.",
-    "bt_details": "Detalhes",
+    "bt_the_wine": "O vinho",
+    "bt_this_bottle": "Esta garrafa",
+    "bt_not_filled": "Ainda não preenchido",
     "bt_front_row_pos": "Fila da frente · posição {pos}",
     "bt_back_row_pos": "Fila de trás · posição {pos}",
     "bt_photo_missing": "Foto do rótulo indisponível",
@@ -4819,7 +4827,6 @@ const WCM_TRANSLATIONS = {
     "purchased_at": "Comprada em",
     "shop": "Loja",
     "shop_ph": "Onde você comprou",
-    "bought": "Compra",
     "sheet_peak": "Melhores anos",
     "sheet_peak_hint": "Opcional, dentro da janela",
     "window_peak": "Ideal {from}–{to}",
@@ -5212,7 +5219,9 @@ const WCM_TRANSLATIONS = {
     "bt_find_all": "Znajdź wszystkie",
     "bt_stars": "{n} na 5 gwiazdek",
     "bt_needs_details_hint": "Tej butelce brakuje rodzaju, producenta lub rocznika. Uzupełnij je, aby łatwo ją znaleźć.",
-    "bt_details": "Szczegóły",
+    "bt_the_wine": "Wino",
+    "bt_this_bottle": "Ta butelka",
+    "bt_not_filled": "Jeszcze nieuzupełnione",
     "bt_front_row_pos": "Przedni rząd · pozycja {pos}",
     "bt_back_row_pos": "Tylny rząd · pozycja {pos}",
     "bt_photo_missing": "Zdjęcie etykiety niedostępne",
@@ -5570,7 +5579,6 @@ const WCM_TRANSLATIONS = {
     "purchased_at": "Data zakupu",
     "shop": "Sklep",
     "shop_ph": "Gdzie kupiono",
-    "bought": "Kupione",
     "sheet_peak": "Najlepsze lata",
     "sheet_peak_hint": "Opcjonalnie, w obrębie okna",
     "window_peak": "Najlepsze {from}–{to}",
@@ -5963,7 +5971,9 @@ const WCM_TRANSLATIONS = {
     "bt_find_all": "查找全部",
     "bt_stars": "{n} 星（满分 5 星）",
     "bt_needs_details_hint": "这瓶酒缺少类型、酒庄或年份。补充这些信息，方便日后查找。",
-    "bt_details": "详情",
+    "bt_the_wine": "酒款",
+    "bt_this_bottle": "这瓶酒",
+    "bt_not_filled": "尚未填写",
     "bt_front_row_pos": "前排 · 第 {pos} 位",
     "bt_back_row_pos": "后排 · 第 {pos} 位",
     "bt_photo_missing": "酒标照片不可用",
@@ -6291,7 +6301,6 @@ const WCM_TRANSLATIONS = {
     "purchased_at": "购买日期",
     "shop": "商店",
     "shop_ph": "在哪里买的",
-    "bought": "已购买",
     "sheet_peak": "最佳年份",
     "sheet_peak_hint": "选填，须在适饮期内",
     "window_peak": "最佳 {from}–{to}",
@@ -6858,7 +6867,7 @@ const _WCM_STYLES =
         ".btn svg{width:18px;height:18px;flex:0 0 auto;fill:currentColor}" +
         ".small-btn{height:32px;padding:0 12px;font-size:.84rem}" +
         /* The product link: a long site name ends in an ellipsis instead of leaving the dialog. */
-        ".bv-extra{grid-template-columns:minmax(0,1fr)}.bv-link{max-width:100%}.bv-link>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}" +
+        ".bv-link{display:inline-flex;gap:4px;max-width:100%;color:var(--wcm-text);text-decoration:none}.bv-link>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;text-decoration:underline;text-underline-offset:3px}" +
         ".icon-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:36px;height:36px;padding:0;border:none;border-radius:50%;background:transparent;color:inherit;font-size:1.5rem;line-height:1;cursor:pointer;transition:background-color .15s ease}" +
         ".icon-btn:hover{background:var(--wcm-tonal)}" +
         ".icon-btn svg{width:20px;height:20px;fill:currentColor}" +
@@ -7341,7 +7350,6 @@ const _WCM_STYLES =
         "@media (prefers-reduced-motion:no-preference){.cabinet.mini .mm-dot.target{animation:wcm-ping 1.8s ease-out 3}}" +
         "@keyframes wcm-ping{0%{box-shadow:0 0 0 2px var(--cab-ring-gap),0 0 0 4px var(--wcm-accent),0 0 0 4px color-mix(in srgb,var(--wcm-accent) 60%,transparent)}100%{box-shadow:0 0 0 2px var(--cab-ring-gap),0 0 0 4px var(--wcm-accent),0 0 0 13px rgba(0,0,0,0)}}" +
         ".cabinet.mini .rail{position:relative;height:5px;margin:2px -9px 0;border-radius:1px;background:" + _WCM_WOOD_RAIL + ";box-shadow:0 1px 0 rgba(0,0,0,.5)}" +
-        ".loc-wrap{display:grid;gap:12px;justify-items:center;width:100%;min-width:0}" +
         ".loc-pair{display:flex;align-items:flex-start;justify-content:center;gap:16px 20px;flex-wrap:wrap;width:100%}" +
         ".loc-front{flex:0 0 auto;display:grid;justify-items:center;gap:6px}" +
         ".shelf-plan{flex:1 1 150px;max-width:280px;min-width:0;display:grid;gap:6px;justify-items:center}" +
@@ -7631,20 +7639,21 @@ const _WCM_STYLES =
         ".bv-type i{width:14px;height:14px;border-radius:50%;background:var(--type);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 2px 2px rgba(255,255,255,.25)}" +
         ".bv-producer{font-weight:600;color:var(--wcm-text);letter-spacing:.02em}" +
         ".bv-title{margin:6px 0 0;font-family:var(--wcm-font-display);font-size:var(--wcm-fs-xl);font-weight:600;line-height:1.18;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:break-word}" +
-        ".bv-sub{margin-top:4px;font-size:.875rem;color:var(--wcm-muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}" +
-        ".bv-sub b{color:var(--wcm-text);font-weight:700;font-variant-numeric:tabular-nums}" +
-        ".bv-dot{color:var(--wcm-muted)}" +
+        ".bv-vintage{font-weight:400;color:var(--wcm-muted);font-variant-numeric:tabular-nums}" +
+        ".bv-at{display:flex;align-items:flex-start;gap:6px;min-width:0;font-size:.875rem;line-height:1.35;color:var(--wcm-muted)}" +
+        ".bv-at svg{flex:0 0 auto;width:18px;height:18px;color:var(--wcm-accent)}" +
+        ".bv-at b{color:var(--wcm-text);font-weight:600}" +
+        ".bv-at i{font-style:normal;white-space:nowrap}" +
+        ".bv-actions[hidden]{display:none}" +
         ".bv-statusline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}" +
         ".bv-status{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 5px;border-radius:999px;background:color-mix(in srgb,var(--status,var(--wcm-none)) 14%,var(--wcm-dialog));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--status,var(--wcm-none)) 40%,transparent);font-size:.875rem;font-weight:600;color:var(--wcm-text);font-variant-numeric:tabular-nums}" +
         ".bv-status .bt-glyph{width:20px;height:20px}" +
         ".bv-status .bt-glyph svg{width:13px;height:13px}" +
         ".bv-years{font-weight:500;color:var(--wcm-muted)}" +
-        ".bv-stars{font-size:1rem;letter-spacing:2px;color:color-mix(in srgb,#f5b400 60%,var(--wcm-text));line-height:1}" +
-        ".bv-stars .off{color:color-mix(in srgb,var(--wcm-text) 20%,transparent)}" +
-        ".bv-body{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:22px 26px;padding:20px var(--bv-pad) 24px;overflow:auto;min-height:0;align-items:start}" +
+        ".bv-body{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:22px 28px;padding:20px var(--bv-pad) 24px;overflow:auto;min-height:0;align-items:start}" +
         ".bv-side,.bv-main{display:flex;flex-direction:column;gap:18px;min-width:0}" +
         /* Hero: a lit niche, the bottle wearing its label, the full label beside it. */
-        ".bv-hero{--wcm-text:#f2ebe4;--wcm-muted:#b9aca2;--wcm-surface:#241c18;position:relative;height:320px;border-radius:18px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;gap:14px;padding:16px 18px 14px;color:#f2ebe4;background:radial-gradient(70% 52% at 30% -4%,rgba(255,214,170,.26),transparent 70%),radial-gradient(60% 30% at 30% 104%,color-mix(in srgb,var(--type) 45%,transparent),transparent 80%),linear-gradient(#1f1714,#0f0b09);box-shadow:inset 0 0 0 1px rgba(255,240,225,.08),inset 0 -40px 50px -30px rgba(0,0,0,.7),0 10px 24px -14px rgba(0,0,0,.6)}" +
+        ".bv-hero{--wcm-text:#f2ebe4;--wcm-muted:#b9aca2;--wcm-surface:#241c18;position:relative;height:240px;border-radius:18px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;gap:14px;padding:16px 18px 14px;color:#f2ebe4;background:radial-gradient(70% 52% at 30% -4%,rgba(255,214,170,.26),transparent 70%),radial-gradient(60% 30% at 30% 104%,color-mix(in srgb,var(--type) 45%,transparent),transparent 80%),linear-gradient(#1f1714,#0f0b09);box-shadow:inset 0 0 0 1px rgba(255,240,225,.08),inset 0 -40px 50px -30px rgba(0,0,0,.7),0 10px 24px -14px rgba(0,0,0,.6)}" +
         ".bv-hero::before{content:'';position:absolute;left:0;right:0;bottom:0;height:22%;z-index:-1;background:linear-gradient(rgba(107,74,49,0),rgba(107,74,49,.35));clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}" +
         ".bv-hero.bv-theme{--wcm-text:var(--primary-text-color,#212121);--wcm-muted:var(--secondary-text-color,#727272);--wcm-surface:var(--wcm-dialog);color:var(--wcm-text);background:radial-gradient(60% 30% at 30% 104%,color-mix(in srgb,var(--type) 30%,transparent),transparent 80%),var(--wcm-tonal);box-shadow:none}" +
         ".bv-hero .bt-bottle{flex:0 0 auto;height:100%;width:auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.55))}" +
@@ -7678,20 +7687,31 @@ const _WCM_STYLES =
         ".bv-needs strong{font-size:.875rem}" +
         ".bv-needs p{margin:0;font-size:.8125rem;color:var(--wcm-muted);line-height:1.4}" +
         ".bv-needs-a{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}" +
-        ".bv-details>.btn{justify-self:start}" +
-        ".bv-location{display:grid;gap:12px;padding:16px;border-radius:16px;background:var(--wcm-tonal)}" +
-        ".bv-where{display:flex;align-items:flex-start;gap:12px}" +
-        ".bv-where > svg{flex:0 0 auto;width:22px;height:22px;margin-top:2px;color:var(--wcm-accent)}" +
-        ".bv-where-main{font-size:1rem;font-weight:600;line-height:1.3}" +
-        ".bv-sep{margin:0 6px;color:var(--wcm-muted);font-weight:400}" +
-        ".bv-where-sub{margin-top:2px;font-size:.875rem;color:var(--wcm-muted);font-variant-numeric:tabular-nums}" +
-        ".bv-map{display:flex;justify-content:center;overflow-x:auto;padding:2px}" +
-        ".bv-similar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--wcm-divider);font-size:.875rem;color:var(--wcm-muted)}" +
+        /* What is known about it: two lists of label and value, side by side when there is room. */
+        ".wine-view-modal h3{margin:0}" +
+        ".bv-details{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:18px 32px}" +
+        ".bv-facts{min-width:0}" +
+        ".bv-facts dl{margin:6px 0 0}" +
+        ".bv-facts dl>div{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--wcm-divider)}" +
+        ".bv-facts dl>div:first-child{border-top:0}" +
+        ".bv-facts dt{font-size:.8125rem;color:var(--wcm-muted);overflow-wrap:break-word;hyphens:auto}" +
+        ".bv-facts dd{margin:0;font-size:.9375rem;line-height:1.35;font-weight:500;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}" +
+        ".bv-notes{padding:14px 16px;border-radius:14px;background:var(--wcm-tonal)}" +
+        ".bv-missed{display:grid;gap:8px}" +
+        ".bv-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}" +
+        ".bv-chip{display:inline-flex;align-items:center;gap:5px;min-height:32px;margin:0;padding:0 12px 0 8px;border:1px dashed color-mix(in srgb,var(--wcm-text) 34%,transparent);border-radius:999px;background:transparent;color:var(--wcm-text);font:inherit;font-size:.8125rem}" +
+        "span.bv-chip{padding:0 12px;color:var(--wcm-muted)}" +
+        "button.bv-chip{cursor:pointer}" +
+        "button.bv-chip:hover{border-style:solid;border-color:var(--wcm-accent);background:color-mix(in srgb,var(--wcm-accent) 8%,transparent)}" +
+        "button.bv-chip:focus-visible{outline:2px solid var(--wcm-accent);outline-offset:2px}" +
+        ".bv-chip svg{width:14px;height:14px;color:var(--wcm-muted)}" +
+        ".bv-location{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:16px 28px;padding:16px;border-radius:16px;background:var(--wcm-tonal)}" +
+        ".bv-loc-t{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}" +
+        ".bv-location.is-loose{display:block;padding:12px 16px}.bv-location.is-loose .bv-loc-t{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}" +
+        ".bv-map{min-width:0;padding:2px}" +
+        ".bv-map .shelf-plan{flex:0 1 280px}" +
+        ".bv-similar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.875rem;color:var(--wcm-muted)}" +
         ".bv-similar b{color:var(--wcm-text);font-variant-numeric:tabular-nums}" +
-        ".bv-section{display:grid;gap:12px}" +
-        ".detail-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px 18px}" +
-        ".meta-item strong{display:block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--wcm-muted);margin-bottom:3px}" +
-        ".meta-item div{font-size:.95rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}" +
         ".window-block{display:grid;gap:10px}" +
         ".window-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}" +
         ".window-years{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}" +
@@ -7700,7 +7720,6 @@ const _WCM_STYLES =
         ".window-now{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--wcm-text);box-shadow:0 0 0 2px var(--wcm-dialog)}" +
         ".window-scale{position:relative;display:flex;justify-content:space-between;font-size:.72rem;color:var(--wcm-muted);font-variant-numeric:tabular-nums}" +
         ".window-scale b{position:absolute;top:0;transform:translateX(-50%);color:var(--wcm-text);font-weight:600}" +
-        ".notes-box{padding:14px;border-radius:14px;background:var(--wcm-tonal)}" +
         ".notes-text{white-space:pre-wrap;line-height:1.5;margin-top:6px}" +
         /* Footer: every action is rendered once; on narrow screens the secondary ones fold into "More". */
         ".bv-actions{position:relative;display:flex;align-items:center;gap:8px;padding:12px var(--bv-pad);border-top:1px solid var(--wcm-divider);background:var(--wcm-dialog)}" +
@@ -7712,8 +7731,8 @@ const _WCM_STYLES =
         ".bv-actions .btn.bv-danger:hover{background:color-mix(in srgb,var(--wcm-danger) 12%,transparent)}" +
         ".bv-actions .btn.bv-quiet{background:transparent;box-shadow:inset 0 0 0 1px var(--wcm-divider)}" +
         ".bv-actions .btn.bv-quiet:hover{background:var(--wcm-tonal)}" +
-        "@media (max-width:820px){.wine-view-modal{--bv-pad:16px}.bv-body{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:16px}.bv-side,.bv-main{display:contents}.bv-hero,.bv-photo-a{order:1}.bv-hero{height:220px;padding:12px 14px 10px}.bv-needs{order:2}.bv-location{order:3}.bv-window{order:4}.bv-details{order:5}.bv-extra{order:6}.bv-head{padding:16px 56px 14px var(--bv-pad)}.bv-close-x{top:10px;right:8px}.bv-title{font-size:var(--wcm-fs-lg)}.bv-statusline{margin-top:10px}}" +
-        "@media (max-width:820px){.bv-more-toggle{display:inline-flex !important}.bv-menu{display:none;position:absolute;left:12px;bottom:calc(100% + 6px);z-index:5;min-width:220px;flex-direction:column;align-items:stretch;gap:2px;padding:6px;border-radius:14px;background:var(--wcm-dialog);box-shadow:0 0 0 1px var(--wcm-divider),0 16px 32px -8px rgba(0,0,0,.45)}.bv-menu.open{display:flex}.bv-actions .bv-menu .btn{justify-content:flex-start;width:100%;height:44px;border-radius:10px;background:transparent;box-shadow:none;padding:0 12px}.bv-actions .bv-menu .btn:hover,.bv-actions .bv-menu .btn:focus-visible{background:var(--wcm-tonal)}.bv-actions .bv-menu .btn.bv-danger{margin-top:3px;border-top:1px solid var(--wcm-divider);border-radius:0 0 10px 10px;color:var(--wcm-danger)}.bv-actions .bv-close-btn{display:none}.bv-actions .bv-primary{height:44px;padding:0 22px}.bv-actions .bv-more-toggle{order:-1;flex:0 0 44px;width:44px;height:44px;padding:0}}" +
+        "@media (max-width:820px){.wine-view-modal{--bv-pad:16px}.bv-body{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:16px}.bv-side,.bv-main{display:contents}.bv-hero,.bv-photo-a{order:1}.bv-hero{height:200px;padding:12px 14px 10px}.bv-needs{order:2}.bv-details{order:3}.bv-notes{order:4}.bv-window{order:5}.bv-missed{order:6}.bv-location{order:7;grid-template-columns:minmax(0,1fr)}.bv-chip{min-height:36px}.bv-head{padding:16px 56px 14px var(--bv-pad)}.bv-close-x{top:10px;right:8px}.bv-title{font-size:var(--wcm-fs-lg)}.bv-statusline{margin:10px -40px 0 0}}" +
+        "@media (max-width:820px){.bv-more-toggle{display:inline-flex !important}.bv-menu{display:none;position:absolute;left:12px;bottom:calc(100% + 6px);z-index:5;min-width:220px;flex-direction:column;align-items:stretch;gap:2px;padding:6px;border-radius:14px;background:var(--wcm-dialog);box-shadow:0 0 0 1px var(--wcm-divider),0 16px 32px -8px rgba(0,0,0,.45)}.bv-menu.open{display:flex}.bv-actions .bv-menu .btn{justify-content:flex-start;width:100%;height:44px;border-radius:10px;background:transparent;box-shadow:none;padding:0 12px}.bv-actions .bv-menu .btn:hover,.bv-actions .bv-menu .btn:focus-visible{background:var(--wcm-tonal)}.bv-actions .bv-menu .btn.bv-danger{margin-top:3px;border-top:1px solid var(--wcm-divider);border-radius:0 0 10px 10px;color:var(--wcm-danger)}.bv-actions .bv-primary{height:44px;padding:0 22px}.bv-actions .bv-more-toggle{order:-1;flex:0 0 44px;width:44px;height:44px;padding:0}}" +
         /* Wider screens fold the same way when the row does not fit (a long language, a narrow window): _fitBottleFooter sets .is-folded. */
         ".bv-actions.is-folded .bv-more-toggle{display:inline-flex !important;order:-1;flex:0 0 40px;width:40px;padding:0}" +
         ".bv-actions.is-folded .bv-menu{display:none;position:absolute;left:12px;bottom:calc(100% + 6px);z-index:5;min-width:220px;flex-direction:column;align-items:stretch;gap:2px;padding:6px;border-radius:14px;background:var(--wcm-dialog);box-shadow:0 0 0 1px var(--wcm-divider),0 16px 32px -8px rgba(0,0,0,.45)}" +
@@ -8328,7 +8347,6 @@ const _WCM_STYLES =
         ".sheet-peak small{color:var(--wcm-muted);font-size:var(--wcm-fs-sm)}" +
         ".tl-peak{position:absolute;top:0;bottom:0;border-radius:4px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 2px,transparent 2px 5px)}" +
         ".window-peak{font-size:var(--wcm-fs-sm);color:var(--wcm-muted)}" +
-        ".bv-slot{margin-top:12px}" +
         ".cb-climate .climate-f+.climate-f{margin-top:0}" +
         /* The wine list, as it will print. */
         ".wl-paper{max-height:46vh;overflow:auto;padding:26px 28px;border-radius:12px;background:#fdfbf7;color:#1d1a18;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}" +
@@ -10405,6 +10423,17 @@ class WineCellarCard extends HTMLElement {
   // would pop the keyboard up over the form.
   _focusDialogStart(dialog) {
     if (!dialog) return;
+    // The empty field that was selected in the bottle view.
+    var asked = this._modal && this._modal.focusField;
+    if (asked) {
+      this._modal.focusField = "";
+      var input = dialog.querySelector('form [name="' + asked + '"]:checked') || dialog.querySelector('form [name="' + asked + '"]');
+      if (input) {
+        input.focus({ preventScroll: true });
+        input.scrollIntoView({ block: "center" });
+        return;
+      }
+    }
     var field = dialog.querySelector("[data-autofocus]");
     var fine = !window.matchMedia || !window.matchMedia("(pointer: coarse)").matches;
     var wanted = this._modal && this._modal.focusName;
@@ -13833,7 +13862,7 @@ class WineCellarCard extends HTMLElement {
     var self = this;
     var cellars = (this._data && this._data.cellars) || [];
     var cellar = cellars.find(function (c) { return c.id === bottle.cellar_id; });
-    if (!cellar) return "";
+    if (!cellar) return { map: "", hint: "" };
 
     var slotIndex = this._buildSlotIndex(((this._data && this._data.bottles) || []).filter(function (b) {
       return b.cellar_id === cellar.id;
@@ -13851,11 +13880,11 @@ class WineCellarCard extends HTMLElement {
 
     var map = '<div class="loc-front">' + this._renderCabinet(cellar, shelvesHtml, "mini") + "</div>";
     var at = shelves.findIndex(function (s) { return s.id === bottle.shelf_id; });
-    if (at < 0) return '<div class="loc-wrap"><div class="loc-pair">' + map + "</div></div>";
-    return (
-      '<div class="loc-wrap"><div class="loc-pair">' + map + this._renderShelfPlan(shelves[at], bottle, slotIndex, at, shelves.length) + "</div>" +
-      this._renderPlanHint(shelves[at], bottle, slotIndex) + "</div>"
-    );
+    if (at < 0) return { map: '<div class="loc-pair">' + map + "</div>", hint: "" };
+    return {
+      map: '<div class="loc-pair">' + map + this._renderShelfPlan(shelves[at], bottle, slotIndex, at, shelves.length) + "</div>",
+      hint: this._renderPlanHint(shelves[at], bottle, slotIndex)
+    };
   }
 
   // Top view of the bottle's shelf: back wall at the top, door at the
@@ -14798,12 +14827,6 @@ class WineCellarCard extends HTMLElement {
     var similar = this._countSimilarBottles(bottle);
     function esc(value) { return self._escape(value); }
 
-    var sub = [];
-    if (bottle.vintage) sub.push("<b>" + esc(bottle.vintage) + "</b>");
-    [bottle.varietal, bottle.region, bottle.country].filter(Boolean).forEach(function (value) {
-      sub.push("<span>" + esc(value) + "</span>");
-    });
-
     var statusHtml = status !== "none"
       ? '<span class="bv-status" style="--status:var(--wcm-' + status + ')">' + this._bottleGlyph(status) +
         "<span>" + esc(this._agingStatusLabel(status)) + '</span><span class="bv-years">' + esc(bottle.aging_start_year) + "–" + esc(bottle.aging_end_year) + "</span></span>"
@@ -14842,46 +14865,85 @@ class WineCellarCard extends HTMLElement {
         '<div class="bv-needs-a"><button type="button" class="btn primary small-btn" data-bv-complete>' + _WCM_ICONS.pencil + "<span>" + esc(_T("bt_add_details")) + "</span></button>" + fillBtn + "</div></div>"
       : "";
 
+    // Where it is, in the header: the map is further down.
     var cellar = ((data && data.cellars) || []).find(function (c) { return c.id === bottle.cellar_id; });
     var loose = !bottle.cellar_id;
-    var due = bottle.place === "ordered" && bottle.expected_at ? _T("place_due", { date: this._formatDay(bottle.expected_at, true) }) : "";
+    var due = bottle.place === "ordered" && bottle.expected_at
+      ? _T(bottle.expected_at < this._isoDay() ? "place_was_due" : "place_due", { date: this._formatDay(bottle.expected_at) }) : "";
+    var place = loose
+      ? [this._placeName(bottle), this._str(bottle.place_note).trim(), due]
+      : [(cellar ? cellar.name || _T("cellar") : _T("unknown_cellar")) + " › " + (this._getShelfName(bottle.cellar_id, bottle.shelf_id) || _T("shelf")),
+          _T(bottle.lane === "back" ? "bt_back_row_pos" : "bt_front_row_pos", { pos: bottle.position || "—" })];
+    // The row and the position each stay on one line; a note may wrap.
+    function placePart(part) {
+      return loose ? esc(part) : part.split(" · ").map(function (piece) { return "<i>" + esc(piece) + "</i>"; }).join(" · ");
+    }
+    var placeHtml = '<div class="bv-at">' + _WCM_ICONS[!loose ? "pin" : bottle.place === "ordered" ? "truck" : "box"] + "<span><b>" + esc(place[0]) + "</b>" +
+      place.slice(1).filter(Boolean).map(function (part) { return " · " + placePart(part); }).join("") + "</span></div>";
+
+    var where = loose ? null : this._renderLocationMap(bottle);
     var location =
-      '<section class="bv-location" aria-label="' + esc(_T("physical_location")) + '">' +
-      '<div class="bv-where">' + _WCM_ICONS[!loose ? "pin" : bottle.place === "ordered" ? "truck" : "box"] + "<div>" +
-      (loose
-        ? '<div class="bv-where-main">' + esc(this._placeName(bottle)) + "</div>" + ([this._str(bottle.place_note).trim(), due].filter(Boolean).length
-          ? '<div class="bv-where-sub">' + esc([this._str(bottle.place_note).trim(), due].filter(Boolean).join(" · ")) + "</div>" : "") + "</div></div>" +
-          '<button type="button" class="btn small-btn ghost bv-slot" data-write data-do="move" data-id="' + id + '">' + _WCM_ICONS.move + "<span>" + esc(_T("move_to_cellar")) + "</span></button>"
-        : '<div class="bv-where-main">' + esc(cellar ? (cellar.name || _T("cellar")) : _T("unknown_cellar")) +
-      '<span class="bv-sep" aria-hidden="true">›</span>' + esc(this._getShelfName(bottle.cellar_id, bottle.shelf_id) || _T("shelf")) + "</div>" +
-      '<div class="bv-where-sub">' + esc(_T(bottle.lane === "back" ? "bt_back_row_pos" : "bt_front_row_pos", { pos: bottle.position || "—" })) + "</div>" +
-      "</div></div>" +
-      '<div class="bv-map">' + this._renderLocationMap(bottle) + "</div>") +
+      '<section class="bv-location' + (loose ? " is-loose" : "") + '" aria-label="' + esc(_T("physical_location")) + '"><div class="bv-loc-t">' +
+      (loose ? "" : '<h3 class="section-label">' + esc(_T("physical_location")) + "</h3>" + where.hint) +
       '<div class="bv-similar"><span>' +
       (similar > 1 ? esc(_T("bt_in_cellars", { n: "\u0000" })).replace("\u0000", "<b>" + similar + "</b>") : esc(_T("bt_only_one"))) + "</span>" +
       (similar > 1 ? '<button type="button" class="btn small-btn ghost" data-bv-find-similar>' + _WCM_ICONS.search + "<span>" + esc(_T("bt_find_all")) + "</span></button>" : "") +
-      "</div></section>";
+      "</div>" +
+      (loose ? '<button type="button" class="btn small-btn ghost bv-slot" data-write data-do="move" data-id="' + id + '">' + _WCM_ICONS.move + "<span>" + esc(_T("move_to_cellar")) + "</span></button>" : "") +
+      "</div>" + (loose ? "" : '<div class="bv-map">' + where.map + "</div>") + "</section>";
 
-    // Producer, vintage and origin already lead the header.
-    function meta(label, value) {
-      return '<div class="meta-item"><strong>' + esc(label) + "</strong><div>" + esc(value) + "</div></div>";
+    // Every field of the edit sheet is here: the name, producer, vintage, type
+    // and rating in the header, the others below, and those that are empty in
+    // a list of their own, so nobody has to open the sheet to look.
+    var missing = [];
+    function has(value) { return value !== null && value !== undefined && String(value).trim() !== ""; }
+    function lack(name, label) { missing.push([name, label]); }
+    if (type === "unset") lack("wine_type", _T("type"));
+    if (!has(bottle.producer)) lack("producer", _T("producer"));
+    if (!has(bottle.vintage)) lack("vintage", _T("vintage"));
+    function facts(title, rows) {
+      var html = rows.map(function (row) {
+        if (!has(row[2])) {
+          lack(row[0], row[1]);
+          return "";
+        }
+        return "<div><dt>" + esc(row[1]) + "</dt><dd>" + (row[3] || esc(row[2])) + "</dd></div>";
+      }).join("");
+      return html ? '<section class="bv-facts"><h3 class="section-label">' + esc(_T(title)) + "</h3><dl>" + html + "</dl></section>" : "";
     }
-    var hasPrice = bottle.price !== null && bottle.price !== undefined && bottle.price !== "";
-    var metas = [
-      bottle.size_ml ? meta(_T("bottle_size"), this._sizeLabel(bottle.size_ml)) : "",
-      hasPrice ? meta(_T("price"), this._formatPrice(bottle.price)) : "",
-      bottle.purchased_at || bottle.shop ? meta(_T("bought"), [bottle.purchased_at ? this._formatDay(bottle.purchased_at) : "", bottle.shop].filter(Boolean).join(" · ")) : "",
-      bottle.serving_temp != null ? meta(this._t("serving_temp"), bottle.serving_temp + " °C") : "",
-      bottle.alcohol_pct != null ? meta(this._t("alcohol_pct"), bottle.alcohol_pct + " %") : ""
-    ].join("");
-    if (needs) fillBtn = "";
-    var details = metas || fillBtn
-      ? '<section class="bv-section bv-details"><div class="section-label">' + esc(_T("bt_details")) + "</div>" + (metas ? '<div class="detail-grid">' + metas + "</div>" : "") + fillBtn + "</section>"
-      : "";
     var saqUrl = this._safeUrl(bottle.saq_url);
-    var extra =
-      (bottle.notes ? '<div class="notes-box"><div class="section-label">' + this._t("notes") + '</div><div class="notes-text">' + esc(bottle.notes) + "</div></div>" : "") +
-      (saqUrl ? '<div><a href="' + esc(saqUrl) + '" target="_blank" rel="noopener noreferrer" class="btn ghost small-btn bv-link"><span>' + esc(this._linkLabel(saqUrl)) + '</span><span aria-hidden="true">↗</span></a></div>' : "");
+    var details = '<div class="bv-details">' + facts("bt_the_wine", [
+      ["varietal", _T("varietal"), bottle.varietal],
+      ["region", _T("region"), bottle.region],
+      ["country", _T("country"), bottle.country],
+      ["alcohol_pct", _T("alcohol_pct"), has(bottle.alcohol_pct) ? this._number(bottle.alcohol_pct, 1) + " %" : ""],
+      ["serving_temp", _T("serving_temp"), has(bottle.serving_temp) ? this._number(bottle.serving_temp, 1) + " °C" : ""],
+      ["saq_url", _T("sheet_link"), saqUrl, saqUrl ? '<a class="bv-link" href="' + esc(saqUrl) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(this._linkLabel(saqUrl)) + '</span><span aria-hidden="true">↗</span></a>' : ""]
+    ]) + facts("bt_this_bottle", [
+      ["size_ml", _T("bottle_size"), this._sizeLabel(bottle.size_ml)],
+      ["price", _T("price"), this._hasPrice(bottle) ? this._formatPrice(bottle.price) : ""],
+      ["purchased_at", _T("purchased_at"), bottle.purchased_at ? this._formatDay(bottle.purchased_at, true) : ""],
+      ["shop", _T("shop"), bottle.shop],
+      ["barcode", _T("sheet_barcode"), bottle.barcode]
+    ]) + "</div>";
+    if (status === "none") lack("aging_start_year", _T("sheet_window"));
+    if (!(Number(bottle.rating) > 0)) lack("rating", _T("rating"));
+    if (!has(bottle.notes)) lack("notes", _T("notes"));
+    if (loose && !has(bottle.place_note)) lack("place_note", _T("place_note"));
+    if (loose && bottle.place === "ordered" && !has(bottle.expected_at)) lack("expected_at", _T("place_expected"));
+    var notes = has(bottle.notes)
+      ? '<section class="bv-notes"><h3 class="section-label">' + esc(_T("notes")) + '</h3><div class="notes-text">' + esc(bottle.notes) + "</div></section>"
+      : "";
+    if (needs) fillBtn = "";
+    var readOnly = this._readOnly();
+    var drawn = this._isBottleDrawn(bottle);
+    var missingHtml = missing.length || fillBtn
+      ? '<section class="bv-missed">' + (missing.length ? '<h3 class="section-label">' + esc(_T("bt_not_filled")) + "</h3>" : "") + '<div class="bv-chips">' +
+        missing.map(function (field) {
+          return readOnly ? '<span class="bv-chip">' + esc(field[1]) + "</span>"
+            : '<button type="button" class="bv-chip" data-do="fill-field" data-value="' + field[0] + '" aria-label="' + esc(_T("bt_add_details") + ": " + field[1]) + '">' + _WCM_ICONS.plus + "<span>" + esc(field[1]) + "</span></button>";
+        }).join("") + fillBtn + "</div></section>"
+      : "";
 
     return [
       '<div class="modal-backdrop" data-dialog-backdrop>',
@@ -14889,18 +14951,19 @@ class WineCellarCard extends HTMLElement {
       '    <header class="bv-head">',
       '      <div class="bv-kicker"><span class="bv-type"><i aria-hidden="true"></i>' + esc(this._wineTypeLabel(type)) + "</span>" +
              (bottle.producer ? '<span class="bv-producer">' + esc(bottle.producer) + "</span>" : "") + "</div>",
-      '      <h2 class="bv-title" id="wcm-dialog-title" tabindex="-1" data-dialog-title>' + esc(name) + "</h2>",
-      sub.length ? '      <div class="bv-sub">' + sub.join('<span class="bv-dot" aria-hidden="true">·</span>') + "</div>" : "",
-      '      <div class="bv-statusline">' + statusHtml + starsHtml + "</div>",
+      '      <h2 class="bv-title" id="wcm-dialog-title" tabindex="-1" data-dialog-title>' + esc(name) + (bottle.vintage ? ' <span class="bv-vintage">' + esc(bottle.vintage) + "</span>" : "") + "</h2>",
+      '      <div class="bv-statusline">' + statusHtml + starsHtml + placeHtml + "</div>",
       '      <button class="icon-btn bv-close-x" type="button" data-close-modal aria-label="' + esc(_T("close")) + '">' + _WCM_ICONS.close + "</button>",
       "    </header>",
       '    <div class="bv-body">',
       '      <div class="bv-side">' + hero + needsHtml + (status !== "none" ? '<div class="bv-window">' + this._renderDrinkingWindow(bottle) + "</div>" : "") + "</div>",
-      '      <div class="bv-main">' + location + details + (extra ? '<div class="bv-extra bv-section">' + extra + "</div>" : "") + "</div>",
+      '      <div class="bv-main">' + details + notes + missingHtml + "</div>",
+      location,
       "    </div>",
-      '    <div class="view-actions bv-actions">',
+      // A read-only user can only have it shown in the cellar.
+      '    <div class="view-actions bv-actions"' + (readOnly && !drawn ? " hidden" : "") + ">",
       '      <div class="bv-menu" id="wcm-bv-menu">',
-      this._isBottleDrawn(bottle)
+      drawn
         ? '        <button class="btn bv-quiet" type="button" data-locate-bottle="' + id + '">' + _WCM_ICONS.pin + "<span>" + esc(_T("bt_show_in_cellar")) + "</span></button>" +
           '        <button class="btn bv-quiet" type="button" data-move-bottle="' + id + '">' + _WCM_ICONS.move + "<span>" + esc(_T("move_action")) + "</span></button>"
         : "",
@@ -14910,7 +14973,6 @@ class WineCellarCard extends HTMLElement {
       "      </div>",
       '      <span class="bv-spacer"></span>',
       '      <button class="btn bv-more-toggle" type="button" aria-expanded="false" aria-controls="wcm-bv-menu" aria-label="' + esc(_T("bt_more_actions")) + '" data-bv-more>' + _WCM_ICONS.more + "</button>",
-      '      <button class="btn ghost bv-close-btn" type="button" data-close-modal>' + esc(_T("close")) + "</button>",
       '      <button class="btn warning bv-primary" type="button" data-consume-bottle="' + id + '">' + _WCM_ICONS.glass + "<span>" + esc(_T("consume")) + "</span></button>",
       '      <button class="btn primary bv-primary" type="button" data-enter-edit>' + _WCM_ICONS.pencil + "<span>" + esc(_T("edit")) + "</span></button>",
       "    </div>",
@@ -18237,6 +18299,12 @@ class WineCellarCard extends HTMLElement {
       case "entry-restore": this._confirmDiscard(function () { return self._restoreEntry(m.entry); }); return;
       case "entry-delete": this._deleteEntry(m.entry); return;
       case "again": this._confirmDiscard(function () { return self._openLike(self._findBottle(id) || m.entry); }); return;
+      case "fill-field":
+        if (!m) return;
+        this._setBottleModalMode("edit");
+        m.ui.moreOpen = true;
+        m.focusField = el.getAttribute("data-value");
+        return;
       case "wish-bottle": this._wishFor(this._findBottle(id) || m.entry); return;
       case "wish": this._openPanel("wish", { wish: this._wishes().find(function (w) { return w.id === id; }) || null }); return;
       case "wish-done": this._setWishDone(id, el.getAttribute("aria-checked") !== "true"); return;
