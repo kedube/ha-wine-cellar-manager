@@ -6,6 +6,8 @@ What changed in each release of Wine Cellar Manager. To see which version you ha
 
 ## Unreleased
 
+## 2.6.0 — 2026-12-25
+
 After updating, restart Home Assistant and reload your dashboards.
 
 ### Drinking and choosing
