@@ -19,6 +19,7 @@ from .const import (
     OPTION_AI_TASK_ENTITY,
     OPTION_GEMINI_API_KEY,
     OPTION_PICTURE_SEARCH,
+    SHARED_DETAILS,
     SIGNAL_DATA_CHANGED,
     WINE_TYPES,
     WS_TYPE_CONSUME_BOTTLE,
@@ -477,6 +478,13 @@ async def ws_delete_cellar(hass: HomeAssistant, connection: websocket_api.Active
     # About the label photo; see WineCellarStore.
     vol.Optional("label_checked"): bool,
     vol.Optional("same_photo", default=False): bool,
+    # Other bottles of this wine, and which details to give them: those they
+    # are missing (fill), and those to copy whatever they have (replace).
+    vol.Optional("same_wine"): {
+        vol.Required("bottle_ids"): [str],
+        vol.Optional("fill", default=list): [vol.In(SHARED_DETAILS)],
+        vol.Optional("replace", default=list): [vol.In(set(SHARED_DETAILS) - {"image_path"})],
+    },
 })
 @websocket_api.async_response
 async def ws_save_bottle(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
@@ -513,6 +521,7 @@ async def ws_save_bottle(hass: HomeAssistant, connection: websocket_api.ActiveCo
             expected_updated_at=msg.get("expected_updated_at"),
             label_checked=msg.get("label_checked"),
             same_photo=msg["same_photo"],
+            same_wine=msg.get("same_wine"),
         )
         connection.send_result(msg["id"], {"status": "success", "bottle_id": saved_id})
     except Exception as err:

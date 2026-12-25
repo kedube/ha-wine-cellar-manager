@@ -30,6 +30,13 @@ WS_TYPE_DELETE_CELLAR = f"{DOMAIN}/delete_cellar"
 WS_TYPE_SAVE_BOTTLE = f"{DOMAIN}/save_bottle"
 WS_TYPE_DELETE_BOTTLE = f"{DOMAIN}/delete_bottle"
 WS_TYPE_UPLOAD_LABEL_IMAGE = f"{DOMAIN}/upload_label_image"
+# What bottles of the same wine have in common. "window" is both its years. The
+# vintage comes first: a window only fits bottles of its vintage.
+SHARED_DETAILS = (
+    "vintage", "producer", "region", "country", "varietal", "wine_type", "price", "window",
+    "notes", "serving_temp", "alcohol_pct", "barcode", "saq_url", "image_path",
+)
+
 WS_TYPE_REPLACE_LABEL_IMAGES = f"{DOMAIN}/replace_label_images"
 WS_TYPE_FIND_LABEL_PICTURES = f"{DOMAIN}/find_label_pictures"
 WS_TYPE_MOVE_BOTTLE = f"{DOMAIN}/move_bottle"

@@ -314,6 +314,13 @@ const WCM_TRANSLATIONS = {
     "sheet_saved_one": "Added {name} · {where}",
     "sheet_saved_n": "Added {n} bottles · {where}",
     "sheet_saved_edit": "Changes saved",
+    "same_fill_one": "Also fill in 1 other bottle of this wine",
+    "same_fill_other": "Also fill in {n} other bottles of this wine",
+    "same_adds": "Adds only what is missing there: {fields}",
+    "same_differs_one": "1 other bottle of this wine differs here. Select what to replace with this bottle's details:",
+    "same_differs_other": "{n} other bottles of this wine differ here. Select what to replace with this bottle's details:",
+    "sheet_saved_same_one": "Changes saved, also for 1 other bottle of this wine",
+    "sheet_saved_same_other": "Changes saved, also for {n} other bottles of this wine",
     "sheet_err_name": "Give the wine a name.",
     "sheet_err_year": "Use a 4-digit year.",
     "sheet_err_window": "The window can't end before it starts.",
@@ -787,6 +794,13 @@ const WCM_TRANSLATIONS = {
     "sheet_saved_one": "{name} ajoutée · {where}",
     "sheet_saved_n": "{n} bouteilles ajoutées · {where}",
     "sheet_saved_edit": "Modifications enregistrées",
+    "same_fill_one": "Compléter aussi 1 autre bouteille de ce vin",
+    "same_fill_other": "Compléter aussi {n} autres bouteilles de ce vin",
+    "same_adds": "Ajoute seulement ce qui y manque : {fields}",
+    "same_differs_one": "1 autre bouteille de ce vin diffère ici. Sélectionnez ce qu’il faut remplacer par les détails de cette bouteille :",
+    "same_differs_other": "{n} autres bouteilles de ce vin diffèrent ici. Sélectionnez ce qu’il faut remplacer par les détails de cette bouteille :",
+    "sheet_saved_same_one": "Modifications enregistrées, aussi pour 1 autre bouteille de ce vin",
+    "sheet_saved_same_other": "Modifications enregistrées, aussi pour {n} autres bouteilles de ce vin",
     "sheet_err_name": "Donnez un nom au vin.",
     "sheet_err_year": "Utilisez une année à 4 chiffres.",
     "sheet_err_window": "La fenêtre ne peut pas finir avant de commencer.",
@@ -1260,6 +1274,13 @@ const WCM_TRANSLATIONS = {
     "sheet_saved_one": "{name} hinzugefügt · {where}",
     "sheet_saved_n": "{n} Flaschen hinzugefügt · {where}",
     "sheet_saved_edit": "Änderungen gespeichert",
+    "same_fill_one": "Auch 1 andere Flasche dieses Weins ergänzen",
+    "same_fill_other": "Auch {n} andere Flaschen dieses Weins ergänzen",
+    "same_adds": "Ergänzt nur, was dort fehlt: {fields}",
+    "same_differs_one": "1 andere Flasche dieses Weins weicht hier ab. Wählen Sie, was durch die Angaben dieser Flasche ersetzt werden soll:",
+    "same_differs_other": "{n} andere Flaschen dieses Weins weichen hier ab. Wählen Sie, was durch die Angaben dieser Flasche ersetzt werden soll:",
+    "sheet_saved_same_one": "Änderungen gespeichert, auch für 1 andere Flasche dieses Weins",
+    "sheet_saved_same_other": "Änderungen gespeichert, auch für {n} andere Flaschen dieses Weins",
     "sheet_err_name": "Geben Sie dem Wein einen Namen.",
     "sheet_err_year": "Verwenden Sie eine vierstellige Jahreszahl.",
     "sheet_err_window": "Das Fenster kann nicht vor seinem Beginn enden.",
@@ -1733,6 +1754,13 @@ const WCM_TRANSLATIONS = {
     "sheet_saved_one": "{name} añadida · {where}",
     "sheet_saved_n": "{n} botellas añadidas · {where}",
     "sheet_saved_edit": "Cambios guardados",
+    "same_fill_one": "Completar también otra botella de este vino",
+    "same_fill_other": "Completar también otras {n} botellas de este vino",
+    "same_adds": "Solo añade lo que les falta: {fields}",
+    "same_differs_one": "Otra botella de este vino es distinta en esto. Seleccione qué reemplazar con los datos de esta botella:",
+    "same_differs_other": "Otras {n} botellas de este vino son distintas en esto. Seleccione qué reemplazar con los datos de esta botella:",
+    "sheet_saved_same_one": "Cambios guardados, también en otra botella de este vino",
+    "sheet_saved_same_other": "Cambios guardados, también en otras {n} botellas de este vino",
     "sheet_err_name": "Ponga un nombre al vino.",
     "sheet_err_year": "Use un año de 4 cifras.",
     "sheet_err_window": "La ventana no puede terminar antes de empezar.",
@@ -2206,6 +2234,13 @@ const WCM_TRANSLATIONS = {
     "sheet_saved_one": "{name} aggiunta · {where}",
     "sheet_saved_n": "{n} bottiglie aggiunte · {where}",
     "sheet_saved_edit": "Modifiche salvate",
+    "same_fill_one": "Completa anche un’altra bottiglia di questo vino",
+    "same_fill_other": "Completa anche altre {n} bottiglie di questo vino",
+    "same_adds": "Aggiunge solo ciò che manca: {fields}",
+    "same_differs_one": "Un’altra bottiglia di questo vino è diversa qui. Seleziona cosa sostituire con i dettagli di questa bottiglia:",
+    "same_differs_other": "Altre {n} bottiglie di questo vino sono diverse qui. Seleziona cosa sostituire con i dettagli di questa bottiglia:",
+    "sheet_saved_same_one": "Modifiche salvate, anche per un’altra bottiglia di questo vino",
+    "sheet_saved_same_other": "Modifiche salvate, anche per altre {n} bottiglie di questo vino",
     "sheet_err_name": "Dai un nome al vino.",
     "sheet_err_year": "Usa un anno di 4 cifre.",
     "sheet_err_window": "La finestra non può finire prima di iniziare.",
@@ -2679,6 +2714,13 @@ const WCM_TRANSLATIONS = {
     "sheet_saved_one": "{name} toegevoegd · {where}",
     "sheet_saved_n": "{n} flessen toegevoegd · {where}",
     "sheet_saved_edit": "Wijzigingen opgeslagen",
+    "same_fill_one": "Ook 1 andere fles van deze wijn aanvullen",
+    "same_fill_other": "Ook {n} andere flessen van deze wijn aanvullen",
+    "same_adds": "Voegt alleen toe wat daar ontbreekt: {fields}",
+    "same_differs_one": "1 andere fles van deze wijn wijkt hier af. Selecteer wat u door de gegevens van deze fles wilt vervangen:",
+    "same_differs_other": "{n} andere flessen van deze wijn wijken hier af. Selecteer wat u door de gegevens van deze fles wilt vervangen:",
+    "sheet_saved_same_one": "Wijzigingen opgeslagen, ook voor 1 andere fles van deze wijn",
+    "sheet_saved_same_other": "Wijzigingen opgeslagen, ook voor {n} andere flessen van deze wijn",
     "sheet_err_name": "Geef de wijn een naam.",
     "sheet_err_year": "Gebruik een jaartal van 4 cijfers.",
     "sheet_err_window": "Het venster kan niet eindigen voordat het begint.",
@@ -3152,6 +3194,13 @@ const WCM_TRANSLATIONS = {
     "sheet_saved_one": "{name} adicionada · {where}",
     "sheet_saved_n": "{n} garrafas adicionadas · {where}",
     "sheet_saved_edit": "Alterações salvas",
+    "same_fill_one": "Completar também outra garrafa deste vinho",
+    "same_fill_other": "Completar também outras {n} garrafas deste vinho",
+    "same_adds": "Só adiciona o que falta nelas: {fields}",
+    "same_differs_one": "Outra garrafa deste vinho é diferente nisto. Selecione o que substituir pelos dados desta garrafa:",
+    "same_differs_other": "Outras {n} garrafas deste vinho são diferentes nisto. Selecione o que substituir pelos dados desta garrafa:",
+    "sheet_saved_same_one": "Alterações salvas, também em outra garrafa deste vinho",
+    "sheet_saved_same_other": "Alterações salvas, também em outras {n} garrafas deste vinho",
     "sheet_err_name": "Dê um nome ao vinho.",
     "sheet_err_year": "Use um ano com 4 dígitos.",
     "sheet_err_window": "A janela não pode terminar antes de começar.",
@@ -3625,6 +3674,13 @@ const WCM_TRANSLATIONS = {
     "sheet_saved_one": "Dodano {name} · {where}",
     "sheet_saved_n": "Dodano butelki ({n}) · {where}",
     "sheet_saved_edit": "Zapisano zmiany",
+    "same_fill_one": "Uzupełnij też inną butelkę tego wina",
+    "same_fill_other": "Uzupełnij też inne butelki tego wina ({n})",
+    "same_adds": "Dodaje tylko to, czego tam brakuje: {fields}",
+    "same_differs_one": "Inna butelka tego wina różni się tutaj. Wybierz, co zastąpić danymi tej butelki:",
+    "same_differs_other": "Inne butelki tego wina różnią się tutaj ({n}). Wybierz, co zastąpić danymi tej butelki:",
+    "sheet_saved_same_one": "Zmiany zapisane, także w innej butelce tego wina",
+    "sheet_saved_same_other": "Zmiany zapisane, także w innych butelkach tego wina ({n})",
     "sheet_err_name": "Nadaj winu nazwę.",
     "sheet_err_year": "Podaj rok w formacie 4-cyfrowym.",
     "sheet_err_window": "Okno nie może kończyć się przed początkiem.",
@@ -4128,6 +4184,13 @@ const WCM_TRANSLATIONS = {
     "sheet_saved_one": "已添加 {name} · {where}",
     "sheet_saved_n": "已添加 {n} 瓶 · {where}",
     "sheet_saved_edit": "更改已保存",
+    "same_fill_one": "同时补全这款酒的另外 1 瓶",
+    "same_fill_other": "同时补全这款酒的另外 {n} 瓶",
+    "same_adds": "仅添加缺少的信息：{fields}",
+    "same_differs_one": "这款酒的另外 1 瓶在以下信息上不同。请选择要用本瓶信息替换的项目：",
+    "same_differs_other": "这款酒的另外 {n} 瓶在以下信息上不同。请选择要用本瓶信息替换的项目：",
+    "sheet_saved_same_one": "更改已保存，并已应用到这款酒的另外 1 瓶",
+    "sheet_saved_same_other": "更改已保存，并已应用到这款酒的另外 {n} 瓶",
     "sheet_err_name": "请为这款酒填写名称。",
     "sheet_err_year": "请输入 4 位数年份。",
     "sheet_err_window": "适饮期的结束年份不能早于开始年份。",
@@ -4491,6 +4554,13 @@ function _wcmBlobToBase64(blob) {
 // The wine types the add sheet offers, "not sure" last, and the frame
 // finishes of the cellar editor (the cellar colors that draw as a material,
 // see _WCM_MATERIALS; "" is the default graphite frame).
+// The details bottles of the same wine share (SHARED_DETAILS in const.py), each
+// with its label. "window" is both its years.
+const _WCM_SAME_LABELS = {
+  vintage: "vintage", producer: "producer", region: "region", country: "country", varietal: "varietal", wine_type: "type",
+  price: "price", window: "sheet_window", notes: "notes", serving_temp: "serving_temp", alcohol_pct: "alcohol_pct",
+  barcode: "sheet_barcode", saq_url: "sheet_link", image_path: "sheet_photo_ready"
+};
 const _WCM_SHEET_TYPES = ["red", "white", "rosé", "sparkling", "orange", "sweet", "other", "unset"];
 // The facets a search can be narrowed by (see _filterModel), the status
 // presets _setFacet accepts, and how many result chips the strip shows.
@@ -5642,6 +5712,20 @@ const _WCM_STYLES =
         ".sheet-link svg{width:16px;height:16px;flex:0 0 auto}" +
         ".sheet-link.is-muted{color:var(--wcm-muted);font-weight:500}" +
         ".sheet-link:focus-visible,.sheet-tool:focus-visible{outline:2px solid var(--wcm-accent);outline-offset:1px}" +
+        /* What saving also does for the other bottles of the same wine. */
+        ".sheet-same{display:grid;gap:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--wcm-accent) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wcm-accent) 30%,transparent);font-size:var(--wcm-fs-md);line-height:1.4}" +
+        ".sheet-same[hidden]{display:none}" +
+        ".sheet-same-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;cursor:pointer}" +
+        ".sheet-same-f input{width:20px;height:20px;margin:0;accent-color:var(--wcm-accent)}" +
+        ".sheet-same-f b{font-weight:600}" +
+        ".sheet-same-f small{grid-column:2;font-size:var(--wcm-fs-sm);color:var(--wcm-muted)}" +
+        ".sheet-same-d{display:grid;gap:8px;font-size:var(--wcm-fs-sm)}" +
+        ".sheet-same-l{display:flex;flex-wrap:wrap;gap:6px}" +
+        ".sheet-same-c{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--sheet-line-2);background:var(--wcm-dialog);color:var(--wcm-text);font:inherit;font-weight:500;cursor:pointer}" +
+        ".sheet-same-c svg{width:14px;height:14px;display:none}" +
+        ".sheet-same-c[aria-pressed=true]{border-color:var(--wcm-accent);box-shadow:inset 0 0 0 1px var(--wcm-accent);background:color-mix(in srgb,var(--wcm-accent) 12%,var(--wcm-dialog));font-weight:600}" +
+        ".sheet-same-c[aria-pressed=true] svg{display:block}" +
+        ".sheet-same-c:focus-visible,.sheet-same-f input:focus-visible{outline:2px solid var(--wcm-accent);outline-offset:2px}" +
         ".sheet-fill{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}" +
         ".sheet-fill .btn svg{color:var(--sheet-link)}" +
         ".sheet-fill .btn[aria-disabled=true]{opacity:.55;cursor:default}" +
@@ -12606,6 +12690,7 @@ class WineCellarCard extends HTMLElement {
         ? '<div class="sheet-fill"><button type="button" class="btn" data-sheet-complete aria-describedby="wcm-sheet-fill">' + _WCM_ICONS.sparkle + "<span>" + esc(_T("sheet_fill_ai")) + "</span></button>" +
           '<span class="sheet-fill-s" id="wcm-sheet-fill">' + esc(_T("sheet_fill_hint")) + "</span></div>"
         : "") +
+      '<div class="sheet-same" data-sheet-same hidden></div>' +
       "</section>" +
       '<details class="sheet-more" data-sheet-more' + (moreOpen ? " open" : "") + ">" +
       '<summary><span class="sheet-more-t">' + esc(_T("sheet_more")) + '</span><span class="sheet-more-h" data-sheet-more-h>' + esc(_T("sheet_more_hint")) + "</span>" +
@@ -12973,11 +13058,10 @@ class WineCellarCard extends HTMLElement {
     var box = form.querySelector("[data-sheet-dup]");
     if (!box) return;
     var name = this._normalizeCompareValue(this._sheetField(form, "wine_name").value);
-    var producer = this._normalizeCompareValue(this._sheetField(form, "producer").value);
+    var producer = this._sheetField(form, "producer").value;
     var ownId = this._sheetField(form, "bottle_id").value;
     var hits = name ? ((this._data && this._data.bottles) || []).filter(function (b) {
-      var other = self._normalizeCompareValue(b.producer);
-      return b.id !== ownId && self._normalizeCompareValue(b.wine_name) === name && (!producer || !other || other === producer);
+      return b.id !== ownId && self._normalizeCompareValue(b.wine_name) === name && self._producersFit(b.producer, producer);
     }) : [];
     if (!hits.length) {
       box.hidden = true;
@@ -13013,7 +13097,187 @@ class WineCellarCard extends HTMLElement {
     this._syncSheetWindow(form);
     this._syncSheetMore(form);
     this._syncSheetDuplicate(form);
+    this._syncSheetSame(form);
     this._syncSheetPlace(form);
+  }
+
+  /* Bottles of the same wine: what an AI found for one goes to all of them,
+     so they cannot end up with different answers. ui.same: ai (an AI filled
+     something in here), fill (the user's own choice, else as ai) and replace
+     (the details to copy over different ones). */
+
+  // The details of a bottle, or of the sheet, as comparable texts.
+  _sameDetails(get) {
+    var out = {};
+    Object.keys(_WCM_SAME_LABELS).forEach(function (key) {
+      var value = String(key === "window" ? "" : (get(key) == null ? "" : get(key))).trim();
+      if (/^(price|serving_temp|alcohol_pct)$/.test(key) && value) value = String(Number(value));
+      out[key] = key === "wine_type" && value === "unset" ? "" : value;
+    });
+    var from = String(get("aging_start_year") || "").trim();
+    var to = String(get("aging_end_year") || "").trim();
+    out.window = from || to ? from + "–" + to : "";
+    return out;
+  }
+
+  _sheetDetails(form) {
+    var values = this._sheetValues(form, Object.keys(_WCM_SAME_LABELS).concat("aging_start_year", "aging_end_year"));
+    return this._sameDetails(function (key) { return values[key]; });
+  }
+
+  _producerWords(producer) {
+    return this._normalizeCompareValue(producer).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  }
+
+  // Whether two producers can be the same one: "Margaux" and "Château
+  // Margaux", or none given.
+  _producersFit(one, other) {
+    var a = this._producerWords(one);
+    var b = this._producerWords(other);
+    return a.every(function (w) { return b.indexOf(w) >= 0; }) || b.every(function (w) { return a.indexOf(w) >= 0; });
+  }
+
+  // The other bottles in the cellar of the wine in the sheet: the same name
+  // and vintage, no other type, and a producer that can be the same.
+  _sameWineBottles(form) {
+    var self = this;
+    var own = this._sheetDetails(form);
+    var stored = (this._modal && this._modal.bottle) || {};
+    var ownId = this._sheetField(form, "bottle_id").value;
+    var name = this._normalizeCompareValue(this._sheetField(form, "wine_name").value);
+    if (!name) return [];
+    function typeOf(b) { return (b.wine_type || "unset") === "unset" ? "" : b.wine_type; }
+    var found = ((this._data && this._data.bottles) || []).filter(function (b) {
+      if (b.id === ownId || self._normalizeCompareValue(b.wine_name) !== name) return false;
+      // Bottles entered without a vintage still belong together when one of
+      // them just got it.
+      if (String(b.vintage || "") !== own.vintage && (b.vintage || !stored.id || stored.vintage)) return false;
+      return self._producersFit(b.producer, own.producer) && (!own.wine_type || !typeOf(b) || typeOf(b) === own.wine_type);
+    });
+    // "Réserve" of two producers, or a red and a white: which one this is
+    // cannot be told, so neither counts.
+    if (!own.producer && found.some(function (a) { return found.some(function (b) { return !self._producersFit(a.producer, b.producer); }); })) {
+      found = found.filter(function (b) { return !self._producerWords(b.producer).length; });
+    }
+    var types = found.map(typeOf).filter(Boolean);
+    if (!own.wine_type && types.some(function (t) { return t !== types[0]; })) found = found.filter(function (b) { return !typeOf(b); });
+    return found;
+  }
+
+  // What saving the sheet can do for the other bottles: adds (details some of
+  // them are missing), differs (details some have otherwise) and touched (how
+  // many change with what is selected now). null when there is nothing.
+  _sameWinePlan(form) {
+    var self = this;
+    var m = this._modal;
+    var ui = (m && m.ui) || {};
+    var same = ui.same || {};
+    var replace = same.replace || {};
+    if (!(m && m.bottle && m.bottle.id) && !same.ai) return null;
+    var own = this._sheetDetails(form);
+    var filling = same.fill === undefined ? !!same.ai : same.fill;
+    var plan = { ids: [], filling: filling, adds: [], differs: [], addsTo: 0, differsIn: 0, touched: 0 };
+    this._sameWineBottles(form).forEach(function (b) {
+      var has = self._sameDetails(function (key) { return b[key]; });
+      var adds = [];
+      var differs = [];
+      Object.keys(_WCM_SAME_LABELS).forEach(function (key) {
+        if (!own[key] || own[key] === has[key]) return;
+        if (has[key] || key === "vintage") {
+          // Each may well have its own photo.
+          if (key !== "image_path") differs.push(key);
+        } else if (key === "window" && has.vintage !== own.vintage && !replace.vintage) {
+          return; // it belongs to the vintage
+        } else if (key !== "notes" || (ui.marks || {}).notes === "ai") {
+          // Notes the user wrote are about this one bottle.
+          adds.push(key);
+        }
+      });
+      if (!adds.length && !differs.length) return;
+      plan.ids.push(b.id);
+      if (adds.length) plan.addsTo++;
+      if (differs.length) plan.differsIn++;
+      if ((filling && adds.length) || differs.some(function (key) { return replace[key]; })) plan.touched++;
+      adds.forEach(function (key) { if (plan.adds.indexOf(key) < 0) plan.adds.push(key); });
+      differs.forEach(function (key) { if (plan.differs.indexOf(key) < 0) plan.differs.push(key); });
+    });
+    // In the order of the sheet, whichever bottle came first.
+    var order = Object.keys(_WCM_SAME_LABELS);
+    ["adds", "differs"].forEach(function (list) { plan[list].sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); }); });
+    plan.replace = plan.differs.filter(function (key) { return replace[key]; });
+    return plan.ids.length ? plan : null;
+  }
+
+  _syncSheetSame(form) {
+    var box = form && form.isConnected && this._modal && form.querySelector("[data-sheet-same]");
+    if (!box) return;
+    var esc = this._escape.bind(this);
+    var plan = this._sameWinePlan(form);
+    function named(keys) { return keys.map(function (key) { return _T(_WCM_SAME_LABELS[key]); }); }
+    var html = !plan ? "" :
+      (plan.adds.length
+        ? '<label class="sheet-same-f"><input type="checkbox" data-same-fill' + (plan.filling ? " checked" : "") + "><b>" + esc(_TN("same_fill", plan.addsTo)) + "</b>" +
+          "<small>" + esc(_T("same_adds", { fields: named(plan.adds).join(", ") })) + "</small></label>"
+        : "") +
+      (plan.differs.length
+        ? '<div class="sheet-same-d" role="group" aria-labelledby="wcm-same-d"><span id="wcm-same-d">' + esc(_TN("same_differs", plan.differsIn)) + '</span><div class="sheet-same-l">' +
+          named(plan.differs).map(function (label, i) {
+            var key = plan.differs[i];
+            return '<button type="button" class="sheet-same-c" data-same-replace="' + key + '" aria-pressed="' + (plan.replace.indexOf(key) >= 0) + '">' + _WCM_ICONS.check + "<span>" + esc(label) + "</span></button>";
+          }).join("") + "</div></div>"
+        : "");
+    box.hidden = !html;
+    if (box.sameHtml === html) return;
+    var active = this.shadowRoot.activeElement;
+    var focus = active && box.contains(active) ? (active.hasAttribute("data-same-fill") ? "[data-same-fill]" : '[data-same-replace="' + active.getAttribute("data-same-replace") + '"]') : "";
+    box.innerHTML = box.sameHtml = html;
+    var back = focus && box.querySelector(focus);
+    if (back) back.focus({ preventScroll: true });
+  }
+
+  // An AI filled something in here: the other bottles get it too, unless the
+  // user says otherwise.
+  _shareSheetFill() {
+    var ui = this._modal.ui || (this._modal.ui = {});
+    ui.same = Object.assign({}, ui.same, { ai: true });
+  }
+
+  // Fills empty fields from the other bottles of this wine; what most of them
+  // say counts. Returns the text of its note, "" when they add nothing.
+  _fillFromSameWine(form) {
+    var self = this;
+    var own = this._sheetDetails(form);
+    var bottles = this._sameWineBottles(form);
+    var suggestion = {};
+    // Not their notes: those may be about one bottle.
+    ["producer", "region", "country", "varietal", "wine_type", "price", "window", "serving_temp", "alcohol_pct", "barcode", "saq_url"].forEach(function (key) {
+      if (own[key]) return;
+      var votes = {};
+      var best = null;
+      bottles.forEach(function (b) {
+        var value = self._sameDetails(function (name) { return b[name]; })[key];
+        if (!value || (key === "window" && (!b.aging_start_year || !b.aging_end_year || String(b.vintage || "") !== own.vintage))) return;
+        votes[value] = (votes[value] || 0) + 1;
+        if (!best || votes[value] > best.votes) best = { votes: votes[value], bottle: b };
+      });
+      if (!best) return;
+      (key === "window" ? ["aging_start_year", "aging_end_year"] : [key]).forEach(function (name) { suggestion[name] = best.bottle[name]; });
+    });
+    var before = this._sheetValues(form, Object.keys(suggestion));
+    this._sheetFilling = true;
+    var changed;
+    try {
+      changed = this._applySuggestionToBottleForm(form, suggestion, false);
+    } finally {
+      this._sheetFilling = false;
+    }
+    if (!changed.length) return "";
+    var name = String(this._sheetField(form, "wine_name").value).trim();
+    var text = _TN("sheet_note_cellar", this._filledCount(changed), { name: name + (own.vintage ? " " + own.vintage : "") });
+    this._shareSheetFill();
+    this._afterSheetFill(form, changed, before, "cellar", text);
+    form.querySelector("[data-sheet-more]").open = true;
+    return text;
   }
 
   _refreshSheetTile(form) {
@@ -13479,6 +13743,7 @@ class WineCellarCard extends HTMLElement {
     }
     if (Object.prototype.hasOwnProperty.call(values, "image_path")) this._refreshSheetTile(form);
     ui.undo = null;
+    if (ui.same) ui.same.ai = false;
     this._setSheetNote(form, null);
     this._syncSheet(form);
   }
@@ -13654,10 +13919,17 @@ class WineCellarCard extends HTMLElement {
 
   // Looks up what is missing about the wine typed in the sheet.
   _completeSheet(form) {
-    if (this._sheetAiBusy()) return;
-    var wine = this._sheetWine(form);
-    if (!wine) return;
-    var done = this._analyzeSheet(form, { wine: wine });
+    if (this._sheetAiBusy() || !this._sheetWine(form)) return;
+    // Bottles of the same wine come first: asked twice, an AI may answer
+    // differently. It only gets asked for what none of them has.
+    var fromCellar = this._fillFromSameWine(form);
+    if (fromCellar && !this._canCompleteBottle(this._sheetValues(form, [
+      "wine_name", "producer", "vintage", "wine_type", "varietal", "region", "country", "price", "aging_start_year", "aging_end_year"
+    ]))) {
+      this._revealSheetNote(form);
+      return;
+    }
+    var done = this._analyzeSheet(form, { wine: this._sheetWine(form), fromCellar: fromCellar });
     this._revealSheetNote(form);
     return done;
   }
@@ -13799,6 +14071,10 @@ class WineCellarCard extends HTMLElement {
       live.querySelectorAll(".is-shimmer").forEach(function (box) { box.classList.remove("is-shimmer"); });
       var suggestion = result && result.suggestion;
       if (!suggestion) {
+        if (source.fromCellar) {
+          this._setSheetNote(live, { kind: "cellar", text: source.fromCellar, undo: true });
+          return;
+        }
         var none = source.wine ? _T("sheet_note_wine_none") : result && result.not_found ? _T("sheet_note_barcode_unknown") : (result && result.message) || _T("sheet_note_none");
         this._setSheetNote(live, { kind: "warn", text: none });
         return;
@@ -13814,13 +14090,22 @@ class WineCellarCard extends HTMLElement {
       this._sheetField(live, "analyzed_flag").value = "true";
       if (source.image_path) m.photo.read = true;
       if (source.wine) {
-        var found = _TN("sheet_note_wine_ok", this._filledCount(changed));
+        var found = (source.fromCellar ? source.fromCellar + " " : "") + _TN("sheet_note_wine_ok", this._filledCount(changed));
         var noVintage = !String(this._sheetField(live, "vintage").value || "").trim();
+        // Undo takes back what came from the cellar too.
+        var earlier = source.fromCellar && m.ui.undo ? m.ui.undo.values : {};
+        if (changed.length) this._shareSheetFill();
         this._afterSheetFill(live, changed, before, "ai", noVintage ? found + " " + _T("sheet_note_wine_vintage") : found, _T("sheet_note_wine_none"));
-        if (changed.length) live.querySelector("[data-sheet-more]").open = true;
+        if (changed.length) {
+          m.ui.undo.values = Object.assign({}, earlier, m.ui.undo.values);
+          live.querySelector("[data-sheet-more]").open = true;
+        } else if (source.fromCellar) {
+          this._setSheetNote(live, { kind: "cellar", text: source.fromCellar, undo: true });
+        }
         this._revealSheetNote(live);
         return;
       }
+      if (changed.length && m.bottle && m.bottle.id) this._shareSheetFill();
       this._afterSheetFill(live, changed, before, "ai", source.barcode ? _T("sheet_note_code") : _TN("sheet_note_ai", this._filledCount(changed)));
       if (source.image_path) {
         if (this._needsFraming(photo, result.label_frame)) await this._frameSheetPhoto(m, photo, result.label_frame);
@@ -13835,7 +14120,7 @@ class WineCellarCard extends HTMLElement {
       }
       var failed = this._liveSheetForm(m);
       if (failed) failed.querySelectorAll(".is-shimmer").forEach(function (box) { box.classList.remove("is-shimmer"); });
-      this._setSheetNote(failed, { kind: "warn", text: this._withReason(source.wine ? "sheet_note_wine_fail" : source.barcode ? "sheet_note_lookup_fail" : "sheet_note_fail", err) });
+      this._setSheetNote(failed, { kind: "warn", undo: !!source.fromCellar, text: (source.fromCellar ? source.fromCellar + " " : "") + this._withReason(source.wine ? "sheet_note_wine_fail" : source.barcode ? "sheet_note_lookup_fail" : "sheet_note_fail", err) });
     } finally {
       if (!outdated()) {
         m.analyzing = false;
@@ -14151,6 +14436,8 @@ class WineCellarCard extends HTMLElement {
     if (isEdit && expected) base.expected_updated_at = expected;
     if (base.image_path && this._isSheetPhotoChecked(base.image_path)) base.label_checked = true;
     if (isEdit && m.photo && m.photo.fromStored && m.photo.path === base.image_path && base.image_path !== m.bottle.image_path) base.same_photo = true;
+    var same = this._sameWinePlan(form);
+    var sharedWith = same ? same.touched : 0;
     var qty = isEdit ? 1 : Math.max(1, parseInt(fd.get("qty"), 10) || 1);
     var start = { cellar_id: base.cellar_id, shelf_id: base.shelf_id, lane: base.lane, position: base.position };
     var slots = isEdit ? [start] : this._planSlots(base.cellar_id, start, qty);
@@ -14163,6 +14450,8 @@ class WineCellarCard extends HTMLElement {
     }
     var problem = this._validateBottlePayload(Object.assign({}, base, at(slots[0])));
     if (problem) return this._sheetFieldError(form, problem === _T("sheet_err_name") ? "wine_name" : "place", problem);
+
+    var savedText = sharedWith ? _TN("sheet_saved_same", sharedWith) : _T("sheet_saved_edit");
 
     // Manual entry (no photo) keeps the next sheet on the typing step.
     var manual = !!(m.ui && m.ui.stage === "review" && !(m.photo && m.photo.preview) && !base.image_path);
@@ -14180,6 +14469,7 @@ class WineCellarCard extends HTMLElement {
     for (var i = 0; i < slots.length; i++) {
       if (slots.length > 1 && label) label.textContent = _T("sheet_saving_n", { i: i + 1, n: slots.length });
       var payload = Object.assign({}, base, at(slots[i]));
+      if (sharedWith && !i) payload.same_wine = { bottle_ids: same.ids, fill: same.filling ? same.adds : [], replace: same.replace };
       try {
         var result = await this._callWS(payload);
         saved.push(Object.assign({ saved_id: result && result.bottle_id }, payload));
@@ -14225,7 +14515,7 @@ class WineCellarCard extends HTMLElement {
       await this.render(!reloaded);
       if (saved.length) {
         var whereSaved = saved.length > 1 ? this._plannedWhere(saved.map(at)) : this._slotWhere(at(saved[0]));
-        this._showToast(isEdit ? _T("sheet_saved_edit")
+        this._showToast(isEdit ? savedText
           : saved.length > 1 ? _T("sheet_saved_n", { n: saved.length, where: whereSaved })
           : _T("sheet_saved_one", { name: base.wine_name, where: whereSaved }));
       } else {
@@ -14272,7 +14562,7 @@ class WineCellarCard extends HTMLElement {
       this._releaseSheetPhoto();
       this._modal = { type: "bottle", uid: ++this._modalSeq, bottle: fresh || null, preset: {}, mode: "view", ui: {} };
       await this.render(!reloaded);
-      this._showToast(_T("sheet_saved_edit"));
+      this._showToast(savedText);
       return;
     }
 
@@ -14452,6 +14742,7 @@ class WineCellarCard extends HTMLElement {
   _bindBottleSheet(form) {
     var self = this;
     var dupTimer = null;
+    var sameTimer = null;
     var m = this._modal;
     form.addEventListener("submit", function (e) { e.preventDefault(); });
     // A pressed suggestion must not take the focus from its field.
@@ -14516,6 +14807,11 @@ class WineCellarCard extends HTMLElement {
         var code = String(self._sheetField(form, "barcode").value || "").replace(/\D/g, "");
         if (!code) self._sheetFieldError(form, "barcode", _T("provide_barcode_or_label"));
         else self._analyzeSheet(form, { barcode: code });
+      } else if ((el = t.closest("[data-same-replace]"))) {
+        e.preventDefault();
+        var same = m.ui.same = Object.assign({ replace: {} }, m.ui.same);
+        same.replace[el.getAttribute("data-same-replace")] = el.getAttribute("aria-pressed") !== "true";
+        self._syncSheetSame(form);
       } else if (t.closest("[data-sheet-undo]")) {
         e.preventDefault();
         self._undoSheetFill(form);
@@ -14573,11 +14869,18 @@ class WineCellarCard extends HTMLElement {
       }
       if (name === "aging_start_year" || name === "aging_end_year") self._syncSheetWindow(form);
       self._syncSheetMore(form);
+      clearTimeout(sameTimer);
+      sameTimer = setTimeout(function () { self._syncSheetSame(form); }, 200);
     }, true);
     form.addEventListener("change", function (e) {
       var t = e.target;
       if (t.hasAttribute("data-sheet-file")) {
         self._handleSheetFile(form, t.files && t.files[0], t.getAttribute("data-sheet-file"));
+        return;
+      }
+      if (t.hasAttribute("data-same-fill")) {
+        m.ui.same = Object.assign({}, m.ui.same, { fill: t.checked });
+        self._syncSheetSame(form);
         return;
       }
       if (t.name === "wine_type") {

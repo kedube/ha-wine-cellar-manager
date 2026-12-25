@@ -125,6 +125,21 @@ It doesn't add a picture of the label. Take or upload a photo for that, or [find
 
 For a bottle that is already in your cellar, open it and select **Fill in with AI** there. The button appears when something is missing. Nothing changes until you save.
 
+#### Several bottles of the same wine
+
+You only need to do this for one of them. When you select **Fill in with AI**:
+
+1. Details that another bottle of this wine already has are taken from there, marked "From cellar". The AI is only asked for the rest, so your bottles don't end up with different answers.
+2. **Also fill in 2 other bottles of this wine** appears below the button, already selected. Saving adds the missing details to those bottles too. It never replaces what they have.
+
+This also works after **Read label** or a barcode lookup on a bottle in your cellar. If you change a bottle by hand, the option appears too, but you have to select it yourself.
+
+**If the bottles already have different details**, for example from earlier AI answers, open the one that is right and select **Edit**. The sheet lists what differs, such as **Price** or **Drinking window**. Select what the other bottles should take over from this one, then save. What you don't select stays as it is, so bottles you bought at different prices can keep them.
+
+- Bottles count as the same wine when the name and vintage match, and the producer and type don't contradict each other. A missing producer is fine, and so is "Margaux" for "Château Margaux".
+- If the name is spelled differently, merge the spellings in [Clean-Up](#duplicates) first.
+- Ratings are never copied. Notes are only added to the other bottles if the AI wrote them.
+
 ### 3. Where it goes
 
 A small drawing of the cellar shows free and taken slots. Tap a free slot to choose it, or a chip to switch cellars.

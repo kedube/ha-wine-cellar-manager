@@ -27,6 +27,7 @@ from .const import (
     LANE_FRONT,
     LAYOUT_SINGLE,
     LAYOUT_STAGGERED,
+    SHARED_DETAILS,
     SIGNAL_DATA_CHANGED,
     STORAGE_KEY,
     STORAGE_VERSION,
@@ -942,6 +943,7 @@ class WineCellarStore:
         expected_updated_at: str | None = None,
         label_checked: bool | None = None,
         same_photo: bool = False,
+        same_wine: dict[str, list[str]] | None = None,
     ) -> str:
         """Create or update a bottle.
 
@@ -951,6 +953,7 @@ class WineCellarStore:
         needs neither); None keeps what is known about an unchanged photo.
         same_photo: the new image is the bottle's old photo, turned or cropped,
         so the bottles sharing that photo get it too.
+        same_wine: other bottles to give this one's details; see _share_details.
         """
         wine_name = str(wine_name or "").strip()
         if not wine_name:
@@ -1112,12 +1115,57 @@ class WineCellarStore:
                             exclude_ids={existing_bottle_id},
                         )
 
+                    if same_wine:
+                        self._share_details(data, data["bottles"][index], **same_wine)
                     await self.async_save(data)
                     return payload["id"]
 
         data["bottles"].append(self._normalize_bottle(payload))
+        if same_wine:
+            self._share_details(data, data["bottles"][-1], **same_wine)
         await self.async_save(data)
         return payload["id"]
+
+    def _share_details(
+        self,
+        data: dict[str, Any],
+        source: dict[str, Any],
+        bottle_ids: list[str],
+        fill: list[str],
+        replace: list[str],
+    ) -> None:
+        """Copy details of a bottle to other bottles of the same wine.
+
+        fill: the SHARED_DETAILS to add where a bottle has none; replace: those
+        to copy whatever a bottle has. A detail the source lacks is not copied.
+        """
+
+        def _fields(detail: str) -> tuple[str, ...]:
+            return ("aging_start_year", "aging_end_year") if detail == "window" else (detail,)
+
+        def _is_empty(bottle: dict[str, Any], detail: str) -> bool:
+            return all(bottle.get(name) in (None, "", "unset") for name in _fields(detail))
+
+        for index, bottle in enumerate(data["bottles"]):
+            if bottle["id"] not in bottle_ids or bottle["id"] == source["id"]:
+                continue
+            changed = dict(bottle)
+            for detail in SHARED_DETAILS:
+                if _is_empty(source, detail) or not (
+                    detail in replace
+                    or (
+                        detail in fill
+                        and _is_empty(bottle, detail)
+                        and (detail != "window" or changed["vintage"] == source["vintage"])
+                    )
+                ):
+                    continue
+                changed.update({name: source[name] for name in _fields(detail)})
+                if detail == "image_path":
+                    changed["label_checked"] = source["label_checked"]
+            if changed != bottle:
+                changed["updated_at"] = _revision_stamp()
+                data["bottles"][index] = self._normalize_bottle(changed)
 
     def _swap_label_images(self, data: dict[str, Any], photos: dict[str, str]) -> int:
         """Give the bottles using these photos the new ones; return how many photos changed.

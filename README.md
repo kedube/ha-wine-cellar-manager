@@ -31,7 +31,7 @@ Your data stays in Home Assistant. Optionally, an AI can fill in the details for
 - **Any number of cellars**, each with its own shelves, one or two rows deep, and its own frame finish. Show them all, or switch between them.
 - **Four views**: the cellars as they look, a compact version, a sortable list, and statistics.
 - **Drinking windows**: see at a glance which bottles are too young, ready, at their peak or past it.
-- **Fast entry**: read a label or a barcode with an AI, let it complete a wine you typed in, copy a bottle, or add several at once. Label photos are turned upright and cropped by themselves, and the ones you added earlier can be cropped all at once.
+- **Fast entry**: read a label or a barcode with an AI, let it complete a wine you typed in (and all your bottles of it), copy a bottle, or add several at once. Label photos are turned upright and cropped by themselves, and the ones you added earlier can be cropped all at once.
 - **Search and filters** that show exactly where each match is.
 - **History** of the bottles you drank, to undo a mistake or reuse their details.
 - **Works everywhere**: phones, tablets and computers, with touch, mouse or keyboard, in light and dark themes.
@@ -275,6 +275,10 @@ The message in the sheet gives the reason, such as a wrong key or a used-up quot
 ### The AI finds nothing about a wine you typed in
 
 Check the spelling, and add the producer: a name such as "Réserve" fits many wines. The drinking window needs the vintage, and the price needs an AI that can search the web.
+
+### Bottles of the same wine have different details
+
+Open the bottle that is right, select **Edit**, and choose what the others should take over. See [Several bottles of the same wine](docs/user-guide.md#several-bottles-of-the-same-wine).
 
 ### "Find online" is missing
 

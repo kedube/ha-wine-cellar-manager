@@ -98,6 +98,62 @@ async def test_cropping_a_shared_photo_reaches_every_bottle_using_it(hass: HomeA
     assert photo_exists(labels_dir, bottles[2]["image_path"])
 
 
+async def test_details_reach_the_other_bottles_of_the_wine(hass: HomeAssistant, ws, labels_dir: Path, hass_ws_client) -> None:
+    cellar = await add_cellar(ws)
+    wine = {"wine_name": "Barolo", "vintage": 2017}
+    await save_bottle(ws, cellar, 1, **wine, wine_type="unset")
+    mine = {"price": 30, "notes": "From Anna", "region": "Langhe", "rating": 4, "image_path": add_photo(labels_dir, "own.jpg")}
+    await save_bottle(ws, cellar, 2, **wine, wine_type="unset", **mine)
+    await save_bottle(ws, cellar, 3, wine_name="Barolo", wine_type="unset")
+    await save_bottle(ws, cellar, 4, wine_name="Chianti")
+
+    async def bottles() -> dict[int, dict]:
+        return {b["position"]: b for b in (await ws(type="data"))["bottles"]}
+
+    before = await bottles()
+    found = {
+        "producer": "Fontanafredda", "region": "Piedmont", "country": "", "varietal": "Nebbiolo", "wine_type": "red", "price": 42,
+        "aging_start_year": 2024, "aging_end_year": 2032, "notes": "Rose, tar", "rating": 5, "alcohol_pct": 14,
+        "image_path": add_photo(labels_dir, "new.jpg"), "label_checked": True,
+    }
+    everything = ["producer", "region", "country", "varietal", "wine_type", "price", "window", "notes", "alcohol_pct", "image_path"]
+    same = {"bottle_ids": [before[n]["id"] for n in (1, 2, 3)] + ["gone"], "fill": everything}
+    first = await save_bottle(ws, cellar, 1, bottle_id=before[1]["id"], **wine, **found, same_wine=same)
+    after = await bottles()
+    second, third = after[2], after[3]
+    # Only what was missing; nothing of its own is lost, and a rating is personal.
+    assert {key: second[key] for key in ("price", "notes", "region", "rating")} == {key: mine[key] for key in ("price", "notes", "region", "rating")}
+    assert (second["producer"], second["varietal"], second["wine_type"], second["alcohol_pct"]) == ("Fontanafredda", "Nebbiolo", "red", 14)
+    assert (second["aging_start_year"], second["aging_end_year"]) == (2024, 2032)
+    assert second["image_path"] == before[2]["image_path"]
+    assert second["updated_at"] != before[2]["updated_at"]
+    # A drinking window belongs to a vintage, which this one does not have.
+    assert (third["region"], third["price"], third["rating"], third["aging_start_year"]) == ("Piedmont", 42, None, None)
+    assert third["image_path"] == first["image_path"]
+    assert third["label_checked"]
+    assert after[4] == before[4]
+
+    # Chosen details replace what is there, but never with nothing.
+    same = {"bottle_ids": [second["id"], third["id"]], "fill": ["window"], "replace": ["vintage", "region", "price", "country"]}
+    await save_bottle(ws, cellar, 1, bottle_id=first["id"], **wine, **found | {"image_path": first["image_path"]}, same_wine=same)
+    after = await bottles()
+    assert [(b["vintage"], b["region"], b["price"], b["aging_end_year"]) for b in (after[2], after[3])] == [(2017, "Piedmont", 42, 2032)] * 2
+    assert after[2]["notes"] == "From Anna"
+
+    # A new bottle can complete the ones already there too.
+    chianti = {"bottle_ids": [after[4]["id"]], "fill": ["country"]}
+    await save_bottle(ws, cellar, 5, wine_name="Chianti", country="Italy", same_wine=chianti)
+    assert (await bottles())[4]["country"] == "Italy"
+
+    client = await hass_ws_client(hass)
+    for bad in ({"fill": ["rating"]}, {"replace": ["image_path"]}, {"replace": ["id"]}):
+        reply = await _raw(
+            client, type="save_bottle", cellar_id=cellar, shelf_id="s1", lane="front", position=6,
+            wine_name="x", same_wine={"bottle_ids": [], **bad},
+        )
+        assert reply["error"]["code"] == "invalid_format", bad
+
+
 async def test_older_photos_are_replaced_and_put_back(hass: HomeAssistant, ws, labels_dir: Path, hass_ws_client) -> None:
     cellar = await add_cellar(ws)
     old, new = add_photo(labels_dir, "a_1700000000_0000000a.jpg"), add_photo(labels_dir, "a_1700000001_0000000b.jpg")
