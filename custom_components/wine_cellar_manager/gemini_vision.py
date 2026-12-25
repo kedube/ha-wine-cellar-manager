@@ -13,10 +13,13 @@ from .label_analysis import (
     PROMPT_BARCODE_EXTRACTION,
     BarcodeSchema,
     WineAnalysisSchema,
+    WineDetailsSchema,
     WineSchema,
     async_label_file,
     barcode_lookup_prompt,
     label_prompt,
+    wine_details_answer,
+    wine_details_prompt,
 )
 from .storage import _detect_image_mime
 from .websocket_api import _label_frame, _loaded_entry_data, _normalize_label_suggestion
@@ -27,10 +30,10 @@ _LOGGER = logging.getLogger(__name__)
 # on a stalled request, holding an executor thread.
 GEMINI_TIMEOUT_MS = 60_000
 
-# The barcode lookup runs with Google Search. Grounding cannot be combined with
+# Looking up a wine runs with Google Search. Grounding cannot be combined with
 # a response schema on every model, so the JSON is asked for in the prompt.
 PROMPT_JSON_ANSWER = """
-Answer with one JSON object and nothing else, with these keys (null when unknown): {keys}.
+Answer with one JSON object and nothing else, with these keys (null when unknown): {keys}
 """
 
 
@@ -119,11 +122,13 @@ def _json_object(text: str) -> dict[str, Any]:
     return answer
 
 
-def _generate_grounded(client: Any, model_name: str, contents: Any) -> dict[str, Any] | None:
-    """Ask Gemini with Google Search; None when it cited no web source (executor).
+def _generate_grounded(
+    client: Any, model_name: str, contents: Any, schema: Any
+) -> tuple[dict[str, Any], bool]:
+    """Ask Gemini with Google Search (executor: blocking I/O).
 
-    An answer with no source came from the model's memory, which cannot know
-    what a barcode is: it is treated as nothing found rather than shown.
+    Returns the answer, empty when it holds none, and whether it cites a web
+    source: without one, it came from the model's memory.
     """
     from google.genai import types
 
@@ -139,14 +144,18 @@ def _generate_grounded(client: Any, model_name: str, contents: Any) -> dict[str,
         raise ValueError("Gemini returned no answer.")
     candidates = getattr(response, "candidates", None) or []
     metadata = getattr(candidates[0], "grounding_metadata", None) if candidates else None
-    if not (metadata and getattr(metadata, "grounding_chunks", None)):
-        return None
+    has_source = bool(metadata and getattr(metadata, "grounding_chunks", None))
     try:
         answer = _json_object(text)
     except ValueError:
         # Prose instead of the JSON ("I could not find this barcode").
-        return None
-    return {key: answer.get(key) for key in WineSchema.model_fields}
+        return {}, has_source
+    # No schema holds the answer to its shape: a blend can come as a list.
+    return {
+        key: ", ".join(map(str, value)) if isinstance(value, list) else value
+        for key in schema.model_fields
+        if (value := answer.get(key)) not in (None, "", [])
+    }, has_source
 
 
 async def _async_ask(hass: HomeAssistant, what: str, job: Any) -> Any:
@@ -175,15 +184,14 @@ async def async_analyze_wine(
         contents = barcode_lookup_prompt(hass, barcode) + PROMPT_JSON_ANSWER.format(
             keys=", ".join(WineSchema.model_fields)
         )
-        suggestion_raw = await _async_ask(
+        suggestion_raw, has_source = await _async_ask(
             hass,
             "barcode lookup",
-            lambda: _generate_grounded(client, model_name, contents),
+            lambda: _generate_grounded(client, model_name, contents, WineSchema),
         )
-        if not suggestion_raw or not any(
-            value not in (None, "") for value in suggestion_raw.values()
-        ):
-            # The card says no wine was found for this barcode.
+        if not suggestion_raw or not has_source:
+            # The model's memory cannot know what a barcode is. The card says
+            # no wine was found for it.
             return {"suggestion": None, "not_found": True}
         return {"suggestion": _normalize_label_suggestion(suggestion_raw, "")}
 
@@ -203,6 +211,24 @@ async def async_analyze_wine(
         "label_frame": _label_frame(raw_json),
         "official_image_url": None,
     }
+
+
+async def async_complete_wine(hass: HomeAssistant, wine: dict[str, Any]) -> dict[str, Any]:
+    """Find out what is missing about a bottle typed in by hand."""
+    client, model_name = await _async_get_client_and_model(hass)
+    # Without a schema, the keys' descriptions go into the prompt.
+    contents = wine_details_prompt(hass, wine) + PROMPT_JSON_ANSWER.format(
+        keys="".join(
+            f"\n- {name}: {field.description}"
+            for name, field in WineDetailsSchema.model_fields.items()
+        )
+    )
+    answer, has_source = await _async_ask(
+        hass,
+        "wine lookup",
+        lambda: _generate_grounded(client, model_name, contents, WineDetailsSchema),
+    )
+    return wine_details_answer(wine, answer, has_source)
 
 
 async def async_extract_barcode_from_image(

@@ -221,6 +221,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_none": "Nothing new found on the label.",
     "sheet_note_fail": "Couldn't read this label automatically. Fill in the details below.",
     "sheet_note_lookup_fail": "Couldn't look up this barcode. Fill in the details below.",
+    "sheet_fill_ai": "Fill in with AI",
+    "sheet_fill_hint": "Looks up the grape, region, price, drinking window and more. What you typed stays.",
+    "sheet_note_wine": "Looking up this wine. This can take up to a minute. Keep typing if you like: only empty fields get filled.",
+    "sheet_note_wine_ok_one": "Filled in {n} detail about this wine. Give it a quick check.",
+    "sheet_note_wine_ok_other": "Filled in {n} details about this wine. Give them a quick check.",
+    "sheet_note_wine_vintage": "Add the vintage and try again to get the drinking window.",
+    "sheet_note_wine_none": "Nothing new found about this wine. Check the spelling, or add the producer.",
+    "sheet_note_wine_fail": "Couldn't look up this wine.",
     "undo": "Undo",
     "undone": "Undone",
     "sheet_mark_ai": "AI",
@@ -649,6 +657,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_none": "Rien de nouveau trouvé sur l’étiquette.",
     "sheet_note_fail": "Impossible de lire cette étiquette automatiquement. Complétez les détails ci-dessous.",
     "sheet_note_lookup_fail": "Impossible de rechercher ce code-barres. Complétez les détails ci-dessous.",
+    "sheet_fill_ai": "Compléter avec l’IA",
+    "sheet_fill_hint": "Recherche le cépage, la région, le prix, la fenêtre de dégustation, etc. Ce que vous avez saisi est conservé.",
+    "sheet_note_wine": "Recherche de ce vin. Cela peut prendre jusqu’à une minute. Vous pouvez continuer : seuls les champs vides seront remplis.",
+    "sheet_note_wine_ok_one": "{n} détail rempli pour ce vin. Vérifiez-le rapidement.",
+    "sheet_note_wine_ok_other": "{n} détails remplis pour ce vin. Vérifiez-les rapidement.",
+    "sheet_note_wine_vintage": "Ajoutez le millésime et réessayez pour obtenir la fenêtre de dégustation.",
+    "sheet_note_wine_none": "Rien de nouveau trouvé sur ce vin. Vérifiez l’orthographe ou ajoutez le producteur.",
+    "sheet_note_wine_fail": "Impossible de rechercher ce vin.",
     "undo": "Annuler",
     "undone": "Annulé",
     "sheet_mark_ai": "IA",
@@ -1077,6 +1093,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_none": "Auf dem Etikett wurde nichts Neues gefunden.",
     "sheet_note_fail": "Dieses Etikett konnte nicht automatisch gelesen werden. Bitte füllen Sie die Angaben unten aus.",
     "sheet_note_lookup_fail": "Dieser Barcode konnte nicht nachgeschlagen werden. Bitte füllen Sie die Angaben unten aus.",
+    "sheet_fill_ai": "Mit KI ergänzen",
+    "sheet_fill_hint": "Sucht Rebsorte, Region, Preis, Trinkfenster und mehr. Ihre Eingaben bleiben erhalten.",
+    "sheet_note_wine": "Dieser Wein wird nachgeschlagen. Das kann bis zu einer Minute dauern. Tippen Sie ruhig weiter: nur leere Felder werden ausgefüllt.",
+    "sheet_note_wine_ok_one": "{n} Angabe zu diesem Wein ergänzt. Bitte kurz prüfen.",
+    "sheet_note_wine_ok_other": "{n} Angaben zu diesem Wein ergänzt. Bitte kurz prüfen.",
+    "sheet_note_wine_vintage": "Für das Trinkfenster ergänzen Sie den Jahrgang und versuchen es erneut.",
+    "sheet_note_wine_none": "Zu diesem Wein wurde nichts Neues gefunden. Prüfen Sie die Schreibweise oder ergänzen Sie den Erzeuger.",
+    "sheet_note_wine_fail": "Dieser Wein konnte nicht nachgeschlagen werden.",
     "undo": "Rückgängig",
     "undone": "Rückgängig gemacht",
     "sheet_mark_ai": "KI",
@@ -1505,6 +1529,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_none": "No se encontró nada nuevo en la etiqueta.",
     "sheet_note_fail": "No se pudo leer esta etiqueta automáticamente. Complete los datos abajo.",
     "sheet_note_lookup_fail": "No se pudo buscar este código de barras. Complete los datos abajo.",
+    "sheet_fill_ai": "Completar con IA",
+    "sheet_fill_hint": "Busca la uva, la región, el precio, la ventana de consumo y más. Lo que ha escrito se conserva.",
+    "sheet_note_wine": "Buscando este vino. Puede tardar hasta un minuto. Puede seguir escribiendo: solo se rellenan los campos vacíos.",
+    "sheet_note_wine_ok_one": "Se completó {n} dato de este vino. Revíselo un momento.",
+    "sheet_note_wine_ok_other": "Se completaron {n} datos de este vino. Revíselos un momento.",
+    "sheet_note_wine_vintage": "Añada la añada e inténtelo de nuevo para obtener la ventana de consumo.",
+    "sheet_note_wine_none": "No se encontró nada nuevo sobre este vino. Revise la ortografía o añada el productor.",
+    "sheet_note_wine_fail": "No se pudo buscar este vino.",
     "undo": "Deshacer",
     "undone": "Deshecho",
     "sheet_mark_ai": "IA",
@@ -1933,6 +1965,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_none": "Nessuna novità trovata sull’etichetta.",
     "sheet_note_fail": "Impossibile leggere l’etichetta automaticamente. Compila i dettagli qui sotto.",
     "sheet_note_lookup_fail": "Impossibile cercare questo codice a barre. Compila i dettagli qui sotto.",
+    "sheet_fill_ai": "Completa con l’IA",
+    "sheet_fill_hint": "Cerca vitigno, regione, prezzo, finestra di consumo e altro. Ciò che hai scritto resta.",
+    "sheet_note_wine": "Ricerca di questo vino. Può richiedere fino a un minuto. Puoi continuare a scrivere: si compilano solo i campi vuoti.",
+    "sheet_note_wine_ok_one": "Compilato {n} dettaglio di questo vino. Dagli un’occhiata veloce.",
+    "sheet_note_wine_ok_other": "Compilati {n} dettagli di questo vino. Dai un’occhiata veloce.",
+    "sheet_note_wine_vintage": "Aggiungi l’annata e riprova per ottenere la finestra di consumo.",
+    "sheet_note_wine_none": "Nessuna novità trovata su questo vino. Controlla come è scritto o aggiungi il produttore.",
+    "sheet_note_wine_fail": "Impossibile cercare questo vino.",
     "undo": "Annulla",
     "undone": "Annullato",
     "sheet_mark_ai": "IA",
@@ -2361,6 +2401,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_none": "Niets nieuws gevonden op het etiket.",
     "sheet_note_fail": "Dit etiket kon niet automatisch worden gelezen. Vul de gegevens hieronder in.",
     "sheet_note_lookup_fail": "Deze barcode kon niet worden opgezocht. Vul de gegevens hieronder in.",
+    "sheet_fill_ai": "Aanvullen met AI",
+    "sheet_fill_hint": "Zoekt druif, regio, prijs, drinkvenster en meer op. Wat u hebt getypt, blijft staan.",
+    "sheet_note_wine": "Deze wijn wordt opgezocht. Dat kan tot een minuut duren. Typ gerust verder: alleen lege velden worden ingevuld.",
+    "sheet_note_wine_ok_one": "{n} gegeven van deze wijn ingevuld. Controleer het even.",
+    "sheet_note_wine_ok_other": "{n} gegevens van deze wijn ingevuld. Controleer ze even.",
+    "sheet_note_wine_vintage": "Vul de jaargang in en probeer het opnieuw voor het drinkvenster.",
+    "sheet_note_wine_none": "Niets nieuws gevonden over deze wijn. Controleer de spelling of vul de producent in.",
+    "sheet_note_wine_fail": "Deze wijn kon niet worden opgezocht.",
     "undo": "Ongedaan maken",
     "undone": "Ongedaan gemaakt",
     "sheet_mark_ai": "AI",
@@ -2789,6 +2837,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_none": "Nada de novo encontrado no rótulo.",
     "sheet_note_fail": "Não foi possível ler este rótulo automaticamente. Preencha os detalhes abaixo.",
     "sheet_note_lookup_fail": "Não foi possível pesquisar este código de barras. Preencha os detalhes abaixo.",
+    "sheet_fill_ai": "Completar com IA",
+    "sheet_fill_hint": "Pesquisa a uva, a região, o preço, a janela de consumo e mais. O que você digitou é mantido.",
+    "sheet_note_wine": "Pesquisando este vinho. Pode levar até um minuto. Pode continuar digitando: só os campos vazios são preenchidos.",
+    "sheet_note_wine_ok_one": "{n} detalhe deste vinho preenchido. Dê uma conferida rápida.",
+    "sheet_note_wine_ok_other": "{n} detalhes deste vinho preenchidos. Dê uma conferida rápida.",
+    "sheet_note_wine_vintage": "Adicione a safra e tente de novo para obter a janela de consumo.",
+    "sheet_note_wine_none": "Nada de novo encontrado sobre este vinho. Confira a grafia ou adicione o produtor.",
+    "sheet_note_wine_fail": "Não foi possível pesquisar este vinho.",
     "undo": "Desfazer",
     "undone": "Desfeito",
     "sheet_mark_ai": "IA",
@@ -3217,6 +3273,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_none": "Na etykiecie nie znaleziono nic nowego.",
     "sheet_note_fail": "Nie udało się automatycznie odczytać etykiety. Uzupełnij dane poniżej.",
     "sheet_note_lookup_fail": "Nie udało się wyszukać tego kodu kreskowego. Uzupełnij dane poniżej.",
+    "sheet_fill_ai": "Uzupełnij z AI",
+    "sheet_fill_hint": "Wyszukuje szczep, region, cenę, okno picia i inne dane. To, co wpisano, pozostaje.",
+    "sheet_note_wine": "Wyszukujemy to wino. Może to potrwać do minuty. Możesz dalej pisać: wypełniamy tylko puste pola.",
+    "sheet_note_wine_ok_one": "Uzupełniono dane tego wina: {n}. Rzuć na to okiem.",
+    "sheet_note_wine_ok_other": "Uzupełniono dane tego wina: {n}. Rzuć na to okiem.",
+    "sheet_note_wine_vintage": "Dodaj rocznik i spróbuj ponownie, aby uzyskać okno picia.",
+    "sheet_note_wine_none": "Nie znaleziono nic nowego o tym winie. Sprawdź pisownię lub dodaj producenta.",
+    "sheet_note_wine_fail": "Nie udało się wyszukać tego wina.",
     "undo": "Cofnij",
     "undone": "Cofnięto",
     "sheet_mark_ai": "AI",
@@ -3675,6 +3739,14 @@ const WCM_TRANSLATIONS = {
     "sheet_note_none": "未在酒标上发现新信息。",
     "sheet_note_fail": "无法自动识别此酒标。请在下方填写详情。",
     "sheet_note_lookup_fail": "无法查询此条形码。请在下方填写详情。",
+    "sheet_fill_ai": "用 AI 补全",
+    "sheet_fill_hint": "查询葡萄品种、产区、价格、适饮期等信息。您已输入的内容会保留。",
+    "sheet_note_wine": "正在查询这款酒，最多可能需要一分钟。您可以继续输入：只有空白字段会被填写。",
+    "sheet_note_wine_ok_one": "已填写这款酒的 {n} 项信息，请快速核对一下。",
+    "sheet_note_wine_ok_other": "已填写这款酒的 {n} 项信息，请快速核对一下。",
+    "sheet_note_wine_vintage": "补充年份后再试一次，即可获得适饮期。",
+    "sheet_note_wine_none": "未找到这款酒的新信息。请检查拼写，或补充酒庄。",
+    "sheet_note_wine_fail": "无法查询这款酒。",
     "undo": "撤销",
     "undone": "已撤销",
     "sheet_mark_ai": "AI",
@@ -4164,7 +4236,7 @@ const _WCM_STYLES =
         ":host([wcm-panel]){position:absolute !important;top:var(--header-height, 56px) !important;left:0 !important;right:0 !important;bottom:0 !important;height:calc(100vh - var(--header-height, 56px)) !important}" +
         ":host(:not([wcm-panel])) .wrap{height:auto !important;overflow:visible !important}:host(:not([wcm-panel])) .main-scroll-content{overflow-y:visible !important;height:auto !important}" +
         /* Read-only users (Home Assistant's read-only group): no way to change the cellar is offered. */
-        ".wrap.read-only :is([data-add-bottle],[data-add-cellar],[data-list-add],[data-edit-cellar],[data-enter-edit],[data-consume-bottle],[data-delete-bottle],[data-delete-cellar],[data-move-bottle],[data-restore-consumed],[data-open-cleanup-tool],[data-copy-memory-btn],[data-bv-add-photo],[data-bv-complete]){display:none !important}" +
+        ".wrap.read-only :is([data-add-bottle],[data-add-cellar],[data-list-add],[data-edit-cellar],[data-enter-edit],[data-consume-bottle],[data-delete-bottle],[data-delete-cellar],[data-move-bottle],[data-restore-consumed],[data-open-cleanup-tool],[data-copy-memory-btn],[data-bv-add-photo],[data-bv-complete],[data-bv-ai]){display:none !important}" +
         ".wrap.read-only [data-new-bottle]{cursor:default}" +
         "ha-card{display:flex !important;flex-direction:column !important;flex:1 1 100% !important;height:100% !important;min-height:0 !important;border:none !important;box-shadow:none !important;border-radius:0 !important;background:transparent !important}" +
         ".wrap{color:var(--wcm-text);padding:16px;flex:1 1 100%;display:flex;flex-direction:column;gap:14px;overflow:hidden;height:100%}" +
@@ -4977,7 +5049,8 @@ const _WCM_STYLES =
         ".bv-needs .bt-glyph svg{width:14px;height:14px}" +
         ".bv-needs strong{font-size:.875rem}" +
         ".bv-needs p{margin:0;font-size:.8125rem;color:var(--wcm-muted);line-height:1.4}" +
-        ".bv-needs .btn{grid-column:2;justify-self:start;margin-top:6px}" +
+        ".bv-needs-a{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}" +
+        ".bv-details>.btn{justify-self:start}" +
         ".bv-location{display:grid;gap:12px;padding:16px;border-radius:16px;background:var(--wcm-tonal)}" +
         ".bv-where{display:flex;align-items:flex-start;gap:12px}" +
         ".bv-where > svg{flex:0 0 auto;width:22px;height:22px;margin-top:2px;color:var(--wcm-accent)}" +
@@ -5188,6 +5261,10 @@ const _WCM_STYLES =
         ".sheet-link svg{width:16px;height:16px;flex:0 0 auto}" +
         ".sheet-link.is-muted{color:var(--wcm-muted);font-weight:500}" +
         ".sheet-link:focus-visible,.sheet-tool:focus-visible{outline:2px solid var(--wcm-accent);outline-offset:1px}" +
+        ".sheet-fill{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}" +
+        ".sheet-fill .btn svg{color:var(--sheet-link)}" +
+        ".sheet-fill .btn[aria-disabled=true]{opacity:.55;cursor:default}" +
+        ".sheet-fill-s{flex:1 1 220px;min-width:0;font-size:var(--wcm-fs-sm);line-height:1.4;color:var(--wcm-muted)}" +
         /* The note above the wine's fields (label being read, what was filled, with Undo). */
         ".sheet-note{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 12px;border-radius:12px;background:color-mix(in srgb,var(--wcm-accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--wcm-accent) 24%,transparent);font-size:var(--wcm-fs-sm);line-height:1.4}" +
         ".sheet-note[hidden]{display:none}" +
@@ -9537,6 +9614,16 @@ class WineCellarCard extends HTMLElement {
     return !bottle.producer && !bottle.vintage && !bottle.varietal && !bottle.region && !bottle.country;
   }
 
+  // Whether an AI could add something to a bottle that has a name. A drinking
+  // window needs a vintage.
+  _canCompleteBottle(bottle) {
+    if (!bottle || !this._analysisAvailable() || !String(bottle.wine_name || "").trim()) return false;
+    function none(value) { return value === null || value === undefined || value === ""; }
+    return (bottle.wine_type || "unset") === "unset" || none(bottle.price) ||
+      !bottle.producer || !bottle.varietal || !bottle.region || !bottle.country ||
+      (!!bottle.vintage && (!bottle.aging_start_year || !bottle.aging_end_year));
+  }
+
   // The bottle as inline SVG. opts.variant is "card", "mini" (the corner of a
   // card showing a label photo), "hero" (the bottle dialog), "tag" (a search
   // result chip: the silhouette only) or "thumb" (a list thumbnail: the
@@ -11607,9 +11694,12 @@ class WineCellarCard extends HTMLElement {
         : '<button type="button" class="bv-addphoto" data-bv-add-photo>' + _WCM_ICONS.camera + "<span>" + esc(_T("bt_add_label_photo")) + "</span></button>") +
       "</div>";
 
+    var fillBtn = this._canCompleteBottle(bottle)
+      ? '<button type="button" class="btn small-btn ghost" data-bv-ai>' + _WCM_ICONS.sparkle + "<span>" + esc(_T("sheet_fill_ai")) + "</span></button>"
+      : "";
     var needsHtml = needs
       ? '<div class="bv-needs">' + this._bottleGlyph("needs") + "<strong>" + esc(_T("bt_needs_details")) + "</strong><p>" + esc(_T("bt_needs_details_hint")) + "</p>" +
-        '<button type="button" class="btn primary small-btn" data-bv-complete>' + _WCM_ICONS.pencil + "<span>" + esc(_T("bt_add_details")) + "</span></button></div>"
+        '<div class="bv-needs-a"><button type="button" class="btn primary small-btn" data-bv-complete>' + _WCM_ICONS.pencil + "<span>" + esc(_T("bt_add_details")) + "</span></button>" + fillBtn + "</div></div>"
       : "";
 
     var cellar = ((data && data.cellars) || []).find(function (c) { return c.id === bottle.cellar_id; });
@@ -11636,8 +11726,9 @@ class WineCellarCard extends HTMLElement {
       bottle.serving_temp != null ? meta(this._t("serving_temp"), bottle.serving_temp + " °C") : "",
       bottle.alcohol_pct != null ? meta(this._t("alcohol_pct"), bottle.alcohol_pct + " %") : ""
     ].join("");
-    var details = metas
-      ? '<section class="bv-section bv-details"><div class="section-label">' + esc(_T("bt_details")) + '</div><div class="detail-grid">' + metas + "</div></section>"
+    if (needs) fillBtn = "";
+    var details = metas || fillBtn
+      ? '<section class="bv-section bv-details"><div class="section-label">' + esc(_T("bt_details")) + "</div>" + (metas ? '<div class="detail-grid">' + metas + "</div>" : "") + fillBtn + "</section>"
       : "";
     var saqUrl = this._safeUrl(bottle.saq_url);
     var extra =
@@ -11874,6 +11965,10 @@ class WineCellarCard extends HTMLElement {
       field("vintage", _T("vintage"), year("vintage", "2019")) +
       "</div>" +
       '<div class="sheet-fld" data-f="wine_type"><div class="sheet-lrow"><span class="sheet-lbl" id="wcm-l-type">' + esc(_T("type")) + '</span><span class="sheet-mark"></span></div>' + types + "</div>" +
+      (this._analysisAvailable()
+        ? '<div class="sheet-fill"><button type="button" class="btn" data-sheet-complete aria-describedby="wcm-sheet-fill">' + _WCM_ICONS.sparkle + "<span>" + esc(_T("sheet_fill_ai")) + "</span></button>" +
+          '<span class="sheet-fill-s" id="wcm-sheet-fill">' + esc(_T("sheet_fill_hint")) + "</span></div>"
+        : "") +
       "</section>" +
       '<details class="sheet-more" data-sheet-more' + (moreOpen ? " open" : "") + ">" +
       '<summary><span class="sheet-more-t">' + esc(_T("sheet_more")) + '</span><span class="sheet-more-h" data-sheet-more-h>' + esc(_T("sheet_more_hint")) + "</span>" +
@@ -12287,6 +12382,19 @@ class WineCellarCard extends HTMLElement {
     var src = photo.preview || this._normalizeImagePath(path);
     tile.className = this._sheetTileClass(src, photo);
     tile.innerHTML = this._renderSheetTile(src, photo);
+    this._syncSheetFill(form);
+  }
+
+  // One request to the AI at a time: a new one would drop the answer of the
+  // one on its way. aria-disabled keeps the focus on the button.
+  _sheetAiBusy() {
+    var m = this._modal;
+    return !!m && !!(m.analyzing || (m.photo && m.photo.uploading));
+  }
+
+  _syncSheetFill(form) {
+    var btn = form && form.querySelector("[data-sheet-complete]");
+    if (btn) btn.setAttribute("aria-disabled", this._sheetAiBusy() ? "true" : "false");
   }
 
   // Phones: the capture step on its own, then the whole form.
@@ -12405,6 +12513,13 @@ class WineCellarCard extends HTMLElement {
     if (!form || !suggestion) return [];
     var self = this;
     var changed = [];
+    // Half a drinking window typed by the user may not fit the other half:
+    // it stays as typed rather than end before it starts.
+    var from = form.elements.namedItem("aging_start_year");
+    var to = form.elements.namedItem("aging_end_year");
+    if (!overwrite && from && to && Number(from.value || suggestion.aging_start_year || 0) > Number(to.value || suggestion.aging_end_year || Infinity)) {
+      suggestion = Object.assign({}, suggestion, { aging_start_year: null, aging_end_year: null });
+    }
     [
       "wine_name", "producer", "region", "country", "varietal", "vintage", "wine_type", "price", "serving_temp", "alcohol_pct",
       "image_path", "aging_start_year", "aging_end_year", "rating", "notes", "saq_url", "barcode"
@@ -12637,8 +12752,9 @@ class WineCellarCard extends HTMLElement {
   }
 
   // After a fill: marks, the note with Undo, the photo tile if the label
-  // came along, and everything that follows the fields.
-  _afterSheetFill(form, changed, before, source, text) {
+  // came along, and everything that follows the fields. none is what the note
+  // says when the AI added nothing.
+  _afterSheetFill(form, changed, before, source, text, none) {
     var ui = this._modal.ui || (this._modal.ui = {});
     var visible = changed.filter(function (n) { return n !== "image_path"; });
     if (changed.indexOf("image_path") >= 0) this._refreshSheetTile(form);
@@ -12648,7 +12764,7 @@ class WineCellarCard extends HTMLElement {
       this._markSheetFields(form, visible, source);
       this._setSheetNote(form, { kind: source, text: text, undo: true });
     } else if (source === "ai") {
-      this._setSheetNote(form, { kind: "info", text: _T("sheet_note_none") });
+      this._setSheetNote(form, { kind: "info", text: none || _T("sheet_note_none") });
     }
     this._syncSheet(form);
   }
@@ -12826,7 +12942,36 @@ class WineCellarCard extends HTMLElement {
     }
   }
 
-  // Label reading (or a lookup by barcode). The fields it may fill
+  // Looks up what is missing about the wine typed in the sheet.
+  _completeSheet(form) {
+    var self = this;
+    if (this._sheetAiBusy()) return;
+    this._clearSheetErrors(form);
+    var wine = {};
+    ["wine_name", "producer", "vintage", "wine_type", "varietal", "region", "country"].forEach(function (name) {
+      var value = String((self._sheetField(form, name) || {}).value || "").trim();
+      if (value && value !== "unset") wine[name] = value;
+    });
+    if (!wine.wine_name) return this._sheetFieldError(form, "wine_name", _T("sheet_err_name"));
+    if (wine.vintage) {
+      if (!/^\d{4}$/.test(wine.vintage)) return this._sheetFieldError(form, "vintage", _T("sheet_err_year"));
+      wine.vintage = Number(wine.vintage);
+    }
+    var done = this._analyzeSheet(form, { wine: wine });
+    this._revealSheetNote(form);
+    return done;
+  }
+
+  // The note is above the fields, the button that led to it below them.
+  _revealSheetNote(form) {
+    var self = this;
+    requestAnimationFrame(function () {
+      var note = form.isConnected && form.querySelector("[data-sheet-note]");
+      if (note && !note.hidden) note.scrollIntoView({ block: "nearest", behavior: self._prefersReducedMotion() ? "auto" : "smooth" });
+    });
+  }
+
+  // Label reading (or a lookup by barcode or name). The fields it may fill
   // shimmer meanwhile; the user can keep typing, since only fields still
   // empty when the answer comes are filled.
   async _analyzeSheet(form, source) {
@@ -12837,10 +12982,17 @@ class WineCellarCard extends HTMLElement {
     // another photo replaces the one being read.
     var token = m.readSeq = (m.readSeq || 0) + 1;
     m.analyzing = true;
+    this._syncSheetFill(form);
     m.photo = m.photo || {};
     var photo = m.photo;
     function outdated() { return self._modal !== m || m.readSeq !== token; }
     function replaced() { return !!source.image_path && m.photo !== photo; }
+    // The user turned to another wine while this one was looked up.
+    function otherWine(box) {
+      return !!source.wine && ["wine_name", "producer", "vintage"].some(function (name) {
+        return source.wine[name] && String(self._sheetField(box, name).value || "").trim() !== String(source.wine[name]);
+      });
+    }
     function clearReading() {
       var box = self._liveSheetForm(m);
       if (!box) return;
@@ -12852,16 +13004,20 @@ class WineCellarCard extends HTMLElement {
       m.photo.status = _T("sheet_st_reading");
       this._refreshSheetTile(form);
     }
-    this._setSheetNote(form, { kind: "info", spin: true, text: _T("sheet_note_reading") });
-    ["wine_name", "producer", "vintage", "wine_type", "region", "country", "varietal"].forEach(function (name) {
-      if (name === "vintage" && source.barcode) return; // a barcode does not tell it
+    this._setSheetNote(form, { kind: "info", spin: true, text: _T(source.wine ? "sheet_note_wine" : "sheet_note_reading") });
+    ["wine_name", "producer", "vintage", "wine_type", "region", "country", "varietal"].concat(
+      source.wine ? ["price", "notes", "serving_temp", "alcohol_pct"] : [],
+      source.wine && source.wine.vintage ? ["aging_start_year"] : []
+    ).forEach(function (name) {
+      if (name === "vintage" && !source.image_path) return; // only the label tells it
       var el = self._sheetField(form, name);
       var box = self._sheetFieldBox(form, name);
       var empty = name === "wine_type" ? (!el || el.value === "unset") : !(el && String(el.value).trim());
       if (box && empty) box.classList.add("is-shimmer");
     });
     try {
-      var result = await this._callWS({ type: "wine_cellar_manager/unified_analyze", image_path: source.image_path || "", barcode: source.barcode || "" });
+      var result = await this._callWS(Object.assign({ type: "wine_cellar_manager/unified_analyze" },
+        source.wine ? { wine: source.wine } : { image_path: source.image_path || "", barcode: source.barcode || "" }));
       if (outdated()) return;
       if (replaced()) {
         clearReading();
@@ -12869,10 +13025,14 @@ class WineCellarCard extends HTMLElement {
       }
       var live = this._liveSheetForm(m);
       if (!live) return;
+      if (otherWine(live)) {
+        clearReading();
+        return;
+      }
       live.querySelectorAll(".is-shimmer").forEach(function (box) { box.classList.remove("is-shimmer"); });
       var suggestion = result && result.suggestion;
       if (!suggestion) {
-        var none = result && result.not_found ? _T("sheet_note_barcode_unknown") : (result && result.message) || _T("sheet_note_none");
+        var none = source.wine ? _T("sheet_note_wine_none") : result && result.not_found ? _T("sheet_note_barcode_unknown") : (result && result.message) || _T("sheet_note_none");
         this._setSheetNote(live, { kind: "warn", text: none });
         return;
       }
@@ -12885,7 +13045,15 @@ class WineCellarCard extends HTMLElement {
         this._sheetFilling = false;
       }
       this._sheetField(live, "analyzed_flag").value = "true";
-      if (m.photo) m.photo.read = true;
+      if (source.image_path) m.photo.read = true;
+      if (source.wine) {
+        var found = _TN("sheet_note_wine_ok", this._filledCount(changed));
+        var noVintage = !String(this._sheetField(live, "vintage").value || "").trim();
+        this._afterSheetFill(live, changed, before, "ai", noVintage ? found + " " + _T("sheet_note_wine_vintage") : found, _T("sheet_note_wine_none"));
+        if (changed.length) live.querySelector("[data-sheet-more]").open = true;
+        this._revealSheetNote(live);
+        return;
+      }
       this._afterSheetFill(live, changed, before, "ai", source.barcode ? _T("sheet_note_code") : _TN("sheet_note_ai", this._filledCount(changed)));
       if (source.image_path && result.label_frame) await this._frameSheetPhoto(m, photo, result.label_frame);
     } catch (err) {
@@ -12897,7 +13065,7 @@ class WineCellarCard extends HTMLElement {
       }
       var failed = this._liveSheetForm(m);
       if (failed) failed.querySelectorAll(".is-shimmer").forEach(function (box) { box.classList.remove("is-shimmer"); });
-      this._setSheetNote(failed, { kind: "warn", text: this._withReason(source.barcode ? "sheet_note_lookup_fail" : "sheet_note_fail", err) });
+      this._setSheetNote(failed, { kind: "warn", text: this._withReason(source.wine ? "sheet_note_wine_fail" : source.barcode ? "sheet_note_lookup_fail" : "sheet_note_fail", err) });
     } finally {
       if (!outdated()) {
         m.analyzing = false;
@@ -12905,6 +13073,7 @@ class WineCellarCard extends HTMLElement {
           photo.busy = false;
           photo.status = "";
         }
+        // Also lets "Fill in with AI" be pressed again.
         this._refreshSheetTile(this._liveSheetForm(m));
       }
     }
@@ -13458,6 +13627,9 @@ class WineCellarCard extends HTMLElement {
       } else if (t.closest("[data-sheet-read]")) {
         e.preventDefault();
         self._analyzeSheet(form, { image_path: self._sheetField(form, "image_path").value });
+      } else if (t.closest("[data-sheet-complete]")) {
+        e.preventDefault();
+        self._completeSheet(form);
       } else if (t.closest("[data-sheet-lookup]")) {
         e.preventDefault();
         var code = String(self._sheetField(form, "barcode").value || "").replace(/\D/g, "");
@@ -13627,6 +13799,12 @@ class WineCellarCard extends HTMLElement {
     // A "reading…" note only while the reading is still running.
     if (ui.note && (!ui.note.spin || m.analyzing)) this._setSheetNote(form, ui.note);
     this._syncSheet(form);
+    this._syncSheetFill(form);
+    // "Fill in with AI" in the bottle dialog.
+    if (m.completeOnOpen) {
+      m.completeOnOpen = false;
+      this._completeSheet(form);
+    }
   }
 
   // Runs action now, or after "Discard your changes?" when the open form
@@ -14804,6 +14982,16 @@ class WineCellarCard extends HTMLElement {
         completeBtn.onclick = function (e) {
           e.preventDefault();
           e.stopPropagation();
+          self._setBottleModalMode("edit");
+        };
+      }
+      var completeAiBtn = root.querySelector("[data-bv-ai]");
+      if (completeAiBtn) {
+        completeAiBtn.onclick = function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!self._modal) return;
+          self._modal.completeOnOpen = true;
           self._setBottleModalMode("edit");
         };
       }

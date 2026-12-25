@@ -612,6 +612,16 @@ async def ws_upload_label_image(hass: HomeAssistant, connection: websocket_api.A
     vol.Required("type"): WS_TYPE_UNIFIED_ANALYZE,
     vol.Optional("barcode", default=""): str,
     vol.Optional("image_path", default=""): str,
+    # A bottle typed in by hand, to look up what is missing.
+    vol.Optional("wine"): {
+        vol.Required("wine_name"): str,
+        vol.Optional("producer"): str,
+        vol.Optional("vintage"): vol.Any(int, None),
+        vol.Optional("wine_type"): str,
+        vol.Optional("varietal"): str,
+        vol.Optional("region"): str,
+        vol.Optional("country"): str,
+    },
 })
 @websocket_api.async_response
 async def ws_unified_analyze(
@@ -619,7 +629,7 @@ async def ws_unified_analyze(
     connection: websocket_api.ActiveConnection,
     msg: dict[str, Any],
 ) -> None:
-    """Unified analyze flow: barcode first, otherwise label image."""
+    """Unified analyze flow: a typed-in wine, a barcode, or else a label image."""
     # It spends the owner's AI quota and deletes the scanned photo.
     if not _can_write(connection):
         connection.send_error(
@@ -630,7 +640,12 @@ async def ws_unified_analyze(
     barcode = "".join(ch for ch in _safe_str(msg.get("barcode", "")) if ch.isdigit())
     image_path = _safe_str(msg.get("image_path", "")).strip()
 
-    if not barcode and not image_path:
+    wine = msg.get("wine")
+    if wine and not wine["wine_name"].strip():
+        connection.send_error(msg["id"], "missing_data", "Wine name is required.")
+        return
+
+    if not wine and not barcode and not image_path:
         connection.send_error(
             msg["id"],
             "missing_data",
@@ -657,6 +672,10 @@ async def ws_unified_analyze(
         vision = await async_import_module(
             hass, f"{__package__}.{'ai_task_vision' if use_ai_task else 'gemini_vision'}"
         )
+
+        if wine:
+            connection.send_result(msg["id"], await vision.async_complete_wine(hass, wine))
+            return
 
         if is_scan and not barcode:
             barcode_result = await vision.async_extract_barcode_from_image(hass, image_path)

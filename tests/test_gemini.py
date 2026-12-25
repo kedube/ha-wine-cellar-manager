@@ -17,8 +17,8 @@ def fake_genai(monkeypatch) -> dict:
     """Replace google.genai; records the image bytes it is sent and its clients.
 
     seen["answer"] is the text the model answers with, seen["sources"] the web
-    pages a Google Search grounded answer cites, and seen["config"] the last
-    request's config.
+    pages a Google Search grounded answer cites, and seen["config"] and
+    seen["contents"] the last request's config and contents.
     """
     seen: dict = {
         "clients": [],
@@ -35,6 +35,7 @@ def fake_genai(monkeypatch) -> dict:
     class Models:
         def generate_content(self, **kwargs):
             seen["config"] = kwargs.get("config")
+            seen["contents"] = kwargs["contents"]
             metadata = types.SimpleNamespace(grounding_chunks=list(seen["sources"]))
             return types.SimpleNamespace(
                 text=seen["answer"],
@@ -237,6 +238,53 @@ async def test_barcode_lookup_without_a_source_finds_nothing(
     fake_genai["answer"], fake_genai["sources"] = answer, sources
     result = await ws(type="unified_analyze", barcode="0123")
     assert result == {"suggestion": None, "not_found": True, "official_image_path": None}
+
+
+DETAILS = {
+    "producer": "Château Margaux", "varietal": ["Cabernet Sauvignon", "Merlot"], "wine_type": "red",
+    "price": 950, "saq_url": "https://www.saq.com/fr/1", "aging_start_year": 2025, "aging_end_year": 2050,
+    "vintage": 2009,
+}
+
+
+async def test_a_typed_in_wine_is_looked_up(hass: HomeAssistant, gemini_entry, fake_genai: dict, ws) -> None:
+    fake_genai["answer"] = json.dumps(DETAILS)
+    result = await ws(type="unified_analyze", wine={"wine_name": 'Margaux "{x}"', "vintage": 2015, "wine_type": "unset"})
+    assert fake_genai["config"]["tools"], "the lookup ran without Google Search"
+    assert '{"wine_name": "Margaux \\"{x}\\"", "vintage": 2015}' in fake_genai["contents"]
+    assert "drinking window of the 2015 vintage" in fake_genai["contents"]
+    suggestion = result["suggestion"]
+    assert suggestion["varietal"] == "Cabernet Sauvignon, Merlot"
+    assert (suggestion["price"], suggestion["saq_url"]) == (950, "https://www.saq.com/fr/1")
+    assert (suggestion["aging_start_year"], suggestion["aging_end_year"]) == (2025, 2050)
+    # The vintage is the owner's to give.
+    assert suggestion["vintage"] is None
+
+
+async def test_a_wine_known_from_memory_has_no_price(hass: HomeAssistant, gemini_entry, fake_genai: dict, ws) -> None:
+    """The grape of a wine can come from the model's memory, today's price cannot."""
+    fake_genai["answer"], fake_genai["sources"] = json.dumps(DETAILS), []
+    suggestion = (await ws(type="unified_analyze", wine={"wine_name": "Margaux"}))["suggestion"]
+    assert suggestion["producer"] == "Château Margaux"
+    assert (suggestion["price"], suggestion["saq_url"]) == (None, None)
+    # No vintage, no drinking window.
+    assert (suggestion["aging_start_year"], suggestion["aging_end_year"]) == (None, None)
+
+
+@pytest.mark.parametrize("answer", ["{}", '{"producer": null}', "I do not know this wine."])
+async def test_an_unknown_wine_is_not_found(
+    hass: HomeAssistant, gemini_entry, fake_genai: dict, ws, answer: str
+) -> None:
+    fake_genai["answer"] = answer
+    assert await ws(type="unified_analyze", wine={"wine_name": "Nope"}) == {"suggestion": None, "not_found": True}
+
+
+async def test_a_wine_needs_a_name_to_be_looked_up(
+    hass: HomeAssistant, gemini_entry, fake_genai: dict, hass_ws_client
+) -> None:
+    reply = await _raw(await hass_ws_client(hass), type="unified_analyze", wine={"wine_name": " "})
+    assert reply["error"]["code"] == "missing_data"
+    assert not fake_genai["clients"]
 
 
 async def test_scanned_barcode_keeps_only_digits(

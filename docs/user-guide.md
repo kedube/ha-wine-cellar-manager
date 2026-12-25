@@ -89,6 +89,19 @@ Only the name is required. As you type it, the sheet suggests wines you have or 
 | Barcode | |
 | Product link | Any web address. The Bottle view shows it as a button with the name of the site |
 
+#### Filling in the rest with AI
+
+If you typed the wine instead of photographing it, select **Fill in with AI** below its type. The AI looks up what is missing: producer, type, region, country, varietal, price, drinking window, notes, serving temperature and alcohol level. This can take up to a minute.
+
+- What you typed is never changed. To have a detail looked up again, such as an old price, clear it first.
+- The more you type, the better the result. The name is enough to start, but the producer helps, and there is no drinking window without the vintage.
+- The price is only filled in when the AI found a web page for the wine.
+- As with a label, filled fields are marked "AI" and **Undo** takes them back. Check them before you save.
+
+It doesn't add a picture of the label; take or upload a photo for that.
+
+For a bottle that is already in your cellar, open it and select **Fill in with AI** there. The button appears when something is missing. Nothing changes until you save.
+
 ### 3. Where it goes
 
 A small drawing of the cellar shows free and taken slots. Tap a free slot to choose it, or a chip to switch cellars.
@@ -138,7 +151,7 @@ The drinking window is the first and last year in which a wine is at its best. W
 | **! Past peak** (red) | The window has ended |
 | **– No window** | One or both years are missing |
 
-A dashed bottle with **Needs details** has no type, or nothing but a name. Edit it to complete it.
+A dashed bottle with **Needs details** has no type, or nothing but a name. Select **Add details** to complete it yourself, or **Fill in with AI**.
 
 ## Views
 

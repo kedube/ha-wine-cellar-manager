@@ -180,6 +180,51 @@ async def test_barcode_lookup_starts_at_the_chosen_site(
     assert ("Do not search SAQ.com" not in ai.tasks[0].instructions) is saq
 
 
+async def test_a_typed_in_wine_is_looked_up(hass: HomeAssistant, ai: Sommelier, ws) -> None:
+    found = {**EMPTY, "producer": "Ch. Margaux", "region": "Margaux AOC", "price": 950, "aging_start_year": 2025.0, "aging_end_year": 2050.0}
+    wine = {"wine_name": "Margaux", "vintage": 2015, "producer": ""}
+
+    # Without a page, the price came from the model's memory.
+    for source, price in (("https://www.saq.com/fr/1", 950), ("", None), ("unknown", None)):
+        ai.answer = {**found, "source_url": source}
+        suggestion = (await ws(type="unified_analyze", wine=wine))["suggestion"]
+        assert (suggestion["producer"], suggestion["region"]) == ("Ch. Margaux", "Margaux")
+        assert (suggestion["aging_start_year"], suggestion["aging_end_year"]) == (2025, 2050)
+        assert suggestion["price"] == price, source
+
+    task = ai.tasks[0]
+    assert '{"wine_name": "Margaux", "vintage": 2015}' in task.instructions
+    assert "without searching the web" not in task.instructions
+    assert not task.attachments
+    assert "vintage" not in {str(key) for key in task.structure.schema}
+
+    # No vintage, no drinking window.
+    suggestion = (await ws(type="unified_analyze", wine={"wine_name": "Margaux"}))["suggestion"]
+    assert (suggestion["aging_start_year"], suggestion["aging_end_year"]) == (None, None)
+
+    ai.answer = EMPTY
+    assert await ws(type="unified_analyze", wine=wine) == {"suggestion": None, "not_found": True}
+
+
+@pytest.mark.parametrize(
+    ("currency", "options", "start"),
+    [
+        ("USD", {}, "do that; otherwise"),
+        ("CAD", {}, "do that, starting with saq.com; otherwise"),
+        ("CAD", {"lookup_site": "wine.com"}, "do that, starting with wine.com; otherwise"),
+    ],
+)
+async def test_wine_lookup_starts_at_the_chosen_site(
+    hass: HomeAssistant, ai: Sommelier, entry, ws, currency: str, options: dict, start: str
+) -> None:
+    """Except at go-upc.com, which only knows barcodes."""
+    hass.config.currency = currency
+    hass.config_entries.async_update_entry(entry, options={"ai_task_entity": ENTITY_ID, **options})
+    await hass.async_block_till_done()
+    await ws(type="unified_analyze", wine={"wine_name": "Margaux"})
+    assert start in ai.tasks[0].instructions
+
+
 @pytest.mark.parametrize("answer", ["a red wine", RuntimeError("quota exhausted")], ids=["text", "error"])
 async def test_a_failed_reading_is_explained(
     hass: HomeAssistant, ai: Sommelier, labels_dir: Path, hass_ws_client, answer

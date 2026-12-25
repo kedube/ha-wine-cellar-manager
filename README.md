@@ -7,7 +7,7 @@
 
 Keep track of your wine in Home Assistant. This integration and dashboard card draw each of your cellars the way it is laid out, shelf by shelf, so you can find a bottle by where it sits and see which ones to drink now.
 
-Your data stays in Home Assistant. Optionally, an AI can read a photo of a label and fill in the details for you.
+Your data stays in Home Assistant. Optionally, an AI can fill in the details for you, from a photo of the label or just the name of the wine.
 
 ![Wine Cellar](images/main_image.png)
 
@@ -31,7 +31,7 @@ Your data stays in Home Assistant. Optionally, an AI can read a photo of a label
 - **Any number of cellars**, each with its own shelves, one or two rows deep, and its own frame finish. Show them all, or switch between them.
 - **Four views**: the cellars as they look, a compact version, a sortable list, and statistics.
 - **Drinking windows**: see at a glance which bottles are too young, ready, at their peak or past it.
-- **Fast entry**: read a label or a barcode with an AI, copy a bottle, or add several at once. Label photos are turned upright and cropped by themselves.
+- **Fast entry**: read a label or a barcode with an AI, let it complete a wine you typed in, copy a bottle, or add several at once. Label photos are turned upright and cropped by themselves.
 - **Search and filters** that show exactly where each match is.
 - **History** of the bottles you drank, to undo a mistake or reuse their details.
 - **Works everywhere**: phones, tablets and computers, with touch, mouse or keyboard, in light and dark themes.
@@ -41,7 +41,7 @@ Your data stays in Home Assistant. Optionally, an AI can read a photo of a label
 
 - Home Assistant 2025.2 or newer.
 - [HACS](https://hacs.xyz/), for the recommended installation.
-- Optional, to read labels and barcodes: an AI set up in Home Assistant (2025.8 or newer), or a Google Gemini API key.
+- Optional, to read labels and barcodes and to look up wines: an AI set up in Home Assistant (2025.8 or newer), or a Google Gemini API key.
 
 ## Installation
 
@@ -81,17 +81,18 @@ Or add it by hand:
 2. Select **Add integration** and search for **Wine Cellar Manager**.
 3. Enter a title, or keep the default, and select **Submit**.
 
-You add the integration once; it holds all your cellars. Next, [add the card](#adding-the-card) to a dashboard. The options below are only needed to read labels and barcodes.
+You add the integration once; it holds all your cellars. Next, [add the card](#adding-the-card) to a dashboard. The options below are only needed to use an AI.
 
 ### Reading labels with an AI
 
-You can use either of these. Both read labels and look up barcodes.
+You can use either of these. Both read labels, look up barcodes, and complete a wine you typed in.
 
 | | An AI from Home Assistant | A Gemini API key |
 | --- | --- | --- |
 | Works with | Any integration with an [AI Task](https://www.home-assistant.io/integrations/ai_task/) entity that can read images, such as OpenAI, Anthropic, Google Gemini, Ollama, OpenRouter or Home Assistant Cloud | Google Gemini only |
 | Needs | Home Assistant 2025.8 or newer | A Google account |
 | Barcode lookups | Only if the AI can search the web | Yes, with Google Search |
+| Completing a typed-in wine | Yes; the price only if the AI can search the web | Yes, with Google Search |
 | Cost and limits | Those of that integration | Free with daily limits for the recommended model |
 
 An AI can be wrong or make things up, so check what it fills in.
@@ -103,7 +104,7 @@ An AI can be wrong or make things up, so check what it fills in.
 
 With Ollama, choose a model that supports images.
 
-Barcode lookups need an AI that searches the web. For OpenAI and Anthropic, turn on web search in the settings of their AI Task. Ollama, and Google Gemini through Home Assistant, can't search: they read labels but find no wine for a barcode.
+Barcode lookups need an AI that searches the web. For OpenAI and Anthropic, turn on web search in the settings of their AI Task. Ollama, and Google Gemini through Home Assistant, can't search: they read labels but find no wine for a barcode, and no price for a wine you typed in.
 
 #### Using a Gemini API key
 
@@ -123,7 +124,7 @@ Go to **Settings** > **Devices & services** > **Wine Cellar Manager** and select
 | AI for reading labels | *(empty)* | An AI Task entity of Home Assistant. Only shown when you have one that can read images. When it is set, the Gemini options are not used. |
 | Gemini API key | *(empty)* | Used when no Home Assistant AI is selected. |
 | Gemini model | `gemini-3.6-flash` | Leave as is to always use the recommended model, including when an update changes it. A model you enter yourself is kept. |
-| Website for barcode lookups | `saq.com` if the currency of Home Assistant is CAD, otherwise `go-upc.com` | Where the AI starts looking for the wine behind a barcode, before the rest of the web. |
+| Website for barcode lookups | `saq.com` if the currency of Home Assistant is CAD, otherwise `go-upc.com` | Where the AI starts looking for the wine behind a barcode, before the rest of the web. It starts there for a wine you typed in too, except at `go-upc.com`, which only knows barcodes. |
 
 Prices are shown, and asked from the AI, in the currency set in **Settings** > **System** > **General**. Changing the currency does not convert the prices you already saved.
 
@@ -235,7 +236,7 @@ Photos that were uploaded but never saved with a bottle are deleted after a day.
 ### Privacy
 
 - **Without an AI**, the integration sends nothing to the internet.
-- **With an AI**, that AI's provider receives the label photos you add, photos of barcodes taken in a browser, and the barcode numbers to look up, along with your currency. Nothing else about your cellar is sent.
+- **With an AI**, that AI's provider receives the label photos you add, photos of barcodes taken in a browser, the barcode numbers to look up, and, when you select **Fill in with AI**, that wine's name, producer, vintage, type, varietal, region and country, along with your currency. Nothing else about your cellar is sent.
 - **Label photos can be opened without logging in** by anyone who can reach your Home Assistant and knows the address of the photo. The addresses contain a random part, so they can't be guessed.
 
 ### Users
@@ -266,7 +267,11 @@ It only appears when Home Assistant has an AI Task entity that can read images. 
 
 ### A label or barcode can't be read
 
-The message in the sheet gives the reason, such as a wrong key or a used-up quota, and so does the Home Assistant log. A label takes a few seconds; a barcode can take up to a minute.
+The message in the sheet gives the reason, such as a wrong key or a used-up quota, and so does the Home Assistant log. A label takes a few seconds; looking up a barcode or a wine can take up to a minute.
+
+### The AI finds nothing about a wine you typed in
+
+Check the spelling, and add the producer: a name such as "Réserve" fits many wines. The drinking window needs the vintage, and the price needs an AI that can search the web.
 
 ### No wine is found for a barcode
 

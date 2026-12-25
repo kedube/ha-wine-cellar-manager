@@ -26,10 +26,13 @@ from .label_analysis import (
     PROMPT_BARCODE_EXTRACTION,
     BarcodeSchema,
     WineAnalysisSchema,
+    WineDetailsSchema,
     WineSchema,
     async_label_file,
     barcode_lookup_prompt,
     label_prompt,
+    wine_details_answer,
+    wine_details_prompt,
 )
 from .websocket_api import _label_frame, _loaded_entry_data, _normalize_label_suggestion
 
@@ -58,8 +61,21 @@ If you cannot search the web, answer with every field empty.
 """
 
 
+PROMPT_WINE_SOURCE = """
+Give the address of the page that states the price, or else describes the wine, in 'source_url'; leave it empty if you did not search the web.
+"""
+
+
 class BarcodeLookupSchema(WineSchema):
     source_url: str | None = Field(None, description="Address of the web page where this exact barcode was found.")
+
+
+class WineLookupSchema(WineDetailsSchema):
+    source_url: str | None = Field(None, description="Address of the web page where this wine was found.")
+
+
+def _is_web_page(address: Any) -> bool:
+    return str(address or "").strip().lower().startswith(("http://", "https://"))
 
 
 def _structure(schema: type[BaseModel]) -> vol.Schema:
@@ -151,8 +167,8 @@ async def async_analyze_wine(
         )
         # Without a page, the answer came from the model's memory, which cannot
         # know what a barcode is: nothing was found.
-        source = str(answer.pop("source_url", ""))
-        if not answer or not source.lower().startswith(("http://", "https://")):
+        source = answer.pop("source_url", None)
+        if not answer or not _is_web_page(source):
             return {"suggestion": None, "not_found": True}
         return {"suggestion": _normalize_label_suggestion(answer, "")}
 
@@ -166,6 +182,18 @@ async def async_analyze_wine(
         "label_frame": _label_frame(answer),
         "official_image_url": None,
     }
+
+
+async def async_complete_wine(hass: HomeAssistant, wine: dict[str, Any]) -> dict[str, Any]:
+    """Find out what is missing about a bottle typed in by hand."""
+    answer = await _async_ask(
+        hass,
+        "wine lookup",
+        wine_details_prompt(hass, wine) + PROMPT_WINE_SOURCE,
+        WineLookupSchema,
+    )
+    source = answer.pop("source_url", None)
+    return wine_details_answer(wine, answer, _is_web_page(source))
 
 
 async def async_extract_barcode_from_image(
