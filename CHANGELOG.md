@@ -6,6 +6,8 @@ What changed in each release of Wine Cellar Manager. To see which version you ha
 
 ## Unreleased
 
+## 2.7.0 — 2026-12-25
+
 ### Added
 
 - **Tools page.** The wine list for guests, Clean-Up, import and export now have a [page of their own](docs/user-guide.md#tools), each with a line on what it does. It replaces the "…" menu at the top.
