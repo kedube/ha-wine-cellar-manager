@@ -61,7 +61,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     store = async_get_store(hass)
     try:
-        await store.async_get_cached()
+        await store.async_reread()
     except Exception as err:
         # Retried later; starting empty would let the next change overwrite the data.
         raise ConfigEntryNotReady(f"Could not load the wine cellar data: {err}") from err
@@ -171,10 +171,5 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         # The Gemini client keeps a connection pool open until closed.
         if (client := entry_data.get("gemini_client")) is not None:
             await hass.async_add_executor_job(client.close)
-
-        # When the last entry goes away, drop the shared store so a later
-        # setup re-reads it from disk instead of using a stale cache.
-        if not any(key not in {"store", "frontend_registered"} for key in domain_data):
-            domain_data.pop("store", None)
 
     return unload_ok

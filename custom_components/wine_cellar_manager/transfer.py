@@ -431,6 +431,8 @@ def as_list(wines: list[dict[str, Any]], target: str) -> list[dict[str, Any]]:
     for wine in wines:
         if target != "wishlist":
             count = wine.get("quantity", 1)
+            if len(result) + count > MAX_BOTTLES:
+                raise ValueError(f"The file has more than {MAX_BOTTLES} bottles")
             one = {key: value for key, value in wine.items() if key != "quantity"}
             result += [{**one, "list": target} for _ in range(count)]
         elif wine["list"] == "wishlist":

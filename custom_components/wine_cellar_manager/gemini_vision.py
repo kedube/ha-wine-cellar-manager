@@ -174,8 +174,13 @@ async def _async_ask(hass: HomeAssistant, what: str, job: Any) -> Any:
     try:
         return await hass.async_add_executor_job(job)
     except Exception as err:
-        _LOGGER.error("Gemini %s failed: %r", what, err)
-        raise ValueError(f"Gemini API call failed: {err!s}") from err
+        message = str(err)
+        # Google quotes the key in some errors ("Consumer 'api_key:...' has been suspended").
+        entry_data = _loaded_entry_data(hass)
+        if entry_data and (key := entry_data["entry"].options.get(OPTION_GEMINI_API_KEY)):
+            message = message.replace(key, "***")
+        _LOGGER.error("Gemini %s failed: %s: %s", what, type(err).__name__, message)
+        raise ValueError(f"Gemini API call failed: {message}") from None
 
 
 async def async_analyze_wine(

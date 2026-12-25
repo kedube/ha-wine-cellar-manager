@@ -196,7 +196,9 @@ def _normalize_wine_type(val: Any) -> str:
 
 def _normalize_label_suggestion(payload: dict[str, Any], image_path: str) -> dict[str, Any]:
     """Clean up and format the raw AI json payload for the wine database."""
-    wine_name = _safe_str(payload.get("wine_name")).strip()
+    # An AI can get stuck repeating spaces or zeros, on which the patterns below
+    # would take minutes, in the event loop.
+    wine_name = " ".join(_safe_str(payload.get("wine_name")).split())[:200]
 
     # Drop a bottle size at the end of the name ("750 mL", "(1.5L)", "75cl").
     wine_name = _BOTTLE_SIZE.sub("", wine_name).strip()
@@ -211,7 +213,7 @@ def _normalize_label_suggestion(payload: dict[str, Any], image_path: str) -> dic
             region = region[:-len(suffix)-2].strip()
 
     country = _safe_str(payload.get("country")).strip()
-    raw_varietal = _safe_str(payload.get("varietal")).strip()
+    raw_varietal = " ".join(_safe_str(payload.get("varietal")).split())[:500]
 
     # Split the blend on its separators first, so a hyphenated grape in a
     # list ("Cabernet-Sauvignon, Merlot") stays whole, and keep each grape's

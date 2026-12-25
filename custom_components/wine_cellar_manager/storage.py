@@ -5,6 +5,7 @@ import asyncio
 import base64
 import binascii
 import logging
+import math
 import os
 import re
 import time
@@ -20,6 +21,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
+from .climate_watch import KINDS, limits
 from .const import (
     CONSUME_REASONS,
     DOMAIN,
@@ -223,8 +225,19 @@ def local_day(stamp: str) -> str:
     """The day of a stored time where Home Assistant is, or ""."""
     try:
         return dt_util.as_local(datetime.fromisoformat(stamp)).date().isoformat()
-    except ValueError:
+    except (ValueError, OverflowError):
         return ""
+
+
+def _copy_data(data: dict[str, Any]) -> dict[str, Any]:
+    """A copy that can be changed. Only cellars hold anything nested; deepcopy
+    of every bottle would take 25 times as long, in the event loop."""
+    return {
+        key: deepcopy(value) if key == "cellars"
+        else [dict(item) for item in value] if isinstance(value, list)
+        else value
+        for key, value in data.items()
+    }
 
 
 def async_get_store(hass: HomeAssistant) -> WineCellarStore:
@@ -278,10 +291,20 @@ class WineCellarStore:
         self._data = self._normalize_data(self._migrate_if_needed(data))
         return self._data
 
+    async def async_reread(self) -> None:
+        """Read the file again, once the changes in progress are saved.
+
+        The store outlives a reload of the entry: a second one, with its own
+        lock and copy, would undo what the first one still saves.
+        """
+        async with self._lock:
+            self._data = None
+            self._revision_id = uuid.uuid4().hex[:8]
+            await self._async_ensure_loaded()
+
     async def async_load(self) -> dict[str, Any]:
         """Return a private copy of the stored data, safe for the caller to mutate."""
-        data = await self._async_ensure_loaded()
-        return deepcopy(data)
+        return _copy_data(await self._async_ensure_loaded())
 
     @property
     def revision(self) -> str:
@@ -313,7 +336,7 @@ class WineCellarStore:
         The input is already normalized by ``async_load``/``async_save``, so this
         only deep-copies it once and layers the derived fields on top.
         """
-        payload = deepcopy(data) if data is not None else _default_data()
+        payload = _copy_data(data) if data is not None else _default_data()
         # The year where Home Assistant is (its time zone), not the host's.
         current_year = dt_util.now().year
 
@@ -588,9 +611,10 @@ class WineCellarStore:
         if value in (None, ""):
             return None
         try:
-            return float(value)
+            number = float(value)
         except (TypeError, ValueError, OverflowError):
             return None
+        return number if math.isfinite(number) else None
 
     def _compute_display_origin(self, bottle: dict[str, Any]) -> str:
         country = str(bottle.get("country") or "").strip().lower()
@@ -1212,9 +1236,9 @@ class WineCellarStore:
             raise ValueError("Invalid cellar color")
 
         climate = self._normalize_climate(climate) if climate is not None else {}
-        for kind in ("temperature", "humidity"):
-            low, high = climate.get(f"{kind}_min"), climate.get(f"{kind}_max")
-            if low is not None and high is not None and low >= high:
+        for kind in KINDS:
+            low, high = limits(climate, kind)
+            if low >= high:
                 raise ValueError("The lower limit must be below the upper one")
 
         data = await self.async_load()
@@ -1409,6 +1433,12 @@ class WineCellarStore:
             )
         if not 1 <= quantity <= MAX_QUANTITY:
             raise ValueError(f"Add at most {MAX_QUANTITY} bottles at once")
+        # Before the photo is renamed: a refused save must leave it where it is.
+        window = {
+            "aging_start_year": aging_start_year, "aging_end_year": aging_end_year,
+            "peak_start_year": peak_start_year, "peak_end_year": peak_end_year,
+        }
+        self._check_window({key: year for key, year in window.items() if key not in keep})
 
         current_image_path = str(image_path or "").strip()
         previous_image_path = ""

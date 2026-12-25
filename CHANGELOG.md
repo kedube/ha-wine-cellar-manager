@@ -13,6 +13,16 @@ What changed in each release of Wine Cellar Manager. To see which version you ha
 - **Prices follow your Home Assistant profile.** They use its language and number format instead of those of the browser, and the short currency sign, such as `$` instead of `CA$`.
 - **Serving temperature in °F.** It is shown and entered in °F if your Home Assistant uses it. Temperatures you already saved are converted.
 - **Error messages in your language.** This includes problems with the AI, such as a used-up limit or a refused key, and the errors of actions and of the to-do list.
+- **Undo keeps your own photo.** If you added a photo after picking a wine you already have, **Undo** no longer removes it.
+- **A photo is only shown turned once it is saved that way.** If the upload fails, you now see the photo as it still is.
+- **A bottle is added once.** Pressing Ctrl+Enter (or Cmd+Enter) twice while a bottle is saved no longer adds it twice.
+- **Copied bottles go where you paste them.** A copy of a bottle that is stored elsewhere or on its way now takes the slot you select.
+- **A slow delete leaves other forms alone.** A form you open while a bottle or cellar is still being deleted stays open.
+- **Nothing is lost while the options are saved.** An import or another change that was still running could disappear later.
+- **Odd AI answers.** A wine name with very many spaces or digits can no longer freeze Home Assistant.
+- **Import limit.** The limit of 10,000 bottles now also counts the bottles of a wish list that you import into a cellar.
+- **Your Gemini key stays private.** It is removed from Google's error messages before they are shown or logged.
+- **Online pictures.** Short forms of addresses in your home network, such as `127.1`, are now refused as well.
 
 ## 2.7.1 — 2026-12-25
 

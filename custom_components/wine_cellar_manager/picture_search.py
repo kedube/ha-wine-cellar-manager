@@ -94,7 +94,8 @@ def _is_allowed(url: URL) -> bool:
     try:
         ipaddress.ip_address(url.host)
     except ValueError:
-        return True
+        # "127.1" and "2130706433" are addresses to the system, and skip the resolver.
+        return not url.host.replace(".", "").isdigit()
     # An address instead of a name never reaches the resolver.
     return _is_public(url.host)
 
@@ -276,6 +277,10 @@ async def _async_page_picture(
     return None
 
 
+def _digest(content: bytes) -> str:
+    return hashlib.sha256(content).hexdigest()
+
+
 async def async_find_pictures(
     hass: HomeAssistant, pages: list[str], wine: dict[str, Any]
 ) -> list[dict[str, Any]]:
@@ -310,7 +315,7 @@ async def async_find_pictures(
     seen: set[str] = set()
     result: list[dict[str, Any]] = []
     for picture in pictures:
-        digest = hashlib.sha256(picture.content).hexdigest()
+        digest = await hass.async_add_executor_job(_digest, picture.content)
         if digest in seen or len(result) == MAX_PICTURES:
             continue
         seen.add(digest)

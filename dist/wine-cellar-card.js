@@ -11080,6 +11080,7 @@ class WineCellarCard extends HTMLElement {
   async _deleteBottle(id) {
     var self = this;
     var name = this._bottleTitle(id);
+    var m = this._modal;
     this._showDialogConfirm({
       title: _T("delete_bottle_title", { name: name }),
       body: _T("delete_bottle_body"),
@@ -11092,7 +11093,7 @@ class WineCellarCard extends HTMLElement {
           self._showToast(_T("delete_failed", { name: name, error: self._friendlyError(err) }), { kind: "warn" });
           return;
         }
-        await self._closeModal();
+        await self._panelDone(m);
         self._showToast(_T("delete_done", { name: name }), { icon: "trash" });
       }
     });
@@ -11158,6 +11159,7 @@ class WineCellarCard extends HTMLElement {
   // dialog; a failure shows in the question.
   async _deleteCellar(id) {
     var self = this;
+    var m = this._modal;
     var data = this._data || {};
     var cellar = (data.cellars || []).find(function (c) { return c.id === id; }) || {};
     var bottles = (data.bottles || []).filter(function (b) { return b.cellar_id === id; }).length;
@@ -11168,7 +11170,7 @@ class WineCellarCard extends HTMLElement {
       confirmLabel: _T("delete_cellar_confirm"),
       onConfirm: async function () {
         await self._callWS({ type: "wine_cellar_manager/delete_cellar", cellar_id: id });
-        await self._closeModal();
+        await self._panelDone(m);
       }
     });
   }
@@ -16571,7 +16573,7 @@ class WineCellarCard extends HTMLElement {
     var visible = changed.filter(function (n) { return n !== "image_path"; });
     if (changed.indexOf("image_path") >= 0) this._refreshSheetTile(form);
     if (visible.length) {
-      ui.undo = { values: {} };
+      ui.undo = { values: {}, photo: this._sheetField(form, "image_path").value };
       changed.forEach(function (n) { ui.undo.values[n] = before[n]; });
       this._markSheetFields(form, visible, source);
       this._setSheetNote(form, { kind: source, text: text, undo: true });
@@ -16589,6 +16591,7 @@ class WineCellarCard extends HTMLElement {
     this._sheetFilling = true;
     try {
       Object.keys(values).forEach(function (name) {
+        if (name === "image_path" && self._sheetField(form, name).value !== ui.undo.photo) return;
         var value = values[name] == null ? "" : values[name];
         if (name === "wine_type" && !value) value = "unset";
         if (name === "rating" && !value) value = "0";
@@ -17011,13 +17014,16 @@ class WineCellarCard extends HTMLElement {
     try {
       var blob = await _wcmUploadableImage(src, 1600, 0.85, 90);
       if (!current()) return;
-      var previous = photo.preview;
-      photo.preview = URL.createObjectURL(blob);
-      if (previous && previous.indexOf("blob:") === 0) URL.revokeObjectURL(previous);
       var result = await this._callWS({ type: "wine_cellar_manager/upload_label_image", data_base64: await _wcmBlobToBase64(blob), filename: "label_" + Date.now() + ".jpg" });
       if (!current()) return;
       var live = this._liveSheetForm(m);
-      if (live && result && result.image_path) this._setTurnedPhoto(live, photo, path, result.image_path);
+      if (!live || !result || !result.image_path) return;
+      // Shown turned only now: when the upload fails, the bottle keeps the
+      // photo as it was, and so does the sheet.
+      var previous = photo.preview;
+      photo.preview = URL.createObjectURL(blob);
+      if (previous && previous.indexOf("blob:") === 0) URL.revokeObjectURL(previous);
+      this._setTurnedPhoto(live, photo, path, result.image_path);
     } catch (err) {
       if (!current()) return;
       this._setSheetNote(this._liveSheetForm(m), { kind: "warn", text: _T("sheet_err_photo_upload", { error: this._friendlyError(err) }) });
@@ -17379,7 +17385,6 @@ class WineCellarCard extends HTMLElement {
     }
     // Fewer free slots were left than bottles to save.
     if (!failure && !place && saved.length < qty) failure = lastTaken || new Error(_T("unknown_error"));
-    m.saving = false;
     // Bought: off the wish list. The bottle is saved either way.
     if (saved.length && m.wishId) {
       try {
@@ -17396,6 +17401,7 @@ class WineCellarCard extends HTMLElement {
     } catch (err) {
       console.error("Wine Cellar: reload after save failed", err);
     }
+    m.saving = false;
 
     // The dialog was closed, or another one opened, while the save ran:
     // what is on screen now stays as it is, and a toast tells the outcome.
@@ -20536,6 +20542,9 @@ class WineCellarCard extends HTMLElement {
           delete self._copiedBottleData.shelf_id;
           delete self._copiedBottleData.lane;
           delete self._copiedBottleData.position;
+          delete self._copiedBottleData.place;
+          delete self._copiedBottleData.place_note;
+          delete self._copiedBottleData.expected_at;
           self._copyTimestamp = Date.now(); // Initialisation indispensable du timestamp
           // The paste banner on the cellar views says what to do next.
           self._closeModal();
