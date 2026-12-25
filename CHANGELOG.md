@@ -6,6 +6,11 @@ What changed in each release of Wine Cellar Manager. To see which version you ha
 
 ## Unreleased
 
+### Fixed
+
+- **Tabs open at the top.** On a phone, a tab chosen after scrolling down no longer opens halfway down its page.
+- **Cellar templates.** The names of the templates in the cellar builder no longer run over the edge of their tile.
+
 ## 2.7.0 — 2026-12-25
 
 ### Added

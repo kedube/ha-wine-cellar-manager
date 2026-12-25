@@ -9,7 +9,7 @@ Keep track of your wine in Home Assistant. This integration and dashboard card d
 
 Your data stays in Home Assistant. Optionally, an AI can fill in the details for you, from a photo of the label or just the name of the wine, and suggest what to open.
 
-![Wine Cellar](images/main_image.png)
+![A wine cellar drawn shelf by shelf on a tablet, and the details of one bottle on a phone](images/main_image.png)
 
 ## Contents
 
@@ -191,7 +191,9 @@ If you rename the cellar, change it in the card too.
 2. Select **+ Bottle**, or tap an empty slot. Photograph the label or type the name of the wine, then save.
 3. When you drink a bottle, open it and select **Consume**. It leaves the cellar and stays in your journal, with your rating and tasting note if you like.
 
-The **[user guide](docs/user-guide.md)** covers everything else: the views, suggestions, scanning barcodes, moving bottles, the wish list, importing your list, fixing misspelled names, and keyboard shortcuts.
+The tabs at the top lead to your cellars, a list of all bottles, the wish list, the journal, statistics and the tools. **What to open?** suggests a bottle for tonight.
+
+The **[user guide](docs/user-guide.md)** covers everything else: [finding your way around](docs/user-guide.md#finding-your-way-around), suggestions, scanning barcodes, moving bottles, the wish list, importing your list, fixing misspelled names, and keyboard shortcuts.
 
 ## Sensors and automations
 

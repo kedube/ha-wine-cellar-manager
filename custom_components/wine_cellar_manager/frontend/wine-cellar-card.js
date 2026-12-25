@@ -8159,10 +8159,10 @@ const _WCM_STYLES =
         ".cb-fin:has(input:focus-visible){outline:2px solid var(--wcm-accent);outline-offset:2px}" +
         ".cb-quick{display:grid;gap:8px}" +
         ".cb-tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}" +
-        ".cb-tpl{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--sheet-line);background:transparent;color:var(--wcm-text);font:inherit;cursor:pointer;min-width:0}" +
+        ".cb-tpl{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:8px 12px;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--sheet-line);background:transparent;color:var(--wcm-text);font:inherit;cursor:pointer;min-width:0}" +
         ".cb-tpl:hover{border-color:var(--sheet-line-2);background:var(--sheet-soft)}" +
         ".cb-tpl:focus-visible{outline:2px solid var(--wcm-accent);outline-offset:2px}" +
-        ".cb-tpl-t{display:grid;gap:2px;min-width:0}" +
+        ".cb-tpl-t{display:grid;grid-template-columns:minmax(0,1fr);flex:1 1 7.5rem;gap:2px;min-width:0;overflow-wrap:break-word;hyphens:auto}" +
         ".cb-tpl b{font-size:var(--wcm-fs-md);font-weight:600}" +
         ".cb-tpl-t span{font-size:var(--wcm-fs-xs);color:var(--wcm-muted);font-variant-numeric:tabular-nums}" +
         ".cb-shelves{display:grid;gap:10px}" +
@@ -14872,10 +14872,20 @@ class WineCellarCard extends HTMLElement {
     return this._openList();
   }
 
+  // Where the page scrolls, a view opens at its top, under Home Assistant's
+  // header. Without a search row the tabs stay in reach while scrolling, so
+  // the view before may have been left halfway.
+  _pageToTop() {
+    var header = parseFloat(getComputedStyle(this).getPropertyValue("--header-height")) || 56;
+    if (!this._visibleBand().page || this.getBoundingClientRect().top >= header) return;
+    this.style.scrollMarginTop = header + "px";
+    this.scrollIntoView({ block: "start", behavior: "auto" });
+    this.style.scrollMarginTop = "";
+  }
+
   // All Bottles from a link elsewhere in the card (a Stats figure, "+N
-  // more"): it opens at its top, whichever scrolls (the card, or the page
-  // under Home Assistant's header), with focus on its title, which says how
-  // many bottles it shows.
+  // more"): it opens at its top, whichever scrolls (the card or the page),
+  // with focus on its title, which says how many bottles it shows.
   _openList() {
     var self = this;
     var root = this.shadowRoot;
@@ -14883,12 +14893,7 @@ class WineCellarCard extends HTMLElement {
     if (main) main.scrollTop = 0;
     this._view = "list";
     return Promise.resolve(this.render(false)).then(function () {
-      if (self._visibleBand().page) {
-        var header = parseFloat(getComputedStyle(self).getPropertyValue("--header-height")) || 56;
-        self.style.scrollMarginTop = header + "px";
-        self.scrollIntoView({ block: "start", behavior: "auto" });
-        self.style.scrollMarginTop = "";
-      }
+      self._pageToTop();
       var title = root.querySelector("[data-list-title]");
       if (title) title.focus({ preventScroll: true });
     });
@@ -18403,7 +18408,7 @@ class WineCellarCard extends HTMLElement {
       // The journal and the wish list.
       case "journal":
         this._view = "journal";
-        this._renderKeepingFocus('.toolbar [data-view="journal"]');
+        this._renderKeepingFocus('.toolbar [data-view="journal"]').then(function () { self._pageToTop(); });
         return;
       case "journal-more":
         var seen = this._journalShown || 60;
@@ -20002,6 +20007,7 @@ class WineCellarCard extends HTMLElement {
           self._view = next;
           // Si on clique sur l'onglet Stats, on force un appel serveur (true) pour avoir des calculs 100% frais
           Promise.resolve(self.render(next === "stats")).then(function () {
+            self._pageToTop();
             var tab = byKeyboard && root.querySelector('.toolbar [data-view="' + next + '"]');
             if (tab) tab.focus({ preventScroll: true });
           });

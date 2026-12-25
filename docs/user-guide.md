@@ -3,6 +3,7 @@
 How to use the Wine Cellar Manager card. To install and configure it, see the [README](../README.md).
 
 - [Quick start](#quick-start)
+- [Finding your way around](#finding-your-way-around)
 - [Cellars](#cellars)
 - [Adding bottles](#adding-bottles)
 - [Bottles outside a cellar](#bottles-outside-a-cellar)
@@ -29,9 +30,32 @@ How to use the Wine Cellar Manager card. To install and configure it, see the [R
 2. Select **+ Bottle**, or tap an empty slot. Photograph the label, or type the wine's name.
 3. Check the slot under **Where it goes**, then save.
 
+## Finding your way around
+
+The tabs at the top of the card:
+
+| Tab | What you find there |
+| --- | --- |
+| [Cellars](#cellars-1) | Each cellar the way it is laid out, large or compact |
+| [All Bottles](#all-bottles) | A list to sort, and to change several bottles at once |
+| [Wish list](#wish-list) | The wines to try or to buy again |
+| [Journal](#journal) | The bottles that left your cellars, with your ratings and notes |
+| [Stats](#stats) | Totals, value, and what to drink in the coming years |
+| [Tools](#tools) | A wine list for guests, Clean-Up, import and export |
+
+The buttons next to them work from every tab:
+
+- **What to open?** [suggests a bottle](#what-should-i-open) from your cellars.
+- **+ Cellar** adds a [cellar](#cellars).
+- **+ Bottle** adds a [bottle](#adding-bottles).
+
+On a narrow screen, the first two buttons show only their icon, and on a phone each tab has an icon too. See [Phones and tablets](#phones-and-tablets).
+
+The card opens on the tab and the cellar you last used in that browser.
+
 ## Cellars
 
-![Cellar builder](../images/add_cellar.png)
+![Adding a cellar, with templates and a live preview](../images/add_cellar.png)
 
 **+ Cellar**, at the top, opens the cellar builder. The pencil button of a cellar, at its top right or on its tile, opens the same window to edit it. A live preview shows the cabinet as you change it.
 
@@ -255,7 +279,7 @@ To be told in time, turn on the [reminders](../README.md#options), or look at th
 
 ## Views
 
-The tabs at the top lead to the views below, to your [wish list](#wish-list) and to the [Tools](#tools) page. The card opens on the view and the cellar you last used in that browser.
+The views show your bottles in different ways. Switch between them with the [tabs at the top](#finding-your-way-around).
 
 ### Choosing a cellar
 
@@ -316,6 +340,8 @@ Every bottle that left your cellars, the latest first: when, why, your rating an
 - **Recently enjoyed**: the last bottles you consumed, with **Put back**. The [Journal](#journal) has them all.
 
 ## Wish list
+
+![Wish list](../images/wish_list.png)
 
 In the **Wish list** tab, keep the wines to try or to buy again, with how many you want and what they cost.
 
@@ -403,6 +429,10 @@ With an AI, this turns upright and crops the photos you added before the card di
 
 ## Phones and tablets
 
+![The card on a phone: a cellar, the compact size and the Tools page](../images/phone.png)
+
+- Two buttons show only their icon: the glass is **What to open?**, and the cabinet with a plus is **+ Cellar**.
+- The [compact size](#compact-size) fits much more of a cellar on the screen, so there is less to scroll.
 - A cellar wider than the screen scrolls sideways. It starts at position 1 and remembers where you left it. Chips such as "3 ›" show how many bottles are out of view.
 - Cellars are shown side by side when there is room, for example on a tablet or a phone in landscape.
 - While you scroll on a phone, the search row and the cellars' tiles stay at the top. During a search, the matches take the place of the tiles.
