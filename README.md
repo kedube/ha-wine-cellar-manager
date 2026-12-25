@@ -73,7 +73,7 @@ Or add it by hand:
 
 ### Updating
 
-Install the update in HACS, or replace the `wine_cellar_manager` folder with the one from the new release. Then restart Home Assistant and reload the pages that show the card.
+Install the update in HACS, or replace the `wine_cellar_manager` folder with the one from the new release. Then restart Home Assistant and reload the pages that show the card. The [changelog](CHANGELOG.md) says what is new.
 
 ## Configuration
 

@@ -69,6 +69,15 @@ If you changed anything in `frontend/`, update the copy in `dist/`, or CI fails:
 cp custom_components/wine_cellar_manager/frontend/* dist/
 ```
 
+## Changelog
+
+If users will notice your change, add it to [CHANGELOG.md](CHANGELOG.md) under **Unreleased**. Say what they can do now or what works better, not how the code changed. A release publishes this section as its highlights, and HACS shows it to users with the update.
+
+- Keep each entry on one line: release pages show every line break.
+- Link to files by their path, such as `docs/user-guide.md#journal`. The release notes turn these into full links.
+
+Leave out changes to tests, CI and documentation; the release notes list every commit anyway.
+
 ## Translations
 
 Texts are in two places:
@@ -104,8 +113,11 @@ gh workflow run release_app.yml -f bump=patch
 The workflow runs CI and, if it passes:
 
 1. works out the new version from the latest tag;
-2. writes it to `manifest.json`, commits that to `main`, and tags it;
-3. publishes a GitHub release with `wine_cellar_manager.zip` attached.
+2. writes it to `manifest.json`, and moves the **Unreleased** entries of [CHANGELOG.md](CHANGELOG.md) to a section for that version;
+3. commits both to `main`, and tags that commit;
+4. publishes a GitHub release with `wine_cellar_manager.zip` attached. Its text is that section of the changelog, the list of commits, and a link that compares it with the last release.
+
+Read the **Unreleased** section before you start. If it is empty, the workflow fills the version's section with the titles of the commits.
 
 It stops without releasing anything when:
 

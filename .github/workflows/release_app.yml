@@ -4,8 +4,10 @@ name: Release
 # the size of the version bump. Pushing to main never releases.
 #
 # A run checks main with CI, bumps the version from the latest tag, writes it to
-# manifest.json, commits and tags it, and attaches the integration zip to a new
-# GitHub release. It stops with an error, releasing nothing, when CI fails, when
+# manifest.json, moves the "Unreleased" entries of CHANGELOG.md to a section for
+# that version, commits and tags both, and attaches the integration zip to a new
+# GitHub release, whose text is that section and the list of commits.
+# It stops with an error, releasing nothing, when CI fails, when
 # the integration (custom_components/ or hacs.json) has not changed since the
 # last release, or when main moved while it ran.
 on:
@@ -77,9 +79,7 @@ jobs:
           echo "Releasing $next ($BUMP bump from $last)"
           echo "version=$next" >> "$GITHUB_OUTPUT"
 
-      # Pushed with GITHUB_TOKEN, which does not trigger another CI run: only the
-      # version number differs from the commit CI just checked.
-      - name: Update manifest version, commit and tag
+      - name: Update manifest version and changelog, commit and tag
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
@@ -94,13 +94,28 @@ jobs:
               f.write("\n")
           EOF
 
+          python3 scripts/update_changelog.py "$VERSION"
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add custom_components/wine_cellar_manager/manifest.json
-          # The manifest already holds this version when an earlier run pushed
-          # its version commit but not its tag; then only the tag is missing.
+          git add custom_components/wine_cellar_manager/manifest.json CHANGELOG.md
+          # Both already hold this version when an earlier run pushed its
+          # version commit but not its tag; then only the tag is missing.
           git diff --cached --quiet || git commit -m "Release $VERSION"
           git tag "$VERSION"
+
+      # Before the push, so that a problem with the text stops the release.
+      - name: Write release notes
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: python3 scripts/generate_release_notes.py "$VERSION" "$RUNNER_TEMP/release_notes.md"
+
+      # Pushed with GITHUB_TOKEN, which does not trigger another CI run: only the
+      # version number and the changelog differ from the commit CI just checked.
+      - name: Push the version commit and tag
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
           # One atomic push: a tag pushed on its own right after its commit can
           # be refused ("missing necessary objects"), leaving main bumped but
           # untagged. Both refs land together or neither does.
@@ -119,5 +134,5 @@ jobs:
         run: |
           gh release create "$VERSION" wine_cellar_manager.zip \
             --title "$VERSION" \
-            --generate-notes \
+            --notes-file "$RUNNER_TEMP/release_notes.md" \
             --verify-tag
