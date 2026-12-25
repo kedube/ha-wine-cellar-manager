@@ -6,6 +6,8 @@ What changed in each release of Wine Cellar Manager. To see which version you ha
 
 ## Unreleased
 
+## 2.7.1 — 2026-12-25
+
 ### Fixed
 
 - **Tabs open at the top.** On a phone, a tab chosen after scrolling down no longer opens halfway down its page.
