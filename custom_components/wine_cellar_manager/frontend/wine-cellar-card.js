@@ -550,7 +550,6 @@ const WCM_TRANSLATIONS = {
     "reason_lost": "Lost",
     "reason_other": "Other",
     "journal_open": "Open the journal",
-    "journal_drunk": "Drunk",
     "journal_search": "Search the journal",
     "journal_year": "Year",
     "journal_all_years": "All years",
@@ -638,7 +637,15 @@ const WCM_TRANSLATIONS = {
     "meal_cheese": "Cheese",
     "meal_dessert": "Dessert",
     "meal_aperitif": "Aperitif",
-    "transfer_title": "Import and export",
+    "tools": "Tools",
+    "tab_wishes": "Wish list",
+    "cellars_size": "Size of the cellars",
+    "size_large": "Large",
+    "tools_winelist": "A page to print or save as a PDF. Choose the heading, and whether to show prices and notes.",
+    "tools_winelist_go": "Make a wine list",
+    "tools_cleanup": "Finds names that are spelled in different ways. With an AI, it also crops label photos. It never removes a bottle.",
+    "tools_cleanup_go": "Open Clean-Up",
+    "import_button": "Import a list",
     "export_title": "Export",
     "export_hint": "Every bottle, the journal and the wish list in one CSV file. Photos are not included.",
     "export_button": "Download CSV",
@@ -1272,7 +1279,6 @@ const WCM_TRANSLATIONS = {
     "reason_lost": "Perdue",
     "reason_other": "Autre",
     "journal_open": "Ouvrir le journal",
-    "journal_drunk": "Bues",
     "journal_search": "Rechercher dans le journal",
     "journal_year": "Année",
     "journal_all_years": "Toutes les années",
@@ -1360,7 +1366,15 @@ const WCM_TRANSLATIONS = {
     "meal_cheese": "Fromage",
     "meal_dessert": "Dessert",
     "meal_aperitif": "Apéritif",
-    "transfer_title": "Importer et exporter",
+    "tools": "Outils",
+    "tab_wishes": "Envies",
+    "cellars_size": "Taille des celliers",
+    "size_large": "Grand",
+    "tools_winelist": "Une page à imprimer ou à enregistrer en PDF. Choisissez le titre, et l’affichage ou non des prix et des notes.",
+    "tools_winelist_go": "Créer une carte des vins",
+    "tools_cleanup": "Trouve les noms écrits de plusieurs façons. Avec une IA, il recadre aussi les photos d’étiquettes. Aucune bouteille n’est supprimée.",
+    "tools_cleanup_go": "Ouvrir le nettoyage",
+    "import_button": "Importer une liste",
     "export_title": "Exporter",
     "export_hint": "Toutes les bouteilles, le journal et la liste d’envies dans un seul fichier CSV. Les photos ne sont pas incluses.",
     "export_button": "Télécharger le CSV",
@@ -1994,7 +2008,6 @@ const WCM_TRANSLATIONS = {
     "reason_lost": "Verloren",
     "reason_other": "Sonstiges",
     "journal_open": "Journal öffnen",
-    "journal_drunk": "Getrunken",
     "journal_search": "Journal durchsuchen",
     "journal_year": "Jahr",
     "journal_all_years": "Alle Jahre",
@@ -2082,7 +2095,15 @@ const WCM_TRANSLATIONS = {
     "meal_cheese": "Käse",
     "meal_dessert": "Dessert",
     "meal_aperitif": "Aperitif",
-    "transfer_title": "Import und Export",
+    "tools": "Werkzeuge",
+    "tab_wishes": "Wünsche",
+    "cellars_size": "Größe der Weinkeller",
+    "size_large": "Groß",
+    "tools_winelist": "Eine Seite zum Drucken oder als PDF. Sie wählen die Überschrift und ob Preise und Notizen erscheinen.",
+    "tools_winelist_go": "Weinkarte erstellen",
+    "tools_cleanup": "Findet unterschiedlich geschriebene Namen. Mit einer KI schneidet es auch Etikettenfotos zu. Es wird nie eine Flasche entfernt.",
+    "tools_cleanup_go": "Bereinigen öffnen",
+    "import_button": "Liste importieren",
     "export_title": "Export",
     "export_hint": "Alle Flaschen, das Journal und die Wunschliste in einer CSV-Datei. Fotos sind nicht enthalten.",
     "export_button": "CSV herunterladen",
@@ -2716,7 +2737,6 @@ const WCM_TRANSLATIONS = {
     "reason_lost": "Perdida",
     "reason_other": "Otro",
     "journal_open": "Abrir el historial",
-    "journal_drunk": "Bebidas",
     "journal_search": "Buscar en el historial",
     "journal_year": "Año",
     "journal_all_years": "Todos los años",
@@ -2804,7 +2824,15 @@ const WCM_TRANSLATIONS = {
     "meal_cheese": "Queso",
     "meal_dessert": "Postre",
     "meal_aperitif": "Aperitivo",
-    "transfer_title": "Importar y exportar",
+    "tools": "Herramientas",
+    "tab_wishes": "Deseos",
+    "cellars_size": "Tamaño de las bodegas",
+    "size_large": "Grande",
+    "tools_winelist": "Una página para imprimir o guardar como PDF. Elija el título y si se muestran los precios y las notas.",
+    "tools_winelist_go": "Crear una carta de vinos",
+    "tools_cleanup": "Encuentra nombres escritos de varias maneras. Con una IA, también recorta las fotos de etiquetas. Nunca elimina una botella.",
+    "tools_cleanup_go": "Abrir la limpieza",
+    "import_button": "Importar una lista",
     "export_title": "Exportar",
     "export_hint": "Todas las botellas, el historial y la lista de deseos en un archivo CSV. No incluye las fotos.",
     "export_button": "Descargar CSV",
@@ -3438,7 +3466,6 @@ const WCM_TRANSLATIONS = {
     "reason_lost": "Persa",
     "reason_other": "Altro",
     "journal_open": "Apri il diario",
-    "journal_drunk": "Bevute",
     "journal_search": "Cerca nel diario",
     "journal_year": "Anno",
     "journal_all_years": "Tutti gli anni",
@@ -3526,7 +3553,15 @@ const WCM_TRANSLATIONS = {
     "meal_cheese": "Formaggi",
     "meal_dessert": "Dolci",
     "meal_aperitif": "Aperitivo",
-    "transfer_title": "Importa ed esporta",
+    "tools": "Strumenti",
+    "tab_wishes": "Desideri",
+    "cellars_size": "Dimensione delle cantine",
+    "size_large": "Grande",
+    "tools_winelist": "Una pagina da stampare o salvare in PDF. Scegli il titolo e se mostrare prezzi e note.",
+    "tools_winelist_go": "Crea una carta dei vini",
+    "tools_cleanup": "Trova i nomi scritti in modi diversi. Con un’IA ritaglia anche le foto delle etichette. Non elimina mai una bottiglia.",
+    "tools_cleanup_go": "Apri la pulizia",
+    "import_button": "Importa un elenco",
     "export_title": "Esporta",
     "export_hint": "Tutte le bottiglie, il diario e la lista dei desideri in un unico file CSV. Le foto non sono incluse.",
     "export_button": "Scarica CSV",
@@ -4160,7 +4195,6 @@ const WCM_TRANSLATIONS = {
     "reason_lost": "Kwijtgeraakt",
     "reason_other": "Anders",
     "journal_open": "Logboek openen",
-    "journal_drunk": "Gedronken",
     "journal_search": "Zoeken in logboek",
     "journal_year": "Jaar",
     "journal_all_years": "Alle jaren",
@@ -4248,7 +4282,15 @@ const WCM_TRANSLATIONS = {
     "meal_cheese": "Kaas",
     "meal_dessert": "Dessert",
     "meal_aperitif": "Aperitief",
-    "transfer_title": "Importeren en exporteren",
+    "tools": "Tools",
+    "tab_wishes": "Wensen",
+    "cellars_size": "Grootte van de wijnkelders",
+    "size_large": "Groot",
+    "tools_winelist": "Een pagina om af te drukken of als pdf op te slaan. U kiest de titel en of prijzen en notities erop staan.",
+    "tools_winelist_go": "Wijnkaart maken",
+    "tools_cleanup": "Vindt namen die verschillend gespeld zijn. Met een AI worden ook etiketfoto’s bijgesneden. Er wordt nooit een fles verwijderd.",
+    "tools_cleanup_go": "Opschonen openen",
+    "import_button": "Lijst importeren",
     "export_title": "Exporteren",
     "export_hint": "Alle flessen, het logboek en de verlanglijst in één CSV-bestand. Foto’s zitten er niet bij.",
     "export_button": "CSV downloaden",
@@ -4882,7 +4924,6 @@ const WCM_TRANSLATIONS = {
     "reason_lost": "Perdida",
     "reason_other": "Outro",
     "journal_open": "Abrir o histórico",
-    "journal_drunk": "Bebidas",
     "journal_search": "Pesquisar no histórico",
     "journal_year": "Ano",
     "journal_all_years": "Todos os anos",
@@ -4970,7 +5011,15 @@ const WCM_TRANSLATIONS = {
     "meal_cheese": "Queijo",
     "meal_dessert": "Sobremesa",
     "meal_aperitif": "Aperitivo",
-    "transfer_title": "Importar e exportar",
+    "tools": "Ferramentas",
+    "tab_wishes": "Desejos",
+    "cellars_size": "Tamanho das adegas",
+    "size_large": "Grande",
+    "tools_winelist": "Uma página para imprimir ou salvar em PDF. Escolha o título e se os preços e as notas aparecem.",
+    "tools_winelist_go": "Criar uma carta de vinhos",
+    "tools_cleanup": "Encontra nomes escritos de formas diferentes. Com uma IA, também recorta as fotos dos rótulos. Nunca remove uma garrafa.",
+    "tools_cleanup_go": "Abrir a limpeza",
+    "import_button": "Importar uma lista",
     "export_title": "Exportar",
     "export_hint": "Todas as garrafas, o histórico e a lista de desejos em um arquivo CSV. As fotos não são incluídas.",
     "export_button": "Exportar CSV",
@@ -5634,7 +5683,6 @@ const WCM_TRANSLATIONS = {
     "reason_lost": "Zgubiona",
     "reason_other": "Inne",
     "journal_open": "Otwórz dziennik",
-    "journal_drunk": "Wypite",
     "journal_search": "Szukaj w dzienniku",
     "journal_year": "Rok",
     "journal_all_years": "Wszystkie lata",
@@ -5722,7 +5770,15 @@ const WCM_TRANSLATIONS = {
     "meal_cheese": "Sery",
     "meal_dessert": "Deser",
     "meal_aperitif": "Aperitif",
-    "transfer_title": "Import i eksport",
+    "tools": "Narzędzia",
+    "tab_wishes": "Życzenia",
+    "cellars_size": "Wielkość piwnic",
+    "size_large": "Duży",
+    "tools_winelist": "Strona do wydruku lub zapisania jako PDF. Wybierz nagłówek oraz to, czy pokazać ceny i notatki.",
+    "tools_winelist_go": "Utwórz kartę win",
+    "tools_cleanup": "Znajduje nazwy zapisane na różne sposoby. Z pomocą AI przycina też zdjęcia etykiet. Nigdy nie usuwa butelek.",
+    "tools_cleanup_go": "Otwórz porządkowanie",
+    "import_button": "Importuj listę",
     "export_title": "Eksport",
     "export_hint": "Wszystkie butelki, dziennik i lista życzeń w jednym pliku CSV. Zdjęcia nie są dołączane.",
     "export_button": "Pobierz CSV",
@@ -6356,7 +6412,6 @@ const WCM_TRANSLATIONS = {
     "reason_lost": "丢失了",
     "reason_other": "其他",
     "journal_open": "打开出窖记录",
-    "journal_drunk": "已喝",
     "journal_search": "搜索记录",
     "journal_year": "年份",
     "journal_all_years": "所有年份",
@@ -6444,7 +6499,15 @@ const WCM_TRANSLATIONS = {
     "meal_cheese": "奶酪",
     "meal_dessert": "甜点",
     "meal_aperitif": "餐前酒",
-    "transfer_title": "导入和导出",
+    "tools": "工具",
+    "tab_wishes": "心愿单",
+    "cellars_size": "酒窖显示大小",
+    "size_large": "大图",
+    "tools_winelist": "可打印或存为 PDF 的页面。可设置标题，并选择是否显示价格和备注。",
+    "tools_winelist_go": "制作酒单",
+    "tools_cleanup": "找出写法不一致的名称。配置 AI 后，还可裁剪酒标照片。绝不会删除任何酒款。",
+    "tools_cleanup_go": "打开清理",
+    "import_button": "导入列表",
     "export_title": "导出",
     "export_hint": "所有藏酒、出窖记录和心愿单汇总在一个 CSV 文件中。不包含照片。",
     "export_button": "下载 CSV",
@@ -6878,25 +6941,23 @@ const _WCM_STYLES =
            panel and the strip of results. */
         ".toolbar{flex:0 0 auto;display:flex;flex-direction:column;gap:12px;min-width:0;padding:12px 14px;background:var(--wcm-surface);border:1px solid var(--wcm-border);border-radius:calc(var(--wcm-radius) + 2px);box-shadow:var(--ha-card-box-shadow,none);--wcm-accent-ink:color-mix(in srgb,var(--wcm-accent) 62%,var(--wcm-text))}" +
         ".toolbar [hidden]{display:none !important}" +
-        /* Row 1 wraps rather than cutting anything: where the views, the inventory and the actions do not
-           fit on one line (long languages, tablets), what does not fit goes to a second line, the actions
-           kept at its end. */
-        ".tb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}" +
+        /* Row 1 is one line; what it leaves out where room is short is up to _fitToolbarRow (data-fit). */
+        ".tb-row{display:flex;align-items:center;gap:8px;min-width:0}" +
         ".seg{flex:0 0 auto;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--wcm-tonal);max-width:100%;overflow-x:auto;scrollbar-width:none}" +
         ".seg::-webkit-scrollbar{display:none}" +
         ".seg-btn{border:none;background:transparent;color:var(--wcm-muted);font-size:var(--wcm-fs-md);font-weight:500;height:34px;padding:0 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background-color .18s ease-out,color .18s ease-out}" +
         ".seg-btn:hover{color:var(--wcm-text)}" +
         ".seg-btn.active{background:var(--wcm-accent);color:var(--wcm-on-accent)}" +
+        ".seg-btn>svg{display:none}" +
         ".tab-short{display:none}" +
         ".tb-inv{flex:1 0 auto;padding:0 6px;text-align:right;font-size:var(--wcm-fs-sm);color:var(--wcm-muted);white-space:nowrap;font-variant-numeric:tabular-nums}" +
         ".tb-inv strong{color:var(--wcm-text);font-weight:600}" +
         ".tb-inv>span{white-space:nowrap}" +
         ".tb-inv i{display:inline-block;width:3px;height:3px;margin:0 8px;border-radius:50%;background:currentColor;vertical-align:middle;opacity:.7}" +
         ".tb-actions{flex:0 0 auto;display:flex;align-items:center;gap:6px;margin-left:auto}" +
-        ".btn.tb-quiet{background:transparent;color:var(--wcm-muted);padding:0 12px}" +
-        ".btn.tb-quiet:hover{background:var(--wcm-tonal);color:var(--wcm-text)}" +
         ".btn.tb-outline{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wcm-text) 22%,transparent)}" +
         ".btn.tb-outline:hover{background:var(--wcm-tonal)}" +
+        ".tb-i,.tb-i1{display:inline-flex}.tb-i1{display:none}" +
         ".tb-actions .btn.primary{padding:0 18px 0 14px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.18),0 4px 12px -6px color-mix(in srgb,var(--wcm-accent) 80%,transparent)}" +
         ".toolbar-notice{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:12px;background:color-mix(in srgb,var(--wcm-soon) 18%,transparent);color:var(--wcm-text);font-size:.88rem;line-height:1.35}" +
         ".toolbar-notice span{flex:1 1 auto;min-width:0}" +
@@ -6912,7 +6973,7 @@ const _WCM_STYLES =
         ".tb-search > svg{position:absolute;left:14px;width:19px;height:19px;color:var(--wcm-muted);pointer-events:none}" +
         ".tb-search input{flex:1 1 auto;min-width:0;width:100%;height:100%;border:0;background:transparent;color:var(--wcm-text);padding:0 6px 0 42px;font-size:.9375rem;outline:none;-webkit-appearance:none;appearance:none}" +
         ".tb-search input::-webkit-search-cancel-button,.tb-search input::-webkit-search-decoration{-webkit-appearance:none;display:none}" +
-        ".tb-search input::placeholder{color:var(--wcm-muted);opacity:1}" +
+        ".tb-search input::placeholder{color:var(--wcm-muted);opacity:1;text-overflow:ellipsis}.tb-search input:placeholder-shown{text-overflow:ellipsis}" +
         ".tb-kbd{flex:0 0 auto;margin-right:12px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;font:600 .75rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--wcm-muted);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wcm-text) 20%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--wcm-text) 20%,transparent)}" +
         ".tb-search.has-value .tb-kbd,.tb-search:focus-within .tb-kbd{display:none}" +
         ".tb-x{display:none;flex:0 0 auto;width:32px;height:32px;margin-right:5px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--wcm-muted);cursor:pointer;align-items:center;justify-content:center}" +
@@ -6923,6 +6984,12 @@ const _WCM_STYLES =
         ".tb-filter-btn svg{width:18px;height:18px}" +
         ".tb-filter-btn:hover{background:var(--wcm-tonal-strong)}" +
         ".tb-filter-btn[aria-expanded=\"true\"]{background:color-mix(in srgb,var(--wcm-accent) 14%,var(--wcm-surface));box-shadow:inset 0 0 0 1.5px var(--wcm-accent)}" +
+        ".tb-size{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;height:42px;padding:3px;border-radius:999px;background:var(--wcm-tonal)}" +
+        ".tb-size button{width:38px;height:100%;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:999px;background:transparent;color:var(--wcm-muted);cursor:pointer;transition:background-color .18s ease-out,color .18s ease-out}" +
+        ".tb-size button svg{width:19px;height:19px}" +
+        ".tb-size button:hover{color:var(--wcm-text)}" +
+        ".tb-size button[aria-pressed=\"true\"]{background:color-mix(in srgb,var(--wcm-accent) 18%,var(--wcm-surface));color:var(--wcm-accent-ink);box-shadow:inset 0 0 0 1.5px var(--wcm-accent)}" +
+        ".tb-size button:focus-visible{outline:2px solid var(--wcm-accent-ink);outline-offset:1px}" +
         ".tb-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,var(--wcm-accent) 72%,#000);color:#fff;font-size:.75rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}" +
         ".tb-badge:empty{display:none}" +
         /* Chips: one row that scrolls sideways (fading at the edge that has more); Clear all stays outside it,
@@ -7015,7 +7082,20 @@ const _WCM_STYLES =
         ".paste-banner .icon-btn svg{width:16px;height:16px}" +
         /* Tablets: the search and the chips each take a row of their own. */
         "@media (max-width:1100px){.tb-find-row{flex-direction:column;align-items:stretch}.tb-find{flex:0 0 auto;max-width:none;min-width:0}.tb-facets{flex:0 0 auto}}" +
-        "@media (max-width:900px){.tab-long{display:none}.tab-short{display:inline}.tb-actions .btn.tb-quiet,.tb-actions .btn.tb-outline{width:40px;padding:0}.tb-actions .btn.tb-quiet .tb-lbl,.tb-actions .btn.tb-outline .tb-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}" +
+        ".tb-row:is([data-fit=\"1\"],[data-fit=\"2\"],[data-fit=\"3\"]) .tb-inv{display:none}" +
+        ".tb-row:is([data-fit=\"2\"],[data-fit=\"3\"],[data-fit=\"4\"]) .tab-long{display:none}" +
+        ".tb-row:is([data-fit=\"2\"],[data-fit=\"3\"],[data-fit=\"4\"]) .tab-short{display:inline}" +
+        ".tb-row:is([data-fit=\"3\"],[data-fit=\"4\"]) .btn.tb-outline{width:40px;padding:0}" +
+        ".tb-row:is([data-fit=\"3\"],[data-fit=\"4\"]) .btn.tb-outline .tb-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}" +
+        ".tb-row:is([data-fit=\"3\"],[data-fit=\"4\"]) .tb-i{display:none}" +
+        ".tb-row:is([data-fit=\"3\"],[data-fit=\"4\"]) .tb-i1{display:inline-flex}" +
+        ".tb-row[data-fit=\"4\"]{flex-wrap:wrap}" +
+        ".tb-row[data-fit=\"4\"] .seg{flex:1 1 100%;min-width:0;gap:0;border-radius:17px}" +
+        ".tb-row[data-fit=\"4\"] .seg-btn{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:48px;padding:0 2px;border-radius:14px;font-size:.6875rem;line-height:1.1}" +
+        ".tb-row[data-fit=\"4\"] .seg-btn>svg{display:block;width:20px;height:20px}" +
+        ".tb-row[data-fit=\"4\"] .seg-btn>span{max-width:100%;overflow:hidden;text-overflow:ellipsis}" +
+        ".tb-row[data-fit=\"4\"] .tb-inv{flex:1 1 0;min-width:0;text-align:left;padding:0 2px;white-space:normal;line-height:1.25;font-size:var(--wcm-fs-xs)}" +
+        ".tb-row[data-fit=\"4\"] .tb-inv i{margin:0 5px}" +
         /* Where the page scrolls (phones, tablets), the toolbar sticks under the dashboard header with only
            its search row showing; the rows above it are clipped while it is stuck (see _layoutToolbar). The
            chips then sit above the search. Not on short screens (a phone held sideways): there the pinned
@@ -7024,7 +7104,7 @@ const _WCM_STYLES =
         "@media (max-width:780px){.toolbar{padding:10px;gap:10px}.toolbar.is-stuck{box-shadow:0 14px 28px -18px rgba(0,0,0,.55),0 1px 0 var(--wcm-divider)}.toolbar.is-stuck:not(.sheet-open){clip-path:inset(var(--tb-clip,0px) -40px -60px -40px)}.tb-find-row{flex-direction:column-reverse;gap:10px}.tb-kbd{display:none}.tb-where{padding-top:10px;gap:10px}.wh-n{font-size:var(--wcm-fs-lg)}.wh-sub{display:none}.wchip{height:46px;max-width:232px;padding:0 10px 0 9px;gap:8px}.wchip:only-child{flex:1 1 auto;min-width:0;max-width:none}.cs-full{display:none}.cs-short{display:inline}.wchip .bt-glyph,.wh-hint{display:none}.find-empty{gap:10px}}" +
         /* Phones: views on their own row, then the inventory and actions, the chips, and the search with
            Filters. The filters open as a bottom sheet. */
-        "@media (max-width:600px){.toolbar{padding:8px 10px;gap:8px}.tb-find-row{gap:8px}.tb-row{flex-wrap:wrap;row-gap:8px}.tb-row .seg{flex:1 1 100%;min-width:0}.tb-row .seg-btn{flex:1 1 auto;min-width:0;height:32px;padding:0 6px;font-size:var(--wcm-fs-sm);overflow:hidden;text-overflow:ellipsis}.tb-inv{flex:1 1 0;min-width:0;text-align:left;padding:0 2px;white-space:normal;line-height:1.25;font-size:var(--wcm-fs-xs)}.tb-inv i{margin:0 5px}.tb-actions .btn{height:36px}.tb-actions .btn.tb-quiet,.tb-actions .btn.tb-outline{width:36px}.tb-actions .btn.primary{padding:0 14px 0 10px}.tb-find{gap:6px}.tb-search{height:40px}.tb-filter-btn{width:40px;height:40px;padding:0;justify-content:center}.tb-filter-btn .tb-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.tb-filter-btn .tb-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;box-shadow:0 0 0 2px var(--wcm-surface)}.fchip{gap:5px;padding:0 10px 0 5px}.fchip .bt-glyph{width:18px;height:18px}.tb-sep{margin:0 2px}.tb-clear{padding:0 6px}}" +
+        "@media (max-width:600px){.toolbar{padding:8px 10px;gap:8px}.tb-find-row{gap:8px}.tb-actions .btn{height:36px}.tb-row[data-fit=\"4\"] .btn.tb-outline{width:36px}.tb-actions .btn.primary{padding:0 14px 0 10px}.tb-find{gap:6px}.tb-search{height:40px}.tb-filter-btn{width:40px;height:40px;padding:0;justify-content:center}.tb-size{height:40px}.tb-size button{width:36px}.tb-filter-btn .tb-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.tb-filter-btn .tb-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;box-shadow:0 0 0 2px var(--wcm-surface)}.fchip{gap:5px;padding:0 10px 0 5px}.fchip .bt-glyph{width:18px;height:18px}.tb-sep{margin:0 2px}.tb-clear{padding:0 6px}}" +
         "@media (max-width:600px){.fp-scrim{display:block;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45)}.tb-panel{position:fixed;left:0;right:0;bottom:0;z-index:21;display:flex;flex-direction:column;gap:0;max-height:82vh;max-height:82dvh;padding:0;border:0;border-radius:20px 20px 0 0;background:var(--wcm-dialog);color:var(--wcm-text);box-shadow:0 -18px 48px rgba(0,0,0,.4)}.fp-head{display:flex;align-items:center;gap:8px;position:relative;flex:0 0 auto;padding:22px 16px 12px;border-bottom:1px solid var(--wcm-divider)}.fp-grip{position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:color-mix(in srgb,var(--wcm-text) 25%,transparent)}.fp-title{margin:0 auto 0 0;font-size:var(--wcm-fs-lg);font-weight:600;outline:none}.fp-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;gap:16px;padding:14px 16px}.fp-group.fp-status{display:grid}.fp-group{grid-template-columns:minmax(0,1fr);gap:8px}.fp-label{padding-top:0}.fp-body .fchip{height:36px}.fp-foot{display:flex;flex:0 0 auto;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--wcm-divider)}.fp-foot .btn{flex:1 1 auto;height:44px}}" +
         "@media (prefers-reduced-motion:no-preference) and (max-width:600px){.tb-panel{animation:wcm-sheet-up .22s ease-out}.fp-scrim{animation:wcm-fade .2s ease-out}}" +
         "@keyframes wcm-sheet-up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}" +
@@ -8179,15 +8259,16 @@ const _WCM_STYLES =
            cellars get the whole screen once the toolbar has scrolled away. */
         "@media (max-width:780px),(max-height:500px){:host([wcm-panel]){position:static !important;height:auto !important}.wrap{height:auto !important;overflow:visible !important}.main-scroll-content{overflow-y:visible !important;height:auto !important}}" +
         /* The toolbar's menu. */
-        ".tb-more{position:relative}" +
-        ".tb-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:12;display:grid;min-width:230px;padding:6px;border-radius:16px;background:var(--wcm-dialog);color:var(--wcm-text);box-shadow:0 12px 32px rgba(0,0,0,.28),0 0 0 1px var(--wcm-divider)}" +
-        ".tb-menu[hidden]{display:none}" +
-        ".tb-menu button{display:flex;align-items:center;gap:12px;min-height:42px;padding:6px 14px 6px 12px;border:0;border-radius:11px;background:none;color:inherit;font:inherit;font-size:var(--wcm-fs-md);text-align:left;white-space:nowrap;cursor:pointer}" +
-        ".tb-menu button:hover{background:var(--wcm-tonal)}" +
-        ".tb-menu button:focus-visible{outline:2px solid var(--wcm-accent-ink);outline-offset:-2px}" +
-        ".tb-menu svg{flex:0 0 auto;width:20px;height:20px;color:var(--wcm-muted)}" +
-        ".tb-actions .btn.tb-more-b{width:40px;padding:0}" +
-        "@media (max-width:600px){.tb-more{position:static}.tb-actions{position:relative}.tb-actions .btn.tb-more-b{width:36px}.tb-menu{max-width:calc(100vw - 32px)}.tb-row .seg-btn{padding:0 4px}}" +
+        /* Tools: a card for each, with what it is for. */
+        ".tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(340px,40%)),1fr));gap:16px}" +
+        ".tl-card{display:flex;align-items:flex-start;gap:16px;padding:20px;border:1px solid var(--wcm-border);border-radius:var(--wcm-radius);background:var(--wcm-surface)}" +
+        ".tl-ic{flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--wcm-accent) 13%,var(--wcm-surface));color:var(--wcm-accent-ink)}" +
+        ".tl-ic svg{width:23px;height:23px}" +
+        ".tl-t{flex:1 1 auto;min-width:0;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start}" +
+        ".tl-t h2{margin:0;font-family:var(--wcm-font-display);font-size:1.1875rem;font-weight:600;line-height:1.25}" +
+        ".tl-t p{margin:6px 0 16px;font-size:var(--wcm-fs-md);line-height:1.5;color:var(--wcm-muted)}" +
+        ".tl-t .btn{margin-top:auto}" +
+        "@media (max-width:600px){.tl{gap:12px}.tl-card{padding:16px;gap:14px}}" +
         /* The smaller dialogs: their body and its parts. */
         ".modal.sheet.wd{width:min(620px,100%);height:auto;max-height:92vh;max-height:92dvh}" +
         ".modal.sheet.wd-wide{width:min(760px,100%)}" +
@@ -8265,8 +8346,7 @@ const _WCM_STYLES =
         /* The journal and the wish list. */
         ".jr{container:jr/inline-size;border:1px solid var(--wcm-border);border-radius:var(--wcm-radius);background:var(--wcm-surface);overflow:clip}" +
         ".jr .bl-bar{flex-wrap:wrap;padding:12px 16px}" +
-        ".jr-tabs .seg-btn{height:32px}" +
-        ".jr-n{margin-left:4px;font-variant-numeric:tabular-nums;opacity:.75}" +
+        ".jr .bl-bar .bl-title{flex:0 1 auto;padding-left:4px}" +
         ".jr-find{display:flex;flex:1 1 300px;gap:8px;min-width:0;justify-content:flex-end}" +
         ".jr-find .jr-search{flex:1 1 auto;min-width:0;max-width:360px;height:38px}" +
         ".jr-find select{height:38px;max-width:150px;padding:0 10px;border:0;border-radius:999px;background:var(--wcm-tonal);color:var(--wcm-text);font:inherit;font-size:var(--wcm-fs-sm);cursor:pointer}" +
@@ -8299,7 +8379,7 @@ const _WCM_STYLES =
         ".jr-got{position:relative;z-index:1}" +
         ".jr-wish.is-done .st-now-name{text-decoration:line-through;color:var(--wcm-muted)}" +
         ".jr-wish.is-done .wthumb{opacity:.55}" +
-        "@container jr (max-width:620px){.jr-find{flex:1 1 100%;flex-wrap:wrap;justify-content:stretch}.jr-find .jr-search{flex:1 1 100%;max-width:none}.jr-find select{flex:1 1 0;max-width:none}.jr-tabs{flex:1 1 auto}.jr-tabs .seg-btn{flex:1 1 auto}.jr-item{align-items:flex-start;gap:11px;padding:10px 8px}.jr-item .st-now-name{white-space:normal}.jr-item+.jr-item::before{left:50px}.jr-wish{flex-wrap:wrap}.jr-wish .jr-got{margin-left:80px}.jr-tick{margin-top:8px}}" +
+        "@container jr (max-width:620px){.jr-find{flex:1 1 100%;flex-wrap:wrap;justify-content:stretch}.jr-find .jr-search{flex:1 1 100%;max-width:none}.jr-find select{flex:1 1 0;max-width:none}.jr-item{align-items:flex-start;gap:11px;padding:10px 8px}.jr-item .st-now-name{white-space:normal}.jr-item+.jr-item::before{left:50px}.jr-wish{flex-wrap:wrap}.jr-wish .jr-got{margin-left:80px}.jr-tick{margin-top:8px}}" +
         /* Bottles without a slot. */
         ".loose{margin-top:14px;padding:16px;border:1px solid var(--wcm-border);border-radius:var(--wcm-radius);background:var(--wcm-surface)}" +
         ".loose-head{display:flex;align-items:baseline;gap:12px}" +
@@ -8390,11 +8470,17 @@ const _WCM_ICONS = {
   alert: _wcmLineIcon('<path d="M12 4.2 21 19.5H3z"/><path d="M12 10v4M12 16.8h.01"/>'),
   tune: _wcmLineIcon('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
   cabinetPlus: _wcmLineIcon('<rect x="3.5" y="3.5" width="12" height="17" rx="2"/><path d="M3.5 9.3h12M3.5 14.7h12M19.8 8.5v6M16.8 11.5h6"/>'),
+  // The views, on phones, and the two sizes of the cellars.
+  cabinet: _wcmLineIcon('<rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M4.5 9.2h15M4.5 14.8h15M8.5 6.4h.01M12 6.4h.01M15.5 6.4h.01M8.5 12h.01M12 12h.01M8.5 17.7h.01M12 17.7h.01M15.5 17.7h.01"/>'),
+  list: _wcmLineIcon('<path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/>'),
+  book: _wcmLineIcon('<path d="M12 6.8c-1.8-1.5-4.4-2-7.5-1.8v13c3.1-.2 5.7.3 7.5 1.8 1.8-1.5 4.4-2 7.5-1.8V5c-3.1-.2-5.7.3-7.5 1.8zM12 6.8v13"/>'),
+  tools: _wcmLineIcon('<rect x="3.5" y="8.3" width="17" height="11.2" rx="2"/><path d="M8.5 8.3V6.5A1.5 1.5 0 0 1 10 5h4a1.5 1.5 0 0 1 1.5 1.5v1.8M3.5 13.3H10M14 13.3h6.5M10 12h4v2.8h-4z"/>'),
+  sizeLarge: _wcmLineIcon('<rect x="4.5" y="4.5" width="6" height="6" rx="1.4"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.4"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.4"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.4"/>'),
+  sizeSmall: _wcmLineIcon('<g stroke-width="3.2"><path d="M5.5 5.5h.01M12 5.5h.01M18.5 5.5h.01M5.5 12h.01M12 12h.01M18.5 12h.01M5.5 18.5h.01M12 18.5h.01M18.5 18.5h.01"/></g>'),
   searchOff: _wcmLineIcon('<circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.6-4.6M8.2 10.8h5.2"/>'),
   // The journal, the wish list, the wine list, files, places and sensors.
   wish: _wcmLineIcon('<path d="M12 19.8S4.2 15.4 4.2 9.6a4.2 4.2 0 0 1 7.8-2.1 4.2 4.2 0 0 1 7.8 2.1c0 5.8-7.8 10.2-7.8 10.2z"/>'),
   print: _wcmLineIcon('<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="1.8"/><path d="M7 14.5h10V20H7z"/>'),
-  swap: _wcmLineIcon('<path d="M8 20V5M4.5 8.5 8 5l3.5 3.5M16 4v15M12.5 15.5 16 19l3.5-3.5"/>'),
   download: _wcmLineIcon('<path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 19.5h14"/>'),
   upload: _wcmLineIcon('<path d="M12 15.3V4.5M7.5 8.8 12 4.3l4.5 4.5M5 19.5h14"/>'),
   truck: _wcmLineIcon('<path d="M3 6.5h11v10H3zM14 10h4l3 3.2v3.3h-7"/><circle cx="7.3" cy="17.3" r="1.9"/><circle cx="17.3" cy="17.3" r="1.9"/>'),
@@ -8885,7 +8971,7 @@ class WineCellarCard extends HTMLElement {
   _liveRefreshBlocked() {
     var m = this._modal;
     if (m && !(m.type === "bottle" && m.mode === "view")) return true;
-    return !!((this._selecting && this._view === "list") || this._menuOpen || this._dragActive || this._viewingDuplicateManager || this._dialogConfirm);
+    return !!((this._selecting && this._view === "list") || this._dragActive || this._viewingDuplicateManager || this._dialogConfirm);
   }
 
   // A refresh that waited (see above) runs once nothing is in the way.
@@ -9084,14 +9170,15 @@ class WineCellarCard extends HTMLElement {
   _restoreView() {
     try {
       var saved = JSON.parse(window.localStorage.getItem(this._viewKey()) || "null") || {};
-      if (["cellars", "compact", "list", "journal", "stats"].indexOf(saved.view) >= 0) this._view = saved.view;
+      if (["cellars", "compact", "list", "wishes", "journal", "stats", "tools"].indexOf(saved.view) >= 0) this._view = saved.view;
+      this._size = saved.size === "compact" ? "compact" : "cellars";
       this._cellar = typeof saved.cellar === "string" ? saved.cellar : "";
     } catch (err) { /* storage unavailable, or not a value of ours */ }
-    this._savedView = JSON.stringify({ view: this._view, cellar: this._cellar });
+    this._savedView = JSON.stringify({ view: this._view, cellar: this._cellar, size: this._cellarsView() });
   }
 
   _rememberView() {
-    var now = JSON.stringify({ view: this._view || "cellars", cellar: this._cellar });
+    var now = JSON.stringify({ view: this._view || "cellars", cellar: this._cellar, size: this._cellarsView() });
     if (now === this._savedView) return;
     this._savedView = now;
     try {
@@ -10450,11 +10537,6 @@ class WineCellarCard extends HTMLElement {
     var el = target && target.closest ? target.closest("[" + attrs.join("],[") + "]") : null;
     if (!el || el.closest(".modal-backdrop")) return;
     var tab = '.toolbar [data-view="' + (this._view || "cellars") + '"]';
-    if (el.closest(".tb-menu")) {
-      // The menu closes behind it: back to the button that opens it.
-      this._lastActivator = { attr: "data-do", value: "menu", home: tab };
-      return;
-    }
     for (var i = 0; i < attrs.length; i++) {
       if (!el.hasAttribute(attrs[i])) continue;
       var entry = { attr: attrs[i], value: el.getAttribute(attrs[i]), loc: null };
@@ -10895,35 +10977,45 @@ class WineCellarCard extends HTMLElement {
   }
 
   // Two calm rows: the views (arrow keys move between them), the inventory
-  // and the actions; then the search, Filters and the status chips. Under
+  // and what you do most: choose a bottle, add a cellar or a bottle. Then
+  // the search, Filters, the size of the cellars and the status chips. Under
   // them the filters panel (a bottom sheet on phones) and the strip of
-  // results, both filled in place as filters change.
+  // results, both filled in place as filters change. What is needed only now
+  // and then is on the Tools page.
   _renderToolbar() {
     var self = this;
     var data = this._viewData();
     var view = this._view || "cellars";
-    var finding = view !== "stats" && view !== "journal";
+    var finding = this._isFinding();
     function esc(value) { return self._escape(value); }
 
-    var tabs = [["cellars", _T("cellars")], ["compact", _T("compact")], ["list", _T("all_bottles")], ["journal", _T("journal")], ["stats", _T("stats")]].map(function (v) {
+    // [view, icon, name, name where room is short]. A card tied to one
+    // cellar has no wish list.
+    var tabs = [
+      [this._cellarsView(), "cabinet", _T("cellars")],
+      ["list", "list", _T("all_bottles"), _T("find_tab_bottles")],
+      this._pinnedName() ? null : ["wishes", "wish", _T("wish_list"), _T("tab_wishes")],
+      ["journal", "book", _T("journal")],
+      ["stats", "chart", _T("stats")],
+      ["tools", "tools", _T("tools")]
+    ].filter(Boolean).map(function (v) {
       var on = view === v[0];
-      // "All Bottles" becomes "Bottles" where room is short.
-      var label = v[0] === "list"
-        ? '<span class="tab-long">' + esc(v[1]) + '</span><span class="tab-short">' + esc(_T("find_tab_bottles")) + "</span>"
-        : esc(v[1]);
       return '<button class="seg-btn' + (on ? " active" : "") + '" type="button" role="tab" id="wcm-tab-' + v[0] + '" aria-selected="' + on + '"' +
-        ' aria-controls="wcm-view" tabindex="' + (on ? "0" : "-1") + '" data-view="' + v[0] + '">' + label + "</button>";
+        ' aria-controls="wcm-view" tabindex="' + (on ? "0" : "-1") + '" data-view="' + v[0] + '">' + _WCM_ICONS[v[1]] +
+        (v[3] ? '<span class="tab-long">' + esc(v[2]) + '</span><span class="tab-short">' + esc(v[3]) + "</span>" : "<span>" + esc(v[2]) + "</span>") + "</button>";
     }).join("");
 
     var capacity = this._cellarCapacity();
     var total = (data.bottles || []).length;
     var elsewhere = this._loose().length;
-    function item(icon, label, attrs) {
-      return '<button type="button" ' + attrs + ">" + _WCM_ICONS[icon] + "<span>" + esc(label) + "</span></button>";
+    // Icon, words, and the icon that stands alone where there is no room for them.
+    function outline(icon, label, alone, title, attrs) {
+      return '<button class="btn tb-outline" type="button" ' + attrs + ' aria-label="' + esc(title) + '" title="' + esc(title) + '"><span class="tb-i">' + _WCM_ICONS[icon] + '</span><span class="tb-i1">' + _WCM_ICONS[alone] + '</span><span class="tb-lbl">' + esc(label) + "</span></button>";
     }
     var html = [
       '<div class="toolbar" data-toolbar>',
-      '<div class="tb-row">',
+      // How much the row leaves out to fit: see _fitToolbarRow.
+      '<div class="tb-row" data-fit="' + (this._toolbarFit || 0) + '">',
       '<div class="seg" role="tablist" aria-label="' + esc(_T("find_views_label")) + '">' + tabs + "</div>",
       // Each part keeps its number and words together; a narrow row breaks
       // between the two parts only.
@@ -10931,15 +11023,9 @@ class WineCellarCard extends HTMLElement {
         _TN("stats_free", Math.max(0, capacity - total), { n: "<strong>" + Math.max(0, capacity - total) + "</strong>" }) + "</span>" +
         (elsewhere ? '<i aria-hidden="true"></i><span>' + _TN("n_elsewhere", elsewhere, { n: "<strong>" + elsewhere + "</strong>" }) + "</span>" : "") + "</span>",
       '<div class="tb-actions">',
-      '<div class="tb-more"><button class="btn tb-quiet tb-more-b" type="button" data-do="menu" aria-expanded="false" aria-controls="wcm-menu" aria-label="' + esc(_T("bt_more_actions")) + '" title="' + esc(_T("bt_more_actions")) + '">' + _WCM_ICONS.more + "</button>",
-      '<div class="tb-menu" id="wcm-menu" role="group" aria-label="' + esc(_T("bt_more_actions")) + '" hidden>' +
-        // A card tied to one cellar has no wish list, and would not show a new cellar.
-        (this._pinnedName() ? "" : item("wish", _T("wish_list"), 'data-do="journal-tab" data-value="wishes"')) +
-        item("print", _T("winelist_title"), 'data-do="winelist"') +
-        item("swap", _T("transfer_title"), 'data-do="transfer"') +
-        item("sparkle", _T("cleanup_btn"), "data-open-cleanup-tool") +
-        (this._pinnedName() ? "" : item("cabinetPlus", _T("builder_title_new"), "data-add-cellar")) + "</div></div>",
-      '<button class="btn tb-outline" type="button" data-do="pick" aria-label="' + esc(_T("pick_title")) + '" title="' + esc(_T("pick_title")) + '">' + _WCM_ICONS.glass + '<span class="tb-lbl">' + esc(_T("pick_short")) + "</span></button>",
+      outline("glass", _T("pick_short"), "glass", _T("pick_title"), 'data-do="pick"'),
+      // A card tied to one cellar would not show a new one.
+      this._pinnedName() ? "" : outline("plus", _T("cellar"), "cabinetPlus", _T("builder_title_new"), "data-add-cellar"),
       '<button class="btn primary" type="button" data-add-bottle title="' + esc(_T("sheet_add_title")) + '">' + _WCM_ICONS.plus +
         '<span class="tb-lbl">' + esc(_T("add_bottle_short").replace(/^\+\s*/, "")) + "</span></button>",
       "</div>",
@@ -10968,6 +11054,7 @@ class WineCellarCard extends HTMLElement {
         '<button class="tb-filter-btn" type="button" data-filter-toggle aria-controls="wcm-filters" aria-expanded="' + open + '" aria-label="' + esc(this._filtersButtonLabel()) + '">' +
           _WCM_ICONS.tune + '<span class="tb-lbl">' + esc(_T("find_filters")) + '</span><span class="tb-badge" data-filter-count aria-hidden="true">' +
           (this._facetCount(["type", "country", "cellar"]) || "") + "</span></button>",
+        view === "list" ? "" : this._sizeSwitchHtml(),
         "</div>",
         '<div class="tb-facets" data-facets>' + this._renderSummary() + "</div>",
         "</div>",
@@ -10986,6 +11073,26 @@ class WineCellarCard extends HTMLElement {
     // The number of matches, read out once typing pauses (_announceMatches).
     html.push('<span class="sr-only" role="status" aria-live="polite" data-find-live></span>', "</div>");
     return html.join("");
+  }
+
+  // The views with the search row; in the others there is nothing to filter.
+  _isFinding() {
+    return ["cellars", "compact", "list"].indexOf(this._view || "cellars") >= 0;
+  }
+
+  // Cellars has two sizes, each a view of its own inside the card: the one
+  // on show, or the one last used.
+  _cellarsView() {
+    if (this._view === "cellars" || this._view === "compact") this._size = this._view;
+    return this._size || "cellars";
+  }
+
+  _sizeSwitchHtml() {
+    var self = this;
+    var size = this._cellarsView();
+    return '<div class="tb-size" role="group" aria-label="' + this._escape(_T("cellars_size")) + '">' + [["cellars", "sizeLarge", _T("size_large")], ["compact", "sizeSmall", _T("compact")]].map(function (s) {
+      return '<button type="button" data-do="size" data-value="' + s[0] + '" aria-pressed="' + (s[0] === size) + '" aria-label="' + self._escape(s[2]) + '" title="' + self._escape(s[2]) + '">' + _WCM_ICONS[s[1]] + "</button>";
+    }).join("") + "</div>";
   }
 
   _filtersButtonLabel() {
@@ -11223,7 +11330,7 @@ class WineCellarCard extends HTMLElement {
   _whereStripHtml(model) {
     var self = this;
     var view = this._view || "cellars";
-    if (!model.filtering || view === "stats") return "";
+    if (!model.filtering || !this._isFinding()) return "";
     // All Bottles is the result itself: its title says how many.
     if (view === "list") return "";
     var hits = model.hits;
@@ -12015,6 +12122,28 @@ class WineCellarCard extends HTMLElement {
     this.shadowRoot.querySelectorAll(".toolbar [data-search], .toolbar .x-fade, .sw .x-fade").forEach(function (el) { self._toolbarObserver.observe(el); });
   }
 
+  // The toolbar's first row stays on one line for as long as it can, going by
+  // the room the card really has (a sidebar, a narrow dashboard column) and
+  // how long its words are in this language. It leaves out, in this order:
+  // 1 the inventory, which the tiles and Stats show too; 2 the long names of
+  // the views; 3 the names of the outlined buttons. 4 is the phone's layout:
+  // the views on a line of their own, icons above their names.
+  _fitToolbarRow(bar) {
+    var row = bar.querySelector(".tb-row");
+    var width = row ? row.clientWidth : 0;
+    if (!width) return;
+    var key = width + "|" + row.textContent;
+    if (this._toolbarFitKey === key) {
+      if (row.getAttribute("data-fit") !== String(this._toolbarFit)) row.setAttribute("data-fit", this._toolbarFit);
+      return;
+    }
+    var fit = width < 560 ? 4 : 0;
+    row.setAttribute("data-fit", fit);
+    while (fit < 4 && row.scrollWidth > row.clientWidth + 1) row.setAttribute("data-fit", ++fit);
+    this._toolbarFit = fit;
+    this._toolbarFitKey = key;
+  }
+
   // Where the page scrolls (phones, tablets) the toolbar sticks under the
   // dashboard header with only its search row showing: --tb-stick is how far
   // it slides up under the header. Also refits the placeholder and the
@@ -12024,6 +12153,7 @@ class WineCellarCard extends HTMLElement {
     var root = this.shadowRoot;
     var bar = root && root.querySelector(".toolbar");
     if (!bar) return;
+    this._fitToolbarRow(bar);
     // Every measure first, then the changes, so this adds no layout pass.
     var input = bar.querySelector("[data-search]");
     var placeholder = this._searchPlaceholderFor(input);
@@ -12384,7 +12514,7 @@ class WineCellarCard extends HTMLElement {
     };
     this._moveFocus = true;
     var redraw = this._view !== "cellars" && this._view !== "compact";
-    if (redraw) this._view = "cellars";
+    if (redraw) this._view = this._cellarsView();
     if (!bottle.cellar_id) {
       // Any cellar will do: all of them, unless one is on show.
       if (this._shownCellarId() === _WCM_ELSEWHERE) {
@@ -13780,7 +13910,7 @@ class WineCellarCard extends HTMLElement {
       return;
     }
     this._pendingGoto = { id: String(id), focus: true };
-    if (switchView) this._view = "cellars";
+    if (switchView) this._view = this._cellarsView();
     if (this._modal) this._closeModal();
     else this.render(false);
   }
@@ -14564,7 +14694,7 @@ class WineCellarCard extends HTMLElement {
         action + "</li>";
     }).join("");
     return '<section class="st-panel st-hist" aria-labelledby="st-hist-t"><div class="st-head"><h3 class="st-title" id="st-hist-t">' + esc(_T("stats_recent_title")) + "</h3>" +
-      '<p class="st-sub">' + esc(_T("stats_recent_sub")) + '</p></div><ul class="st-hist-list">' + items + '</ul><button type="button" class="st-more" data-do="journal-tab" data-value="drunk">' + esc(_T("journal_open")) + _WCM_ICONS.right + "</button></section>";
+      '<p class="st-sub">' + esc(_T("stats_recent_sub")) + '</p></div><ul class="st-hist-list">' + items + '</ul><button type="button" class="st-more" data-do="journal">' + esc(_T("journal_open")) + _WCM_ICONS.right + "</button></section>";
   }
 
   // Bottles inside their drinking window, year by year from this year, each
@@ -18213,7 +18343,6 @@ class WineCellarCard extends HTMLElement {
         self._rememberActivator(el);
         self._act(el.getAttribute("data-do"), el, e);
       }
-      if (!closest(e, ".tb-more")) self._setToolbarMenu(false);
     }, true);
     root.addEventListener("submit", function (e) {
       if (!closest(e, "form[data-panel]")) return;
@@ -18247,24 +18376,6 @@ class WineCellarCard extends HTMLElement {
         if (type === "pointerdown") input.focus({ preventScroll: true });
       }, true);
     });
-    root.addEventListener("focusout", function (e) {
-      var to = e.relatedTarget;
-      if (self._menuOpen && closest(e, ".tb-more") && to && to.closest && !to.closest(".tb-more")) self._setToolbarMenu(false);
-    }, true);
-    root.addEventListener("keydown", function (e) {
-      var menu = closest(e, ".tb-more");
-      if (!menu) return;
-      var items = Array.prototype.filter.call(menu.querySelectorAll(".tb-menu button"), function (b) { return b.getClientRects().length; });
-      var at = items.indexOf(root.activeElement);
-      if ((e.key === "Escape" || e.key === "Esc") && self._menuOpen) {
-        e.preventDefault();
-        e.stopPropagation();
-        self._setToolbarMenu(false, true);
-      } else if (self._menuOpen && (e.key === "ArrowDown" || e.key === "ArrowUp") && items.length) {
-        e.preventDefault();
-        (items[at + (e.key === "ArrowDown" ? 1 : -1)] || items[e.key === "ArrowDown" ? 0 : items.length - 1]).focus();
-      }
-    }, true);
   }
 
   _act(name, el) {
@@ -18273,10 +18384,13 @@ class WineCellarCard extends HTMLElement {
     var m = this._modal || {};
     var ids = id ? id.split(" ") : [];
     switch (name) {
-      case "menu": this._setToolbarMenu(!this._menuOpen); return;
+      case "size":
+        this._view = el.getAttribute("data-value") === "compact" ? "compact" : "cellars";
+        this._renderKeepingFocus('[data-do="size"][data-value="' + this._view + '"]');
+        return;
       case "add-cellar": this._openCellarModal(); return;
       case "pick": this._openPanel("pick", { casual: true }); return;
-      case "transfer": this._openPanel("transfer", { casual: true }); return;
+      case "import": this._openPanel("import", { casual: true }); return;
       case "winelist": this._openPanel("winelist", { casual: true }); return;
       case "close": this._requestCloseDialog(); return;
       case "view": this._openBottleModal(this._findBottle(id)); return;
@@ -18287,7 +18401,10 @@ class WineCellarCard extends HTMLElement {
       case "qty": this._stepPanelQty(Number(el.getAttribute("data-step"))); return;
       case "rate-none": this._setRate(el.closest("[data-rate]"), null); return;
       // The journal and the wish list.
-      case "journal-tab": this._showJournal(el.getAttribute("data-value")); return;
+      case "journal":
+        this._view = "journal";
+        this._renderKeepingFocus('.toolbar [data-view="journal"]');
+        return;
       case "journal-more":
         var seen = this._journalShown || 60;
         this._journalShown = seen + 120;
@@ -18326,25 +18443,6 @@ class WineCellarCard extends HTMLElement {
     }
   }
 
-  // The toolbar's "More" menu.
-  _setToolbarMenu(open, focus) {
-    if (!this._menuOpen && !open) return;
-    this._menuOpen = !!open;
-    var root = this.shadowRoot;
-    var menu = root.querySelector(".tb-menu");
-    var toggle = root.querySelector('[data-do="menu"]');
-    if (!menu || !toggle) return;
-    menu.hidden = !open;
-    toggle.setAttribute("aria-expanded", String(!!open));
-    if (open) {
-      var first = Array.prototype.find.call(menu.querySelectorAll("button"), function (b) { return b.getClientRects().length; });
-      if (first) first.focus({ preventScroll: true });
-    } else {
-      if (focus) toggle.focus({ preventScroll: true });
-      this._flushLiveRefresh();
-    }
-  }
-
   // Draws the card again for something only the card knows (a result that
   // came in, a selection), which the data does not show.
   _repaint() {
@@ -18362,7 +18460,6 @@ class WineCellarCard extends HTMLElement {
     this._dialogConfirm = null;
     this._releaseSheetPhoto();
     this._moveSource = null;
-    this._setToolbarMenu(false);
     this._modal = Object.assign({ type: type, uid: ++this._modalSeq, ui: {} }, props);
     return this.render(false);
   }
@@ -18389,7 +18486,7 @@ class WineCellarCard extends HTMLElement {
     var m = this._modal;
     var parts = {
       pick: this._pickPanel, consume: this._consumePanel, entry: this._entryPanel, wish: this._wishPanel, bulk: this._bulkPanel,
-      move: this._movePanel, remove: this._removePanel, transfer: this._transferPanel, winelist: this._wineListPanel
+      move: this._movePanel, remove: this._removePanel, import: this._importPanel, winelist: this._wineListPanel
     }[m.type].call(this, m);
     var esc = this._escape.bind(this);
     return '<div class="modal-backdrop sheet-backdrop" data-dialog-backdrop>' +
@@ -18776,26 +18873,8 @@ class WineCellarCard extends HTMLElement {
     return ((this._data && this._data.consumed_bottles) || []).find(function (b) { return String(b.id) === String(id); }) || null;
   }
 
-  _showJournal(tab) {
-    this._journalTab = tab === "wishes" ? "wishes" : "drunk";
-    this._setToolbarMenu(false);
-    var move = this._view !== "journal";
-    this._view = "journal";
-    return Promise.resolve(this._repaint()).then(() => {
-      var button = this.shadowRoot.querySelector('.jr-tabs [data-value="' + this._journalTab + '"]');
-      if (button) button.focus({ preventScroll: !move });
-    });
-  }
-
   _renderJournal(data) {
-    var esc = this._escape.bind(this);
-    var tab = this._pinnedName() ? "drunk" : this._journalTab || "drunk";
-    var entries = (data && data.consumed_bottles) || [];
-    var wishes = this._wishes().filter(function (w) { return !w.done; }).length;
-    var tabs = this._pinnedName() ? "" : '<div class="seg jr-tabs" role="group" aria-label="' + esc(_T("journal")) + '">' + [["drunk", _T("journal_drunk"), entries.length], ["wishes", _T("wish_list"), wishes]].map(function (t) {
-      return '<button type="button" class="seg-btn' + (t[0] === tab ? " active" : "") + '" aria-pressed="' + (t[0] === tab) + '" data-do="journal-tab" data-value="' + t[0] + '">' + esc(t[1]) + ' <span class="jr-n">' + t[2] + "</span></button>";
-    }).join("") + "</div>";
-    return '<section class="jr" data-journal>' + (tab === "wishes" ? this._renderWishes(tabs) : this._renderDrunk(entries, tabs)) + "</section>";
+    return '<section class="jr" data-journal>' + this._renderDrunk((data && data.consumed_bottles) || []) + "</section>";
   }
 
   _yearOf(entry) {
@@ -18807,11 +18886,11 @@ class WineCellarCard extends HTMLElement {
     return entry.consumed_reason || "drank";
   }
 
-  _renderDrunk(entries, tabs) {
+  _renderDrunk(entries) {
     var self = this;
     var esc = this._escape.bind(this);
     if (!entries.length) {
-      return '<div class="bl-bar">' + tabs + '</div><div class="bl-start"><span class="bl-start-art" aria-hidden="true">' + _WCM_ICONS.glass + '</span><h2 class="bl-title">' + esc(_T("journal_empty")) + '</h2><p class="bl-start-sub">' + esc(_T("journal_empty_sub")) + "</p></div>";
+      return '<div class="bl-start"><span class="bl-start-art" aria-hidden="true">' + _WCM_ICONS.glass + '</span><h2 class="bl-title">' + esc(_T("journal_empty")) + '</h2><p class="bl-start-sub">' + esc(_T("journal_empty_sub")) + "</p></div>";
     }
     var f = this._journalFilter || (this._journalFilter = { q: "", reason: "", year: "" });
     var years = {};
@@ -18826,7 +18905,7 @@ class WineCellarCard extends HTMLElement {
     function select(name, value, options, label) {
       return '<select name="' + name + '" data-journal-filter aria-label="' + esc(label) + '">' + options.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(value) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>";
     }
-    return '<div class="bl-bar">' + tabs + '<div class="jr-find"><label class="tb-search jr-search">' + _WCM_ICONS.search + '<input type="search" data-journal-search autocomplete="off" spellcheck="false" placeholder="' + esc(_T("journal_search")) + '" aria-label="' + esc(_T("journal_search")) + '" value="' + esc(f.q) + '"></label>' +
+    return '<div class="bl-bar"><h2 class="bl-title">' + esc(_T("journal")) + '</h2><div class="jr-find"><label class="tb-search jr-search">' + _WCM_ICONS.search + '<input type="search" data-journal-search autocomplete="off" spellcheck="false" placeholder="' + esc(_T("journal_search")) + '" aria-label="' + esc(_T("journal_search")) + '" value="' + esc(f.q) + '"></label>' +
       select("year", f.year, [["", _T("journal_all_years")]].concat(Object.keys(years).sort().reverse().map(function (y) { return [y, y]; })), _T("journal_year")) +
       (Object.keys(reasons).length > 1 ? select("reason", f.reason, [["", _T("journal_all_reasons")]].concat(_WCM_REASONS.filter(function (r) { return reasons[r]; }).map(function (r) { return [r, _T("reason_" + r)]; })), _T("consume_why")) : "") +
       '</div></div><div data-journal-list>' + this._journalList(entries) + "</div>";
@@ -18979,7 +19058,7 @@ class WineCellarCard extends HTMLElement {
     if (bought && this._modal) this._modal.wishId = wine.id;
   }
 
-  _renderWishes(tabs) {
+  _renderWishes() {
     var self = this;
     var esc = this._escape.bind(this);
     var wishes = this._wishes();
@@ -18987,7 +19066,7 @@ class WineCellarCard extends HTMLElement {
     var done = wishes.filter(function (w) { return w.done; });
     var add = '<button type="button" class="btn small-btn jr-add" data-write data-do="wish">' + _WCM_ICONS.plus + "<span>" + esc(_T("wish_add")) + "</span></button>";
     if (!wishes.length) {
-      return '<div class="bl-bar">' + tabs + '</div><div class="bl-start"><span class="bl-start-art" aria-hidden="true">' + _WCM_ICONS.wish + '</span><h2 class="bl-title">' + esc(_T("wish_empty")) + '</h2><p class="bl-start-sub">' + esc(_T("wish_empty_sub")) + '</p><button type="button" class="btn primary" data-write data-do="wish">' + _WCM_ICONS.plus + "<span>" + esc(_T("wish_add")) + "</span></button></div>";
+      return '<section class="jr"><div class="bl-start"><span class="bl-start-art" aria-hidden="true">' + _WCM_ICONS.wish + '</span><h2 class="bl-title">' + esc(_T("wish_empty")) + '</h2><p class="bl-start-sub">' + esc(_T("wish_empty_sub")) + '</p><button type="button" class="btn primary" data-write data-do="wish">' + _WCM_ICONS.plus + "<span>" + esc(_T("wish_add")) + "</span></button></div></section>";
     }
     function row(w) {
       var name = w.wine_name + (w.vintage ? " " + w.vintage : "");
@@ -18997,10 +19076,10 @@ class WineCellarCard extends HTMLElement {
         (sub ? '<span class="wd-sub">' + esc(sub) + "</span>" : "") + (w.notes ? '<p class="jr-note">' + esc(w.notes) + "</p>" : "") + "</div>" +
         (w.done ? "" : '<button type="button" class="btn small-btn jr-got" data-write data-do="wish-bought" data-id="' + esc(w.id) + '">' + _WCM_ICONS.bottle + "<span>" + esc(_T("wish_bought")) + "</span></button>") + "</li>";
     }
-    return '<div class="bl-bar">' + tabs + add + "</div>" +
+    return '<section class="jr"><div class="bl-bar"><h2 class="bl-title">' + esc(_T("wish_list")) + (open.length ? ' <span class="bl-gn">' + open.length + "</span>" : "") + "</h2>" + add + "</div>" +
       (open.length ? '<ul class="jr-list">' + open.map(row).join("") + "</ul>" : '<p class="wd-none">' + esc(_T("wish_all_done")) + "</p>") +
       (done.length ? '<h3 class="jr-month">' + esc(_T("wish_done")) + '<button type="button" class="sheet-link" data-write data-do="wish-clear">' + esc(_T("wish_clear")) + '</button></h3><ul class="jr-list">' + done.map(row).join("") + "</ul>" : "") +
-      '<p class="wd-hint jr-hint">' + _WCM_ICONS.info + "<span>" + esc(_T("wish_todo_hint")) + "</span></p>";
+      '<p class="wd-hint jr-hint">' + _WCM_ICONS.info + "<span>" + esc(_T("wish_todo_hint")) + "</span></p></section>";
   }
 
   _wishPanel(m) {
@@ -19100,7 +19179,7 @@ class WineCellarCard extends HTMLElement {
       this._showToast(_T(undoing ? "undone" : "wish_deleted"), undoing ? { icon: "undo" } : {
         icon: "trash", action: { label: _T("undo"), undo: true, run: function () { return self._putWishesBack(gone); } }
       });
-      var tab = this.shadowRoot.querySelector('.jr-tabs [data-value="wishes"]');
+      var tab = this.shadowRoot.querySelector('.toolbar [data-view="wishes"]');
       if (tab && !this._modal && !this.shadowRoot.activeElement) tab.focus({ preventScroll: true });
     } catch (err) {
       this._showToast(_T("action_failed", { error: this._friendlyError(err) }), { kind: "warn" });
@@ -19385,15 +19464,28 @@ class WineCellarCard extends HTMLElement {
 
   /* Import and export (transfer.py reads and writes the files). */
 
-  _transferPanel(m) {
+  // What is needed only now and then, each with what it is for. Read-only
+  // users keep what changes nothing: the wine list and the export.
+  _renderTools() {
+    var esc = this._escape.bind(this);
+    function card(icon, title, text, button, attrs, write) {
+      return '<section class="tl-card"' + (write ? " data-write" : "") + '><span class="tl-ic" aria-hidden="true">' + _WCM_ICONS[icon] + '</span><div class="tl-t"><h2>' + esc(title) + "</h2><p>" + esc(text) + "</p>" +
+        '<button type="button" class="btn" ' + attrs + "><span>" + esc(button) + "</span></button></div></section>";
+    }
+    return '<div class="tl">' +
+      card("print", _T("winelist_title"), _T("tools_winelist"), _T("tools_winelist_go"), 'data-do="winelist"') +
+      card("sparkle", _T("cleanup_btn"), _T("tools_cleanup"), _T("tools_cleanup_go"), "data-open-cleanup-tool", true) +
+      card("upload", _T("import_title"), _T("import_hint"), _T("import_button"), 'data-do="import"', true) +
+      card("download", _T("export_title"), _T("export_hint"), _T("export_button"), 'data-do="export"') + "</div>";
+  }
+
+  _importPanel(m) {
     var self = this;
     var esc = this._escape.bind(this);
     var f = m.found;
-    var ro = this._readOnly();
-    var body = '<section class="wd-sec"><h3 class="sheet-sec-t">' + _WCM_ICONS.download + esc(_T("export_title")) + '</h3><p class="wd-hint">' + esc(_T("export_hint")) + "</p>" +
-      '<button type="button" class="btn wd-left" data-do="export">' + _WCM_ICONS.download + "<span>" + esc(_T("export_button")) + "</span></button></section>";
-    if (!ro) {
-      body += '<section class="wd-sec"><h3 class="sheet-sec-t">' + _WCM_ICONS.upload + esc(_T("import_title")) + '</h3><p class="wd-hint">' + esc(_T("import_hint")) + "</p>" +
+    var body = "";
+    if (!this._readOnly()) {
+      body = '<section class="wd-sec"><p class="wd-hint">' + esc(_T("import_hint")) + "</p>" +
         '<input type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" data-import-file hidden>' +
         '<button type="button" class="btn wd-left" data-do="import-file"' + (m.busy ? " disabled" : "") + ">" + _WCM_ICONS.upload + "<span>" + esc(_T(f ? "import_other_file" : "import_choose")) + "</span></button>";
       if (f) {
@@ -19422,7 +19514,7 @@ class WineCellarCard extends HTMLElement {
       body += "</section>";
     }
     return {
-      icon: "swap", title: _T("transfer_title"), sub: "", body: body,
+      icon: "upload", title: _T("import_title"), sub: "", body: body,
       foot: '<div class="sheet-foot-l"></div>' + this._panelCancel("close") + (f && m.total ? this._panelSubmit(_TN("import_go", m.total), "upload") : "")
     };
   }
@@ -19459,7 +19551,7 @@ class WineCellarCard extends HTMLElement {
     m.failure = "";
   }
 
-  async _submitTransfer(form, m) {
+  async _submitImport(form, m) {
     var data = new FormData(form);
     if (!m.found || !m.total) return;
     var target = this._str(data.get("target"));
@@ -19488,7 +19580,7 @@ class WineCellarCard extends HTMLElement {
       link.click();
       link.remove();
     } catch (err) {
-      this._setFormError(_T("action_failed", { error: this._friendlyError(err) }));
+      this._showToast(_T("action_failed", { error: this._friendlyError(err) }), { kind: "warn" });
     }
     if (button.isConnected) button.disabled = false;
   }
@@ -19572,7 +19664,7 @@ class WineCellarCard extends HTMLElement {
     if (m.type === "move" && target.name === "dest") {
       show("out", target.value === "storage" || target.value === "ordered");
       show("ordered", target.value === "ordered");
-    } else if (m.type === "transfer" && target.name === "target") {
+    } else if (m.type === "import" && target.name === "target") {
       show("place", target.value === "" || target.value === "bottles");
     } else if (m.type === "consume" && target.name === "reason") {
       form.querySelector("[data-panel-submit] span").textContent = _T(target.value === "drank" ? "consume" : "consume_remove");
@@ -19587,7 +19679,7 @@ class WineCellarCard extends HTMLElement {
     var m = this._modal;
     var run = form && {
       pick: this._submitPick, consume: this._submitConsume, entry: this._submitEntry, wish: this._submitWish, bulk: this._submitBulk,
-      move: this._submitMove, remove: this._submitRemove, transfer: this._submitTransfer
+      move: this._submitMove, remove: this._submitRemove, import: this._submitImport
     }[m.type];
     if (!run || m.busy || m.sending) return;
     this._setFormError("");
@@ -19791,6 +19883,10 @@ class WineCellarCard extends HTMLElement {
         body = this._renderStats(shownData);
       } else if (view === "journal") {
         body = this._renderJournal(shownData);
+      } else if (view === "wishes") {
+        body = this._renderWishes();
+      } else if (view === "tools") {
+        body = this._renderTools();
       } else {
         body = this._renderList(shownData);
       }
@@ -19805,9 +19901,8 @@ class WineCellarCard extends HTMLElement {
         searchCaret = [focusedSearch.selectionStart, focusedSearch.selectionEnd];
       }
 
-      // Stats and the journal have no search row, so no Filters panel either.
-      if (view === "stats" || view === "journal") this._filterPanelOpen = false;
-      this._menuOpen = false;
+      // Without a search row there is no Filters panel either.
+      if (!this._isFinding()) this._filterPanelOpen = false;
       this.shadowRoot.innerHTML =
         this._styleTag() +
         '<ha-card><div class="wrap' + (this.config && this.config.background === "wood" ? " wood" : "") + (this._readOnly() ? " read-only" : "") + '">' + _WCM_BOTTLE_SHADE + this._renderToolbar() + this._renderSwitcher() +
@@ -20255,7 +20350,7 @@ class WineCellarCard extends HTMLElement {
           var b = self._modal && self._modal.bottle;
           if (!b) return;
           self._search = b.wine_name || "";
-          if (self._view === "stats") self._view = "cellars";
+          if (!self._isFinding()) self._view = self._cellarsView();
           // Some stand in a cellar that is not on show: show them all.
           var shown = self._shownCellarId();
           if (shown && !self._pinnedName() && self._filterModel().hits.some(function (hit) { return String(hit.cellar_id) !== shown; })) self._cellar = "";

@@ -15,16 +15,17 @@ How to use the Wine Cellar Manager card. To install and configure it, see the [R
 - [Wish list](#wish-list)
 - [Search and filters](#search-and-filters)
 - [Changing several bottles at once](#changing-several-bottles-at-once)
-- [Import and export](#import-and-export)
-- [A wine list for your guests](#a-wine-list-for-your-guests)
-- [Clean-Up](#clean-up)
+- [Tools](#tools)
+  - [A wine list for your guests](#a-wine-list-for-your-guests)
+  - [Clean-Up](#clean-up)
+  - [Import and export](#import-and-export)
 - [Phones and tablets](#phones-and-tablets)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Several people and devices](#several-people-and-devices)
 
 ## Quick start
 
-1. Select **New cellar**, give the cellar a name, and pick a template or set up its shelves. Select **Create cellar**.
+1. Select **+ Cellar**, give the cellar a name, and pick a template or set up its shelves. Select **Create cellar**.
 2. Select **+ Bottle**, or tap an empty slot. Photograph the label, or type the wine's name.
 3. Check the slot under **Where it goes**, then save.
 
@@ -32,7 +33,7 @@ How to use the Wine Cellar Manager card. To install and configure it, see the [R
 
 ![Cellar builder](../images/add_cellar.png)
 
-**New cellar**, in the "…" menu at the top, opens the cellar builder. The pencil button of a cellar, at its top right or on its tile, opens the same window to edit it. A live preview shows the cabinet as you change it.
+**+ Cellar**, at the top, opens the cellar builder. The pencil button of a cellar, at its top right or on its tile, opens the same window to edit it. A live preview shows the cabinet as you change it.
 
 - **Frame finish**: Graphite, Bordeaux lacquer, Oak, Olive, Azure, Slate or Brushed steel, to tell cellars apart.
 - **Position among your cellars**: the order in which cellars are shown.
@@ -254,11 +255,11 @@ To be told in time, turn on the [reminders](../README.md#options), or look at th
 
 ## Views
 
-The card opens on the view and the cellar you last used in that browser.
+The tabs at the top lead to the views below, to your [wish list](#wish-list) and to the [Tools](#tools) page. The card opens on the view and the cellar you last used in that browser.
 
 ### Choosing a cellar
 
-With more than one cellar, a row of tiles above the Cellars and Compact views shows each cabinet in small, with how full it is.
+With more than one cellar, a row of tiles in the Cellars view shows each cabinet in small, with how full it is.
 
 - Select a tile to show only that cellar, or **All cellars** to show them one after the other.
 - The pencil on the selected tile edits that cellar.
@@ -270,7 +271,7 @@ To show a single cellar for good, for example on a tablet next to your wine frid
 
 ![Cellars view](../images/main_view.png)
 
-The default view draws each cellar the way it is laid out, as a lit wine fridge seen from the front. The header of a cellar, or its tile, shows how full it is, for example `28 / 40`.
+The default view draws each cellar the way it is laid out, as a lit wine fridge seen from the front. The two buttons next to **Filters** switch between this large size and the [compact](#compact-size) one. The header of a cellar, or its tile, shows how full it is, for example `28 / 40`.
 
 - On a shelf with two rows, the back row is drawn above the front row, offset by half a position, the way a real rack holds the bottles.
 - Empty slots are faint outlines with their number.
@@ -278,11 +279,11 @@ The default view draws each cellar the way it is laid out, as a lit wine fridge 
 - Bottles are drawn in the shape that suits the wine (Bordeaux, Burgundy, Champagne, Alsace, Port or half bottle) and in the color of its type, or with their label photo.
 - A ×N badge shows how many identical bottles you have. Hover over one to outline the others.
 
-### Compact
+#### Compact size
 
-![Compact view](../images/compact_view.png)
+![Cellars view in the compact size](../images/compact_view.png)
 
-A denser view with the same features, useful on phones or for several cellars at once. It shows the ends of the bottles on a wire rack, colored by wine type and circled in the color of their status. Hover over a bottle to see what it is.
+The same view, smaller: useful on phones or for several cellars at once. It shows the ends of the bottles on a wire rack, colored by wine type and circled in the color of their status. Hover over a bottle to see what it is.
 
 ### All Bottles
 
@@ -304,8 +305,6 @@ Every bottle that left your cellars, the latest first: when, why, your rating an
 - Select an entry to change it, to add your note later, or to delete it.
 - **Put back** returns the bottle to your cellar. **Add another bottle** adds the same wine again.
 
-The [wish list](#wish-list) is next to it.
-
 ### Stats
 
 ![Stats](../images/stats.png)
@@ -318,7 +317,7 @@ The [wish list](#wish-list) is next to it.
 
 ## Wish list
 
-Under **Journal** > **Wish list**, keep the wines to try or to buy again, with how many you want and what they cost.
+In the **Wish list** tab, keep the wines to try or to buy again, with how many you want and what they cost.
 
 - Add one with **Add a wine**, or with **Buy again** on a bottle.
 - When you bought it, select **Bought**. The Add sheet opens, filled in; the wine is ticked off once you save.
@@ -328,7 +327,7 @@ Under **Journal** > **Wish list**, keep the wines to try or to buy again, with h
 
 ![Filters](../images/filter.png)
 
-Search and filters work in the Cellars, Compact and All Bottles views. In a cellar, matching bottles stay highlighted and the others fade. **Clear all** resets everything.
+Search and filters work in the Cellars and All Bottles views. In a cellar, matching bottles stay highlighted and the others fade. **Clear all** resets everything.
 
 - **Search** looks at the name, producer, varietal, region, country, vintage, type, cellar, shelf, row, notes and barcode. Every word has to match, and accents don't matter: `chateau` finds `Château`.
 - **Status chips** show how many bottles have each [status](#drinking-window-and-status) and filter by it. You can select several.
@@ -348,33 +347,23 @@ A strip under the header lists each match with its exact place, for example `Kit
 
 **Edit** only changes the fields you fill in; the others stay as they are.
 
-## Import and export
+## Tools
 
-Both are under **Import and export** in the "…" menu.
+![Tools](../images/tools.png)
 
-**Export** saves your bottles, journal and wish list as a CSV file, which opens in Excel or another spreadsheet. Photos are not included.
+What you need only now and then is in the **Tools** tab.
 
-**Import** reads a file exported by this card, by CellarTracker or by Vivino, or any list with a header row and a column for the wine's name:
+### A wine list for your guests
 
-1. Select the file. Nothing is added yet: you first see what it contains, which rows can't be read and which columns aren't used.
-2. Choose where the bottles go: a cellar, where they take the next free slots, or **Stored elsewhere** to place them later. A file can also go to your journal or wish list.
-3. Select the button to add them.
+**Make a wine list** opens a page to print, or to save as a PDF from the print window. Choose its heading, how the wines are grouped, and whether to show prices and notes, or only wines that are ready to drink. It leaves out bottles that are on their way.
 
-- Bottles from an earlier export of this card that are still here are left out. Those from other apps are not, so import such a file once.
-- Prices are not converted.
-- In CellarTracker, export your list as a file separated by commas or tabs.
-
-## A wine list for your guests
-
-**Wine list for guests** in the "…" menu makes a page to print, or to save as a PDF from the print window. Choose its heading, how the wines are grouped, and whether to show prices and notes, or only wines that are ready to drink. It leaves out bottles that are on their way.
-
-## Clean-Up
+### Clean-Up
 
 ![Clean-Up tool](../images/cleanup.png)
 
-**Clean-Up**, in the "…" menu, corrects the text and the label photos of your bottles. It never removes a bottle.
+**Open Clean-Up** corrects the text and the label photos of your bottles. It never removes a bottle.
 
-### Duplicates
+#### Duplicates
 
 This finds different spellings of the same name, producer, varietal, region or country, so that search, filters and statistics count them together.
 
@@ -384,7 +373,7 @@ This finds different spellings of the same name, producer, varietal, region or c
 
 **Merge All** applies only the pairs that differ by capitals, accents, spaces or punctuation. Names that are merely similar may be different wines, so you confirm those one by one.
 
-### Label photos
+#### Label photos
 
 ![Label photos in Clean-Up, before and after](../images/label_photos.png)
 
@@ -398,6 +387,20 @@ With an AI, this turns upright and crops the photos you added before the card di
 - **Each photo is one request to your AI**, which counts toward its limits or cost. If a limit is reached, checking stops: save what is done and continue another day.
 - Photos you have checked are not checked again. This includes those that need no change and those you unticked.
 
+### Import and export
+
+**Download CSV** saves your bottles, journal and wish list as a CSV file, which opens in Excel or another spreadsheet. Photos are not included.
+
+**Import a list** reads a file exported by this card, by CellarTracker or by Vivino, or any list with a header row and a column for the wine's name:
+
+1. Choose the file. Nothing is added yet: you first see what it contains, which rows can't be read and which columns aren't used.
+2. Choose where the bottles go: a cellar, where they take the next free slots, or **Stored elsewhere** to place them later. A file can also go to your journal or wish list.
+3. Select the button to add them.
+
+- Bottles from an earlier export of this card that are still here are left out. Those from other apps are not, so import such a file once.
+- Prices are not converted.
+- In CellarTracker, export your list as a file separated by commas or tabs.
+
 ## Phones and tablets
 
 - A cellar wider than the screen scrolls sideways. It starts at position 1 and remembers where you left it. Chips such as "3 ›" show how many bottles are out of view.
@@ -410,7 +413,7 @@ With an AI, this turns upright and crops the photos you added before the card di
 | Key | What it does |
 | --- | --- |
 | <kbd>/</kbd> | Go to the search box |
-| <kbd>Enter</kbd>, <kbd>Shift</kbd>+<kbd>Enter</kbd> in the search box | Next, previous match (Cellars and Compact views) |
+| <kbd>Enter</kbd>, <kbd>Shift</kbd>+<kbd>Enter</kbd> in the search box | Next, previous match (Cellars view) |
 | <kbd>↓</kbd> in the search box | Go to the list of matches |
 | <kbd>Esc</kbd> in the search box | Clear the words, then the filters |
 | <kbd>Tab</kbd>, then <kbd>Enter</kbd> or <kbd>Space</kbd> | Reach and open a bottle or an empty slot |

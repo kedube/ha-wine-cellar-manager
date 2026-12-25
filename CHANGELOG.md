@@ -6,6 +6,18 @@ What changed in each release of Wine Cellar Manager. To see which version you ha
 
 ## Unreleased
 
+### Added
+
+- **Tools page.** The wine list for guests, Clean-Up, import and export now have a [page of their own](docs/user-guide.md#tools), each with a line on what it does. It replaces the "…" menu at the top.
+- **+ Cellar button.** Adding a cellar is now next to **+ Bottle**.
+
+### Changed
+
+- **Wish list tab.** The [wish list](docs/user-guide.md#wish-list) has its own tab and is no longer part of the Journal.
+- **Compact is now a size.** The Cellars view has two buttons next to **Filters** to switch between large and [compact](docs/user-guide.md#compact-size). Your choice is remembered.
+- **Better fit.** The top of the card adapts to the space it has and to the length of the words in your language. On phones, each tab has an icon.
+- **Export in one step.** **Download CSV** on the Tools page saves the file right away.
+
 ## 2.6.1 — 2026-12-25
 
 ### Changed

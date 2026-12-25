@@ -29,11 +29,11 @@ Your data stays in Home Assistant. Optionally, an AI can fill in the details for
 ## Features
 
 - **Any number of cellars**, each with its own shelves, one or two rows deep, and its own frame finish. Show them all, or switch between them.
-- **Five views**: the cellars as they look, a compact version, a sortable list, a journal and statistics.
+- **Your cellar from every side**: the cellars as they look, large or compact, a sortable list of all bottles, a wish list, a journal and statistics.
 - **Drinking windows**: see at a glance which bottles are too young, ready, at their peak, to drink soon or past their best. Reminders and a calendar tell you in time.
 - **What should I open?** Suggestions from your own bottles, by meal and drinking window. With an AI, describe what you want in your own words.
 - **Fast entry**: read a label or a barcode with an AI, let it complete a wine you typed in (and all your bottles of it), copy a bottle, or add several at once. Label photos are turned upright and cropped by themselves, and the ones you added earlier can be cropped all at once.
-- **Journal** of the bottles you drank, with your rating, tasting note and occasion. A **wish list** keeps what to buy next.
+- **Journal** of the bottles you drank, with your rating, tasting note and occasion, and a **wish list** of what to buy next.
 - **Bottles outside a cellar**: cases in storage and orders on their way.
 - **Search, filters and bulk changes**: see exactly where each match is, and edit, move or consume several bottles together.
 - **Import and export**: bring your list from CellarTracker, Vivino or a spreadsheet, and take it with you as a CSV file. Print a wine list for your guests.
@@ -187,11 +187,11 @@ If you rename the cellar, change it in the card too.
 
 ## Using the card
 
-1. Select **New cellar**, name your cellar and set up its shelves, or start from a template.
+1. Select **+ Cellar**, name your cellar and set up its shelves, or start from a template.
 2. Select **+ Bottle**, or tap an empty slot. Photograph the label or type the name of the wine, then save.
 3. When you drink a bottle, open it and select **Consume**. It leaves the cellar and stays in your journal, with your rating and tasting note if you like.
 
-The **[user guide](docs/user-guide.md)** covers everything else: the five views, suggestions, scanning barcodes, moving bottles, the wish list, importing your list, fixing misspelled names, and keyboard shortcuts.
+The **[user guide](docs/user-guide.md)** covers everything else: the views, suggestions, scanning barcodes, moving bottles, the wish list, importing your list, fixing misspelled names, and keyboard shortcuts.
 
 ## Sensors and automations
 
@@ -314,7 +314,7 @@ Everything is in your Home Assistant configuration folder, so a Home Assistant b
 | `.storage/wine_cellar_manager.data` | Cellars, bottles, journal and wish list. Don't edit this file while Home Assistant is running. |
 | `www/wine_labels/` | Label photos. They also appear in the media browser, under **Wine Cellar Manager**. |
 
-You can also save everything but the photos as a CSV file, with **Import and export** in the card's "…" menu.
+You can also save everything but the photos as a CSV file, with **Export** on the card's **Tools** page.
 
 Photos that were uploaded but never saved with a bottle are deleted after a day. Other files you put in that folder are left alone.
 
