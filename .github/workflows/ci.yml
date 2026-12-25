@@ -34,9 +34,6 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # Brand images ship in the integration's brand/ folder rather than
-          # the home-assistant/brands repository.
-          ignore: brands
 
   python:
     name: Python lint
