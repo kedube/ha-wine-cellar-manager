@@ -6,6 +6,8 @@ What changed in each release of Wine Cellar Manager. To see which version you ha
 
 ## Unreleased
 
+## 2.7.2 — 2026-12-25
+
 ### Fixed
 
 - **Details from an AI come in your language.** The country, region, grape and notes are now written in the language of the card, where they could be in English before.
