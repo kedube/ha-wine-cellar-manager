@@ -6,17 +6,20 @@ What changed in each release of Wine Cellar Manager. To see which version you ha
 
 ## Unreleased
 
+### Fixed
+
+- **Details from an AI come in your language.** The country, region, grape and notes are now written in the language of the card, where they could be in English before.
+- **A country counts once.** Bottles from "Italy", "Italien" and "Italia" are now one country in the filters and Stats.
+- **Prices follow your Home Assistant profile.** They use its language and number format instead of those of the browser, and the short currency sign, such as `$` instead of `CA$`.
+- **Serving temperature in °F.** It is shown and entered in °F if your Home Assistant uses it. Temperatures you already saved are converted.
+- **Error messages in your language.** This includes problems with the AI, such as a used-up limit or a refused key, and the errors of actions and of the to-do list.
+
 ## 2.7.1 — 2026-12-25
 
 ### Fixed
 
 - **Tabs open at the top.** On a phone, a tab chosen after scrolling down no longer opens halfway down its page.
 - **Cellar templates.** The names of the templates in the cellar builder no longer run over the edge of their tile.
-- **Details from an AI come in your language.** The country, region, grape and notes are now written in the language of the card, where they could be in English before.
-- **A country counts once.** Bottles from "Italy", "Italien" and "Italia" are now one country in the filters and Stats.
-- **Prices follow your Home Assistant profile.** They use its language and number format instead of those of the browser, and the short currency sign, such as `$` instead of `CA$`.
-- **Serving temperature in °F.** It is shown and entered in °F if your Home Assistant uses it. Temperatures you already saved are converted.
-- **Error messages in your language.** This includes problems with the AI, such as a used-up limit or a refused key, and the errors of actions and of the to-do list.
 
 ## 2.7.0 — 2026-12-25
 
