@@ -1,6 +1,8 @@
-"""Check that every translation has the same keys as strings.json."""
+"""Check that every translation has the same keys as strings.json, and that Home
+Assistant accepts them."""
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -26,6 +28,12 @@ def load(path):
 
 reference = keys(load(INTEGRATION / "strings.json"))
 failed = False
+
+# The rule of Hassfest, which only runs on GitHub.
+for key in sorted(reference):
+    if not all(re.fullmatch(r"[a-z0-9]+([_-][a-z0-9]+)*", part) for part in key.split(".")):
+        print(f"::error::key {key} may only have a-z and 0-9, with single - or _ between them")
+        failed = True
 
 for path in sorted((INTEGRATION / "translations").glob("*.json")):
     found = keys(load(path))

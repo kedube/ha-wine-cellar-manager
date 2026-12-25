@@ -39,12 +39,14 @@ _YEAR = vol.All(vol.Coerce(int), vol.Range(min=1800, max=2200))
 _STARS = vol.All(vol.Coerce(float), vol.Range(min=0, max=5))
 _AMOUNT = vol.All(vol.Coerce(float), vol.Range(min=0))
 _DAY = vol.All(cv.date, lambda day: day.isoformat())
+# The picker offers "rose": Home Assistant allows no accents in the key of a text.
+_WINE_TYPE = vol.All(lambda value: "rosé" if value == "rose" else value, vol.In(WINE_TYPES))
 
 ADD_SCHEMA = vol.Schema({
     vol.Required("wine_name"): cv.string,
     vol.Optional("producer"): cv.string,
     vol.Optional("vintage"): _YEAR,
-    vol.Optional("wine_type"): vol.In(WINE_TYPES),
+    vol.Optional("wine_type"): _WINE_TYPE,
     vol.Optional("varietal"): cv.string,
     vol.Optional("region"): cv.string,
     vol.Optional("country"): cv.string,
@@ -77,14 +79,14 @@ MOVE_SCHEMA = vol.Schema({
 })
 GET_SCHEMA = vol.Schema({
     vol.Optional("text", default=""): cv.string,
-    vol.Optional("wine_type"): vol.In(WINE_TYPES),
+    vol.Optional("wine_type"): _WINE_TYPE,
     vol.Optional("stage"): vol.All(cv.ensure_list, [vol.In(STAGES)]),
     vol.Optional("cellar"): cv.string,
 })
 RECOMMEND_SCHEMA = vol.Schema({
     vol.Optional("criteria", default=""): cv.string,
     vol.Optional("meal"): vol.In(MEALS),
-    vol.Optional("wine_type"): vol.In(WINE_TYPES),
+    vol.Optional("wine_type"): _WINE_TYPE,
     vol.Optional("max_price"): _AMOUNT,
     vol.Optional("cellar"): cv.string,
     vol.Optional("count", default=MAX_PICKS): vol.All(

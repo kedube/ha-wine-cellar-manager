@@ -26,7 +26,7 @@ add_bottle:
           options:
             - "red"
             - "white"
-            - "rosé"
+            - "rose"
             - "sparkling"
             - "orange"
             - "sweet"
@@ -175,7 +175,7 @@ get_bottles:
           options:
             - "red"
             - "white"
-            - "rosé"
+            - "rose"
             - "sparkling"
             - "orange"
             - "sweet"
@@ -226,7 +226,7 @@ recommend:
           options:
             - "red"
             - "white"
-            - "rosé"
+            - "rose"
             - "sparkling"
             - "orange"
             - "sweet"

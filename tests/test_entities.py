@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 
 import pytest
@@ -189,6 +190,18 @@ async def test_actions(hass: HomeAssistant, entry, ws) -> None:
     assert (drunk["rating"], drunk["tasting_note"], drunk["occasion"], drunk["consumed_reason"]) == (4.5, "Good", "Lunch", "drank")
     with pytest.raises(ServiceValidationError, match="Bottle not found"):
         await call("consume_bottle", bottle_id="x")
+
+
+@pytest.mark.parametrize("typed", ["rose", "rosé"])
+async def test_actions_take_rose_with_or_without_its_accent(hass: HomeAssistant, ws, typed: str) -> None:
+    async def call(name: str, answer: bool = False, **data: Any) -> Any:
+        return await hass.services.async_call(DOMAIN, name, data, blocking=True, return_response=answer)
+
+    await call("add_bottle", wine_name="Tavel", wine_type=typed)
+    await call("add_bottle", wine_name="Chablis", wine_type="white")
+    found = await call("get_bottles", True, wine_type=typed)
+    assert [(b["wine_name"], b["wine_type"]) for b in found["bottles"]] == [("Tavel", "rosé")]
+    assert (await call("recommend", True, wine_type=typed))["picks"][0]["title"] == "Tavel"
 
 
 async def test_every_action_field_is_described(hass: HomeAssistant, entry) -> None:
