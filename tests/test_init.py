@@ -174,17 +174,6 @@ async def test_subscription_reports_each_change(
     assert changed == (await ws(type="data"))["revision"]
 
 
-async def test_labels_are_served_without_a_www_folder_at_start(
-    hass: HomeAssistant, entry, labels_dir, hass_client_no_auth
-) -> None:
-    """Home Assistant serves /local/ only if www existed when it started."""
-    (labels_dir / "label.jpg").write_bytes(b"\xff\xd8\xffphoto")
-    client = await hass_client_no_auth()
-    response = await client.get("/local/wine_labels/label.jpg")
-    assert response.status == 200
-    assert await response.read() == b"\xff\xd8\xffphoto"
-
-
 async def test_service_reports_an_unloaded_entry(hass: HomeAssistant, entry) -> None:
     await hass.config_entries.async_unload(entry.entry_id)
     with pytest.raises(ServiceValidationError):

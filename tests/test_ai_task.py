@@ -112,7 +112,7 @@ async def test_pages_with_pictures_are_asked_for(hass: HomeAssistant, ai: Sommel
     hass.config_entries.async_update_entry(entry, options={**entry.options, "picture_search": True})
     await hass.async_block_till_done()
     ai.answer = {"page_1": "https://shop.example/margaux", "page_2": "", "page_3": "none", "page_4": "https://shop.example/margaux"}
-    found = [{"image_path": "/local/wine_labels/a.jpg", "page": "https://shop.example/margaux"}]
+    found = [{"image_path": f"{LABELS}a.jpg", "page": "https://shop.example/margaux"}]
     with patch("custom_components.wine_cellar_manager.websocket_api.async_find_pictures", return_value=found) as find:
         result = await ws(type="find_label_pictures", wine={"wine_name": "Margaux", "vintage": 2015})
     assert result == {"pictures": found}
@@ -292,7 +292,7 @@ async def test_a_removed_ai_is_explained(hass: HomeAssistant, ai: Sommelier, lab
     assert ENTITY_ID in reply["error"]["message"]
 
 
-@pytest.mark.parametrize("path", ["/config/secrets.yaml", "/local/../secrets.yaml", "/etc/hosts"])
+@pytest.mark.parametrize("path", ["/config/secrets.yaml", f"{LABELS}../../secrets.yaml", f"{LABELS}/etc/hosts"])
 async def test_files_outside_labels_are_never_sent(
     hass: HomeAssistant, ai: Sommelier, labels_dir: Path, hass_ws_client, path: str
 ) -> None:

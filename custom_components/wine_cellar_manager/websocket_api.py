@@ -54,12 +54,16 @@ from .const import (
 )
 from .picture_search import async_find_pictures
 from .recommend import MEALS, async_recommend
-from .storage import NEWER_DETAILS, WineCellarStore
+from .storage import NEWER_DETAILS, WineCellarStore, label_address
 
 _LOGGER = logging.getLogger(__name__)
 
 
 _NUMBER = vol.Any(float, int, None)
+
+# A label photo. A card that is still open since before an update sends the
+# address that version used.
+_PHOTO = vol.All(str, label_address)
 
 # What the journal keeps about a bottle that leaves.
 _JOURNAL_SCHEMA = {
@@ -539,7 +543,7 @@ async def ws_delete_cellar(hass: HomeAssistant, connection: websocket_api.Active
     vol.Optional("price"): vol.Any(float, int, None),
     vol.Optional("serving_temp"): vol.Any(float, int, None),
     vol.Optional("alcohol_pct"): vol.Any(float, int, None),
-    vol.Optional("image_path", default=""): str,
+    vol.Optional("image_path", default=""): _PHOTO,
     vol.Optional("barcode", default=""): str,
     vol.Optional("saq_url"): vol.Any(str, None),
     vol.Optional("aging_start_year"): vol.Any(int, None),
@@ -774,7 +778,7 @@ def _send_ai_failure(
     vol.Required("type"): WS_TYPE_REPLACE_LABEL_IMAGES,
     # The address of a photo in use, and of the one to use instead ("" to only
     # note that it was checked).
-    vol.Required("photos"): {str: str},
+    vol.Required("photos"): {_PHOTO: _PHOTO},
 })
 @websocket_api.async_response
 async def ws_replace_label_images(
@@ -822,7 +826,7 @@ async def ws_find_label_pictures(
 @websocket_api.websocket_command({
     vol.Required("type"): WS_TYPE_UNIFIED_ANALYZE,
     vol.Optional("barcode", default=""): str,
-    vol.Optional("image_path", default=""): str,
+    vol.Optional("image_path", default=""): _PHOTO,
     # Only say how to turn and crop the photo, without reading the label.
     vol.Optional("frame_only", default=False): bool,
     # A bottle typed in by hand, to look up what is missing.
@@ -1045,7 +1049,7 @@ async def ws_update_consumed(
     vol.Optional("country"): str,
     vol.Optional("size_ml"): vol.Any(int, None),
     vol.Optional("price"): _NUMBER,
-    vol.Optional("image_path"): str,
+    vol.Optional("image_path"): _PHOTO,
     vol.Optional("barcode"): str,
     vol.Optional("saq_url"): vol.Any(str, None),
     vol.Optional("notes"): str,

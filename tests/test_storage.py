@@ -173,7 +173,7 @@ async def test_older_photos_are_replaced_and_put_back(hass: HomeAssistant, ws, l
         data = await ws(type="data")
         return [(b["image_path"], b["label_checked"]) for b in data["bottles"] + data["consumed_bottles"]]
 
-    assert await ws(type="replace_label_images", photos={old: new, fine: "", "/local/wine_labels/gone.jpg": ""}) == {"replaced": 1}
+    assert await ws(type="replace_label_images", photos={old: new, fine: "", f"{LABELS}gone.jpg": ""}) == {"replaced": 1}
     assert await images() == [(new, True), (fine, True), (new, True)]
     # The original survives the sweep of unused photos for a day, for Undo.
     assert await store.async_remove_orphan_images() == 0
@@ -181,7 +181,7 @@ async def test_older_photos_are_replaced_and_put_back(hass: HomeAssistant, ws, l
     assert await images() == [(old, True), (fine, True), (old, True)]
 
     client = await hass_ws_client(hass)
-    for bad in ("/local/wine_labels/none.jpg", "/local/wine_labels/../secrets.yaml", "https://example.com/a.jpg"):
+    for bad in (f"{LABELS}none.jpg", f"{LABELS}../secrets.yaml", "https://example.com/a.jpg"):
         assert not (await _raw(client, type="replace_label_images", photos={old: bad}))["success"], bad
     assert (await images())[0] == (old, True)
 
@@ -340,7 +340,7 @@ async def test_failed_write_does_not_reveal_the_path(
     hass: HomeAssistant, ws, hass_ws_client, caplog
 ) -> None:
     client = await hass_ws_client(hass)
-    disk_full = OSError(28, "No space left on device", "/srv/ha/www/wine_labels")
+    disk_full = OSError(28, "No space left on device", "/srv/ha/wine_cellar_manager/labels")
     with patch("os.makedirs", side_effect=disk_full):
         reply = await _raw(client, type="upload_label_image", filename="label.jpg",
                            data_base64="/9j/4AAQ")
@@ -433,7 +433,7 @@ async def test_reorder_changes_only_the_order(hass: HomeAssistant, ws) -> None:
 
 @pytest.mark.parametrize(
     "image_path",
-    ["javascript:alert(1)", "https://tracker.example/pixel.gif", "/local/wine_labels/../../secrets.yaml", "/local/other.jpg"],
+    ["javascript:alert(1)", "https://tracker.example/pixel.gif", f"{LABELS}../../secrets.yaml", f"{LABELS}notes.txt", "/local/other.jpg"],
 )
 async def test_label_image_must_be_an_upload(hass: HomeAssistant, ws, hass_ws_client, image_path: str) -> None:
     cellar = await add_cellar(ws)
@@ -445,15 +445,15 @@ async def test_label_image_must_be_an_upload(hass: HomeAssistant, ws, hass_ws_cl
 
 
 async def test_bottle_keeps_an_image_path_it_already_had(hass: HomeAssistant, ws, entry) -> None:
-    """Data from an older version may hold another form of path; editing keeps it."""
+    """Data from an older version may hold a picture from elsewhere; editing keeps it."""
     store = hass.data[DOMAIN][entry.entry_id]["store"]
     cellar = await add_cellar(ws)
     data = await store.async_load()
     data["bottles"].append({"id": "old", "cellar_id": cellar, "shelf_id": "s1", "lane": "front",
-                            "position": 1, "wine_name": "Old", "image_path": "/www/wine_labels/old.jpg"})
+                            "position": 1, "wine_name": "Old", "image_path": "/local/other/old.jpg"})
     await store.async_save(data)
-    await save_bottle(ws, cellar, 1, bottle_id="old", wine_name="Old", image_path="/www/wine_labels/old.jpg", notes="n")
-    assert (await ws(type="data"))["bottles"][0]["image_path"] == "/www/wine_labels/old.jpg"
+    await save_bottle(ws, cellar, 1, bottle_id="old", wine_name="Old", image_path="/local/other/old.jpg", notes="n")
+    assert (await ws(type="data"))["bottles"][0]["image_path"] == "/local/other/old.jpg"
 
 
 @pytest.mark.parametrize("bg_color", ['red;" onmouseover="alert(1)', "url(x)", "#12345g"])

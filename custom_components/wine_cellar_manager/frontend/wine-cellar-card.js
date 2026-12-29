@@ -6801,6 +6801,58 @@ function _wcmLoadImage(src) {
   });
 }
 
+// Label photos are only given out to users who are logged in, and an <img>
+// cannot send a login. So they are fetched (the browser keeps them for later
+// visits) and shown from blob: URLs, shared by the cards on the page. With
+// many of them, the ones used longest ago are let go.
+const _WCM_LABELS = "/api/wine_cellar_manager/label/";
+const _WCM_MAX_PHOTOS = 200;
+const _wcmPhotoUrls = new Map();
+const _wcmPhotoLoads = new Map();
+
+function _wcmIsLabelPhoto(src) {
+  return String(src || "").indexOf(_WCM_LABELS) === 0;
+}
+
+function _wcmPhotoAddress(path) {
+  return _WCM_LABELS + encodeURIComponent(path.slice(_WCM_LABELS.length));
+}
+
+// The blob: URL of a photo that was fetched, else "".
+function _wcmPhotoUrl(path) {
+  var url = _wcmPhotoUrls.get(path);
+  if (!url) return "";
+  _wcmPhotoUrls.delete(path);
+  _wcmPhotoUrls.set(path, url);
+  return url;
+}
+
+function _wcmFetchPhoto(hass, path) {
+  var known = _wcmPhotoUrl(path);
+  if (known) return Promise.resolve(known);
+  var load = _wcmPhotoLoads.get(path);
+  if (load) return load;
+  load = Promise.resolve().then(function () {
+    return hass.fetchWithAuth(_wcmPhotoAddress(path));
+  }).then(function (response) {
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return response.blob();
+  }).then(function (blob) {
+    var url = URL.createObjectURL(blob);
+    _wcmPhotoUrls.set(path, url);
+    if (_wcmPhotoUrls.size > _WCM_MAX_PHOTOS) {
+      var oldest = _wcmPhotoUrls.keys().next().value;
+      URL.revokeObjectURL(_wcmPhotoUrls.get(oldest));
+      _wcmPhotoUrls.delete(oldest);
+    }
+    return url;
+  }).finally(function () {
+    _wcmPhotoLoads.delete(path);
+  });
+  _wcmPhotoLoads.set(path, load);
+  return load;
+}
+
 function _wcmDownscaleImage(source, maxEdge, quality, rotate, box) {
   var objectUrl = null;
   function viaImage() {
@@ -7476,6 +7528,7 @@ const _WCM_STYLES =
            corner so the type still reads. */
         ".bt-photo{position:absolute;inset:0;z-index:1;overflow:hidden;background:radial-gradient(90% 75% at 50% 18%,rgba(255,226,190,.14),transparent 70%),radial-gradient(100% 90% at 50% 70%,color-mix(in srgb,var(--type) 34%,#1b130f),#120c09)}" +
         ".bt-photo::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(90% 70% at 50% 0%,rgba(255,226,190,.16),transparent 70%),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(8,5,4,.45)),linear-gradient(rgba(40,24,14,.18),rgba(20,12,8,.22))}" +
+        "[data-photo]:not([src]):not([href]){visibility:hidden}" +
         ".bt-photo-fg{position:absolute;z-index:1;left:5px;right:5px;top:6px;bottom:12px;width:calc(100% - 10px);height:calc(100% - 18px);object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}" +
         ".bt-photo-fg.is-wide{left:17px;width:calc(100% - 22px)}" +
         ".bt-stage.has-twins .bt-photo-fg{top:24px;height:calc(100% - 36px)}" +
@@ -8876,6 +8929,9 @@ class WineCellarCard extends HTMLElement {
     this._revealed = null;
     this._cabinetResizeObserver = null;
     this._shelfObserver = null;
+    // What draws the label photos (see _watchPhotos).
+    this._photoWatch = null;
+    this._photoView = null;
     // The height each Cellars-view shelf was last drawn at
     // ("cellarId|shelfId"), for its stand-in size while it is out of view
     // (see _rememberShelfHeights).
@@ -8967,6 +9023,7 @@ class WineCellarCard extends HTMLElement {
   }
 
   connectedCallback() {
+    this._watchPhotos();
     this._syncPanelMode();
     this._ensureLiveUpdates();
     if (this._hasRendered) {
@@ -9026,6 +9083,8 @@ class WineCellarCard extends HTMLElement {
     if (this._footerObserver) this._footerObserver.disconnect();
     if (this._shelfObserver) this._shelfObserver.disconnect();
     if (this._toolbarObserver) this._toolbarObserver.disconnect();
+    if (this._photoWatch) this._photoWatch.disconnect();
+    if (this._photoView) this._photoView.disconnect();
 
     this._renderPending = false;
     this._renderPendingForce = false;
@@ -9044,6 +9103,7 @@ class WineCellarCard extends HTMLElement {
     this.config = Object.assign({ title: "Wine Cellar" }, config || {});
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" });
+      this._watchPhotos();
       this._restoreView();
     }
     this.render(true);
@@ -9385,6 +9445,92 @@ class WineCellarCard extends HTMLElement {
     if (value.startsWith("/")) return value;
 
     return "/local/" + value.replace(/^\/+/, "");
+  }
+
+  // The src attribute of a picture. A label photo that was not fetched yet only
+  // has its address, in data-photo: _watchPhotos does the rest.
+  _srcAttr(src, name) {
+    name = name || "src";
+    if (!_wcmIsLabelPhoto(src)) return name + '="' + this._escape(src) + '"';
+    var url = _wcmPhotoUrl(src);
+    return 'data-photo="' + this._escape(src) + '"' + (url ? " " + name + '="' + url + '"' : "");
+  }
+
+  // A picture's address for a canvas, or for an Image of our own.
+  _photoSource(src) {
+    return _wcmIsLabelPhoto(src) ? _wcmFetchPhoto(this._hass, src) : Promise.resolve(src);
+  }
+
+  // Fetches the label photos wherever the card draws them, once they are near
+  // the screen.
+  _watchPhotos() {
+    var root = this.shadowRoot;
+    if (!root) return;
+    var self = this;
+    if (!this._photoWatch) {
+      this._photoWatch = new MutationObserver(function (records) {
+        records.forEach(function (record) {
+          record.addedNodes.forEach(function (node) { if (node.nodeType === 1) self._findPhotos(node); });
+        });
+      });
+      if (window.IntersectionObserver) {
+        this._photoView = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            self._photoView.unobserve(entry.target);
+            self._loadPhoto(entry.target);
+          });
+        }, { rootMargin: "300px", scrollMargin: "300px" });
+      }
+      // A photo that was let go before the browser drew it: fetched again,
+      // instead of taken for a missing one.
+      root.addEventListener("error", function (e) {
+        var path = e.target.getAttribute && e.target.getAttribute("data-photo");
+        var src = path && e.target.getAttribute("src");
+        if (!src || src === _wcmPhotoUrls.get(path)) return;
+        e.stopImmediatePropagation();
+        e.target.removeAttribute("src");
+        self._loadPhoto(e.target);
+      }, true);
+    }
+    this._photoWatch.observe(root, { childList: true, subtree: true });
+    this._findPhotos(root);
+  }
+
+  _findPhotos(node) {
+    var self = this;
+    function all(selector) {
+      var found = Array.prototype.slice.call(node.querySelectorAll(selector));
+      if (node.matches && node.matches(selector)) found.push(node);
+      return found;
+    }
+    all("[data-photo]:not([src]):not([href])").forEach(function (el) {
+      if (self._photoView && el.tagName === "IMG") self._photoView.observe(el);
+      else self._loadPhoto(el);
+    });
+    all("a[data-photo-link]:not([href])").forEach(function (link) { self._signPhotoLink(link); });
+  }
+
+  _loadPhoto(el) {
+    _wcmFetchPhoto(this._hass, el.getAttribute("data-photo")).then(function (url) {
+      el.setAttribute(el.tagName === "IMG" ? "src" : "href", url);
+    }, function (err) {
+      console.debug("Wine Cellar: could not load a label photo", err);
+      el.dispatchEvent(new Event("error"));
+    });
+  }
+
+  // A photo opened in a tab of its own (or by the app, in the phone's browser)
+  // needs an address that is signed for it. It works for a day.
+  async _signPhotoLink(link) {
+    var address = _wcmPhotoAddress(link.getAttribute("data-photo-link"));
+    try {
+      var signed = (await this._callWS({ type: "auth/sign_path", path: address, expires: 86400 })).path;
+      // Home Assistant gives the file name back unescaped.
+      link.href = address + signed.slice(signed.lastIndexOf("?"));
+    } catch (err) {
+      console.debug("Wine Cellar: could not link to a label photo", err);
+    }
   }
 
   _truncateMeta(text) {
@@ -10320,7 +10466,7 @@ class WineCellarCard extends HTMLElement {
   _uncheckedPhotos() {
     var photos = {};
     this._everywhere(true).forEach(function (b) {
-      if (!/^\/local\/wine_labels\//.test(b.image_path || "")) return;
+      if (!_wcmIsLabelPhoto(b.image_path)) return;
       var photo = photos[b.image_path] || (photos[b.image_path] = {
         path: b.image_path, name: (b.wine_name || _T("unnamed_wine")) + (b.vintage ? " " + b.vintage : ""), checked: false
       });
@@ -10359,7 +10505,7 @@ class WineCellarCard extends HTMLElement {
   _photoFixItem(item, i) {
     var esc = this._escape.bind(this);
     return '<label class="pf-i" data-pf-item><b>' + esc(item.name) + '</b><input type="checkbox" data-pf-keep="' + i + '"' + (item.keep ? " checked" : "") + ">" +
-      '<figure><img src="' + esc(this._normalizeImagePath(item.path)) + '" alt="">' + esc(_T("pf_before")) + "</figure>" + _WCM_ICONS.undo +
+      '<figure><img ' + this._srcAttr(this._normalizeImagePath(item.path)) + ' alt="">' + esc(_T("pf_before")) + "</figure>" + _WCM_ICONS.undo +
       '<figure><img src="' + esc(item.url) + '" alt="">' + esc(_T("pf_after")) + "</figure></label>";
   }
 
@@ -10424,7 +10570,7 @@ class WineCellarCard extends HTMLElement {
         var result = await this._callWS({ type: "wine_cellar_manager/unified_analyze", image_path: photo.path, frame_only: true });
         var frame = (result && result.label_frame) || {};
         var box = _wcmLabelBox(frame.box);
-        var blob = frame.rotate || box ? await _wcmUploadableImage(this._normalizeImagePath(photo.path), 1600, 0.85, frame.rotate, box) : null;
+        var blob = frame.rotate || box ? await _wcmUploadableImage(await this._photoSource(this._normalizeImagePath(photo.path)), 1600, 0.85, frame.rotate, box) : null;
         // Closed meanwhile.
         if (this._photoFix !== job) return;
         if (blob) job.items.push({ path: photo.path, name: photo.name, blob: blob, url: URL.createObjectURL(blob), keep: true });
@@ -13090,7 +13236,7 @@ class WineCellarCard extends HTMLElement {
 
   // Whether a bottle's label photo was never turned upright and cropped.
   _canCropBottlePhoto(bottle) {
-    return this._analysisAvailable() && !!bottle && !bottle.label_checked && /^\/local\/wine_labels\//.test(bottle.image_path || "");
+    return this._analysisAvailable() && !!bottle && !bottle.label_checked && _wcmIsLabelPhoto(bottle.image_path);
   }
 
   // Looking for label pictures online is off unless the owner turned it on
@@ -13143,7 +13289,7 @@ class WineCellarCard extends HTMLElement {
         // A photo that fails to load leaves the plain paper label.
         ink =
           '<clipPath id="' + uid + 'c"><rect ' + labelBox + ' rx="1.2"/></clipPath>' +
-          '<image href="' + this._escape(opts.labelImage) + '" ' + labelBox + ' preserveAspectRatio="xMidYMid slice" clip-path="url(#' + uid + 'c)" onerror="this.remove()"/>';
+          '<image ' + this._srcAttr(opts.labelImage, "href") + " " + labelBox + ' preserveAspectRatio="xMidYMid slice" clip-path="url(#' + uid + 'c)" onerror="this.remove()"/>';
       } else {
         var cx = lab[0] + lab[2] / 2;
         var y = lab[1];
@@ -13280,7 +13426,7 @@ class WineCellarCard extends HTMLElement {
         var onError = "var s=this.closest('.bt-stage');s.classList.remove('has-photo');this.parentNode.remove();var m=s.querySelector('.bt-mini');if(m)m.classList.remove('bt-mini')";
         stage =
           '<div class="bt-stage has-photo' + (twins > 1 ? " has-twins" : "") + '">' +
-          '<div class="bt-photo"><img class="bt-photo-fg" src="' + esc(imagePath) + '" alt="" loading="lazy" decoding="async" onload="' + onLoad + '" onerror="' + onError + '"></div>' +
+          '<div class="bt-photo"><img class="bt-photo-fg" ' + this._srcAttr(imagePath) + ' alt="" loading="lazy" decoding="async" onload="' + onLoad + '" onerror="' + onError + '"></div>' +
           this._bottleArtSvg(bottle, { variant: "mini" }) + twinsHtml +
           "</div>";
       } else {
@@ -14678,7 +14824,7 @@ class WineCellarCard extends HTMLElement {
   _bottleThumb(bottle) {
     var image = bottle.image_path ? this._normalizeImagePath(bottle.image_path) : "";
     return '<span class="wthumb" style="--type:' + this._wineSurfaceColor(bottle.wine_type || "unset") + '">' +
-      (image ? '<img src="' + this._escape(image) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : this._bottleArtSvg(bottle, { variant: "thumb" })) +
+      (image ? "<img " + this._srcAttr(image) + ' alt="" loading="lazy" decoding="async" onerror="this.remove()">' : this._bottleArtSvg(bottle, { variant: "thumb" })) +
       "</span>";
   }
 
@@ -15172,8 +15318,8 @@ class WineCellarCard extends HTMLElement {
       '<div class="bv-hero' + (imagePath ? "" : " no-photo") + (this._isLitInterior() ? "" : " bv-theme") + '">' +
       this._bottleArtSvg(bottle, { variant: "hero", labelImage: imagePath }) +
       (imagePath
-        ? '<div class="bv-plate"><a href="' + esc(imagePath) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(_T("bt_open_photo")) + '">' +
-          '<img src="' + esc(imagePath) + '" alt="' + esc(name) + '" onerror="' + onPhotoError + '">' +
+        ? '<div class="bv-plate"><a ' + (_wcmIsLabelPhoto(imagePath) ? "data-photo-link" : "href") + '="' + esc(imagePath) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(_T("bt_open_photo")) + '">' +
+          "<img " + this._srcAttr(imagePath) + ' alt="' + esc(name) + '" onerror="' + onPhotoError + '">' +
           '<span class="bv-expand" aria-hidden="true">' + _WCM_ICONS.expand + "</span></a></div>" +
           '<div class="bv-missing">' + _WCM_ICONS.noPhoto + "<b>" + esc(_T("bt_photo_missing")) + "</b><small>" + esc(_T("bt_photo_missing_sub")) + "</small>" +
           '<button type="button" class="btn ghost" data-bv-add-photo>' + esc(_T("bt_replace_photo")) + "</button></div>"
@@ -15636,7 +15782,7 @@ class WineCellarCard extends HTMLElement {
     photo = photo || {};
     var frame = '<div class="sheet-frame">' +
       (src
-        ? '<img class="sheet-img" src="' + esc(src) + '" alt="' + esc(_T("sheet_photo_ready")) + '" onerror="this.style.visibility=\'hidden\'">'
+        ? '<img class="sheet-img" ' + this._srcAttr(src) + ' alt="' + esc(_T("sheet_photo_ready")) + '" onerror="this.style.visibility=\'hidden\'">'
         : '<svg class="sheet-illus" viewBox="0 0 120 150" aria-hidden="true">' +
           '<path class="b" d="M52 6h16v30c0 9 15 13 15 30v72a6 6 0 0 1-6 6H43a6 6 0 0 1-6-6V66c0-17 15-21 15-30z"/>' +
           '<rect class="k" x="52" y="6" width="16" height="16" rx="2"/><rect class="l" x="44" y="80" width="32" height="38" rx="3"/>' +
@@ -16184,7 +16330,7 @@ class WineCellarCard extends HTMLElement {
     var esc = this._escape.bind(this);
     function picture(i, src, name, tag, link) {
       return '<div class="sheet-pic"><button type="button" class="sheet-pic-b" data-sheet-pic="' + i + '" aria-pressed="' + (pics.chosen === i) + '">' +
-        '<span class="sheet-pic-i"><img src="' + esc(src) + '" alt="">' + (tag ? '<span class="sheet-pic-y">' + esc(tag) + "</span>" : "") +
+        '<span class="sheet-pic-i"><img ' + self._srcAttr(src) + ' alt="">' + (tag ? '<span class="sheet-pic-y">' + esc(tag) + "</span>" : "") +
         '<span class="sheet-pic-c" aria-hidden="true">' + _WCM_ICONS.check + "</span></span>" +
         '<span class="sheet-pic-n">' + esc(name) + "</span></button>" + link + "</div>";
     }
@@ -16461,7 +16607,7 @@ class WineCellarCard extends HTMLElement {
         var img = item.image ? self._normalizeImagePath(item.image) : "";
         var sub = [item.producer, item.vintage, item.country].filter(Boolean).join(" · ");
         return '<div class="sheet-opt" role="option" id="' + id + '" data-i="' + i + '" aria-selected="false">' +
-          '<span class="sheet-opt-thumb" style="--type:' + self._wineSurfaceColor(item.type) + '">' + (img ? '<img src="' + self._escape(img) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + "</span>" +
+          '<span class="sheet-opt-thumb" style="--type:' + self._wineSurfaceColor(item.type) + '">' + (img ? "<img " + self._srcAttr(img) + ' alt="" loading="lazy" onerror="this.remove()">' : "") + "</span>" +
           '<span class="sheet-opt-main"><span class="sheet-opt-t">' + self._highlightMatch(item.name, q) + "</span>" +
           (sub ? '<span class="sheet-opt-s">' + self._highlightMatch(sub, q) + "</span>" : "") + "</span>" +
           (item.count
@@ -16812,7 +16958,7 @@ class WineCellarCard extends HTMLElement {
     try {
       var result = await this._callWS({ type: "wine_cellar_manager/find_label_pictures", wine: wine });
       var sized = await Promise.all(((result && result.pictures) || []).map(function (item) {
-        return _wcmLoadImage(self._normalizeImagePath(item.image_path)).then(function (img) {
+        return self._photoSource(self._normalizeImagePath(item.image_path)).then(_wcmLoadImage).then(function (img) {
           return Object.assign({ size: [img.naturalWidth, img.naturalHeight] }, item);
         }, function () { return null; });
       }));
@@ -17012,7 +17158,7 @@ class WineCellarCard extends HTMLElement {
     function current() { return self._modal === m && m.photo === photo; }
     this._refreshSheetTile(form);
     try {
-      var blob = await _wcmUploadableImage(src, 1600, 0.85, 90);
+      var blob = await _wcmUploadableImage(await this._photoSource(src), 1600, 0.85, 90);
       if (!current()) return;
       var result = await this._callWS({ type: "wine_cellar_manager/upload_label_image", data_base64: await _wcmBlobToBase64(blob), filename: "label_" + Date.now() + ".jpg" });
       if (!current()) return;
@@ -17162,7 +17308,7 @@ class WineCellarCard extends HTMLElement {
     photo.status = _T("sheet_st_cropping");
     this._refreshSheetTile(form);
     try {
-      var blob = await _wcmUploadableImage(photo.file || photo.preview || this._normalizeImagePath(path), 1600, 0.85, frame.rotate, box);
+      var blob = await _wcmUploadableImage(photo.file || photo.preview || await this._photoSource(this._normalizeImagePath(path)), 1600, 0.85, frame.rotate, box);
       var result = await this._callWS({ type: "wine_cellar_manager/upload_label_image", data_base64: await _wcmBlobToBase64(blob), filename: "label_" + Date.now() + ".jpg" });
       var live = current() && this._liveSheetForm(m);
       if (!live || !result || !result.image_path) return;

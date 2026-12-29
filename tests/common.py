@@ -13,7 +13,7 @@ except ImportError:
 __all__ = ["MockConfigEntry"]
 
 DOMAIN = "wine_cellar_manager"
-LABELS = "/local/wine_labels/"
+LABELS = "/api/wine_cellar_manager/label/"
 
 
 async def open_options(hass, entry, step: str = "ai") -> dict:
@@ -43,5 +43,5 @@ def add_photo(labels_dir: Path, name: str) -> str:
 
 
 def photo_exists(labels_dir: Path, url: str) -> bool:
-    """Whether the file behind a /local/wine_labels/ URL is on disk."""
+    """Whether the file behind a label photo's URL is on disk."""
     return (labels_dir / url[len(LABELS):]).is_file()

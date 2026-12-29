@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import logging
-import os
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -29,9 +28,10 @@ from .const import (
 )
 from .entity import async_sync_devices
 from .export_view import ExportView
+from .label_view import LabelView
 from .reminders import async_setup_reminders
 from .services import async_register_services
-from .storage import LABELS_URL, WineCellarStore, async_get_store
+from .storage import WineCellarStore, async_get_store, labels_dir, move_old_labels
 from .websocket_api import async_register_websockets
 
 _LOGGER = logging.getLogger(__name__)
@@ -51,6 +51,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     hass.data.setdefault(DOMAIN, {})
     async_register_websockets(hass)
     hass.http.register_view(ExportView())
+    hass.http.register_view(LabelView())
     await async_register_services(hass)
     return True
 
@@ -66,25 +67,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         # Retried later; starting empty would let the next change overwrite the data.
         raise ConfigEntryNotReady(f"Could not load the wine cellar data: {err}") from err
 
+    # Until version 2.7.2 the label photos were in a folder that Home Assistant
+    # serves to anyone. A backup from then can bring them back at any time.
+    await hass.async_add_executor_job(
+        move_old_labels, hass.config.path("www", "wine_labels"), labels_dir(hass)
+    )
+
     hass.data[DOMAIN][entry.entry_id] = {"store": store, "entry": entry}
 
     if not hass.data[DOMAIN].get("frontend_registered"):
         frontend_dir = str(Path(__file__).parent / "frontend")
-        # Label photos are served at /local/wine_labels/. Home Assistant serves
-        # /local/ only when <config>/www existed when it started, so on an
-        # install without that folder the first photo's link would not work
-        # until a restart: this integration serves its own folder itself.
-        labels_dir = hass.config.path("www", "wine_labels")
-        await hass.async_add_executor_job(
-            lambda: os.makedirs(labels_dir, exist_ok=True)
-        )
         await hass.http.async_register_static_paths(
-            [
-                StaticPathConfig(
-                    "/wine-cellar-manager-frontend", frontend_dir, False
-                ),
-                StaticPathConfig(LABELS_URL.rstrip("/"), labels_dir, True),
-            ]
+            [StaticPathConfig("/wine-cellar-manager-frontend", frontend_dir, False)]
         )
         # Load the card on every dashboard, so no Lovelace resource is needed.
         # The version query makes browsers fetch the new card after an update.

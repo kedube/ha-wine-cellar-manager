@@ -31,7 +31,7 @@ def repo_custom_components(hass: HomeAssistant, enable_custom_integrations):
 def labels_dir(hass: HomeAssistant, tmp_path: Path) -> Path:
     """A config dir that is not /config, like a Core or venv install."""
     hass.config.config_dir = str(tmp_path / "ha-config")
-    path = Path(hass.config.path("www", "wine_labels"))
+    path = Path(hass.config.path(DOMAIN, "labels"))
     path.mkdir(parents=True)
     return path
 

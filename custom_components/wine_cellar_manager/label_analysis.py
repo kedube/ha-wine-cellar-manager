@@ -271,7 +271,7 @@ def web_pages(addresses: Iterable[Any]) -> list[str]:
 async def async_label_file(hass: HomeAssistant, image_path: str) -> str:
     """Return the label's path on disk.
 
-    Only images under <config>/www/wine_labels are read, so a crafted path can
+    Only images in the folder with the label photos are read, so a crafted path can
     never send another file (secrets.yaml, say) to an AI.
     """
     local_path = await async_get_store(hass).async_label_file(image_path)

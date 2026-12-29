@@ -314,7 +314,7 @@ Everything is in your Home Assistant configuration folder, so a Home Assistant b
 | Path | Contents |
 | --- | --- |
 | `.storage/wine_cellar_manager.data` | Cellars, bottles, journal and wish list. Don't edit this file while Home Assistant is running. |
-| `www/wine_labels/` | Label photos. They also appear in the media browser, under **Wine Cellar Manager**. |
+| `wine_cellar_manager/labels/` | Label photos. They also appear in the media browser, under **Wine Cellar Manager**. |
 
 You can also save everything but the photos as a CSV file, with **Export** on the card's **Tools** page.
 
@@ -327,7 +327,7 @@ Photos that were uploaded but never saved with a bottle are deleted after a day.
 - **Suggestions in your own words** (in the card, or with the `recommend` action) send your request, what you wrote under **Your taste**, and the list of wines that could be opened (150 at most): name, producer, vintage, type, varietal, region, country, drinking window, price, size, rating, the start of your notes, and how many you drank before. Without an AI, or when you wrote nothing, suggestions are made in Home Assistant itself.
 - **With "Let voice assistants look up your wine" turned on**, the AI of that assistant receives the wines it searches for, with the same kind of details and their place, and your taste.
 - **With "Find label pictures online" turned on**, selecting **Find online** sends the same details of that wine to the AI. Home Assistant then opens the web pages the AI names and downloads their pictures, so those websites see your internet address, as when you visit them yourself. It only opens public `https://` addresses, never devices in your home network.
-- **Label photos can be opened without logging in** by anyone who can reach your Home Assistant and knows the address of the photo. The addresses contain a random part, so they can't be guessed.
+- **Label photos are only shown to users who are logged in** to your Home Assistant. If you open a photo in a tab of its own, the address of that tab works without logging in for up to a day, so don't share it.
 
 ### Users
 

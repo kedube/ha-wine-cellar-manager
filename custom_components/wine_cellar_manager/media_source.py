@@ -25,8 +25,9 @@ from .const import DEFAULT_TITLE, DOMAIN
 from .storage import (
     ALLOWED_IMAGE_EXTENSIONS,
     LABELS_URL,
-    _detect_image_mime,
     async_get_store,
+    image_file_mime,
+    labels_dir,
 )
 
 
@@ -35,19 +36,10 @@ async def async_get_media_source(hass: HomeAssistant) -> LabelMediaSource:
     return LabelMediaSource(hass)
 
 
-def _image_mime(local_path: str) -> str | None:
-    """The image's MIME type, or None when it is missing or not an image (executor)."""
-    try:
-        with open(local_path, "rb") as f:
-            return _detect_image_mime(f.read(16))
-    except OSError:
-        return None
-
-
-def _list_photos(labels_dir: str) -> list[str]:
+def _list_photos(folder: str) -> list[str]:
     """The photos' file names (executor)."""
     try:
-        names = os.listdir(labels_dir)
+        names = os.listdir(folder)
     except FileNotFoundError:
         return []
     return sorted(
@@ -56,7 +48,7 @@ def _list_photos(labels_dir: str) -> list[str]:
 
 
 class LabelMediaSource(MediaSource):
-    """The photos in <config>/www/wine_labels, by file name."""
+    """The label photos, by file name."""
 
     name = DEFAULT_TITLE
 
@@ -70,7 +62,7 @@ class LabelMediaSource(MediaSource):
             LABELS_URL + item.identifier
         )
         mime_type = local_path and await self.hass.async_add_executor_job(
-            _image_mime, local_path
+            image_file_mime, local_path
         )
         if not mime_type:
             raise Unresolvable(f"No such label photo: {item.identifier}")
@@ -83,7 +75,7 @@ class LabelMediaSource(MediaSource):
         if item.identifier:
             raise BrowseError("Unknown item")
         names = await self.hass.async_add_executor_job(
-            _list_photos, self.hass.config.path("www", "wine_labels")
+            _list_photos, labels_dir(self.hass)
         )
         return BrowseMediaSource(
             domain=DOMAIN,

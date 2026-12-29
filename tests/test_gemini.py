@@ -102,7 +102,7 @@ async def test_analyze_command_reads_label(
     assert fake_genai["mime"] == "image/jpeg"
 
 
-@pytest.mark.parametrize("path", ["/config/secrets.yaml", "/local/../secrets.yaml", "/etc/hosts"])
+@pytest.mark.parametrize("path", ["/config/secrets.yaml", f"{LABELS}../../secrets.yaml", f"{LABELS}/etc/hosts"])
 async def test_vision_refuses_files_outside_labels(
     hass: HomeAssistant, gemini_entry, labels_dir: Path, fake_genai: dict, path: str
 ) -> None:
@@ -113,7 +113,7 @@ async def test_vision_refuses_files_outside_labels(
     Path(hass.config.path("secrets.yaml")).write_text("api_password: hunter2")
     with pytest.raises(ValueError):
         await async_analyze_wine(hass, image_path=path)
-    assert "bytes" not in fake_genai, "a file outside wine_labels was read and sent to Gemini"
+    assert "bytes" not in fake_genai, "a file outside the label photos was read and sent to Gemini"
 
 
 async def _raw(client, **msg) -> dict:

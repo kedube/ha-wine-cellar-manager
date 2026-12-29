@@ -4,10 +4,12 @@ from __future__ import annotations
 import asyncio
 import base64
 import binascii
+import contextlib
 import logging
 import math
 import os
 import re
+import shutil
 import time
 import uuid
 from collections.abc import Iterable
@@ -85,7 +87,12 @@ def _remove_file_if_exists(path: str) -> None:
 
 ALLOWED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 
-LABELS_URL = "/local/wine_labels/"
+# Label photos are only shown to users who are logged in (see label_view).
+LABELS_URL = "/api/wine_cellar_manager/label/"
+
+# How older versions addressed them: in <config>/www, which Home Assistant
+# serves to anyone.
+_OLD_LABEL_URL = re.compile(r"^(?:/?(?:local|www)|/config/www)/wine_labels/([^/]+)$")
 
 # Home Assistant's websocket refuses frames over 4 MiB (aiohttp's default), which
 # is about 3 MiB of image once base64-encoded: a larger upload never arrives.
@@ -144,9 +151,69 @@ _SENSOR_ID = re.compile(r"^sensor\.[a-z0-9_]+$")
 _CELLAR_COLOR = re.compile(r"^#[0-9a-fA-F]{3,8}$")
 
 
+def labels_dir(hass: HomeAssistant) -> str:
+    """The folder with the label photos, which Home Assistant itself does not serve."""
+    return hass.config.path(DOMAIN, "labels")
+
+
+def _is_image_name(name: str) -> bool:
+    return PurePosixPath(name).suffix.lower() in ALLOWED_IMAGE_EXTENSIONS
+
+
+def label_address(value: Any) -> str:
+    """A photo's address, also when it is one that an older version gave out."""
+    text = str(value or "").strip()
+    old = _OLD_LABEL_URL.match(text)
+    return LABELS_URL + old[1] if old and _is_image_name(old[1]) else text
+
+
 def _is_label_url(value: str) -> bool:
-    """Whether a value is a photo under /local/wine_labels/ (no "..")."""
-    return value.startswith(LABELS_URL) and ".." not in PurePosixPath(value).parts
+    """Whether a value is the address of a label photo: a file name, no folders."""
+    name = value.removeprefix(LABELS_URL)
+    return name != value and "/" not in name and _is_image_name(name)
+
+
+def move_old_labels(old_dir: str, new_dir: str) -> None:
+    """Move the photos of older versions out of <config>/www (executor).
+
+    A photo that is still there was not moved yet, or came back with a backup,
+    so it is moved whatever the new folder holds: the names are unique. Files
+    that are no photos stay where they are.
+    """
+    os.makedirs(new_dir, exist_ok=True)
+    entries: list[os.DirEntry[str]] = []
+    failed: list[OSError] = []
+    try:
+        entries = list(os.scandir(old_dir))
+    except (FileNotFoundError, NotADirectoryError):
+        return
+    except OSError as err:
+        failed.append(err)
+
+    for entry in entries:
+        target = os.path.join(new_dir, entry.name)
+        try:
+            if not _is_image_name(entry.name) or not entry.is_file(follow_symlinks=False):
+                continue
+            try:
+                os.replace(entry.path, target)
+            except OSError:
+                # The folders are on different disks. Under its own name only
+                # once complete, in case Home Assistant is stopped meanwhile.
+                shutil.copy2(entry.path, f"{target}.part")
+                os.replace(f"{target}.part", target)
+                os.unlink(entry.path)
+        except OSError as err:
+            failed.append(err)
+    if failed:
+        _LOGGER.warning(
+            "Could not move all label photos out of %s, where they can be opened without "
+            "logging in; trying again at the next start. Errors: %s, the first one: %r",
+            old_dir, len(failed), failed[0],
+        )
+    # Only when nothing is left in it.
+    with contextlib.suppress(OSError):
+        os.rmdir(old_dir)
 
 
 def _safe_external_url(value: Any) -> str | None:
@@ -178,6 +245,15 @@ def _detect_image_mime(data: bytes) -> str | None:
     if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
         return "image/webp"
     return None
+
+
+def image_file_mime(local_path: str) -> str | None:
+    """The image's MIME type, or None when it is missing or not an image (executor)."""
+    try:
+        with open(local_path, "rb") as f:
+            return _detect_image_mime(f.read(16))
+    except OSError:
+        return None
 
 
 def _default_data() -> dict[str, Any]:
@@ -556,7 +632,7 @@ class WineCellarStore:
             "wine_year": self._safe_int(item.get("wine_year")),
             "wine_type": wine_type,
             "price": self._safe_float(item.get("price")),
-            "image_path": str(item.get("image_path") or ""),
+            "image_path": label_address(item.get("image_path")),
             "barcode": str(item.get("barcode") or ""),
             "saq_url": _safe_external_url(item.get("saq_url")),
             "aging_start_year": self._safe_int(item.get("aging_start_year")),
@@ -682,44 +758,27 @@ class WineCellarStore:
 
     def _labels_base_dir(self) -> Path:
         """Return the only directory this integration may read or delete images in."""
-        return Path(self.hass.config.path("www", "wine_labels")).resolve()
+        return Path(labels_dir(self.hass)).resolve()
 
     def _normalize_local_path(self, image_path: str) -> str:
-        """Resolve an HA-style local path to a filesystem path inside the labels dir.
+        """Return the file behind a label photo's address (executor).
 
-        Returns "" for anything that escapes the labels directory, so that callers
-        can never be tricked into touching arbitrary files via "..".
+        Returns "" for anything that is not in the labels directory, so that
+        callers can never be tricked into touching other files, with ".." or
+        a link.
         """
-        value = str(image_path or "").strip()
-        if not value:
-            return ""
-
-        www_root = Path(self.hass.config.path("www"))
-
-        if value.startswith("/local/"):
-            candidate = www_root / value[len("/local/"):]
-        elif value.startswith("local/"):
-            candidate = www_root / value[len("local/"):]
-        elif value.startswith("/www/"):
-            candidate = Path(self.hass.config.path()) / value[len("/"):]
-        elif value.startswith("www/"):
-            candidate = Path(self.hass.config.path()) / value
-        elif value.startswith("/config/www/"):
-            candidate = Path(value)
-        else:
+        value = label_address(image_path)
+        if not value.startswith(LABELS_URL):
             return ""
 
         try:
-            resolved = candidate.resolve()
             base_dir = self._labels_base_dir()
+            resolved = (base_dir / value[len(LABELS_URL):]).resolve()
         except (OSError, ValueError):
             return ""
 
-        # Reject traversal: the path must live inside <config>/www/wine_labels.
-        if resolved != base_dir and base_dir not in resolved.parents:
-            _LOGGER.warning(
-                "Rejected image path outside the wine_labels directory: %s", value
-            )
+        if base_dir not in resolved.parents:
+            _LOGGER.warning("Rejected image path outside the labels directory: %s", value)
             return ""
 
         return str(resolved)
@@ -849,7 +908,7 @@ class WineCellarStore:
         )
 
     async def async_delete_image(self, image_path: str) -> None:
-        """Delete an image stored under /local/wine_labels."""
+        """Delete a label photo."""
         normalized_target = str(image_path or "").strip()
         if not normalized_target:
             return
@@ -1499,7 +1558,7 @@ class WineCellarStore:
                 ext = os.path.splitext(current_local_path)[1].lower() or ".jpg"
                 new_filename = f"{clean_wine_name}_{int(time.time())}_{uuid.uuid4().hex[:8]}{ext}"
                 new_local_path = os.path.join(
-                    self.hass.config.path("www", "wine_labels"), new_filename
+                    labels_dir(self.hass), new_filename
                 )
 
                 def _rename() -> bool:
@@ -1919,7 +1978,7 @@ class WineCellarStore:
 
     async def async_store_label_image(self, filename: str, image_bytes: bytes) -> str:
         """Save an image among the label photos; return its address."""
-        upload_dir = self.hass.config.path("www", "wine_labels")
+        upload_dir = labels_dir(self.hass)
 
         clean_filename = "".join(
             c for c in filename if c.isalnum() or c in (".", "_", "-")
@@ -1928,7 +1987,7 @@ class WineCellarStore:
             clean_filename = "uploaded_label.jpg"
 
         name_part, ext_part = os.path.splitext(clean_filename)
-        # Only ever write known image extensions into the web-served www/ tree,
+        # Only ever write known image extensions into a folder that is served,
         # so an upload can never become a served .html/.js/.svg payload.
         ext_part = ext_part.lower()
         if ext_part not in ALLOWED_IMAGE_EXTENSIONS:

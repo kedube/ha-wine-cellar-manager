@@ -17,7 +17,7 @@ The integration is in `custom_components/wine_cellar_manager/`:
 
 | File | Purpose |
 | --- | --- |
-| `__init__.py` | Setup: loads the data, serves the card and the label photos, cleans up unused photos daily |
+| `__init__.py` | Setup: loads the data, serves the card, moves the label photos of older versions, cleans up unused photos daily |
 | `storage.py` | The data: loading, validating, changing and saving cellars, bottles, journal, wish list and label photos |
 | `drinking.py` | The drinking stage of a bottle, and which bottles are the same wine |
 | `recommend.py` | What to open: the pairing rules, and the question for the AI |
@@ -28,6 +28,7 @@ The integration is in `custom_components/wine_cellar_manager/`:
 | `gemini_vision.py` | Asks Google Gemini with the user's own API key |
 | `lookup_site.py` | The website where a barcode lookup starts |
 | `picture_search.py` | Downloads label pictures from the web pages an AI named; only opens public addresses |
+| `label_view.py` | Hands out the label photos, only to users who are logged in |
 | `media_source.py` | Lists the label photos in the media browser, and hands them to AI Task |
 | `config_flow.py`, `options_flow.py` | The setup and options screens |
 | `entity.py`, `sensor.py`, `binary_sensor.py`, `calendar.py`, `todo.py` | The entities, and the devices they belong to |
