@@ -6,6 +6,8 @@ What changed in each release of Wine Cellar Manager. To see which version you ha
 
 ## Unreleased
 
+## 2.7.3 — 2026-12-29
+
 ### Changed
 
 - **Label photos need a login.** Anyone who could reach your Home Assistant and knew the address of a label photo could open it. Photos are now only shown to users who are logged in. Those you already have are moved from `www/wine_labels` to `wine_cellar_manager/labels` in your configuration folder when Home Assistant restarts.
